@@ -1330,10 +1330,10 @@ const store = {
 const S = {
   lang: store.get("lang",(((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().startsWith("fr")?"fr":"en")), done: store.get("done",{}), quiz: store.get("quiz",{}),
   pts: store.get("pts",0), name: store.get("name",""), team: store.get("team",null),
-  theme: (v=>v==="day"||v==="night"||v==="auto"?v:"auto")(store.get("themePref","auto")), course: store.get("course","c1"), hid: store.get("hid",{}), last: store.get("last",{}), exam: store.get("exam",{}), cardDay: store.get("cardDay",""), snd: store.get("snd",true), hap: store.get("hap",true), tts: store.get("tts",true), rate: store.get("rate",1), cardLog: store.get("cardLog",[]), cardAns: store.get("cardAns",{}), deck: store.get("deck",{}), coll: store.get("coll",{}), sub:null
+  theme: (v=>v==="day"||v==="night"||v==="auto"?v:"auto")(store.get("themePref","auto")), course: store.get("course","c1"), hid: store.get("hid",{}), last: store.get("last",{}), exam: store.get("exam",{}), cardDay: store.get("cardDay",""), snd: store.get("snd",true), hap: store.get("hap",true), tts2: store.get("tts2",true), rate: store.get("rate",1), cardLog: store.get("cardLog",[]), cardAns: store.get("cardAns",{}), deck: store.get("deck",{}), coll: store.get("coll",{}), sub:null
 };
 if(!LIVE[S.course]) S.course="c1";
-function save(){store.set("themePref",S.theme);["lang","done","quiz","pts","name","team","course","last","exam","cardDay","cardLog","cardAns","deck","coll","snd","hap","tts","rate","hid"].forEach(k=>store.set(k,S[k]))}
+function save(){store.set("themePref",S.theme);["lang","done","quiz","pts","name","team","course","last","exam","cardDay","cardLog","cardAns","deck","coll","snd","hap","tts2","rate","hid"].forEach(k=>store.set(k,S[k]))}
 const L = () => S.lang;
 const t = k => T[L()][k];
 const tx = o => o==null?"":(typeof o==="string"?o:o[L()]);
@@ -1675,7 +1675,7 @@ function viewProfile(){
    <h2 class="sec">${L()==="fr"?"Son":"Sound"}</h2>
    <div class="sndrow"><span>${L()==="fr"?"Effets sonores":"Sound effects"}</span><div class="fchips"><button class="fchip ${S.snd?"on":""}" data-sndset="on">${L()==="fr"?"Activés":"On"}</button><button class="fchip ${!S.snd?"on":""}" data-sndset="off">${L()==="fr"?"Coupés":"Off"}</button></div></div>
    ${("vibrate" in navigator)?`<div class="sndrow"><span>${L()==="fr"?"Vibrations":"Vibrations"}</span><div class="fchips"><button class="fchip ${S.hap?"on":""}" data-hapset="on">${L()==="fr"?"Activées":"On"}</button><button class="fchip ${!S.hap?"on":""}" data-hapset="off">${L()==="fr"?"Coupées":"Off"}</button></div></div>`:""}
-   ${true?`<div class="sndrow"><span>${L()==="fr"?"Bouton Écouter":"Listen button"}</span><div class="fchips"><button class="fchip ${S.tts?"on":""}" data-ttsset="on">${L()==="fr"?"Affiché":"Shown"}</button><button class="fchip ${!S.tts?"on":""}" data-ttsset="off">${L()==="fr"?"Masqué":"Hidden"}</button></div></div>
+   ${true?`<div class="sndrow"><span>${L()==="fr"?"Bouton Écouter":"Listen button"}</span><div class="fchips"><button class="fchip ${S.tts2?"on":""}" data-ttsset="on">${L()==="fr"?"Affiché":"Shown"}</button><button class="fchip ${!S.tts2?"on":""}" data-ttsset="off">${L()==="fr"?"Masqué":"Hidden"}</button></div></div>
    <div class="sndrow"><span>${L()==="fr"?"Vitesse de lecture":"Reading speed"}</span><div class="fchips">${[[.85,L()==="fr"?"Lente":"Slow"],[1,"Normale"],[1.2,L()==="fr"?"Rapide":"Fast"]].map(([r,l])=>`<button class="fchip ${(S.rate||1)===r?"on":""}" data-rateset="${r}">${r===1&&L()!=="fr"?"Normal":l}</button>`).join("")}</div></div>`:""}
    <h2 class="sec">${xt("lang")}</h2>
    <div class="fchips"><button class="fchip ${L()==="en"?"on":""}" data-lang="en">English</button><button class="fchip ${L()==="fr"?"on":""}" data-lang="fr">Français</button></div>
@@ -2081,7 +2081,7 @@ function ttsSay(sel,btn){ if(!TTS_OK) return; if(SPEAKING){ ttsStop(); return; }
   chunks.forEach((c,i)=>{ const u=new SpeechSynthesisUtterance(c.trim()); u.lang=fr?"fr-FR":"en-GB"; if(v) u.voice=v; u.rate=S.rate||1; if(i===chunks.length-1) u.onend=u.onerror=()=>{ SPEAKING=false; document.querySelectorAll(".saybtn.on").forEach(b=>b.classList.remove("on")); }; speechSynthesis.speak(u); }); }
 if(TTS_OK){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>{}; }
 const SAYI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w1" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
-const sayBtn=(sel,cls)=>S.tts?`<button class="saybtn lbl ${cls||""}" data-say="${sel}" aria-label="${L()==="fr"?"Écouter":"Listen"}" title="${L()==="fr"?"Écouter":"Listen"}">${SAYI}<span>${L()==="fr"?"Écouter":"Listen"}</span></button>`:"";
+const sayBtn=(sel,cls)=>S.tts2?`<button class="saybtn lbl ${cls||""}" data-say="${sel}" aria-label="${L()==="fr"?"Écouter":"Listen"}" title="${L()==="fr"?"Écouter":"Listen"}">${SAYI}<span>${L()==="fr"?"Écouter":"Listen"}</span></button>`:"";
 
 function feedback(st){ return ""; }
 function sheet(st){
@@ -2481,7 +2481,7 @@ document.addEventListener("click",e=>{
     ttsSay(d.say,el); setTimeout(()=>{ if(!speechSynthesis.speaking&&!speechSynthesis.pending&&!speechSynthesis.getVoices().length) toast(nov); },1500); }
   else if(d.sndset){ S.snd=d.sndset==="on"; save(); if(S.snd) sfx("ok"); render(false); }
   else if(d.hapset){ S.hap=d.hapset==="on"; save(); if(S.hap) hap("ok"); render(false); }
-  else if(d.ttsset){ S.tts=d.ttsset==="on"; save(); render(false); }
+  else if(d.ttsset){ S.tts2=d.ttsset==="on"; save(); render(false); }
   else if(d.rateset){ S.rate=+d.rateset; save(); render(false); if(TTS_OK){ const u=new SpeechSynthesisUtterance(L()==="fr"?"Vitesse de lecture.":"Reading speed."); u.lang=L()==="fr"?"fr-FR":"en-GB"; const v=ttsVoice(L()); if(v) u.voice=v; u.rate=S.rate; speechSynthesis.speak(u);} }
   else if(d.themeset){ S.theme=d.themeset; save(); render(false); }
   else if(el.id==="themeBtn"){ S.theme=S.theme==="night"?"day":"night"; save(); updateChrome(); }
