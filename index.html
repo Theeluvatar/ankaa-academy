@@ -942,6 +942,19 @@ footer{color:var(--muted)}
 </style>
 <style id="fixes">
 .cov-goals .cg{padding:10px 16px}
+.rfx,.rfly{position:fixed;z-index:400;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px}
+.rfx{animation:rfx .9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rfx{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--rot));opacity:0}}
+.rfly{animation:rfly .75s cubic-bezier(.5,0,.3,1) both}
+@keyframes rfly{0%{transform:translate(0,0) scale(1.4)}60%{opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.7) rotate(200deg);opacity:.2}}
+.sh-ic.pop{animation:shpop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes shpop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.pts.bump{animation:ptsbump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes ptsbump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+/* Large screens: comfortable reading width and size in lessons */
+@media(min-width:1100px){.lwrap .stepcard p,.lwrap .stepcard li,.lwrap .why,.lwrap .sh-txt{max-width:72ch}.lwrap .stepcard{font-size:17px}.lwrap .stepcard h2{font-size:30px}}
+[data-theme=day] .muted,[data-theme=day] .small{color:#56627A}
+
 .whyk{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#A0701A;margin-bottom:6px}.whyk svg{width:14px;height:14px}[data-theme=night] .whyk{color:var(--gold)}
 .why.casebox{margin-top:18px;padding:18px 20px;border:1.5px solid rgba(201,156,60,.55);border-left-width:5px;border-radius:18px}.whyh{font-family:var(--serif,Georgia),Georgia,serif;font-weight:700;font-size:21px;line-height:1.2;margin:2px 0 4px}.whys{font-size:13px;color:var(--muted);margin-bottom:10px}.whyb{font-size:15px;line-height:1.55}
 .whyn{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(160,112,26,.35);font-size:13px;color:var(--muted)}
@@ -1829,6 +1842,28 @@ function renderVis(st,c,mi){
    ${st.v==="mind"?renderMind(st):renderDeck(st)}
    ${st.c?`<div class="why casebox"><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}</span></div><div class="whyh">${L()==="fr"?`Et chez ${esc(c.case.name)} ?`:`Meanwhile at ${esc(c.case.name)}`}</div><div class="whys">${L()==="fr"?`${esc(c.case.name)} est l’entreprise fictive que vous suivez tout au long du cours.`:`${esc(c.case.name)} is the fictional company you follow through the whole course.`}</div><div class="whyb">${fmt(tx(st.c))}</div>${S.sub&&c.modules[0].lessons[0]&&S.sub.l===c.modules[0].lessons[0].id?`<div class="whyn">${L()==="fr"?"Dans chaque leçon, cet encadré applique la notion que vous venez de voir à sa situation.":"In every lesson, this box applies what you have just learned to its situation."}</div>`:""}</div>`:""}</div>`;
 }
+
+/* Reward: a burst of leaves at the answer badge; on a first-try answer one leaf flies to the leaf counter */
+function rewardFx(first){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ic=document.querySelector(".sheet.ok .sh-ic"); if(!ic) return;
+  ic.classList.remove("pop"); void ic.offsetWidth; ic.classList.add("pop");
+  const r=ic.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const leaf=c=>`<svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z" fill="${c}"/><path d="M5 19L14 10" stroke="rgba(0,0,0,.25)" stroke-width="1.4" fill="none"/></svg>`;
+  const cols=["#5FA36F","#7DBF7A","#D9B45A","#3E8E6A","#A8D08D","#F3C14F"];
+  for(let k=0;k<8;k++){
+    const e=document.createElement("span"); e.className="rfx"; e.innerHTML=leaf(cols[k%cols.length]);
+    const a=(k/8)*Math.PI*2+Math.random()*.4, d=46+Math.random()*30;
+    e.style.cssText=`left:${cx}px;top:${cy}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-14}px;--rot:${Math.round(Math.random()*300-150)}deg;animation-delay:${k*18}ms`;
+    document.body.appendChild(e); setTimeout(()=>e.remove(),1000);
+  }
+  if(!first) return;
+  const tg=document.querySelector(".ltop .pts"); if(!tg) return;
+  const tr=tg.getBoundingClientRect(), f=document.createElement("span"); f.className="rfly"; f.innerHTML=leaf("#5FA36F");
+  f.style.cssText=`left:${cx}px;top:${cy}px;--tx:${tr.left+14-cx}px;--ty:${tr.top+tr.height/2-cy}px`;
+  document.body.appendChild(f);
+  setTimeout(()=>{f.remove(); tg.classList.remove("bump"); void tg.offsetWidth; tg.classList.add("bump");},760);
+}
 /* deck scrolling: native scroll-snap, buttons and arrow keys */
 function deckMove(dir){const d=document.querySelector("[data-deck]");if(!d)return;const w=d.clientWidth;const i=Math.round(d.scrollLeft/w);const n=d.children.length;const j=Math.max(0,Math.min(n-1,i+dir));d.scrollTo({left:j*w,behavior:"smooth"});}
 document.addEventListener("scroll",e=>{const d=e.target;if(!d||!d.dataset||!d.dataset.deck)return;const i=Math.round(d.scrollLeft/d.clientWidth);if(d._si==null)d._si=0;if(i!==d._si){d._si=i;sfx("slide");}d.querySelectorAll(".slide").forEach((x,k)=>x.classList.toggle("active",k===i));document.querySelectorAll(".dots i").forEach((x,k)=>x.classList.toggle("on",k===i));const nb=document.querySelector("[data-deckbtn]");if(nb)nb.innerHTML=(i>=d.children.length-1?t("cont"):t("nextslide"))+" →";},true);
@@ -2406,7 +2441,7 @@ document.addEventListener("click",e=>{
   else if(d.mr!=null){ if(LS.pick!=null) stepAct("match",LS.pick,d.mr); }
   else if(d.word!=null){ if(LS.checked) return; const k=LS.fillAns.findIndex(v=>v==null); if(k>=0) stepAct("fill",+d.word,k); }
   else if(d.blank!=null){ if(LS.checked) return; LS.fillAns[+d.blank]=null; render(false); }
-  else if(d.chk){ const {st}=curStep(); if(!ready(st)) return; LS.tries++; LS.checked=true; LS.ok=grade(st); LS.justChecked=true; if(LS.ok&&LS.tries===1) LS.earned+=5; sfx(LS.ok?"ok":"bad"); render(false); }
+  else if(d.chk){ const {st}=curStep(); if(!ready(st)) return; LS.tries++; LS.checked=true; LS.ok=grade(st); LS.justChecked=true; if(LS.ok&&LS.tries===1) LS.earned+=5; sfx(LS.ok?"ok":"bad"); render(false); if(LS.ok){const f1=LS.tries===1;setTimeout(()=>rewardFx(f1),380);} }
   else if(d.retry2){ const {st}=curStep(); LS.checked=false; LS.ok=false; LS.pick=null;
     if(st.k==="mcq") LS.sel=null;
     if(st.k==="multi") LS.msel=[];
