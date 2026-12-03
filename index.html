@@ -940,6 +940,9 @@ footer{color:var(--muted)}
 .rmlink{all:unset;cursor:pointer;display:block;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);width:100%;text-align:center;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .btn.rmyes{background:#B44A3C;color:#fff;border-color:#B44A3C}
 </style>
+<script src="vendor-supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
 </head>
 <body><svg id="engdefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
 <pattern id="hD" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.2" height="3.2" fill="#F1E6CF"/><path d="M0 0v3.2" stroke="#4A3420" stroke-width=".8"/></pattern>
@@ -1617,7 +1620,7 @@ function viewProfile(){
   const lc=liveCourses(), started=lc.filter(x=>nDone(x)>0), ld=lc.reduce((a,x)=>a+nDone(x),0), mp=lc.reduce((a,x)=>a+x.modules.filter(quizPassed).length,0), certs=lc.filter(x=>certified(x));
   const badge=(on,h,p)=>`<div class="badge ${on?"on":""}"><div class="bhex">${on?"✓":""}</div><b>${h}</b><span>${p}</span></div>`;
   return `<div class="wrap"><div class="herotop"><div><h1>${xt("prof_h")}</h1></div></div>
-   <div class="card" style="margin-top:16px"><label class="num muted" for="profName">${xt("yname")}</label><input type="text" id="profName" value="${esc(S.name)}" placeholder="${xt('yname')}" style="margin-top:8px;width:100%"></div>
+   <div class="card" style="margin-top:16px"><label class="num muted" for="profName">${xt("yname")}</label><input type="text" id="profName" value="${esc(S.name)}" placeholder="${xt('yname')}" style="margin-top:8px;width:100%"></div>${window.ACAD_AUTH&&ACAD_AUTH.email?`<div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px;justify-content:space-between"><div style="min-width:0"><div class="num muted">${L()==="fr"?"Compte":"Account"}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ACAD_AUTH.email)}</div><div class="muted" style="font-size:13px;margin-top:2px">${L()==="fr"?"Votre progression est enregistrée sur votre compte.":"Your progress is saved to your account."} <a href="privacy.html" target="_blank" rel="noopener">${L()==="fr"?"Confidentialité":"Privacy"}</a></div></div><button class="btn line" data-signout="1" style="flex:none">${L()==="fr"?"Se déconnecter":"Sign out"}</button></div>`:""}
    <h2 class="sec">${xt("stats")}</h2>
    <div class="stats"><div class="chip"><b>${LEAFI}${nf(S.pts)}</b><span>${xt("leaves")}</span></div><div class="chip"><b>${started.length}</b><span>${xt("plants")}</span></div><div class="chip"><b>${ld}</b><span>${xt("lessonsdone")}</span></div><div class="chip"><b>${mp}</b><span>${xt("modpassed")}</span></div></div>
    <h2 class="sec">${xt("badges")}</h2>
