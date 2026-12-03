@@ -940,6 +940,11 @@ footer{color:var(--muted)}
 .rmlink{all:unset;cursor:pointer;display:block;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);width:100%;text-align:center;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .btn.rmyes{background:#B44A3C;color:#fff;border-color:#B44A3C}
 </style>
+<style id="fixes">
+.cov-goals .cg{padding:10px 16px}
+.cov-goals .cg span{margin-top:-1px}
+.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp .ci,.cmp .ch{overflow-wrap:anywhere;min-width:0}
+</style>
 <style id="desktop">
 /* Desktop: wider content, full-width garden, course galleries that add columns with the screen */
 @media(min-width:1200px){
@@ -947,6 +952,7 @@ footer{color:var(--muted)}
  .cgal{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))!important}
  .cgrid{grid-template-columns:1fr 340px}
  .lwrap{max-width:1040px}
+ .cover .cx{left:max(15px,calc(50% - 340px))}
  .scene{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);height:calc(340px + (var(--rows,1) - 1) * 84px)}
  .scene>svg.hills{height:380px;bottom:-220px}
  .garden{left:max(20px,calc(50% - 760px));right:max(20px,calc(50% - 760px))}
