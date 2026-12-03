@@ -1,9 +1,10 @@
 name: Deploy to GitHub Pages
 # main    -> https://theeluvatar.github.io/ankaa-academy/          (live app)
 # staging -> https://theeluvatar.github.io/ankaa-academy/staging/  (test version, checked before merging into main)
+# A push to staging asks this workflow to run on main (see staging.yml), because Pages only deploys from main.
 on:
   push:
-    branches: [main, staging]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
