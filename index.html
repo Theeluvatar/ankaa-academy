@@ -942,6 +942,7 @@ footer{color:var(--muted)}
 </style>
 <style id="fixes">
 .cov-goals .cg{padding:10px 16px}
+.saybtn.lbl{width:auto;padding:0 14px 0 10px;gap:6px;border-radius:999px;font-size:14px;font-weight:600}.saybtn.lbl svg{width:18px;height:18px}@media(max-width:360px){.saybtn.lbl span{display:none}.saybtn.lbl{padding:0;width:38px}}
 .rfx,.rfly{position:fixed;z-index:400;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px}
 .rfx{animation:rfx .9s cubic-bezier(.2,.7,.3,1) both}
 @keyframes rfx{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--rot));opacity:0}}
@@ -1674,7 +1675,7 @@ function viewProfile(){
    <h2 class="sec">${L()==="fr"?"Son":"Sound"}</h2>
    <div class="sndrow"><span>${L()==="fr"?"Effets sonores":"Sound effects"}</span><div class="fchips"><button class="fchip ${S.snd?"on":""}" data-sndset="on">${L()==="fr"?"Activés":"On"}</button><button class="fchip ${!S.snd?"on":""}" data-sndset="off">${L()==="fr"?"Coupés":"Off"}</button></div></div>
    ${("vibrate" in navigator)?`<div class="sndrow"><span>${L()==="fr"?"Vibrations":"Vibrations"}</span><div class="fchips"><button class="fchip ${S.hap?"on":""}" data-hapset="on">${L()==="fr"?"Activées":"On"}</button><button class="fchip ${!S.hap?"on":""}" data-hapset="off">${L()==="fr"?"Coupées":"Off"}</button></div></div>`:""}
-   ${TTS_OK?`<div class="sndrow"><span>${L()==="fr"?"Bouton Écouter":"Listen button"}</span><div class="fchips"><button class="fchip ${S.tts?"on":""}" data-ttsset="on">${L()==="fr"?"Affiché":"Shown"}</button><button class="fchip ${!S.tts?"on":""}" data-ttsset="off">${L()==="fr"?"Masqué":"Hidden"}</button></div></div>
+   ${true?`<div class="sndrow"><span>${L()==="fr"?"Bouton Écouter":"Listen button"}</span><div class="fchips"><button class="fchip ${S.tts?"on":""}" data-ttsset="on">${L()==="fr"?"Affiché":"Shown"}</button><button class="fchip ${!S.tts?"on":""}" data-ttsset="off">${L()==="fr"?"Masqué":"Hidden"}</button></div></div>
    <div class="sndrow"><span>${L()==="fr"?"Vitesse de lecture":"Reading speed"}</span><div class="fchips">${[[.85,L()==="fr"?"Lente":"Slow"],[1,"Normale"],[1.2,L()==="fr"?"Rapide":"Fast"]].map(([r,l])=>`<button class="fchip ${(S.rate||1)===r?"on":""}" data-rateset="${r}">${r===1&&L()!=="fr"?"Normal":l}</button>`).join("")}</div></div>`:""}
    <h2 class="sec">${xt("lang")}</h2>
    <div class="fchips"><button class="fchip ${L()==="en"?"on":""}" data-lang="en">English</button><button class="fchip ${L()==="fr"?"on":""}" data-lang="fr">Français</button></div>
@@ -2080,7 +2081,7 @@ function ttsSay(sel,btn){ if(!TTS_OK) return; if(SPEAKING){ ttsStop(); return; }
   chunks.forEach((c,i)=>{ const u=new SpeechSynthesisUtterance(c.trim()); u.lang=fr?"fr-FR":"en-GB"; if(v) u.voice=v; u.rate=S.rate||1; if(i===chunks.length-1) u.onend=u.onerror=()=>{ SPEAKING=false; document.querySelectorAll(".saybtn.on").forEach(b=>b.classList.remove("on")); }; speechSynthesis.speak(u); }); }
 if(TTS_OK){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>{}; }
 const SAYI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w1" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
-const sayBtn=(sel,cls)=>(TTS_OK&&S.tts)?`<button class="saybtn ${cls||""}" data-say="${sel}" aria-label="${L()==="fr"?"Écouter":"Listen"}" title="${L()==="fr"?"Écouter":"Listen"}">${SAYI}</button>`:"";
+const sayBtn=(sel,cls)=>S.tts?`<button class="saybtn lbl ${cls||""}" data-say="${sel}" aria-label="${L()==="fr"?"Écouter":"Listen"}" title="${L()==="fr"?"Écouter":"Listen"}">${SAYI}<span>${L()==="fr"?"Écouter":"Listen"}</span></button>`:"";
 
 function feedback(st){ return ""; }
 function sheet(st){
@@ -2475,7 +2476,9 @@ document.addEventListener("click",e=>{
   else if(d.printcert){ document.body.classList.add("printing-cert"); setTimeout(()=>{window.print(); setTimeout(()=>document.body.classList.remove("printing-cert"),500);},50); }
   else if(d.trc){ openSub({type:"cert",tr:d.trc}); }
   else if(d.exf){ S.exf=d.exf; render(false); }
-  else if(d.say){ ttsSay(d.say,el); }
+  else if(d.say){ const nov=L()==="fr"?"Ce navigateur ne propose pas la lecture à voix haute. Essayez Chrome, Edge ou Safari.":"This browser can’t read aloud. Try Chrome, Edge or Safari.";
+    if(!TTS_OK){ toast(nov); return; }
+    ttsSay(d.say,el); setTimeout(()=>{ if(!speechSynthesis.speaking&&!speechSynthesis.pending&&!speechSynthesis.getVoices().length) toast(nov); },1500); }
   else if(d.sndset){ S.snd=d.sndset==="on"; save(); if(S.snd) sfx("ok"); render(false); }
   else if(d.hapset){ S.hap=d.hapset==="on"; save(); if(S.hap) hap("ok"); render(false); }
   else if(d.ttsset){ S.tts=d.ttsset==="on"; save(); render(false); }
