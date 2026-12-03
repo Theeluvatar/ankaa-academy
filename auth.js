@@ -125,25 +125,25 @@
 
   /* ---------- screen ---------- */
   var css = "#acadAuth{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,#DCEAF5 0%,#F6EEE2 100%);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#162546;overflow:auto}"
-    + "#acadAuth .aa{width:100%;max-width:400px}"
-    + "#acadAuth .logo{display:block;height:46px;margin:0 auto 10px}"
-    + "#acadAuth .tag{text-align:center;color:#6B7590;font-size:14px;line-height:1.5;margin:0 0 22px}"
-    + "#acadAuth .box{background:#fff;border:1px solid #EDE5D6;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(22,37,70,.35)}"
+    + "#acadAuth .aaw{width:100%;max-width:400px}"
+    + "#acadAuth .aalogo{display:block;height:46px;margin:0 auto 10px}"
+    + "#acadAuth .aatag{text-align:center;color:#6B7590;font-size:14px;line-height:1.5;margin:0 0 22px}"
+    + "#acadAuth .aabox{border-left:1px solid #EDE5D6!important;background:#fff;border:1px solid #EDE5D6;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(22,37,70,.35)}"
     + "#acadAuth h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;margin:0 0 16px;font-weight:700}"
     + "#acadAuth label{display:block;font-size:13px;color:#6B7590;margin:12px 0 6px}"
     + "#acadAuth input[type=email],#acadAuth input[type=password],#acadAuth input[type=text]{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #DCD3C2;border-radius:14px;font-size:16px;background:#FBF6EE;color:#162546}"
     + "#acadAuth input:focus{outline:2px solid #D9B45A;border-color:#D9B45A}"
-    + "#acadAuth .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:#3B4663;margin:16px 0 4px}"
-    + "#acadAuth .ck input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:#B8860B}"
+    + "#acadAuth .aack{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:#3B4663;margin:16px 0 4px}"
+    + "#acadAuth .aack input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:#B8860B}"
     + "#acadAuth a{color:#8A5A0B}"
-    + "#acadAuth .go{width:100%;margin-top:18px;padding:15px;border:0;border-radius:999px;background:#F3C14F;color:#162546;font-weight:700;font-size:16px;cursor:pointer}"
-    + "#acadAuth .go[disabled]{opacity:.6;cursor:default}"
-    + "#acadAuth .links{display:flex;flex-direction:column;gap:10px;margin-top:16px;text-align:center}"
-    + "#acadAuth .links button{background:none;border:0;color:#8A5A0B;font-size:14px;cursor:pointer;padding:2px}"
-    + "#acadAuth .msg{margin-top:14px;font-size:14px;line-height:1.45;padding:10px 12px;border-radius:12px;display:none}"
-    + "#acadAuth .msg.err{display:block;background:#FBEBEB;color:#8E2F1F}"
-    + "#acadAuth .msg.ok{display:block;background:#E5F4E4;color:#245C3E}"
-    + "#acadAuth .lang{display:block;margin:18px auto 0;background:none;border:1px solid #DCD3C2;border-radius:999px;padding:7px 16px;color:#162546;cursor:pointer;font-size:13px}";
+    + "#acadAuth .aago{width:100%;margin-top:18px;padding:15px;border:0;border-radius:999px;background:#F3C14F;color:#162546;font-weight:700;font-size:16px;cursor:pointer}"
+    + "#acadAuth .aago[disabled]{opacity:.6;cursor:default}"
+    + "#acadAuth .aalinks{display:flex;flex-direction:column;gap:10px;margin-top:16px;text-align:center}"
+    + "#acadAuth .aalinks button{background:none;border:0;color:#8A5A0B;font-size:14px;cursor:pointer;padding:2px}"
+    + "#acadAuth .aamsg{margin-top:14px;font-size:14px;line-height:1.45;padding:10px 12px;border-radius:12px;display:none}"
+    + "#acadAuth .aamsg.err{display:block;background:#FBEBEB;color:#8E2F1F}"
+    + "#acadAuth .aamsg.ok{display:block;background:#E5F4E4;color:#245C3E}"
+    + "#acadAuth .aalang{display:block;margin:18px auto 0;background:none;border:1px solid #DCD3C2;border-radius:999px;padding:7px 16px;color:#162546;cursor:pointer;font-size:13px}";
 
   var root = null, mode = "in";
   function showScreen(m, note) {
@@ -160,19 +160,19 @@
     if (mode !== "np") f += '<label for="aaEmail">' + T("email") + '</label><input id="aaEmail" type="email" autocomplete="email" required>';
     if (mode === "in" || mode === "up") f += '<label for="aaPw">' + T("pw") + '</label><input id="aaPw" type="password" minlength="8" required autocomplete="' + (mode === "up" ? "new-password" : "current-password") + '">';
     if (mode === "np") f += '<label for="aaPw">' + T("pw2") + '</label><input id="aaPw" type="password" minlength="8" required autocomplete="new-password">';
-    if (mode === "up") f += '<label class="ck"><input id="aaOk" type="checkbox"><span>' + T("consent") + "</span></label>";
+    if (mode === "up") f += '<label class="aack"><input id="aaOk" type="checkbox"><span>' + T("consent") + "</span></label>";
     var links = "";
     if (mode === "in") links = '<button type="button" data-aa="up">' + T("to_up") + '</button><button type="button" data-aa="fg">' + T("to_fg") + "</button>";
     else if (mode !== "np") links = '<button type="button" data-aa="in">' + T("to_in") + "</button>";
-    root.innerHTML = '<div class="aa"><img class="logo" src="assets/ankaa-logo-light.png" alt="Ankaa Academy" onerror="this.style.display=\'none\'"><p class="tag">' + T("tagline") + '</p>'
-      + '<form class="box" novalidate><h1>' + T(mode + "_h") + "</h1>" + f
-      + '<button class="go" type="submit">' + T(mode + "_b") + '</button><div class="msg" id="aaMsg" aria-live="polite"></div><div class="links">' + links + "</div></form>"
-      + '<button type="button" class="lang" data-aa="lang">' + T("lang_sw") + "</button></div>";
+    root.innerHTML = '<div class="aaw"><img class="aalogo" src="assets/ankaa-logo-dark.png" alt="Ankaa Academy" onerror="this.style.display=\'none\'"><p class="aatag">' + T("tagline") + '</p>'
+      + '<form class="aabox" novalidate><h1>' + T(mode + "_h") + "</h1>" + f
+      + '<button class="aago" type="submit">' + T(mode + "_b") + '</button><div class="aamsg" id="aaMsg" aria-live="polite"></div><div class="aalinks">' + links + "</div></form>"
+      + '<button type="button" class="aalang" data-aa="lang">' + T("lang_sw") + "</button></div>";
     if (note) say(note[0], note[1]);
     var first = root.querySelector("input"); if (first) setTimeout(function () { try { first.focus(); } catch (e) {} }, 50);
   }
   function hideScreen() { if (root) { root.remove(); root = null; } }
-  function say(kind, text) { var m = root && root.querySelector("#aaMsg"); if (m) { m.className = "msg " + kind; m.textContent = text; } }
+  function say(kind, text) { var m = root && root.querySelector("#aaMsg"); if (m) { m.className = "aamsg " + kind; m.textContent = text; } }
   function val(id) { var e = root.querySelector("#" + id); return e ? e.value.trim() : ""; }
   function errText(e) {
     var s = ((e && (e.code || "")) + " " + (e && e.message || "")).toLowerCase();
@@ -193,7 +193,7 @@
   }
   function onSubmit(ev) {
     ev.preventDefault();
-    var btn = root.querySelector(".go"), email = val("aaEmail"), pw = (root.querySelector("#aaPw") || {}).value || "";
+    var btn = root.querySelector(".aago"), email = val("aaEmail"), pw = (root.querySelector("#aaPw") || {}).value || "";
     if ((mode === "up" || mode === "np") && pw.length < 8) return say("err", T("weak"));
     if (mode === "up" && !root.querySelector("#aaOk").checked) return say("err", T("need_consent"));
     btn.disabled = true; btn.textContent = T("busy");
@@ -214,7 +214,7 @@
     else if (mode === "np") p = client.auth.updateUser({ password: pw }).then(function (r) { if (r.error) throw r.error; recovering = false; afterSignIn(r.data.user, T("np_ok")); });
     p.then(done, function (e) {
       done(); var t = errText(e); say("err", t);
-      if (t === T("offline") && !root.querySelector('[data-aa="skip"]')) root.querySelector(".links").insertAdjacentHTML("afterbegin", '<button type="button" data-aa="skip">' + T("cont") + "</button>");
+      if (t === T("offline") && !root.querySelector('[data-aa="skip"]')) root.querySelector(".aalinks").insertAdjacentHTML("afterbegin", '<button type="button" data-aa="skip">' + T("cont") + "</button>");
     });
   }
 
