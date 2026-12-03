@@ -25,7 +25,7 @@
       email: "Email", pw: "Password", pw2: "New password (8 characters or more)", name: "First name",
       in_b: "Sign in", up_b: "Create my account", fg_b: "Send the reset link", np_b: "Save the new password",
       to_up: "New here? Create an account", to_in: "Already have an account? Sign in", to_fg: "Forgot your password?",
-      consent: "I agree to the <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">privacy notice</a>: Ankaa Partners stores my email, name and learning progress to run my account.",
+      consent: "I agree to the <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">privacy notice</a>: Ankaa Academy keeps my email, first name and learning progress to run my account.",
       need_consent: "Please accept the privacy notice to create an account.",
       sent_up: "Check your inbox: we sent a link to confirm your email. Open it on this device, then sign in.",
       sent_fg: "If an account exists for this email, a reset link is on its way.",
@@ -42,7 +42,7 @@
       email: "E-mail", pw: "Mot de passe", pw2: "Nouveau mot de passe (8 caractères ou plus)", name: "Prénom",
       in_b: "Se connecter", up_b: "Créer mon compte", fg_b: "Envoyer le lien", np_b: "Enregistrer le mot de passe",
       to_up: "Nouveau ? Créez un compte", to_in: "Déjà inscrit ? Connectez-vous", to_fg: "Mot de passe oublié ?",
-      consent: "J’accepte la <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">politique de confidentialité</a> : Ankaa Partners conserve mon e-mail, mon prénom et ma progression pour gérer mon compte.",
+      consent: "J’accepte la <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">politique de confidentialité</a> : Ankaa Academy conserve mon e-mail, mon prénom et ma progression pour gérer mon compte.",
       need_consent: "Acceptez la politique de confidentialité pour créer un compte.",
       sent_up: "Consultez votre boîte de réception : un lien vous attend pour confirmer votre e-mail. Ouvrez-le sur cet appareil, puis connectez-vous.",
       sent_fg: "Si un compte existe pour cet e-mail, un lien de réinitialisation vous a été envoyé.",
@@ -123,38 +123,97 @@
     });
   }
 
-  /* ---------- screen ---------- */
-  var css = "#acadAuth{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,#DCEAF5 0%,#F6EEE2 100%);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#162546;overflow:auto}"
-    + "#acadAuth .aaw{width:100%;max-width:400px}"
-    + "#acadAuth .aalogo{display:block;height:46px;margin:0 auto 10px}"
-    + "#acadAuth .aatag{text-align:center;color:#6B7590;font-size:14px;line-height:1.5;margin:0 0 22px}"
-    + "#acadAuth .aabox{border-left:1px solid #EDE5D6!important;background:#fff;border:1px solid #EDE5D6;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(22,37,70,.35)}"
-    + "#acadAuth h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;margin:0 0 16px;font-weight:700}"
-    + "#acadAuth label{display:block;font-size:13px;color:#6B7590;margin:12px 0 6px}"
-    + "#acadAuth input[type=email],#acadAuth input[type=password],#acadAuth input[type=text]{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #DCD3C2;border-radius:14px;font-size:16px;background:#FBF6EE;color:#162546}"
+  /* ---------- screen: day = garden gate, night = night garden (follows the app's day/night setting) ---------- */
+  function night() {
+    var p = "auto"; try { p = JSON.parse(LS.getItem(PREFIX + "themePref")) || "auto"; } catch (e) {}
+    if (p === "day" || p === "night") return p === "night";
+    var h = new Date().getHours(); return !(h >= 7 && h < 19);
+  }
+  var COPY = {
+    en: {
+      day: { in: ["Your garden", "is waiting", "Sign in to tend it from any device."], up: ["Your garden", "starts with a seed", "Create your account and plant your first course."] },
+      night: { in: ["Welcome back", "to your garden", "Your progress waits under the stars."], up: ["A garden", "under the stars", "Create your account and plant your first seed tonight."] },
+      fg: ["Lost the key", "to your garden?", "Enter your email and we’ll send a new one."],
+      np: ["A new key", "for your garden", "Choose a password you’ll remember."],
+      btn: { in: "Enter my garden", up: "Plant my first seed", fg: "Send me a new key", np: "Save and enter" },
+      to_up: "New here? Plant your first seed", to_in: "Already have a garden? Sign in"
+    },
+    fr: {
+      day: { in: ["Votre jardin", "vous attend", "Connectez-vous pour le cultiver sur tous vos appareils."], up: ["Votre jardin", "commence par une graine", "Créez votre compte et plantez votre premier cours."] },
+      night: { in: ["Bon retour", "dans votre jardin", "Votre progression vous attend sous les étoiles."], up: ["Un jardin", "sous les étoiles", "Créez votre compte et plantez votre première graine ce soir."] },
+      fg: ["Perdu la clé", "de votre jardin ?", "Indiquez votre e-mail, nous vous en envoyons une nouvelle."],
+      np: ["Une nouvelle clé", "pour votre jardin", "Choisissez un mot de passe facile à retenir."],
+      btn: { in: "Entrer dans mon jardin", up: "Planter ma première graine", fg: "Recevoir une nouvelle clé", np: "Enregistrer et entrer" },
+      to_up: "Nouveau ? Plantez votre première graine", to_in: "Déjà un jardin ? Connectez-vous"
+    }
+  };
+  function C() { return COPY[lang()]; }
+  function head(m) { var c = C(); return (m === "fg" || m === "np") ? c[m] : c[night() ? "night" : "day"][m]; }
+
+  var SCENE_DAY = '<svg class="aasc" viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+    + '<rect width="400" height="210" fill="#DCEAF5"/>'
+    + '<g class="aasun"><circle cx="300" cy="84" r="22" fill="#F3C14F"/><g stroke="#F3C14F" stroke-width="3" stroke-linecap="round"><line x1="300" y1="48" x2="300" y2="40"/><line x1="336" y1="84" x2="344" y2="84"/><line x1="264" y1="84" x2="256" y2="84"/><line x1="325" y1="59" x2="331" y2="53"/><line x1="275" y1="59" x2="269" y2="53"/><line x1="325" y1="109" x2="331" y2="115"/></g></g>'
+    + '<path d="M0 158 Q110 118 215 146 T400 134 V210 H0Z" fill="#B9D3A6"/><path d="M0 182 Q150 158 400 176 V210 H0Z" fill="#9EC18A"/>'
+    + '<ellipse cx="200" cy="170" rx="44" ry="9" fill="#7A5A3A"/>'
+    + '<g class="aasprout"><path d="M200 168 v-20" stroke="#3E8E6A" stroke-width="3" stroke-linecap="round"/><path d="M200 154 q-12 -9 -19 -3 q8 8 19 3z M200 149 q12 -10 19 -4 q-8 9 -19 4z" fill="#5FA36F"/></g></svg>';
+  var SCENE_NIGHT = '<svg class="aasc" viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+    + '<rect width="400" height="210" fill="#0E1A3A"/>'
+    + '<g fill="#E8ECF5" class="aastars"><circle cx="40" cy="28" r="1.4"/><circle cx="96" cy="58" r="1.1"/><circle cx="150" cy="20" r="1.6"/><circle cx="250" cy="40" r="1.1"/><circle cx="340" cy="24" r="1.4"/><circle cx="372" cy="86" r="1.1"/><circle cx="62" cy="98" r="1"/><circle cx="300" cy="104" r="1"/></g>'
+    + '<g transform="translate(200 72)"><circle r="30" fill="#1C2B52"/><path d="M0 -27 L5 -5 L27 0 L5 5 L0 27 L-5 5 L-27 0 L-5 -5Z" fill="#F3D58A"/><circle r="4" fill="#0E1A3A"/></g>'
+    + '<path d="M0 162 Q120 128 225 154 T400 144 V210 H0Z" fill="#1E3A3A"/><path d="M0 186 Q160 166 400 182 V210 H0Z" fill="#17302F"/>'
+    + '<g class="aasprout"><path d="M200 182 v-16" stroke="#6FA06F" stroke-width="3" stroke-linecap="round"/><path d="M200 171 q-10 -8 -16 -3 q7 7 16 3z M200 167 q10 -8 16 -3 q-7 7 -16 3z" fill="#8CC08C"/></g></svg>';
+
+  var css = "#acadAuth{position:fixed;inset:0;z-index:99999;overflow:auto;font-family:var(--sans,Inter),system-ui,-apple-system,Segoe UI,sans-serif;background:#FBF6EE;color:#162546}"
+    + "#acadAuth.nt{background:#0E1A3A;color:#F4EFE4}"
+    + "#acadAuth .aaw{max-width:440px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}"
+    + "#acadAuth .aatop{position:relative;height:230px;flex:none}"
+    + "#acadAuth .aasc{position:absolute;inset:0;width:100%;height:100%}"
+    + "#acadAuth .aabrand{position:absolute;top:18px;left:20px;display:flex;align-items:center;gap:8px;font-family:Cinzel,Georgia,serif;font-size:13px;letter-spacing:3px;color:#162546}"
+    + "#acadAuth.nt .aabrand{color:#F3D58A}"
+    + "#acadAuth .aabrand img{width:28px;height:28px;object-fit:contain}"
+    + "#acadAuth .aalang{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.7);border:0;border-radius:999px;padding:7px 14px;font-size:13px;color:#162546;cursor:pointer}"
+    + "#acadAuth.nt .aalang{background:rgba(255,255,255,.1);color:#F4EFE4}"
+    + "#acadAuth .aabody{padding:8px 24px 32px;flex:1}"
+    + "#acadAuth h1{font-family:var(--serif,Georgia),Georgia,serif;font-weight:700;font-size:32px;line-height:1.08;margin:6px 0 8px}"
+    + "#acadAuth h1 em{display:block;font-style:italic;color:#A0701A}"
+    + "#acadAuth.nt h1 em{color:#F3D58A}"
+    + "#acadAuth .aasub{color:#6B7590;font-size:15px;line-height:1.5;margin:0 0 14px}"
+    + "#acadAuth.nt .aasub{color:#A6B0C8}"
+    + "#acadAuth label{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#6B7590;margin:12px 0 6px}"
+    + "#acadAuth.nt label{color:#8F9BBB}"
+    + "#acadAuth input[type=email],#acadAuth input[type=password],#acadAuth input[type=text]{width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #E6DCCB;border-radius:16px;font-size:16px;background:#fff;color:#162546}"
+    + "#acadAuth.nt input[type=email],#acadAuth.nt input[type=password],#acadAuth.nt input[type=text]{background:rgba(255,255,255,.06);border-color:#2C3D68;color:#F4EFE4}"
     + "#acadAuth input:focus{outline:2px solid #D9B45A;border-color:#D9B45A}"
-    + "#acadAuth .aack{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:#3B4663;margin:16px 0 4px}"
+    + "#acadAuth .aack{text-transform:none;letter-spacing:0;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;margin:16px 0 4px;color:#3B4663}"
+    + "#acadAuth.nt .aack{color:#C3CAE0}"
     + "#acadAuth .aack input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:#B8860B}"
-    + "#acadAuth a{color:#8A5A0B}"
-    + "#acadAuth .aago{width:100%;margin-top:18px;padding:15px;border:0;border-radius:999px;background:#F3C14F;color:#162546;font-weight:700;font-size:16px;cursor:pointer}"
+    + "#acadAuth a{color:#8A5A0B}#acadAuth.nt a{color:#F3D58A}"
+    + "#acadAuth .aago{width:100%;margin-top:20px;padding:16px 20px;border:0;border-radius:999px;background:#F3C14F;color:#162546;font-weight:700;font-size:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}"
+    + "#acadAuth.nt .aago{background:#F3D58A;color:#0E1A3A}"
     + "#acadAuth .aago[disabled]{opacity:.6;cursor:default}"
-    + "#acadAuth .aalinks{display:flex;flex-direction:column;gap:10px;margin-top:16px;text-align:center}"
+    + "#acadAuth .aalinks{display:flex;flex-direction:column;gap:12px;margin-top:18px;text-align:center}"
     + "#acadAuth .aalinks button{background:none;border:0;color:#8A5A0B;font-size:14px;cursor:pointer;padding:2px}"
+    + "#acadAuth.nt .aalinks button{color:#F3D58A}"
     + "#acadAuth .aamsg{margin-top:14px;font-size:14px;line-height:1.45;padding:10px 12px;border-radius:12px;display:none}"
     + "#acadAuth .aamsg.err{display:block;background:#FBEBEB;color:#8E2F1F}"
     + "#acadAuth .aamsg.ok{display:block;background:#E5F4E4;color:#245C3E}"
-    + "#acadAuth .aalang{display:block;margin:18px auto 0;background:none;border:1px solid #DCD3C2;border-radius:999px;padding:7px 16px;color:#162546;cursor:pointer;font-size:13px}";
+    + "#acadAuth .aasprout{transform-origin:200px 170px;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}"
+    + "#acadAuth.grow .aasprout{transform:scale(1.9)}"
+    + "#acadAuth.grow{transition:opacity .35s .45s;opacity:0}"
+    + "@media (prefers-reduced-motion:reduce){#acadAuth .aasprout,#acadAuth.grow{transition:none}}";
 
   var root = null, mode = "in";
   function showScreen(m, note) {
     mode = m || mode;
     if (!root) {
       var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-      root = document.createElement("div"); root.id = "acadAuth"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true");
+      root = document.createElement("div"); root.id = "acadAuth"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Ankaa Academy");
       (document.body || document.documentElement).appendChild(root);
       root.addEventListener("submit", onSubmit);
       root.addEventListener("click", onClick);
     }
+    var nt = night(); root.className = nt ? "nt" : "";
+    var h = head(mode), c = C();
     var f = "";
     if (mode === "up") f += '<label for="aaName">' + T("name") + '</label><input id="aaName" type="text" autocomplete="given-name" required maxlength="60">';
     if (mode !== "np") f += '<label for="aaEmail">' + T("email") + '</label><input id="aaEmail" type="email" autocomplete="email" required>';
@@ -162,16 +221,20 @@
     if (mode === "np") f += '<label for="aaPw">' + T("pw2") + '</label><input id="aaPw" type="password" minlength="8" required autocomplete="new-password">';
     if (mode === "up") f += '<label class="aack"><input id="aaOk" type="checkbox"><span>' + T("consent") + "</span></label>";
     var links = "";
-    if (mode === "in") links = '<button type="button" data-aa="up">' + T("to_up") + '</button><button type="button" data-aa="fg">' + T("to_fg") + "</button>";
-    else if (mode !== "np") links = '<button type="button" data-aa="in">' + T("to_in") + "</button>";
-    root.innerHTML = '<div class="aaw"><img class="aalogo" src="assets/ankaa-logo-dark.png" alt="Ankaa Academy" onerror="this.style.display=\'none\'"><p class="aatag">' + T("tagline") + '</p>'
-      + '<form class="aabox" novalidate><h1>' + T(mode + "_h") + "</h1>" + f
-      + '<button class="aago" type="submit">' + T(mode + "_b") + '</button><div class="aamsg" id="aaMsg" aria-live="polite"></div><div class="aalinks">' + links + "</div></form>"
-      + '<button type="button" class="aalang" data-aa="lang">' + T("lang_sw") + "</button></div>";
+    if (mode === "in") links = '<button type="button" data-aa="up">' + c.to_up + '</button><button type="button" data-aa="fg">' + T("to_fg") + "</button>";
+    else if (mode !== "np") links = '<button type="button" data-aa="in">' + c.to_in + "</button>";
+    root.innerHTML = '<div class="aaw"><div class="aatop">' + (nt ? SCENE_NIGHT : SCENE_DAY)
+      + '<div class="aabrand"><img src="assets/ankaa-emblem.png" alt="" onerror="this.remove()"><span>ANKAA ACADEMY</span></div>'
+      + '<button type="button" class="aalang" data-aa="lang">' + T("lang_sw") + "</button></div>"
+      + '<form class="aabody" novalidate><h1>' + h[0] + "<em>" + h[1] + '</em></h1><p class="aasub">' + h[2] + "</p>" + f
+      + '<button class="aago" type="submit"><span>' + c.btn[mode] + '</span><span aria-hidden="true">→</span></button><div class="aamsg" id="aaMsg" aria-live="polite"></div><div class="aalinks">' + links + "</div></form></div>";
     if (note) say(note[0], note[1]);
-    var first = root.querySelector("input"); if (first) setTimeout(function () { try { first.focus(); } catch (e) {} }, 50);
+    var first = root.querySelector("input"); if (first && window.matchMedia("(min-width:700px)").matches) setTimeout(function () { try { first.focus(); } catch (e) {} }, 50);
   }
-  function hideScreen() { if (root) { root.remove(); root = null; } }
+  function hideScreen() {
+    if (!root) return; var r = root; root = null;
+    r.classList.add("grow"); setTimeout(function () { r.remove(); }, 850);
+  }
   function say(kind, text) { var m = root && root.querySelector("#aaMsg"); if (m) { m.className = "aamsg " + kind; m.textContent = text; } }
   function val(id) { var e = root.querySelector("#" + id); return e ? e.value.trim() : ""; }
   function errText(e) {
@@ -196,8 +259,8 @@
     var btn = root.querySelector(".aago"), email = val("aaEmail"), pw = (root.querySelector("#aaPw") || {}).value || "";
     if ((mode === "up" || mode === "np") && pw.length < 8) return say("err", T("weak"));
     if (mode === "up" && !root.querySelector("#aaOk").checked) return say("err", T("need_consent"));
-    btn.disabled = true; btn.textContent = T("busy");
-    var done = function () { if (root) { btn.disabled = false; btn.textContent = T(mode + "_b"); } };
+    btn.disabled = true; btn.firstChild.textContent = T("busy");
+    var done = function () { if (root) { btn.disabled = false; btn.firstChild.textContent = C().btn[mode]; } };
     var p;
     if (mode === "in") p = client.auth.signInWithPassword({ email: email, password: pw }).then(function (r) { if (r.error) throw r.error; });
     else if (mode === "up") {
