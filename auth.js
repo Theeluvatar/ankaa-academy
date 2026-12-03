@@ -150,27 +150,29 @@
   function C() { return COPY[lang()]; }
   function head(m) { var c = C(); return (m === "fg" || m === "np") ? c[m] : c[night() ? "night" : "day"][m]; }
 
-  var SCENE_DAY = '<svg class="aasc" viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
-    + '<rect width="400" height="210" fill="#DCEAF5"/>'
-    + '<g class="aasun"><circle cx="300" cy="84" r="22" fill="#F3C14F"/><g stroke="#F3C14F" stroke-width="3" stroke-linecap="round"><line x1="300" y1="48" x2="300" y2="40"/><line x1="336" y1="84" x2="344" y2="84"/><line x1="264" y1="84" x2="256" y2="84"/><line x1="325" y1="59" x2="331" y2="53"/><line x1="275" y1="59" x2="269" y2="53"/><line x1="325" y1="109" x2="331" y2="115"/></g></g>'
-    + '<path d="M0 158 Q110 118 215 146 T400 134 V210 H0Z" fill="#B9D3A6"/><path d="M0 182 Q150 158 400 176 V210 H0Z" fill="#9EC18A"/>'
+  function scene(bg, fg) {
+    return '<svg class="aasc" viewBox="0 0 400 210" preserveAspectRatio="none" aria-hidden="true">' + bg + '</svg>'
+      + '<svg class="aasc" viewBox="0 0 400 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' + fg + '</svg>';
+  }
+  var SCENE_DAY = scene(
+    '<rect width="400" height="210" fill="#DCEAF5"/><path d="M0 158 Q110 118 215 146 T400 134 V210 H0Z" fill="#B9D3A6"/><path d="M0 182 Q150 158 400 176 V210 H0Z" fill="#9EC18A"/>',
+    '<g class="aasun"><circle cx="300" cy="84" r="22" fill="#F3C14F"/><g stroke="#F3C14F" stroke-width="3" stroke-linecap="round"><line x1="300" y1="48" x2="300" y2="40"/><line x1="336" y1="84" x2="344" y2="84"/><line x1="264" y1="84" x2="256" y2="84"/><line x1="325" y1="59" x2="331" y2="53"/><line x1="275" y1="59" x2="269" y2="53"/><line x1="325" y1="109" x2="331" y2="115"/></g></g>'
     + '<ellipse cx="200" cy="170" rx="44" ry="9" fill="#7A5A3A"/>'
-    + '<g class="aasprout"><path d="M200 168 v-20" stroke="#3E8E6A" stroke-width="3" stroke-linecap="round"/><path d="M200 154 q-12 -9 -19 -3 q8 8 19 3z M200 149 q12 -10 19 -4 q-8 9 -19 4z" fill="#5FA36F"/></g></svg>';
-  var SCENE_NIGHT = '<svg class="aasc" viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
-    + '<rect width="400" height="210" fill="#0E1A3A"/>'
-    + '<g fill="#E8ECF5" class="aastars"><circle cx="40" cy="28" r="1.4"/><circle cx="96" cy="58" r="1.1"/><circle cx="150" cy="20" r="1.6"/><circle cx="250" cy="40" r="1.1"/><circle cx="340" cy="24" r="1.4"/><circle cx="372" cy="86" r="1.1"/><circle cx="62" cy="98" r="1"/><circle cx="300" cy="104" r="1"/></g>'
+    + '<g class="aasprout"><path d="M200 168 v-20" stroke="#3E8E6A" stroke-width="3" stroke-linecap="round"/><path d="M200 154 q-12 -9 -19 -3 q8 8 19 3z M200 149 q12 -10 19 -4 q-8 9 -19 4z" fill="#5FA36F"/></g>');
+  var SCENE_NIGHT = scene(
+    '<rect width="400" height="210" fill="#0E1A3A"/><path d="M0 162 Q120 128 225 154 T400 144 V210 H0Z" fill="#1E3A3A"/><path d="M0 186 Q160 166 400 182 V210 H0Z" fill="#17302F"/>',
+    '<g fill="#E8ECF5"><circle cx="40" cy="28" r="1.4"/><circle cx="96" cy="58" r="1.1"/><circle cx="150" cy="20" r="1.6"/><circle cx="250" cy="40" r="1.1"/><circle cx="340" cy="24" r="1.4"/><circle cx="372" cy="86" r="1.1"/><circle cx="62" cy="98" r="1"/><circle cx="300" cy="104" r="1"/></g>'
     + '<g transform="translate(200 72)"><circle r="30" fill="#1C2B52"/><path d="M0 -27 L5 -5 L27 0 L5 5 L0 27 L-5 5 L-27 0 L-5 -5Z" fill="#F3D58A"/><circle r="4" fill="#0E1A3A"/></g>'
-    + '<path d="M0 162 Q120 128 225 154 T400 144 V210 H0Z" fill="#1E3A3A"/><path d="M0 186 Q160 166 400 182 V210 H0Z" fill="#17302F"/>'
-    + '<g class="aasprout"><path d="M200 182 v-16" stroke="#6FA06F" stroke-width="3" stroke-linecap="round"/><path d="M200 171 q-10 -8 -16 -3 q7 7 16 3z M200 167 q10 -8 16 -3 q-7 7 -16 3z" fill="#8CC08C"/></g></svg>';
+    + '<g class="aasprout"><path d="M200 182 v-16" stroke="#6FA06F" stroke-width="3" stroke-linecap="round"/><path d="M200 171 q-10 -8 -16 -3 q7 7 16 3z M200 167 q10 -8 16 -3 q-7 7 -16 3z" fill="#8CC08C"/></g>');
 
   var css = "#acadAuth{position:fixed;inset:0;z-index:99999;overflow:auto;font-family:var(--sans,Inter),system-ui,-apple-system,Segoe UI,sans-serif;background:#FBF6EE;color:#162546}"
     + "#acadAuth.nt{background:#0E1A3A;color:#F4EFE4}"
-    + "#acadAuth .aaw{max-width:440px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}"
-    + "#acadAuth .aatop{position:relative;height:230px;flex:none}"
+    + "#acadAuth .aaw{max-width:460px;margin:0 auto}"
+    + "#acadAuth .aatop{position:relative;height:230px}@media(min-width:900px){#acadAuth .aatop{height:300px}#acadAuth .aabrand{left:max(24px,calc(50% - 46vw))}#acadAuth .aalang{right:max(20px,calc(50% - 46vw))}#acadAuth .aabody{padding-top:20px}}"
     + "#acadAuth .aasc{position:absolute;inset:0;width:100%;height:100%}"
-    + "#acadAuth .aabrand{position:absolute;top:18px;left:20px;display:flex;align-items:center;gap:8px;font-family:Cinzel,Georgia,serif;font-size:13px;letter-spacing:3px;color:#162546}"
-    + "#acadAuth.nt .aabrand{color:#F3D58A}"
-    + "#acadAuth .aabrand img{width:28px;height:28px;object-fit:contain}"
+    + "#acadAuth .aabrand{position:absolute;top:18px;left:20px;display:flex;align-items:flex-end;gap:8px}"
+    + "#acadAuth .aabrand small{font-size:9px;letter-spacing:.32em;color:#6B7590;margin-bottom:3px}#acadAuth.nt .aabrand small{color:#A6B0C8}"
+    + "#acadAuth .aabrand img{height:28px;width:auto;display:block}"
     + "#acadAuth .aalang{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.7);border:0;border-radius:999px;padding:7px 14px;font-size:13px;color:#162546;cursor:pointer}"
     + "#acadAuth.nt .aalang{background:rgba(255,255,255,.1);color:#F4EFE4}"
     + "#acadAuth .aabody{padding:8px 24px 32px;flex:1}"
@@ -223,9 +225,9 @@
     var links = "";
     if (mode === "in") links = '<button type="button" data-aa="up">' + c.to_up + '</button><button type="button" data-aa="fg">' + T("to_fg") + "</button>";
     else if (mode !== "np") links = '<button type="button" data-aa="in">' + c.to_in + "</button>";
-    root.innerHTML = '<div class="aaw"><div class="aatop">' + (nt ? SCENE_NIGHT : SCENE_DAY)
-      + '<div class="aabrand"><img src="assets/ankaa-emblem.png" alt="" onerror="this.remove()"><span>ANKAA ACADEMY</span></div>'
-      + '<button type="button" class="aalang" data-aa="lang">' + T("lang_sw") + "</button></div>"
+    root.innerHTML = '<div class="aatop">' + (nt ? SCENE_NIGHT : SCENE_DAY)
+      + '<div class="aabrand"><img src="assets/' + (nt ? "ankaa-logo-light.png" : "ankaa-logo-dark.png") + '" alt="Ankaa"><small>ACADEMY</small></div>'
+      + '<button type="button" class="aalang" data-aa="lang">' + T("lang_sw") + "</button></div><div class=\"aaw\">"
       + '<form class="aabody" novalidate><h1>' + h[0] + "<em>" + h[1] + '</em></h1><p class="aasub">' + h[2] + "</p>" + f
       + '<button class="aago" type="submit"><span>' + c.btn[mode] + '</span><span aria-hidden="true">→</span></button><div class="aamsg" id="aaMsg" aria-live="polite"></div><div class="aalinks">' + links + "</div></form></div>";
     if (note) say(note[0], note[1]);
