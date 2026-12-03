@@ -942,6 +942,7 @@ footer{color:var(--muted)}
 </style>
 <style id="fixes">
 .cov-goals .cg{padding:10px 16px}
+.mind{max-width:600px;margin:4px auto}.mind .mbase{fill:#F4F1EA}[data-theme=night] .mind .mbase{fill:#16244A}
 .cov-goals .cg span{margin-top:-1px}
 .cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp .ci,.cmp .ch{overflow-wrap:anywhere;min-width:0}
 </style>
@@ -1804,11 +1805,15 @@ function renderMind(st){
   const off=n===4?-Math.PI/4:-Math.PI/2;
   const pos=n===3?[[cx,44],[cx-108,248],[cx+108,248]]:br.map((b,i)=>{const a=off+i*2*Math.PI/n;return [cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
   let svg=`<svg class="mind ${fresh?"anim":""}" viewBox="0 0 360 300" role="img" aria-label="${esc(tx(st.center))}">`;
-  pos.forEach(([x,y],i)=>{const mx=(cx+x)/2+(y-cy)*0.15, my=(cy+y)/2-(x-cx)*0.15; svg+=`<path class="mlink" style="animation-delay:${.15+i*.09}s" d="M${cx} ${cy} Q${mx} ${my} ${x} ${y}" stroke="${PAIRC[i%PAIRC.length]}" stroke-width="${s===i?4:2.5}" fill="none" opacity="${s==null||s===i?1:.35}"/>`});
+  pos.forEach(([x,y],i)=>{const mx=(cx+x)/2+(y-cy)*0.15, my=(cy+y)/2-(x-cx)*0.15;
+    // Start on the centre pill's edge and stop on the branch box's edge, so links never cross a box or its text
+    const edge=(px,py,qx,qy,hw,hh)=>{const dx=qx-px,dy=qy-py,k=Math.min(hw/Math.max(Math.abs(dx),1e-6),hh/Math.max(Math.abs(dy),1e-6));return [px+dx*k,py+dy*k]};
+    const [sx,sy]=edge(cx,cy,mx,my,58,27), [ex,ey]=edge(x,y,mx,my,W/2,H/2);
+    svg+=`<path class="mlink" style="animation-delay:${.15+i*.09}s" d="M${sx.toFixed(1)} ${sy.toFixed(1)} Q${mx} ${my} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="${PAIRC[i%PAIRC.length]}" stroke-width="${s===i?4:2.5}" fill="none" opacity="${s==null||s===i?1:.35}"/>`});
   const cl=wrapLines(tx(st.center),14,3);
   svg+=`<g class="mcenter"><rect x="${cx-62}" y="${cy-30}" width="124" height="60" rx="30" fill="#F3D58A"/>${cl.map((l,k)=>`<text x="${cx}" y="${cy-(cl.length-1)*7+k*14+4}" text-anchor="middle" class="mtc">${esc(l)}</text>`).join("")}</g>`;
   pos.forEach(([x,y],i)=>{const sel=s===i, lines=wrapLines(tx(br[i].h),W>110?17:15,3), col=PAIRC[i%PAIRC.length];
-    svg+=`<g class="mnode" style="animation-delay:${.35+i*.09}s" data-mind="${i}" tabindex="0" role="button" opacity="${s==null||sel?1:.55}"><rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="14" fill="${sel?col:"rgba(255,255,255,.06)"}" stroke="${col}" stroke-width="1.5"/>${lines.map((l,k)=>`<text x="${x}" y="${y-(lines.length-1)*6.5+k*13+4}" text-anchor="middle" class="mt ${sel?"on":""}">${esc(l)}</text>`).join("")}</g>`});
+    svg+=`<g class="mnode" style="animation-delay:${.35+i*.09}s" data-mind="${i}" tabindex="0" role="button" opacity="${s==null||sel?1:.55}"><rect class="mbase" x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="14"/><rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="14" fill="${sel?col:"rgba(255,255,255,.06)"}" stroke="${col}" stroke-width="1.5"/>${lines.map((l,k)=>`<text x="${x}" y="${y-(lines.length-1)*6.5+k*13+4}" text-anchor="middle" class="mt ${sel?"on":""}">${esc(l)}</text>`).join("")}</g>`});
   svg+=`</svg>`;
   const detail = s==null ? `<div class="mhint">${ic("search")}<span>${t("tap_branch")}</span></div>`
     : `<div class="mdetail" style="--c:${PAIRC[s%PAIRC.length]}"><div class="mdh">${ic(br[s].ic||"target")}<b>${fmt(tx(br[s].h))}</b></div>${br[s].p?`<p>${fmt(tx(br[s].p))}</p>`:""}${br[s].kids?`<div class="mkids">${tx(br[s].kids).map(k=>`<div class="mkid">${fmt(k)}</div>`).join("")}</div>`:""}</div>`;
