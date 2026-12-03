@@ -942,6 +942,9 @@ footer{color:var(--muted)}
 </style>
 <style id="fixes">
 .cov-goals .cg{padding:10px 16px}
+.whyk{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#A0701A;margin-bottom:6px}.whyk svg{width:14px;height:14px}[data-theme=night] .whyk{color:var(--gold)}
+.why.casebox{margin-top:18px;padding:18px 20px;border:1.5px solid rgba(201,156,60,.55);border-left-width:5px;border-radius:18px}.whyh{font-family:var(--serif,Georgia),Georgia,serif;font-weight:700;font-size:21px;line-height:1.2;margin:2px 0 4px}.whys{font-size:13px;color:var(--muted);margin-bottom:10px}.whyb{font-size:15px;line-height:1.55}
+.whyn{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(160,112,26,.35);font-size:13px;color:var(--muted)}
 .mind{max-width:600px;margin:4px auto}.mind .mbase{fill:#F4F1EA}[data-theme=night] .mind .mbase{fill:#16244A}
 .cov-goals .cg span{margin-top:-1px}
 .cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp .ci,.cmp .ch{overflow-wrap:anywhere;min-width:0}
@@ -1697,7 +1700,7 @@ function viewCourse(){
   <div class="wrap" style="padding-top:14px">
     <div class="cgrid">
       <div>
-        <div class="case"><div><b>${esc(tx(c.case.h))}</b><div class="muted" style="font-size:14px">${esc(tx(c.case.p))}</div></div></div>
+        <div class="case"><div><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}${c.case.name?` · ${esc(c.case.name)}`:""}</span></div><b>${esc(tx(c.case.h))}</b><div class="muted" style="font-size:14px">${esc(tx(c.case.p))}</div></div></div>
         ${c.modules.map((m,i)=>{
           const passed=quizPassed(m);
           return `<div class="card mod">
@@ -1824,7 +1827,7 @@ function renderVis(st,c,mi){
   return `<div class="learn vis"><div class="lband tint" style="background:${col.bg}"><span class="tag">${st.v==="mind"?t("mindmap"):t("visual")} · ${xt("trail")}</span></div>
    <h2>${esc(tx(st.h))}</h2>${st.intro?`<p class="vintro">${fmt(tx(st.intro))}</p>`:""}
    ${st.v==="mind"?renderMind(st):renderDeck(st)}
-   ${st.c?`<div class="why"><b>${esc(c.case.name)}:</b> ${fmt(tx(st.c))}</div>`:""}</div>`;
+   ${st.c?`<div class="why casebox"><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}</span></div><div class="whyh">${L()==="fr"?`Et chez ${esc(c.case.name)} ?`:`Meanwhile at ${esc(c.case.name)}`}</div><div class="whys">${L()==="fr"?`${esc(c.case.name)} est l’entreprise fictive que vous suivez tout au long du cours.`:`${esc(c.case.name)} is the fictional company you follow through the whole course.`}</div><div class="whyb">${fmt(tx(st.c))}</div>${S.sub&&c.modules[0].lessons[0]&&S.sub.l===c.modules[0].lessons[0].id?`<div class="whyn">${L()==="fr"?"Dans chaque leçon, cet encadré applique la notion que vous venez de voir à sa situation.":"In every lesson, this box applies what you have just learned to its situation."}</div>`:""}</div>`:""}</div>`;
 }
 /* deck scrolling: native scroll-snap, buttons and arrow keys */
 function deckMove(dir){const d=document.querySelector("[data-deck]");if(!d)return;const w=d.clientWidth;const i=Math.round(d.scrollLeft/w);const n=d.children.length;const j=Math.max(0,Math.min(n-1,i+dir));d.scrollTo({left:j*w,behavior:"smooth"});}
@@ -1900,7 +1903,7 @@ function renderStep(st,c,mi){
   if(st.k==="learn") return `<div class="learn">
     <div class="lband tint" style="background:${col.bg}"><span class="tag">${t("keyidea")} · ${xt("trail")}</span></div>
     <h2>${esc(tx(st.h))}</h2>${body(tx(st.b))}
-    ${st.c?`<div class="why"><b>${esc(c.case.name)}:</b> ${fmt(tx(st.c))}</div>`:""}</div>`;
+    ${st.c?`<div class="why"><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"} · ${esc(c.case.name)}</span></div>${fmt(tx(st.c))}${S.sub&&c.modules[0].lessons[0]&&S.sub.l===c.modules[0].lessons[0].id?`<div class="whyn">${L()==="fr"?`${esc(c.case.name)} est l’entreprise fictive que vous suivez tout au long du cours : chaque leçon applique la notion vue à sa situation.`:`${esc(c.case.name)} is the fictional company you follow through the whole course: each lesson applies what you have just learned to its situation.`}</div>`:""}</div>`:""}</div>`;
   let ctl="";
   if(st.k==="mcq"||st.k==="multi"){
     const multi=st.k==="multi";
