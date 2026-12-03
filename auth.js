@@ -30,11 +30,11 @@
       sent_up: "Check your inbox: we sent a link to confirm your email. Open it on this device, then sign in.",
       sent_fg: "If an account exists for this email, a reset link is on its way.",
       np_ok: "Password saved. You are signed in.",
-      bad_login: "Email or password not recognised.", unconfirmed: "Please confirm your email first: open the link we sent you.",
+      bad_login: "Email or password not recognised.", unconfirmed: "Your email isn’t confirmed yet. Open the link we sent you (check spam too), then sign in.",
       weak: "Use at least 8 characters.", exists: "An account already exists for this email. Sign in instead.",
       rate: "Too many attempts. Wait a few minutes and try again.", generic: "Something went wrong. Please try again.",
       offline: "The account service cannot be reached. You can keep learning; your progress stays on this device.",
-      busy: "Please wait…", cont: "Continue on this device", lang_sw: "Français"
+      busy: "Please wait…", resend: "Resend the confirmation email", resent: "Sent. Check your inbox and spam folder, then open the link on this device.", cont: "Continue on this device", lang_sw: "Français"
     },
     fr: {
       tagline: "Formation professionnelle en durabilité, supply chain, IA et opérations.",
@@ -47,11 +47,11 @@
       sent_up: "Consultez votre boîte de réception : un lien vous attend pour confirmer votre e-mail. Ouvrez-le sur cet appareil, puis connectez-vous.",
       sent_fg: "Si un compte existe pour cet e-mail, un lien de réinitialisation vous a été envoyé.",
       np_ok: "Mot de passe enregistré. Vous êtes connecté.",
-      bad_login: "E-mail ou mot de passe non reconnu.", unconfirmed: "Confirmez d’abord votre e-mail en ouvrant le lien reçu.",
+      bad_login: "E-mail ou mot de passe non reconnu.", unconfirmed: "Votre e-mail n’est pas encore confirmé. Ouvrez le lien reçu (vérifiez aussi les spams), puis connectez-vous.",
       weak: "Utilisez au moins 8 caractères.", exists: "Un compte existe déjà pour cet e-mail. Connectez-vous.",
       rate: "Trop de tentatives. Patientez quelques minutes.", generic: "Une erreur est survenue. Réessayez.",
       offline: "Le service de compte est injoignable. Vous pouvez continuer ; votre progression reste sur cet appareil.",
-      busy: "Patientez…", cont: "Continuer sur cet appareil", lang_sw: "English"
+      busy: "Patientez…", resend: "Renvoyer l’e-mail de confirmation", resent: "Envoyé. Vérifiez votre boîte de réception et vos spams, puis ouvrez le lien sur cet appareil.", cont: "Continuer sur cet appareil", lang_sw: "English"
     }
   };
   function T(k) { return TXT[lang()][k]; }
@@ -254,6 +254,13 @@
     var a = b.getAttribute("data-aa");
     if (a === "lang") { rawSet.call(LS, PREFIX + "lang", JSON.stringify(lang() === "fr" ? "en" : "fr")); showScreen(mode); return; }
     if (a === "skip") { hideScreen(); return; }
+    if (a === "resend") {
+      var em = val("aaEmail"); b.disabled = true;
+      client.auth.resend({ type: "signup", email: em, options: { emailRedirectTo: HERE } })
+        .then(function (r) { if (r.error) throw r.error; say("ok", T("resent")); }, function () {})
+        .catch(function (e) { b.disabled = false; say("err", errText(e)); });
+      return;
+    }
     showScreen(a);
   }
   function onSubmit(ev) {
@@ -279,6 +286,7 @@
     else if (mode === "np") p = client.auth.updateUser({ password: pw }).then(function (r) { if (r.error) throw r.error; recovering = false; afterSignIn(r.data.user, T("np_ok")); });
     p.then(done, function (e) {
       done(); var t = errText(e); say("err", t);
+      if (t === T("unconfirmed") && !root.querySelector('[data-aa="resend"]')) root.querySelector(".aalinks").insertAdjacentHTML("afterbegin", '<button type="button" data-aa="resend">' + T("resend") + "</button>");
       if (t === T("offline") && !root.querySelector('[data-aa="skip"]')) root.querySelector(".aalinks").insertAdjacentHTML("afterbegin", '<button type="button" data-aa="skip">' + T("cont") + "</button>");
     });
   }
