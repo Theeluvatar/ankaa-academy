@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ankaa Academy · Tableau de bord</title>
+<style>
+:root{--bg:#FBF6EE;--card:#fff;--ink:#162546;--muted:#56627A;--line:#EDE5D6;--gold:#C9962E;--gold2:#F3C14F;--green:#2E7D5B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+header img{height:30px}header small{font-size:10px;letter-spacing:.32em;color:var(--muted);margin-left:8px}
+h1{font-family:Georgia,serif;font-size:28px;margin:6px 0 0}h2{font-family:Georgia,serif;font-size:20px;margin:30px 0 10px}
+.muted{color:var(--muted)}.note{font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;line-height:1.1}.kpi span{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;cursor:pointer;user-select:none}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr:hover td{background:#FBF6EE}
+.bars{display:flex;align-items:flex-end;gap:2px;height:160px;padding-top:8px;border-bottom:1px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;cursor:default}
+.bar i{display:block;background:var(--gold);border-radius:4px 4px 0 0;min-height:0}
+.bar:hover i{background:#A67A1F}.bar .tip{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:2}
+.bar:hover .tip{display:block}.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#F3ECE0}
+.ok{background:#E5F4E4;color:#245C3E}.warn{background:#FBEBEB;color:#8E2F1F}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:640px}
+input[type=search]{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;min-width:220px}
+a{color:#8A5A0B}
+</style>
+</head>
+<body>
+<main>
+<header><div><img src="assets/ankaa-logo-dark.png" alt="Ankaa"><small>ACADEMY</small><h1>Tableau de bord</h1></div><div class="note" id="stamp"></div></header>
+<div id="app"><div class="msg">Chargement…</div></div>
+</main>
+<script src="vendor-supabase.js"></script>
+<script src="supabase-config.js?v=3"></script>
+<script>
+(async function(){
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tx=v=>v&&typeof v==="object"?(v.fr||v.en||""):(v||"");
+const fmtD=d=>d?new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}):"–";
+const say=h=>app.innerHTML=`<div class="msg">${h}</div>`;
+const C=window.ACAD_SUPABASE||{};
+if(!window.supabase||!C.url){say("Le service de compte n’a pas pu être chargé.");return;}
+const sb=window.supabase.createClient(C.url,C.anonKey,{auth:{persistSession:true}});
+const {data:{session}}=await sb.auth.getSession();
+if(!session){say(`Connectez-vous d’abord dans <a href="./">l’appli</a> avec votre compte administrateur, puis revenez sur cette page.`);return;}
+
+// Course catalogue: load the same course files as the app
+try{
+  const html=await fetch("index.html",{cache:"no-store"}).then(r=>r.text());
+  const srcs=[...html.matchAll(/<script src="(courses\/[^"]+)"><\/script>/g)].map(m=>m[1]);
+  for(const s of srcs){await new Promise(res=>{const e=document.createElement("script");e.src=s;e.onload=e.onerror=res;document.head.appendChild(e);});}
+}catch(e){}
+const COURSES=window.ACAD_COURSES||{}, EXAMS=window.ACAD_EXAMS||{};
+if(!COURSES.c1&&window.C1V2&&window.C1V2.modules)COURSES.c1={t:{fr:"Fondamentaux de l’ESG et business case",en:"ESG Fundamentals and Business Case"},modules:window.C1V2.modules.filter(Boolean)};
+const lessonIdx={};   // lessonId -> {cid, mi, li, title, order}
+const courseInfo={};  // cid -> {title, lessons:[...], modules:[ids], examN}
+for(const [cid,c] of Object.entries(COURSES)){
+  if(!c||!c.modules)continue;
+  const ls=[];c.modules.forEach((m,mi)=>(m.lessons||[]).forEach((l,li)=>{const o={cid,mi,li,id:l.id,title:tx(l.t),order:ls.length};ls.push(o);lessonIdx[l.id]=o;}));
+  courseInfo[cid]={title:tx(c.t)||cid,lessons:ls,modules:c.modules.map(m=>m.id),quizN:Object.fromEntries(c.modules.map(m=>[m.id,(m.quiz||[]).length])),examN:(EXAMS[cid]||c.exam||[]).length};
+}
+
+const {data:rows,error}=await sb.rpc("admin_overview");
+if(error){say(/not authorised/.test(error.message)?"Ce compte n’a pas les droits d’administrateur.":`La fonction du tableau de bord n’est pas encore installée dans Supabase (exécutez admin-setup.sql). Détail : ${esc(error.message)}`);return;}
+
+const P=(d,k,def)=>{try{return d&&d[k]!=null?JSON.parse(d[k]):def}catch(e){return def}};
+const now=Date.now(), day=864e5;
+const users=rows.map(r=>{
+  const d=r.data||{}, done=P(d,"done",{}), quiz=P(d,"quiz",{}), exam=P(d,"exam",{}), last=P(d,"last",{});
+  const doneIds=Object.keys(done).filter(k=>done[k]);
+  const byCourse={};doneIds.forEach(id=>{const o=lessonIdx[id];if(o)(byCourse[o.cid]=byCourse[o.cid]||[]).push(o);});
+  const certs=Object.keys(courseInfo).filter(cid=>{const ci=courseInfo[cid];const n=ci.examN;if(!n||exam[cid]==null)return false;
+    if(exam[cid]<Math.ceil(n*0.75))return false;return ci.modules.every(m=>!ci.quizN[m]||(quiz[m]||0)>=Math.ceil(ci.quizN[m]*0.75));});
+  const lastAct=Math.max(r.progress_updated?Date.parse(r.progress_updated):0,...Object.values(last).map(Number).filter(Boolean),0)||null;
+  return {...r,name:r.first_name||P(d,"name",""),pts:P(d,"pts",0),doneIds,byCourse,quiz,exam,last,certs,lastAct};
+});
+
+const signed=users.length, confirmed=users.filter(u=>u.confirmed).length, loggedIn=users.filter(u=>u.last_sign_in_at).length;
+const active7=users.filter(u=>u.lastAct&&now-u.lastAct<7*day).length;
+const lessonsDone=users.reduce((a,u)=>a+u.doneIds.length,0), certsN=users.reduce((a,u)=>a+u.certs.length,0);
+const examAttempts=users.reduce((a,u)=>a+Object.keys(u.exam).filter(k=>!k.includes("#")).length,0);
+
+// Last activity per day, last 21 days
+const days=[...Array(21)].map((_,i)=>{const t=new Date(now-(20-i)*day);t.setHours(0,0,0,0);return t.getTime();});
+const perDay=days.map(t=>users.filter(u=>u.lastAct&&u.lastAct>=t&&u.lastAct<t+day).length);
+const maxDay=Math.max(1,...perDay);
+
+// Courses
+const crs=Object.entries(courseInfo).map(([cid,ci])=>{
+  const learners=users.filter(u=>u.byCourse[cid]&&u.byCourse[cid].length);
+  const total=ci.lessons.length;
+  const finished=learners.filter(u=>u.byCourse[cid].length>=total).length;
+  const stops={};learners.filter(u=>u.byCourse[cid].length<total).forEach(u=>{const furthest=Math.max(...u.byCourse[cid].map(o=>o.order));const nxt=ci.lessons[furthest+1];if(nxt)stops[nxt.id]=(stops[nxt.id]||0)+1;});
+  const topStop=Object.entries(stops).sort((a,b)=>b[1]-a[1])[0];
+  const att=users.filter(u=>u.exam[cid]!=null), pass=att.filter(u=>u.exam[cid]>=Math.ceil(ci.examN*0.75));
+  const avg=learners.length?learners.reduce((a,u)=>a+u.byCourse[cid].length,0)/learners.length:0;
+  return {cid,title:ci.title,total,learners:learners.length,avg,finished,stop:topStop?`${lessonIdx[topStop[0]].title} (${topStop[1]})`:"–",att:att.length,pass:pass.length,certs:users.filter(u=>u.certs.includes(cid)).length};
+}).filter(c=>c.learners||c.att).sort((a,b)=>b.learners-a.learners);
+
+// Module quizzes: average score
+const mq=[];Object.entries(courseInfo).forEach(([cid,ci])=>ci.modules.forEach((m,i)=>{const n=ci.quizN[m];if(!n)return;const s=users.filter(u=>u.quiz[m]!=null).map(u=>u.quiz[m]/n);if(s.length)mq.push({course:ci.title,mod:i+1,n:s.length,avg:s.reduce((a,b)=>a+b,0)/s.length});}));
+mq.sort((a,b)=>a.avg-b.avg);
+
+$("#stamp").textContent="Données au "+new Date().toLocaleString("fr-FR");
+app.innerHTML=`
+<div class="kpis">
+ <div class="kpi"><b>${signed}</b><span>Comptes créés</span></div>
+ <div class="kpi"><b>${confirmed}</b><span>E-mails confirmés</span></div>
+ <div class="kpi"><b>${loggedIn}</b><span>Connectés au moins une fois</span></div>
+ <div class="kpi"><b>${active7}</b><span>Actifs ces 7 derniers jours</span></div>
+ <div class="kpi"><b>${lessonsDone}</b><span>Leçons terminées</span></div>
+ <div class="kpi"><b>${examAttempts}</b><span>Examens tentés</span></div>
+ <div class="kpi"><b>${certsN}</b><span>Certificats obtenus</span></div>
+</div>
+<h2>Dernière activité par jour</h2>
+<div class="card"><div class="bars" role="img" aria-label="Nombre d’apprenants dont la dernière activité tombe chaque jour, sur 21 jours">${perDay.map((v,i)=>`<div class="bar"><span class="tip">${new Date(days[i]).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})} : ${v}</span><i style="height:${v/maxDay*100}%"></i></div>`).join("")}</div>
+<div class="axis"><span>${new Date(days[0]).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</span><span>aujourd’hui</span></div>
+<p class="note">Chaque apprenant compte une fois, au jour de sa dernière activité enregistrée. Ce n’est pas un nombre de visites quotidiennes : il faudrait un outil d’analyse pour cela.</p></div>
+<h2>Cours</h2>
+<div class="card"><table><thead><tr><th>Cours</th><th class="n">Apprenants</th><th class="n">Leçons faites en moyenne</th><th class="n">Ont tout terminé</th><th>Arrêt le plus fréquent (nombre)</th><th class="n">Examen tenté</th><th class="n">Réussi</th><th class="n">Certificats</th></tr></thead><tbody>
+${crs.map(c=>`<tr><td>${esc(c.title)}</td><td class="n">${c.learners}</td><td class="n">${c.avg.toFixed(1)} / ${c.total}</td><td class="n">${c.finished}</td><td>${esc(c.stop)}</td><td class="n">${c.att}</td><td class="n">${c.pass}</td><td class="n">${c.certs}</td></tr>`).join("")||`<tr><td colspan="8" class="muted">Aucun cours commencé pour l’instant.</td></tr>`}
+</tbody></table><p class="note">« Arrêt le plus fréquent » : la leçon qui suit la dernière leçon terminée, chez les apprenants qui n’ont pas fini le cours.</p></div>
+<h2>Quiz de module les plus difficiles</h2>
+<div class="card"><table><thead><tr><th>Cours</th><th class="n">Module</th><th class="n">Apprenants</th><th class="n">Score moyen</th></tr></thead><tbody>
+${mq.slice(0,12).map(q=>`<tr><td>${esc(q.course)}</td><td class="n">${q.mod}</td><td class="n">${q.n}</td><td class="n">${Math.round(q.avg*100)} %</td></tr>`).join("")||`<tr><td colspan="4" class="muted">Aucun quiz passé pour l’instant.</td></tr>`}
+</tbody></table><p class="note">Meilleur score de chaque apprenant ; l’appli n’enregistre pas encore les réponses question par question.</p></div>
+<h2>Apprenants</h2>
+<div class="card"><p><input type="search" id="q" placeholder="Rechercher un nom ou un e-mail"></p><table id="ut"><thead><tr><th data-k="name">Prénom</th><th data-k="email">E-mail</th><th data-k="created_at">Inscrit le</th><th data-k="state">État</th><th data-k="lastAct">Dernière activité</th><th class="n" data-k="ld">Leçons</th><th data-k="courses">Cours commencés</th><th class="n" data-k="cn">Certificats</th><th class="n" data-k="pts">Feuilles</th></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:24px">Page réservée aux administrateurs. Les données viennent des comptes et de la progression enregistrés dans Supabase ; les apprenants l’ont accepté dans la politique de confidentialité à l’inscription.</p>`;
+
+let sortK="created_at", dir=-1;
+const val=(u,k)=>k==="ld"?u.doneIds.length:k==="cn"?u.certs.length:k==="courses"?Object.keys(u.byCourse).length:k==="state"?(u.confirmed?1:0):k==="created_at"?Date.parse(u.created_at):u[k]==null?"":u[k];
+function draw(){
+  const q=($("#q").value||"").toLowerCase();
+  const list=users.filter(u=>!q||(u.name+" "+u.email).toLowerCase().includes(q)).sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);return (x>y?1:x<y?-1:0)*dir;});
+  $("#ut tbody").innerHTML=list.map(u=>`<tr><td>${esc(u.name)||"–"}</td><td>${esc(u.email)}</td><td>${fmtD(u.created_at)}</td><td>${u.confirmed?`<span class="pill ok">confirmé</span>`:`<span class="pill warn">e-mail non confirmé</span>`}</td><td>${u.lastAct?fmtD(u.lastAct):"–"}</td><td class="n">${u.doneIds.length}</td><td>${Object.keys(u.byCourse).map(cid=>esc(courseInfo[cid].title)+" ("+u.byCourse[cid].length+"/"+courseInfo[cid].lessons.length+")").join("<br>")||"–"}</td><td class="n">${u.certs.length}</td><td class="n">${u.pts}</td></tr>`).join("")||`<tr><td colspan="9" class="muted">Aucun résultat.</td></tr>`;
+}
+$("#q").addEventListener("input",draw);
+document.querySelectorAll("#ut th").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;if(sortK===k)dir=-dir;else{sortK=k;dir=1;}draw();}));
+draw();
+})();
+</script>
+</body>
+</html>
