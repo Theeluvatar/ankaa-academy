@@ -107,19 +107,58 @@
   }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && pulled) push(); });
 
-  // After sign-in: the newer of device and account wins; an empty account takes the device's progress.
+  // After sign-in, device and account progress are MERGED, never overwritten: lessons done are united,
+  // scores keep the best value, collections are united. (Before 5 Dec 2026 the newer side replaced the
+  // other, so a fresh browser, whose start-up writes looked newer, could wipe an account.)
+  function J(v, d) { try { return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function S_(v) { return JSON.stringify(v); }
+  function mergeData(R, Lc) {
+    R = R || {}; Lc = Lc || {};
+    var out = {}, keys = {};
+    Object.keys(R).concat(Object.keys(Lc)).forEach(function (k) { if (k !== "_ts") keys[k] = 1; });
+    var rNewer = Number(R._ts || 0) >= localTs();
+    Object.keys(keys).forEach(function (k) {
+      var r = R[k], l = Lc[k];
+      if (r == null) { out[k] = l; return; }
+      if (l == null) { out[k] = r; return; }
+      var rv = J(r, null), lv = J(l, null);
+      if (k === "done" || k === "coll" || k === "cardAns" || k === "hid") {
+        out[k] = S_(Object.assign({}, lv || {}, rv || {}, (function () { var o = {}; [lv, rv].forEach(function (x) { Object.keys(x || {}).forEach(function (i) { if (x[i]) o[i] = x[i]; }); }); return o; })()));
+      } else if (k === "quiz" || k === "exam" || k === "last") {
+        var o = Object.assign({}, lv || {});
+        Object.keys(rv || {}).forEach(function (i) { var a = Number(o[i]), b2 = Number(rv[i]); o[i] = isNaN(a) ? rv[i] : Math.max(a, b2); });
+        out[k] = S_(o);
+      } else if (k === "pts") {
+        out[k] = S_(Math.max(Number(lv) || 0, Number(rv) || 0));
+      } else if (k === "cardLog" || k === "ints") {
+        var seen = {}, arr = [];
+        (Array.isArray(rv) ? rv : []).concat(Array.isArray(lv) ? lv : []).forEach(function (x) { var key = JSON.stringify(x); if (!seen[key]) { seen[key] = 1; arr.push(x); } });
+        out[k] = S_(arr);
+      } else if (k === "name") {
+        out[k] = (lv ? l : r);
+        if (!lv && rv) out[k] = r;
+      } else if (k === "welcomed") {
+        out[k] = S_(!!(lv || rv));
+      } else {
+        out[k] = rNewer ? r : l;   // settings: the most recently saved side wins
+      }
+    });
+    return out;
+  }
   function sync() {
     return client.from("progress").select("data").eq("user_id", user.id).maybeSingle().then(function (r) {
       if (r.error) { console.warn("[academy] load failed", r.error.message); pulled = true; return false; }
-      var remote = r.data && r.data.data;
-      var rts = remote ? Number(remote._ts || 0) : 0;
       pulled = true;
-      if (remote && rts > localTs()) {
-        applyRemote(remote, rts);
-        return true; // reload needed
-      }
-      if (!remote || rts < localTs()) push();
-      return false;
+      var remote = r.data && r.data.data;
+      var local = snapshot();
+      if (!remote) return push().then(function () { return false; });
+      var merged = mergeData(remote, local);
+      var ts = Math.max(Number(remote._ts || 0), localTs(), Date.now());
+      var changedLocal = Object.keys(merged).some(function (k) { return merged[k] !== local[k]; });
+      var changedRemote = Object.keys(merged).some(function (k) { return merged[k] !== remote[k]; });
+      if (changedLocal) applyRemote(merged, ts); else rawSet.call(LS, TS_KEY, String(ts));
+      // Wait for the upload before a reload can cut it off
+      return (changedRemote ? push() : Promise.resolve()).then(function () { return changedLocal; });
     });
   }
 
