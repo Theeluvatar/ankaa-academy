@@ -30,6 +30,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr:hover td{backgro
 .msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:640px}
 input[type=search]{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;min-width:220px}
 a{color:#8A5A0B}
+#ut tbody tr{cursor:pointer}
+.panel{background:var(--card);border:2px solid var(--gold2);border-radius:18px;padding:18px;margin-top:16px}
+.panel h3{font-family:Georgia,serif;font-size:20px;margin:0 0 4px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.panel h4{margin:18px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+button.b{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+button.b:hover{border-color:var(--gold)}button.p{background:var(--gold2);border-color:var(--gold2);font-weight:600}button.d{border-color:#E7B2AA;color:#8E2F1F}
+input.num{width:90px;padding:6px 8px;border:1px solid var(--line);border-radius:8px}select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;max-width:100%}
+.ls{columns:2 320px;font-size:14px}.ls label{display:block;break-inside:avoid;padding:2px 0}.mh{font-weight:600;margin-top:6px;break-after:avoid}
+textarea{width:100%;min-height:220px;font:12px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px}
+.status{font-size:14px;margin-top:8px}.status.ok{color:#245C3E}.status.err{color:#8E2F1F}
 </style>
 </head>
 <body>
@@ -132,8 +142,13 @@ ${crs.map(c=>`<tr><td>${esc(c.title)}</td><td class="n">${c.learners}</td><td cl
 <div class="card"><table><thead><tr><th>Cours</th><th class="n">Module</th><th class="n">Apprenants</th><th class="n">Score moyen</th></tr></thead><tbody>
 ${mq.slice(0,12).map(q=>`<tr><td>${esc(q.course)}</td><td class="n">${q.mod}</td><td class="n">${q.n}</td><td class="n">${Math.round(q.avg*100)} %</td></tr>`).join("")||`<tr><td colspan="4" class="muted">Aucun quiz passé pour l’instant.</td></tr>`}
 </tbody></table><p class="note">Meilleur score de chaque apprenant ; l’appli n’enregistre pas encore les réponses question par question.</p></div>
+<h2>Sauvegardes</h2>
+<div class="card"><div class="row"><button class="b p" id="expall">Exporter toutes les progressions (fichier JSON)</button>
+<label class="b" style="cursor:pointer">Importer un fichier de sauvegarde <input type="file" id="impf" accept="application/json,.json" hidden></label>
+<label class="note"><input type="checkbox" id="impx"> remplacer exactement (sinon, ajout sans perte)</label></div>
+<p class="note">L’export contient, pour chaque compte, son identifiant, son e-mail et toute sa progression. Gardez ce fichier en lieu sûr : il contient des données personnelles. L’import retrouve chaque compte par son identifiant, ou à défaut par son e-mail, et ignore les comptes inconnus.</p><div class="status" id="impst"></div></div>
 <h2>Apprenants</h2>
-<div class="card"><p><input type="search" id="q" placeholder="Rechercher un nom ou un e-mail"></p><table id="ut"><thead><tr><th data-k="name">Prénom</th><th data-k="email">E-mail</th><th data-k="created_at">Inscrit le</th><th data-k="state">État</th><th data-k="lastAct">Dernière activité</th><th class="n" data-k="ld">Leçons</th><th data-k="courses">Cours commencés</th><th class="n" data-k="cn">Certificats</th><th class="n" data-k="pts">Feuilles</th></tr></thead><tbody></tbody></table></div>
+<div class="card"><p><input type="search" id="q" placeholder="Rechercher un nom ou un e-mail"></p><table id="ut"><thead><tr><th data-k="name">Prénom</th><th data-k="email">E-mail</th><th data-k="created_at">Inscrit le</th><th data-k="state">État</th><th data-k="lastAct">Dernière activité</th><th class="n" data-k="ld">Leçons</th><th data-k="courses">Cours commencés</th><th class="n" data-k="cn">Certificats</th><th class="n" data-k="pts">Feuilles</th></tr></thead><tbody></tbody></table><p class="note">Touchez un apprenant pour voir et modifier sa progression.</p></div><div id="detail"></div>
 <p class="note" style="margin-top:24px">Page réservée aux administrateurs. Les données viennent des comptes et de la progression enregistrés dans Supabase ; les apprenants l’ont accepté dans la politique de confidentialité à l’inscription.</p>`;
 
 let sortK="created_at", dir=-1;
@@ -141,11 +156,96 @@ const val=(u,k)=>k==="ld"?u.doneIds.length:k==="cn"?u.certs.length:k==="courses"
 function draw(){
   const q=($("#q").value||"").toLowerCase();
   const list=users.filter(u=>!q||(u.name+" "+u.email).toLowerCase().includes(q)).sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);return (x>y?1:x<y?-1:0)*dir;});
-  $("#ut tbody").innerHTML=list.map(u=>`<tr><td>${esc(u.name)||"–"}</td><td>${esc(u.email)}</td><td>${fmtD(u.created_at)}</td><td>${u.confirmed?`<span class="pill ok">confirmé</span>`:`<span class="pill warn">e-mail non confirmé</span>`}</td><td>${u.lastAct?fmtD(u.lastAct):"–"}</td><td class="n">${u.doneIds.length}</td><td>${Object.keys(u.byCourse).map(cid=>esc(courseInfo[cid].title)+" ("+u.byCourse[cid].length+"/"+courseInfo[cid].lessons.length+")").join("<br>")||"–"}</td><td class="n">${u.certs.length}</td><td class="n">${u.pts}</td></tr>`).join("")||`<tr><td colspan="9" class="muted">Aucun résultat.</td></tr>`;
+  $("#ut tbody").innerHTML=list.map(u=>`<tr data-uid="${u.user_id}"><td>${esc(u.name)||"–"}</td><td>${esc(u.email)}</td><td>${fmtD(u.created_at)}</td><td>${u.confirmed?`<span class="pill ok">confirmé</span>`:`<span class="pill warn">e-mail non confirmé</span>`}</td><td>${u.lastAct?fmtD(u.lastAct):"–"}</td><td class="n">${u.doneIds.length}</td><td>${Object.keys(u.byCourse).map(cid=>esc(courseInfo[cid].title)+" ("+u.byCourse[cid].length+"/"+courseInfo[cid].lessons.length+")").join("<br>")||"–"}</td><td class="n">${u.certs.length}</td><td class="n">${u.pts}</td></tr>`).join("")||`<tr><td colspan="9" class="muted">Aucun résultat.</td></tr>`;
 }
 $("#q").addEventListener("input",draw);
 document.querySelectorAll("#ut th").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;if(sortK===k)dir=-dir;else{sortK=k;dir=1;}draw();}));
 draw();
+
+
+// ---------- Export / import of saves ----------
+function download(list,name){
+  const payload={app:"ankaa-academy",version:1,exported_at:new Date().toISOString(),users:list.map(u=>({user_id:u.user_id,email:u.email,first_name:u.name||u.first_name||"",data:u.data||{}}))};
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,1)],{type:"application/json"}));
+  a.download=name+"-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+$("#expall").onclick=()=>download(users.filter(u=>u.data),"ankaa-academy-toutes-progressions");
+$("#impf").onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return; const st=$("#impst"); e.target.value="";
+  let j; try{j=JSON.parse(await f.text());}catch(err){st.className="status err";st.textContent="Fichier illisible : "+err.message;return;}
+  const list=Array.isArray(j.users)?j.users:[]; if(!list.length){st.className="status err";st.textContent="Aucun compte trouvé dans ce fichier.";return;}
+  const mode=$("#impx").checked?"replace":"merge";
+  const targets=list.map(x=>({x,u:users.find(u=>u.user_id===x.user_id)||users.find(u=>x.email&&u.email&&u.email.toLowerCase()===x.email.toLowerCase())})).filter(t=>t.u&&t.x.data&&Object.keys(t.x.data).length);
+  if(!targets.length){st.className="status err";st.textContent="Aucun compte du fichier ne correspond à un compte existant.";return;}
+  if(!confirm(`Importer ${targets.length} compte(s) sur ${list.length} en mode ${mode==="merge"?"ajout sans perte":"remplacement exact"} ? L’état actuel de chaque compte est sauvegardé avant.`))return;
+  let ok=0,ko=[];
+  for(const t of targets){st.className="status";st.textContent=`Import… ${ok+ko.length+1}/${targets.length}`;
+    const {error:ie}=await sb.rpc("admin_save_progress",{p_user:t.u.user_id,p_data:Object.assign({},t.x.data,{_ts:Date.now()}),p_mode:mode,p_note:"import "+f.name});
+    if(ie)ko.push(t.u.email+" : "+ie.message);else ok++;}
+  st.className="status "+(ko.length?"err":"ok");st.textContent=`${ok} compte(s) importé(s).`+(ko.length?` Échecs : ${ko.join(" ; ")}`:"")+" Rechargez la page pour voir les chiffres à jour.";
+};
+
+// ---------- Learner editor ----------
+const parseAll=d=>{const o={};Object.keys(d||{}).forEach(k=>{if(k==="_ts")return;try{o[k]=JSON.parse(d[k])}catch(e){o[k]=d[k]}});return o;};
+const packAll=o=>{const d={};Object.keys(o).forEach(k=>d[k]=JSON.stringify(o[k]));d._ts=Date.now();return d;};
+let cur=null, draft=null;
+$("#detail").addEventListener("click",e=>onSnap(e));
+document.querySelector("#ut tbody").addEventListener("click",e=>{const tr=e.target.closest("tr[data-uid]");if(tr)openUser(tr.dataset.uid);});
+async function openUser(uid){
+  cur=users.find(u=>u.user_id===uid); if(!cur)return;
+  draft=parseAll(cur.data||{}); draft.done=draft.done||{}; draft.quiz=draft.quiz||{}; draft.exam=draft.exam||{}; draft.pts=Number(draft.pts)||0;
+  renderPanel(); $("#detail").scrollIntoView({behavior:"smooth"});
+  const {data:hist,error:he}=await sb.rpc("admin_history",{p_user:uid});
+  $("#hist").innerHTML=he?`<p class="note">Historique indisponible : exécutez progress-safety.sql puis admin-setup.sql. (${esc(he.message)})</p>`:
+   (hist&&hist.length?`<table><thead><tr><th>Instantané</th><th class="n">Leçons</th><th class="n">Feuilles</th><th></th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.saved_at).toLocaleString("fr-FR")}</td><td class="n">${h.lessons}</td><td class="n">${esc(h.leaves||"0")}</td><td><button class="b" data-snap="${h.id}" data-m="merge">Rajouter ce contenu</button> <button class="b d" data-snap="${h.id}" data-m="replace">Remplacer par cet état</button></td></tr>`).join("")}</tbody></table>`:`<p class="note">Aucun instantané pour l’instant. Ils sont pris toutes les heures dès que progress-safety.sql est installé.</p>`);
+  window.__hist=hist||[];
+}
+function courseOptions(sel){return Object.entries(courseInfo).sort((a,b)=>a[1].title.localeCompare(b[1].title)).map(([cid,ci])=>`<option value="${cid}" ${cid===sel?"selected":""}>${esc(ci.title)} (${ci.lessons.filter(l=>draft.done[l.id]).length}/${ci.lessons.length})</option>`).join("");}
+let selCourse=null;
+function renderPanel(){
+  const firstStarted=Object.keys(cur.byCourse)[0]; selCourse=selCourse&&courseInfo[selCourse]?selCourse:(firstStarted||Object.keys(courseInfo)[0]);
+  const ci=courseInfo[selCourse], c=COURSES[selCourse];
+  $("#detail").innerHTML=`<div class="panel">
+   <h3>${esc(cur.name)||"Sans prénom"} · ${esc(cur.email)}</h3><div class="note">Inscrit le ${fmtD(cur.created_at)} · dernière activité ${cur.lastAct?fmtD(cur.lastAct):"–"}</div>
+   <h4>Feuilles</h4><div class="row">Actuellement <b id="ptsv">${draft.pts}</b> <input class="num" id="ptsn" type="number" value="50"> <button class="b" id="ptsadd">Ajouter</button> <button class="b" id="ptsset">Fixer à cette valeur</button></div>
+   <h4>Cours</h4><div class="row"><select id="csel">${courseOptions(selCourse)}</select> <button class="b" id="call">Tout cocher</button> <button class="b" id="cnone">Tout décocher</button></div>
+   <div class="ls">${c.modules.map((m,mi)=>`<div class="mh">Module ${mi+1} · ${esc(tx(m.t))} ${ci.quizN[m.id]?`<span class="note">· quiz <input class="num" data-quiz="${m.id}" type="number" min="0" max="${ci.quizN[m.id]}" value="${draft.quiz[m.id]??""}"> / ${ci.quizN[m.id]}</span>`:""}</div>${(m.lessons||[]).map(l=>`<label><input type="checkbox" data-les="${l.id}" ${draft.done[l.id]?"checked":""}> ${esc(tx(l.t))}</label>`).join("")}`).join("")}</div>
+   ${ci.examN?`<div class="row">Examen final : <input class="num" id="exv" type="number" min="0" max="${ci.examN}" value="${draft.exam[selCourse]??""}"> / ${ci.examN} <span class="note">(réussite à ${Math.ceil(ci.examN*0.75)})</span></div>`:""}
+   <h4>Instantanés enregistrés</h4><div id="hist" class="note">Chargement…</div>
+   <h4>Avancé : toutes les données</h4><details><summary class="note">Afficher et modifier le JSON complet</summary><textarea id="raw">${esc(JSON.stringify(draft,null,1))}</textarea><div class="row"><button class="b" id="rawapply">Appliquer ce JSON au brouillon</button></div></details>
+   <div class="row" style="margin-top:16px"><button class="b p" id="savem">Enregistrer en ajout</button> <button class="b d" id="saver">Enregistrer exactement</button> <button class="b" id="close">Fermer</button> <button class="b" id="exp1">Exporter ce compte</button></div>
+   <p class="note">« En ajout » ne peut rien faire perdre : idéal pour rendre des leçons, des feuilles ou un instantané. « Exactement » peut aussi retirer des éléments ; l’état précédent est sauvegardé avant. Un retrait peut revenir si l’apprenant a encore ces éléments sur son appareil. Les changements apparaissent chez l’apprenant à sa prochaine ouverture de l’appli.</p>
+   <div class="status" id="st"></div></div>`;
+  const P$=q=>$("#detail").querySelector(q);
+  P$("#csel").onchange=e=>{selCourse=e.target.value;renderPanel();openHist();};
+  P$("#ptsadd").onclick=()=>{draft.pts+=Number(P$("#ptsn").value)||0;P$("#ptsv").textContent=draft.pts;};
+  P$("#ptsset").onclick=()=>{draft.pts=Number(P$("#ptsn").value)||0;P$("#ptsv").textContent=draft.pts;};
+  P$("#call").onclick=()=>{ci.lessons.forEach(l=>draft.done[l.id]=true);renderPanel();openHist();};
+  P$("#cnone").onclick=()=>{ci.lessons.forEach(l=>delete draft.done[l.id]);renderPanel();openHist();};
+  $("#detail").querySelectorAll("[data-les]").forEach(cb=>cb.onchange=()=>{if(cb.checked)draft.done[cb.dataset.les]=true;else delete draft.done[cb.dataset.les];});
+  $("#detail").querySelectorAll("[data-quiz]").forEach(i=>i.onchange=()=>{if(i.value==="")delete draft.quiz[i.dataset.quiz];else draft.quiz[i.dataset.quiz]=Math.max(0,Math.min(Number(i.max),Number(i.value)));});
+  const ex=P$("#exv"); if(ex)ex.onchange=()=>{if(ex.value==="")delete draft.exam[selCourse];else draft.exam[selCourse]=Math.max(0,Math.min(Number(ex.max),Number(ex.value)));};
+  P$("#rawapply").onclick=()=>{try{draft=JSON.parse(P$("#raw").value);status("Brouillon mis à jour depuis le JSON.","ok");renderPanel();openHist();}catch(e){status("JSON invalide : "+e.message,"err");}};
+  P$("#savem").onclick=()=>save("merge");
+  P$("#saver").onclick=()=>{if(confirm("Enregistrer exactement cet état ? Les éléments retirés seront supprimés du compte (l’état actuel est sauvegardé avant)."))save("replace");};
+  P$("#close").onclick=()=>{$("#detail").innerHTML="";cur=null;};
+  P$("#exp1").onclick=()=>download([cur],"ankaa-academy-"+(cur.email||cur.user_id).replace(/[^a-z0-9]+/gi,"-"));
+}
+function openHist(){ if(window.__hist&&cur){const h=window.__hist;$("#hist").innerHTML=h.length?`<table><thead><tr><th>Instantané</th><th class="n">Leçons</th><th class="n">Feuilles</th><th></th></tr></thead><tbody>${h.map(x=>`<tr><td>${new Date(x.saved_at).toLocaleString("fr-FR")}</td><td class="n">${x.lessons}</td><td class="n">${esc(x.leaves||"0")}</td><td><button class="b" data-snap="${x.id}" data-m="merge">Rajouter ce contenu</button> <button class="b d" data-snap="${x.id}" data-m="replace">Remplacer par cet état</button></td></tr>`).join("")}</tbody></table>`:`<p class="note">Aucun instantané pour l’instant.</p>`;} }
+async function onSnap(e){const b=e.target.closest("[data-snap]");if(!b)return;const h=(window.__hist||[]).find(x=>String(x.id)===b.dataset.snap);if(!h)return;
+  if(b.dataset.m==="replace"&&!confirm("Remplacer la progression actuelle par cet instantané ? L’état actuel sera sauvegardé avant."))return;
+  const snapData=Object.assign({},h.data,{_ts:Date.now()});
+  await doSave(snapData,b.dataset.m,"snapshot "+h.id);}
+function status(t,k){const e=$("#st");if(e){e.className="status "+(k||"");e.textContent=t;}}
+async function save(mode){await doSave(packAll(draft),mode,"edit");}
+async function doSave(data,mode,note){
+  status("Enregistrement…");
+  const {error:se}=await sb.rpc("admin_save_progress",{p_user:cur.user_id,p_data:data,p_mode:mode,p_note:note});
+  if(se){status("Échec : "+se.message+(/function/.test(se.message)?" (exécutez admin-setup.sql à jour)":""),"err");return;}
+  const {data:fresh}=await sb.rpc("admin_overview");
+  if(fresh){const r=fresh.find(x=>x.user_id===cur.user_id);if(r){cur.data=r.data;draft=parseAll(r.data);draft.done=draft.done||{};draft.quiz=draft.quiz||{};draft.exam=draft.exam||{};draft.pts=Number(draft.pts)||0;}}
+  renderPanel(); await openUser(cur.user_id); status(mode==="merge"?"Enregistré en ajout.":"Enregistré exactement.","ok");
+}
 })();
 </script>
 </body>

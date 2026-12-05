@@ -24,6 +24,12 @@ declare
   o jsonb; n jsonb; m jsonb;
   old_done int; new_done int;
 begin
+  -- An administrator's deliberate edit (admin_save_progress in 'replace' mode) is stored exactly as sent,
+  -- after a snapshot of the previous state.
+  if current_setting('ankaa.override', true) = 'on' then
+    insert into public.progress_history (user_id, data) values (old.user_id, old.data);
+    return new;
+  end if;
   begin
     -- Snapshot before the change: at most hourly, and always when lessons would be lost
     old_done := (select count(*) from jsonb_object_keys(coalesce((old.data->>'done')::jsonb, '{}'::jsonb)));
