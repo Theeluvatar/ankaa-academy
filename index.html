@@ -942,6 +942,14 @@ footer{color:var(--muted)}
 </style>
 <style id="fixes">
 .cov-goals .cg{padding:10px 16px}
+.lwrap.nn{padding-bottom:120px}
+.lwrap.nn .actbar{position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(0,0,0,0),var(--bg,#FBF6EE) 38%)!important}
+[data-theme=night] .lwrap.nn .actbar{background:linear-gradient(rgba(0,0,0,0),#0B1430 38%)!important}
+.lwrap.nn .actbar .btn{width:100%;max-width:680px}
+.dcount{font-size:14px;letter-spacing:.04em}.dcount b{font-size:16px}
+.casesl .casein{font-size:13px;color:var(--muted);border-left:3px solid #C99A3C;padding:6px 10px;margin:4px 0 10px;background:rgba(201,154,60,.08);border-radius:0}
+.casesl .casebody{font-size:15px;line-height:1.55}
+.skills{margin-bottom:14px}.skills .sk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid rgba(128,128,128,.15);font-size:14.5px;line-height:1.45}.skills .sk:first-of-type{border-top:0}.skills .sk svg{flex:none;width:18px;height:18px;margin-top:2px;color:#2E7D5B}
 .saybtn.lbl{width:auto;padding:0 14px 0 10px;gap:6px;border-radius:999px;font-size:14px;font-weight:600}.saybtn.lbl svg{width:18px;height:18px}@media(max-width:360px){.saybtn.lbl span{display:none}.saybtn.lbl{padding:0;width:38px}}
 .rfx,.rfly{position:fixed;z-index:400;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px}
 .rfx{animation:rfx .9s cubic-bezier(.2,.7,.3,1) both}
@@ -1319,6 +1327,14 @@ LIVE.c1 = {
   case:{icon:"🏭", name:"MegaFab", h:_b(T.en.c_case_h,T.fr.c_case_h), p:_b(T.en.c_case_p,T.fr.c_case_p)},
   modules: MODULES.map((m,i)=>(window.C1V2&&window.C1V2.modules[i])||({...m, lessons:m.lessons.map(l=>({...l, min:5, steps:[{k:"learn",h:l.t,b:l.k,c:l.c}, ...(C1_EX[l.id]||[])]}))}))
 };
+/* New lesson navigation (pilot on course 1): the case box becomes the last slide of its deck,
+   a fixed "Next · n/N" button, a slide counter and explicit learning outcomes. Extend NEWNAV once validated. */
+const NEWNAV=["c1"];
+const nn=c=>!!(c&&NEWNAV.includes(c.id));
+NEWNAV.forEach(cid=>{const c=LIVE[cid];if(!c||!c.modules)return;c.modules.forEach(m=>(m.lessons||[]).forEach(l=>(l.steps||[]).forEach(st=>{
+  if(st.k==="vis"&&st.v!=="mind"&&st.c&&Array.isArray(st.slides)){st.slides=st.slides.concat([{l:"casecard",c:st.c,first:!c._caseSeen}]);c._caseSeen=1;delete st.c;}
+})));});
+LIVE.c1.skills=_b(["Explain what ESG measures and how it differs from CSR, sustainability and the SDGs","Identify the material environmental, social and governance issues of a company","Link ESG risks and opportunities to financial value, with documented cases","Navigate the main reporting frameworks and read an ESG rating critically","Assess the credibility of an ESG report and question unsupported claims","Build the internal business case and a first ESG roadmap for a company"],["Expliquer ce que mesure l’ESG et en quoi il diffère de la RSE, de la durabilité et des ODD","Identifier les enjeux environnementaux, sociaux et de gouvernance matériels d’une entreprise","Relier risques et opportunités ESG à la valeur financière, avec des cas documentés","S’orienter dans les principaux référentiels de reporting et lire une notation ESG avec esprit critique","Évaluer la crédibilité d’un rapport ESG et questionner les affirmations non étayées","Construire l’argumentaire interne et une première feuille de route ESG pour une entreprise"]);
 if(window.ACAD_EXAMS_READY&&window.ACAD_EXAMS_READY.c1) LIVE.c1.exam=window.ACAD_EXAMS_READY.c1;
 const SPEC = ["c2","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"].filter(id=>LIVE[id]);
 
@@ -1715,6 +1731,7 @@ function viewCourse(){
   <div class="wrap" style="padding-top:14px">
     <div class="cgrid">
       <div>
+        ${c.skills?`<div class="card skills"><div class="bl">${L()==="fr"?"Ce que vous saurez faire":"What you will be able to do"}</div>${tx(c.skills).map(k=>`<div class="sk">${ic("check")}<span>${esc(k)}</span></div>`).join("")}</div>`:""}
         <div class="case"><div><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}${c.case.name?` · ${esc(c.case.name)}`:""}</span></div><b>${esc(tx(c.case.h))}</b><div class="muted" style="font-size:14px">${esc(tx(c.case.p))}</div></div></div>
         ${c.modules.map((m,i)=>{
           const passed=quizPassed(m);
@@ -1802,6 +1819,8 @@ function slideHTML(sl){
     case "claim": return `<div class="sl s-claim"><div class="slh">${T_(sl.h)}</div><div class="pack"><div class="packlab">${T_(sl.claim)}</div>${sl.small?`<div class="packsmall">${T_(sl.small)}</div>`:""}</div><div class="verdict ${sl.ok?"ok":"bad"}">${ic(sl.ok?"check":"alert")}<span>${T_(sl.verdict)}</span></div></div>`;
     case "dialog": return `<div class="sl s-dlg">${sl.scene?`<div class="dscene">${ic("eye")}${T_(sl.scene)}</div>`:""}${sl.lines.map(ln=>{const me=ln.who==="you";const nm=tx(ln.name)||"";const ini=nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();return `<div class="dline ${me?"me":""}">${me?"":`<span class="dav" style="--dc:${ln.c||"#5B7DB1"}">${esc(ini)}</span>`}<div class="dbub">${me?`<div class="dwho">${L()==="fr"?"Vous":"You"}</div>`:`<div class="dwho">${esc(nm)}${ln.role?` · <span>${T_(ln.role)}</span>`:""}</div>`}<div class="dsay">${T_(ln.say)}</div></div></div>`}).join("")}</div>`;
     case "timeline": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="tl">${sl.ev.map(e=>`<div class="tev"><span class="td">${T_(e.d)}</span><span class="tt">${T_(e.t)}</span></div>`).join("")}</div></div>`;
+    case "casecard": { const cc=LIVE[S.course]||{}, nm=(cc.case&&cc.case.name)||"", first=!!sl.first; /* intro on the course’s first case slide */
+      return `<div class="sl casesl"><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}</span></div><div class="slh">${L()==="fr"?`Application au cas : ${esc(nm)}`:`Applying it: ${esc(nm)}`}</div>${first?`<p class="casein">${L()==="fr"?`${esc(nm)} est l’entreprise fictive que vous suivez tout au long du cours. Chaque série de slides se termine par l’application de la notion à sa situation.`:`${esc(nm)} is the fictional company you follow through the whole course. Each set of slides ends by applying the idea to its situation.`}</p>`:""}<div class="casebody">${fmt(T_(sl.c))}</div></div>`; }
     default: return "";
   }
 }
@@ -1809,7 +1828,7 @@ function renderDeck(st){
   const n=st.slides.length;
   return `<div class="deck" data-deck="1">${st.slides.map((sl,i)=>`<div class="slide" data-si="${i}">${slideHTML(sl)}</div>`).join("")}</div>
    <div class="deckctl"><button class="dbtn" data-slide="-1" aria-label="previous">‹</button><div class="dots">${st.slides.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div><button class="dbtn" data-slide="1" aria-label="next">›</button></div>
-   <div class="muted small center">${n>1?`${t("swipe")} · ${n} ${t("slides")}`:""}</div>`;
+   <div class="muted small center">${n>1?(nn(LIVE[S.course])?`<span class="dcount">${L()==="fr"?"Slide":"Slide"} <b>1</b> / ${n}</span>`:`${t("swipe")} · ${n} ${t("slides")}`):""}</div>`;
 }
 function renderMind(st){
   const br=st.branches, n=br.length, fresh=LS.mindFresh, s=LS.mindSel, seen=(LS.mindSeen||[]).length;
@@ -1868,7 +1887,7 @@ function rewardFx(first){
 }
 /* deck scrolling: native scroll-snap, buttons and arrow keys */
 function deckMove(dir){const d=document.querySelector("[data-deck]");if(!d)return;const w=d.clientWidth;const i=Math.round(d.scrollLeft/w);const n=d.children.length;const j=Math.max(0,Math.min(n-1,i+dir));d.scrollTo({left:j*w,behavior:"smooth"});}
-document.addEventListener("scroll",e=>{const d=e.target;if(!d||!d.dataset||!d.dataset.deck)return;const i=Math.round(d.scrollLeft/d.clientWidth);if(d._si==null)d._si=0;if(i!==d._si){d._si=i;sfx("slide");}d.querySelectorAll(".slide").forEach((x,k)=>x.classList.toggle("active",k===i));document.querySelectorAll(".dots i").forEach((x,k)=>x.classList.toggle("on",k===i));const nb=document.querySelector("[data-deckbtn]");if(nb)nb.innerHTML=(i>=d.children.length-1?t("cont"):t("nextslide"))+" →";},true);
+document.addEventListener("scroll",e=>{const d=e.target;if(!d||!d.dataset||!d.dataset.deck)return;const i=Math.round(d.scrollLeft/d.clientWidth);if(d._si==null)d._si=0;if(i!==d._si){d._si=i;sfx("slide");}d.querySelectorAll(".slide").forEach((x,k)=>x.classList.toggle("active",k===i));document.querySelectorAll(".dots i").forEach((x,k)=>x.classList.toggle("on",k===i));const nb=document.querySelector("[data-deckbtn]");const nnv=!!document.querySelector(".lwrap.nn");const N=d.children.length;const dc=document.querySelector(".dcount b");if(dc)dc.textContent=i+1;if(nb)nb.innerHTML=(i>=N-1?t("cont"):(nnv?`${L()==="fr"?"Suivant":"Next"} · ${i+1}/${N}`:t("nextslide")))+" →";},true);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-deckbtn]");if(!b)return;const d=document.querySelector("[data-deck]");if(!d)return;const i=Math.round(d.scrollLeft/Math.max(1,d.clientWidth));if(i<d.children.length-1){e.stopImmediatePropagation();e.preventDefault();deckMove(1);}},true);
 document.addEventListener("keydown",e=>{if(!document.querySelector("[data-deck]")||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")deckMove(1);if(e.key==="ArrowLeft")deckMove(-1);});
 
@@ -2100,7 +2119,7 @@ function sheet(st){
      <div class="sh-btns"><button class="btn sheetbtn ghostb" data-retry2="1">${t("retry")}</button>${LS.tries>=2?`<button class="btn sheetbtn badb" data-next="1">${t("cont")} →</button>`:""}</div></div></div>`;
 }
 function actions(st){
-  if(st.k==="learn"||st.k==="vis"){ const multi=st.k==="vis"&&st.slides&&st.slides.length>1; return `<button class="btn gold wide" data-next="1" ${multi?'data-deckbtn="1"':""}>${multi?t("nextslide"):t("cont")} →</button>`; }
+  if(st.k==="learn"||st.k==="vis"){ const multi=st.k==="vis"&&st.slides&&st.slides.length>1; const nnv=nn(LIVE[S.course]); return `<button class="btn gold wide" data-next="1" ${multi?'data-deckbtn="1"':""}>${multi?(nnv?`${L()==="fr"?"Suivant":"Next"} · 1/${st.slides.length}`:t("nextslide")):t("cont")} →</button>`; }
   if(LS.checked) return "";
   return `<button class="btn gold wide" data-chk="1" ${ready(st)?"":"disabled"}>${t("check")}</button>`;
 }
@@ -2113,7 +2132,7 @@ function viewCover(c,m,mi,l,li){
       <div class="cov-k">MODULE ${mi+1} · ${t("lesson")} ${li+1}</div>
       <h1>${esc(tx(l.t))}</h1>
       <div class="cov-meta"><span>${ic("clock")}${l.min} ${t("min")}</span><span>${ic("eye")}${nv} ${nv===1?t("visual").toLowerCase():t("visuals")}</span><span>${ic("target")}${ne} ${t("exercises")}</span></div>
-      ${l.goals?`<div class="cov-goals card"><div class="bl">${t("youlearn")}</div>${tx(l.goals).map((g,i)=>`<div class="cg" style="animation-delay:${.15+i*.08}s"><span>${i+1}</span>${fmt(g)}</div>`).join("")}</div>`:""}
+      ${l.goals?`<div class="cov-goals card"><div class="bl">${nn(c)?(L()==="fr"?"À la fin de cette leçon, vous saurez :":"By the end of this lesson, you will be able to:"):t("youlearn")}</div>${tx(l.goals).map((g,i)=>`<div class="cg" style="animation-delay:${.15+i*.08}s"><span>${i+1}</span>${fmt(g)}</div>`).join("")}</div>`:""}
       <button class="btn gold big" data-start="1">${S.done[l.id]?t("review"):t("startlesson")} →</button>
     </div></div></div>`;
 }
@@ -2125,7 +2144,7 @@ function viewLesson(mid,lid){
   if(!LS.started) return viewCover(c,m,mi,l,li);
   const st=l.steps[LS.step], n=l.steps.length;
   const anim=LS.anim; LS.anim=false; const shake=LS.justChecked&&!LS.ok; LS.justChecked=false;
-  return `<div class="lbg" style="--c:${COLORS[mi%4].bg}"></div><div class="wrap lwrap ${LS.checked?"withsheet":""}">
+  return `<div class="lbg" style="--c:${COLORS[mi%4].bg}"></div><div class="wrap lwrap ${LS.checked?"withsheet":""} ${nn(c)?"nn":""}">
     <div class="ltop"><button class="xbtn" data-go="course" aria-label="${t("back")}">✕</button>
       ${elevSVG(l.steps,LS.step)}
       ${sayBtn("lesson")}<span class="pts mini">${LEAFI}${nf(S.pts+LS.earned)}</span></div>

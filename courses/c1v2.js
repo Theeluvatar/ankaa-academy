@@ -8,7 +8,7 @@ const MF=_("MegaFab","MegaFab");
 M.modules[0]={id:"c1m1", t:_("What is ESG?","Qu’est-ce que l’ESG ?"),
 lessons:[
 /* ---------- 1.1 ---------- */
-{id:"c1m1l1",min:9,t:_("The world changed. Did business?","Le monde a changé. Et les entreprises ?"),
+{id:"c1m1l1",min:9,t:_("Why ESG emerged","Pourquoi l’ESG est apparu"),
  goals:_(["See why the biggest corporate failures were unmanaged risks","Know where ESG came from and how big it is","Use one clear definition of ESG"],["Comprendre pourquoi les plus grands échecs d’entreprise étaient des risques non gérés","Savoir d’où vient l’ESG et quel poids il a pris","Utiliser une définition claire de l’ESG"]),
  steps:[
  {k:"vis",v:"deck",h:_("Risks the balance sheet couldn’t see","Des risques invisibles au bilan"),
@@ -195,7 +195,7 @@ lessons:[
   w:_("Start with what actually affects the business. Everything else is noise, for now.","Partez de ce qui touche vraiment l’entreprise. Le reste est du bruit, pour l’instant.")}
  ]},
 /* ---------- 2.2 ---------- */
-{id:"c1m2l2",min:11,t:_("ESG risks that actually cost companies","Les risques ESG qui coûtent vraiment"),
+{id:"c1m2l2",min:11,t:_("ESG risks with a measurable cost","Les risques ESG au coût mesurable"),
  goals:_(["Name the five ESG risk categories","See how one event triggers several","Map MegaFab’s exposure"],["Nommer les cinq catégories de risques ESG","Voir comment un événement en déclenche plusieurs","Cartographier l’exposition de MegaFab"]),
  steps:[
  {k:"vis",v:"deck",h:_("Five categories of ESG risk","Cinq catégories de risques ESG"),
@@ -253,7 +253,7 @@ lessons:[
   w:_("No certificate guarantees contracts. The other four are documented value channels for manufacturers.","Aucun certificat ne garantit de contrats. Les quatre autres sont des canaux de valeur documentés pour les industriels.")}
  ]},
 /* ---------- 2.4 ---------- */
-{id:"c1m2l4",min:10,t:_("Ørsted and Boohoo: two directions","Ørsted et Boohoo : deux trajectoires"),
+{id:"c1m2l4",min:10,t:_("Two case studies: Ørsted and Boohoo","Deux études de cas : Ørsted et Boohoo"),
  goals:_(["Draw three lessons from Ørsted","Draw three lessons from Boohoo","Apply both to MegaFab"],["Tirer trois leçons d’Ørsted","Tirer trois leçons de Boohoo","Les appliquer à MegaFab"]),
  steps:[
  {k:"vis",v:"deck",h:_("Two real companies, two outcomes","Deux entreprises réelles, deux issues"),slides:[
@@ -281,7 +281,7 @@ lessons:[
   w:_("The pivot made Ørsted far more valuable than the coal utility it replaced. The 2023 setbacks show that strategy does not remove execution risk.","Le virage a rendu Ørsted bien plus précieuse que l’énergéticien charbonnier qu’elle a remplacé. Les revers de 2023 montrent qu’une stratégie n’efface pas le risque d’exécution.")}
  ]},
 /* ---------- 2.5 ---------- */
-{id:"c1m2l5",min:9,t:_("Mission briefing: find MegaFab’s ESG DNA","Mission : trouver l’ADN ESG de MegaFab"),
+{id:"c1m2l5",min:9,t:_("Case exercise: MegaFab’s ESG profile","Exercice de cas : le profil ESG de MegaFab"),
  goals:_(["Use the four-step lens","Classify factors as risk, opportunity or both","Choose three first actions"],["Utiliser la grille en quatre étapes","Classer les facteurs en risque, opportunité ou les deux","Choisir trois premières actions"]),
  steps:[
  {k:"vis",v:"deck",h:_("Your mission","Votre mission"),
@@ -333,7 +333,7 @@ quiz:[
 M.modules[2]={id:"c1m3", t:_("ESG in practice: frameworks, ratings and stakeholders","L’ESG en pratique : référentiels, notations et parties prenantes"),
 lessons:[
 /* ---------- 3.1 ---------- */
-{id:"c1m3l1",min:10,t:_("The framework zoo, without losing your mind","Le zoo des référentiels, sans perdre la tête"),
+{id:"c1m3l1",min:10,t:_("The main reporting frameworks","Les principaux référentiels de reporting"),
  goals:_(["Know why there are so many frameworks","Sort them into four types","Know which ones matter for MegaFab now"],["Comprendre pourquoi il existe tant de référentiels","Les classer en quatre familles","Savoir lesquels comptent pour MegaFab aujourd’hui"]),
  steps:[
  {k:"vis",v:"mind",h:_("Four types, not hundreds","Quatre familles, pas des centaines"),
@@ -345,7 +345,7 @@ lessons:[
    {h:_("Mandatory regulation · CSRD","Réglementation obligatoire · CSRD"),ic:"scale",p:_("For regulators: EU rules based on double materiality. Reaches MegaFab through its customers.","Pour les régulateurs : des règles européennes fondées sur la double matérialité. Elles atteignent MegaFab via ses clients.")},
    {h:_("Thematic questionnaires · CDP","Questionnaires thématiques · CDP"),ic:"doc",p:_("For investor groups: structured data on climate, water and forests. Not responding earns a public F.","Pour des groupes d’investisseurs : des données structurées sur le climat, l’eau et les forêts. Ne pas répondre vaut un F public.")}
   ]},
- {k:"vis",v:"deck",h:_("The zoo is getting smaller","Le zoo se réduit"),slides:[
+ {k:"vis",v:"deck",h:_("The frameworks are converging","Les référentiels convergent"),slides:[
   {l:"timeline",h:_("From chaos to convergence","Du chaos à la convergence"),ev:[
    {d:"2012",t:_("GRI, IIRC, CDSB, TCFD, SASB, CDP and dozens more, each working alone","GRI, IIRC, CDSB, TCFD, SASB, CDP et des dizaines d’autres, chacun de son côté")},
    {d:"2021",t:_("The IFRS Foundation creates the ISSB, which absorbs SASB and builds on TCFD","La Fondation IFRS crée l’ISSB, qui absorbe SASB et s’appuie sur la TCFD")},
@@ -364,7 +364,7 @@ lessons:[
   w:_("GRI gives the report structure; CDP is the investor data channel. The rest is context at MegaFab’s stage.","La GRI donne la structure du rapport ; le CDP est le canal de données des investisseurs. Le reste est du contexte à ce stade.")}
  ]},
 /* ---------- 3.2 ---------- */
-{id:"c1m3l2",min:10,t:_("ESG ratings: the report card you didn’t know you had","Les notations ESG : le bulletin que vous ignoriez avoir"),
+{id:"c1m3l2",min:10,t:_("ESG ratings: how agencies assess a company","Les notations ESG : comment les agences évaluent une entreprise"),
  goals:_(["Know how ESG ratings are produced","Understand why raters disagree","Know what a company can legitimately do"],["Savoir comment sont produites les notations ESG","Comprendre pourquoi les agences divergent","Savoir ce qu’une entreprise peut légitimement faire"]),
  steps:[
  {k:"vis",v:"deck",h:_("Rated without being asked","Notée sans avoir été consultée"),slides:[
@@ -394,7 +394,7 @@ lessons:[
   w:_("Ratings don’t require your permission. Managing them requires your attention.","Les notations ne demandent pas votre accord. Les gérer demande votre attention.")}
  ]},
 /* ---------- 3.3 ---------- */
-{id:"c1m3l3",min:10,t:_("What stakeholders actually want from you","Ce que les parties prenantes attendent vraiment"),
+{id:"c1m3l3",min:10,t:_("What stakeholders expect","Ce qu’attendent les parties prenantes"),
  goals:_(["Map four stakeholder groups","Know what investors and customers ask for","Build MegaFab’s stakeholder matrix"],["Cartographier quatre groupes de parties prenantes","Savoir ce que demandent investisseurs et clients","Construire la matrice des parties prenantes de MegaFab"]),
  steps:[
  {k:"vis",v:"mind",h:_("Four groups, four pressures","Quatre groupes, quatre pressions"),center:_("MegaFab’s stakeholders","Les parties prenantes de MegaFab"),
@@ -497,7 +497,7 @@ lessons:[
   w:_("Specific events, specific risks, specific programme, specific timeline.","Des événements précis, des risques précis, un programme précis, un calendrier précis.")}
  ]},
 /* ---------- 4.2 ---------- */
-{id:"c1m4l2",min:10,t:_("Quick wins and the traps to avoid","Gains rapides et pièges à éviter"),
+{id:"c1m4l2",min:10,t:_("Early actions and common pitfalls","Premières actions et écueils fréquents"),
  goals:_(["Pick four quick wins","Recognise four common traps","Follow the measure, build, report order"],["Choisir quatre gains rapides","Reconnaître quatre pièges courants","Suivre l’ordre mesurer, construire, publier"]),
  steps:[
  {k:"vis",v:"mind",layout:"tree",h:_("Four quick wins, four traps","Quatre gains rapides, quatre pièges"),center:_("MegaFab’s first year","La première année de MegaFab"),
@@ -530,7 +530,7 @@ lessons:[
   w:_("It uses data that already exists, costs almost nothing, and unlocks the Penrith reply, the loan conversation and every future environmental disclosure.","Elle s’appuie sur des données existantes, ne coûte presque rien et débloque la réponse à Penrith, la discussion de prêt et toute publication environnementale future.")}
  ]},
 /* ---------- 4.3 ---------- */
-{id:"c1m4l3",min:9,t:_("Your roadmap from here","Votre feuille de route"),
+{id:"c1m4l3",min:9,t:_("Building an ESG roadmap","Construire une feuille de route ESG"),
  goals:_(["Use the three-horizon roadmap","Apply it to your own organisation","Know what to do on Monday"],["Utiliser la feuille de route en trois horizons","L’appliquer à votre organisation","Savoir quoi faire lundi"]),
  steps:[
  {k:"vis",v:"deck",h:_("Know it, prove it, use it","Le connaître, le prouver, en tirer parti"),slides:[
