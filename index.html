@@ -948,6 +948,12 @@ footer{color:var(--muted)}
 .v2c{justify-content:center}.v2h{font-family:var(--serif);font-size:31px;line-height:1.12;font-weight:700;margin-bottom:14px}.v2p{font-size:16.5px;line-height:1.55;color:var(--muted)}
 .v2b{justify-content:center}.v2b .v2big{font-family:var(--serif);font-size:24px;line-height:1.25;font-weight:600}.v2b.hero .v2big{font-size:44px;line-height:1.05;color:#B7791F;font-weight:700}
 [data-theme=night] .v2b.hero .v2big{color:#F3D58A}.v2b .v2sub{margin-top:14px;font-size:15px;line-height:1.55;color:var(--muted)}
+.v2b.hero .v2big.xl{font-size:68px;letter-spacing:-.5px}
+.v2art .artfig{color:#1B2540;margin:2px auto 8px;width:100%;max-width:360px}[data-theme=night] .v2art .artfig{color:#E8D9B0}.v2art .artfig svg{width:100%;height:auto;display:block}
+[data-theme=night] .v2art .artfig rect[fill="#FBF6EE"],[data-theme=night] .v2art .artfig [fill="#FBF6EE"]{fill:#1B2540}
+[data-theme=night] #hatch line{stroke:#E8D9B0}
+.v2art .artcap{font-size:15px;line-height:1.5;color:var(--muted)}
+.endprev{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.endprev button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid var(--line,#d8d0c0);background:transparent;color:inherit;cursor:pointer}
 .slh .pt{font-size:12px;color:var(--muted);font-weight:600;margin-left:6px}
 .ilist{display:flex;flex-direction:column;gap:14px;margin-top:4px}.ili{display:flex;gap:14px;align-items:flex-start}
 .ili b{display:block;font-size:15.5px;margin-bottom:2px}.ili span{font-size:14.5px;line-height:1.45;color:var(--muted)}
@@ -1047,6 +1053,7 @@ footer{color:var(--muted)}
 
 <script src="courses/c1-exercises.js"></script>
 <script src="courses/c1v2.js"></script>
+<script src="courses/art-esg.js?v=1"></script>
 <script src="courses/c2-m1.js"></script>
 <script src="courses/c2-m2.js"></script>
 <script src="courses/c2-m3.js"></script>
@@ -1391,6 +1398,9 @@ if(LIVE.co)LIVE.co.skills=_b(["Describe what ESG consultants deliver and choose 
 if(LIVE.wa)LIVE.wa.skills=_b(["Explain why water risk is local and name its three forms", "Build a site water balance: withdrawal, discharge, consumption", "Assess basin risk with recognised tools", "Set water targets that fit the basin", "Plan efficiency, reuse and collective action", "Report on water and avoid misleading claims"],["Expliquer pourquoi le risque eau est local et en citer les trois formes", "Établir le bilan hydrique d’un site : prélèvement, rejet, consommation", "Évaluer le risque à l’échelle du bassin avec des outils reconnus", "Fixer des objectifs eau adaptés au bassin", "Planifier efficacité, réutilisation et action collective", "Rendre compte sur l’eau et éviter les allégations trompeuses"]);
 if(LIVE.jt)LIVE.jt.skills=_b(["Define a just transition and identify who is affected", "Explain why it matters to business and investors", "Describe the public policy and finance landscape", "Map the social impacts of a transition", "Build a workforce transition plan", "Engage communities and suppliers and report progress"],["Définir la transition juste et identifier les personnes concernées", "Expliquer pourquoi elle compte pour les entreprises et les investisseurs", "Décrire le cadre des politiques publiques et du financement", "Cartographier les impacts sociaux d’une transition", "Construire un plan de transition pour les salariés", "Associer communautés et fournisseurs et rendre compte des progrès"]);
 if(LIVE.sp)LIVE.sp.skills=_b(["Define sustainable procurement and set policy, roles and incentives", "Find hotspots and opportunities across spend categories", "Write ESG requirements and weight the evaluation", "Compare offers on total cost of ownership", "Check supplier evidence and write ESG clauses and KPIs", "Develop suppliers and measure procurement performance"],["Définir les achats responsables et fixer politique, rôles et incitations", "Repérer les points chauds et les opportunités par catégorie d’achat", "Rédiger des exigences ESG et pondérer l’évaluation", "Comparer les offres en coût total de possession", "Vérifier les preuves des fournisseurs et rédiger clauses et indicateurs ESG", "Développer les fournisseurs et mesurer la performance achats"]);
+function applyArt(c){ const P=(window.ACAD_ART_PLACE||{})[c&&c.id]; if(!P||c._art) return; c._art=1; const L={}; c.modules.forEach(m=>(m.lessons||[]).forEach(l=>L[l.id]=l));
+  P.slice().sort((a,b)=>b[2]-a[2]).forEach(([id,si,j,sl])=>{ const st=L[id]&&L[id].steps[si]; if(st&&Array.isArray(st.slides)) st.slides.splice(j,0,sl); }); }
+VIS2.forEach(id=>applyArt(LIVE[id]));
 Object.values(LIVE).forEach(applyNewNav);
 VIS2.forEach(id=>applyVis2(LIVE[id]));
 /* Mock exams (GRI 5): defined by the course file, shown as separate mock buttons. */
@@ -1791,7 +1801,7 @@ function viewCourse(){
   <div class="wrap" style="padding-top:14px">
     <div class="cgrid">
       <div>
-        ${c.skills?`<div class="card skills"><div class="bl">${L()==="fr"?"Ce que vous saurez faire":"What you will be able to do"}</div>${tx(c.skills).map(k=>`<div class="sk">${ic("check")}<span>${esc(k)}</span></div>`).join("")}</div>`:""}
+        ${c.skills?`<div class="card skills"><div class="bl">${L()==="fr"?"Ce que vous saurez faire":"What you will be able to do"}</div>${tx(c.skills).map(k=>`<div class="sk">${ic("check")}<span>${esc(k)}</span></div>`).join("")}${VIS2.includes(c.id)?`<div class="endprev"><button data-endprev="m">${L()==="fr"?"Aperçu : écran de fin de module":"Preview: end-of-module screen"}</button><button data-endprev="c">${L()==="fr"?"Aperçu : écran de fin de cours":"Preview: end-of-course screen"}</button></div>`:""}</div>`:""}
         <div class="case"><div><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}${c.case.name?` · ${esc(c.case.name)}`:""}</span></div><b>${esc(tx(c.case.h))}</b><div class="muted" style="font-size:14px">${esc(tx(c.case.p))}</div></div></div>
         ${c.modules.map((m,i)=>{
           const passed=quizPassed(m);
@@ -1874,6 +1884,8 @@ function slideV2(sl){ const T_=x=>fmt(tx(x)); const pt=sl.part?` <span class="pt
     case "big": { const b=T_(sl.big)||"", hero=b.replace(/<[^>]+>/g,"").length<=26; return `<div class="sl v2b ${hero?"hero":""}">${sl.kick?`<div class="kick">${T_(sl.kick)}</div>`:""}<div class="v2big">${b}</div>${sl.sub?`<div class="v2sub">${T_(sl.sub)}</div>`:""}</div>`; }
     case "icons": return `<div class="sl"><div class="slh">${T_(sl.h)}${pt}</div><div class="ilist">${sl.items.map((it,i)=>`<div class="ili rv" style="--d:${.35+i*.55}s">${ENGR(it.ic)}<div><b>${T_(it.h)}</b>${it.p?`<span>${T_(it.p)}</span>`:""}</div></div>`).join("")}</div></div>`;
     case "flow": return `<div class="sl"><div class="slh">${T_(sl.h)}${pt}</div><div class="pflow">${sl.steps.map((x,i)=>`<div class="pst rv" style="--d:${.35+i*.55}s"><span class="pn">${(sl.start||0)+i+1}</span><div><b>${T_(x.h)}</b>${x.p?`<span>${T_(x.p)}</span>`:""}</div></div>`).join("")}</div></div>`;
+    case "art": return `<div class="sl v2art"><div class="slh">${T_(sl.h)}</div><div class="artfig rv" style="--d:.2s">${(window.ACAD_ART||{})[sl.art]||""}</div>${sl.p?`<div class="artcap rv" style="--d:.9s">${T_(sl.p)}</div>`:""}</div>`;
+    case "hero": return `<div class="sl v2b hero">${sl.kick?`<div class="kick">${T_(sl.kick)}</div>`:""}<div class="v2big xl rv" style="--d:.15s">${T_(sl.big)}</div>${sl.sub?`<div class="v2sub rv" style="--d:.8s">${T_(sl.sub)}</div>`:""}</div>`;
     case "timeline": return `<div class="sl"><div class="slh">${T_(sl.h)}${pt}</div><div class="pflow tl2">${sl.ev.map((e,i)=>`<div class="pst rv" style="--d:${.35+i*.55}s"><span class="pd">${T_(e.d)}</span><div><span>${T_(e.t)}</span></div></div>`).join("")}</div></div>`;
   }
   return null;
@@ -2523,6 +2535,7 @@ let _mode=null; setInterval(()=>{const m=modeNow(); if(_mode&&m!==_mode&&!(S.sub
 function curStep(){const {l}=findLesson(S.sub.m,S.sub.l);return {l,st:l.steps[LS.step]}}
 document.addEventListener("click",e=>{
   if(NOCLICK) return;
+  const ep=e.target.closest("[data-endprev]"); if(ep){ const c=cur(); if(ep.dataset.endprev==="c") showCourseEnd(c); else showModuleEnd(c,c.modules[0]); return; }
   const el=e.target.closest("[data-go],[data-lang],[data-rmask],[data-rmno],[data-rmyes],[data-rmundo],[data-open],[data-lesson],[data-quiz],[data-ans],[data-check],[data-retry],[data-cert],[data-pick],[data-spot],[data-tapsort],[data-tapbucket],[data-mv],[data-ml],[data-mr],[data-word],[data-blank],[data-chk],[data-retry2],[data-next],[data-mind],[data-slide],[data-start],[data-daily],[data-certc],[data-dans],[data-dshow],[data-drate],[data-coll],[data-collf],[data-collo],[data-trc],[data-printcert],[data-exam],[data-mock],[data-eans],[data-echeck],[data-eretry],[data-exf],[data-themeset],[data-say],[data-sndset],[data-hapset],[data-ttsset],[data-rateset],#copySum,#themeBtn");
   if(!el||el.disabled) return;
   const d=el.dataset;
