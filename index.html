@@ -943,6 +943,10 @@ footer{color:var(--muted)}
 <style id="fixes">
 .cov-goals .cg{padding:10px 16px}
 .lwrap.nn{padding-bottom:120px}
+.s-tr .trk{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:600}.s-tr .trk span{text-transform:none;letter-spacing:0;font-weight:400}
+.s-tr .trl{border-left:2px solid rgba(128,128,128,.35);padding:4px 0 4px 12px;margin:0 0 12px}.s-tr .trl.me{border-left-color:#C99A3C}
+.s-tr .trw{font-size:12.5px;font-weight:600;color:var(--ink,#1B2540);margin-bottom:2px}.s-tr .trw span{font-weight:400;color:var(--muted)}
+[data-theme=night] .s-tr .trw{color:#E8ECF5}.s-tr .trs{font-size:15px;line-height:1.5}
 .lwrap.nn .actbar{position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(0,0,0,0),var(--bg,#FBF6EE) 38%)!important}
 [data-theme=night] .lwrap.nn .actbar{background:linear-gradient(rgba(0,0,0,0),#0B1430 38%)!important}
 .lwrap.nn .actbar .btn{width:100%;max-width:680px}
@@ -1330,6 +1334,9 @@ LIVE.c1 = {
 /* New lesson navigation (all courses): case boxes become a dedicated slide, a fixed "Next · n/N" button,
    a slide counter and explicit learning outcomes. Runs again after late-registered courses (see applyNewNav). */
 const nn=c=>!!c;
+/* Sober dialogue format (pilot): scenes shown as a case transcript, the learner's lines given a professional role. */
+const SOBER=["i9"];
+const SOBER_ROLE={i9:["Quality consultant","Consultant qualité"]};
 function applyNewNav(c){ if(!c||!c.modules||c._nn) return; c._nn=1; const nm=c.case&&c.case.name; if(!nm) return;
   c.modules.forEach(m=>(m.lessons||[]).forEach(l=>{ if(!l.steps) return; const out=[];
     l.steps.forEach(st=>{ if(!st.c){out.push(st);return;}
@@ -1834,7 +1841,9 @@ function slideHTML(sl){
     case "sim": return `<div class="sl s-sim" data-simf='${esc(JSON.stringify(sl.outs.map(o=>[o.f,o.d==null?0:o.d,o.max||0])))}'><div class="slh">${T_(sl.h)}</div>${sl.intro?`<div class="simintro">${T_(sl.intro)}</div>`:""}${sl.inputs.map(x=>`<label class="simrow"><span class="simlab">${T_(x.lab)}</span><b class="simval" data-simv="${x.k}">${x.v}${x.unit?" "+T_(x.unit):""}</b><input type="range" data-simin="${x.k}" data-unit="${esc(x.unit?T_(x.unit):"")}" min="${x.min}" max="${x.max}" step="${x.step||1}" value="${x.v}" aria-label="${esc(T_(x.lab))}"></label>`).join("")}<div class="simouts">${sl.outs.map((o,i)=>`<div class="simout"><span>${T_(o.lab)}</span><b data-simo="${i}">–</b>${o.unit?`<em>${T_(o.unit)}</em>`:""}${o.max?`<div class="simbar"><i data-simb="${i}"></i></div>`:""}</div>`).join("")}</div>${sl.note?`<div class="bnote">${T_(sl.note)}</div>`:""}</div>`;
     case "bars": { const mx=Math.max(...sl.rows.map(r=>r.v)); return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="bars">${sl.rows.map((r,i)=>`<div class="brow"><div class="blab">${T_(r.lab)}</div><div class="btrack"><i style="width:${r.v/mx*100}%;background:${r.c||PAIRC[i%PAIRC.length]}"></i>${sl.ref?`<b class="bref" style="left:${sl.ref/mx*100}%"></b>`:""}</div><div class="bval">${T_(r.val)}</div></div>`).join("")}</div>${sl.note?`<div class="bnote">${T_(sl.note)}</div>`:""}</div>`; }
     case "claim": return `<div class="sl s-claim"><div class="slh">${T_(sl.h)}</div><div class="pack"><div class="packlab">${T_(sl.claim)}</div>${sl.small?`<div class="packsmall">${T_(sl.small)}</div>`:""}</div><div class="verdict ${sl.ok?"ok":"bad"}">${ic(sl.ok?"check":"alert")}<span>${T_(sl.verdict)}</span></div></div>`;
-    case "dialog": return `<div class="sl s-dlg">${sl.scene?`<div class="dscene">${ic("eye")}${T_(sl.scene)}</div>`:""}${sl.lines.map(ln=>{const me=ln.who==="you";const nm=tx(ln.name)||"";const ini=nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();return `<div class="dline ${me?"me":""}">${me?"":`<span class="dav" style="--dc:${ln.c||"#5B7DB1"}">${esc(ini)}</span>`}<div class="dbub">${me?`<div class="dwho">${L()==="fr"?"Vous":"You"}</div>`:`<div class="dwho">${esc(nm)}${ln.role?` · <span>${T_(ln.role)}</span>`:""}</div>`}<div class="dsay">${T_(ln.say)}</div></div></div>`}).join("")}</div>`;
+    case "dialog": if(SOBER.includes(S.course)){ const vr=SOBER_ROLE[S.course]||["Consultant","Consultant"];
+      return `<div class="sl s-tr"><div class="trk">${L()==="fr"?"Situation":"Situation"}${sl.scene?` · <span>${T_(sl.scene)}</span>`:""}</div>${sl.lines.map(ln=>{const me=ln.who==="you";return `<div class="trl${me?" me":""}"><div class="trw">${me?(L()==="fr"?vr[1]:vr[0]):`${esc(tx(ln.name)||"")}${ln.role?`<span>, ${T_(ln.role)}</span>`:""}`}</div><div class="trs">${T_(ln.say)}</div></div>`}).join("")}</div>`; }
+      return `<div class="sl s-dlg">${sl.scene?`<div class="dscene">${ic("eye")}${T_(sl.scene)}</div>`:""}${sl.lines.map(ln=>{const me=ln.who==="you";const nm=tx(ln.name)||"";const ini=nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();return `<div class="dline ${me?"me":""}">${me?"":`<span class="dav" style="--dc:${ln.c||"#5B7DB1"}">${esc(ini)}</span>`}<div class="dbub">${me?`<div class="dwho">${L()==="fr"?"Vous":"You"}</div>`:`<div class="dwho">${esc(nm)}${ln.role?` · <span>${T_(ln.role)}</span>`:""}</div>`}<div class="dsay">${T_(ln.say)}</div></div></div>`}).join("")}</div>`;
     case "timeline": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="tl">${sl.ev.map(e=>`<div class="tev"><span class="td">${T_(e.d)}</span><span class="tt">${T_(e.t)}</span></div>`).join("")}</div></div>`;
     case "casecard": { const cc=LIVE[S.course]||{}, nm=(cc.case&&cc.case.name)||"", first=!!sl.first; /* intro on the course’s first case slide */
       return `<div class="sl casesl"><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}</span></div><div class="slh">${L()==="fr"?`Application au cas : ${esc(nm)}`:`Applying it: ${esc(nm)}`}</div>${first?`<p class="casein">${L()==="fr"?`${esc(nm)} est l’entreprise fictive que vous suivez tout au long du cours. Au fil des leçons, une slide comme celle-ci applique la notion à sa situation.`:`${esc(nm)} is the fictional company you follow through the whole course. Throughout the lessons, a slide like this one applies the idea to its situation.`}</p>`:""}<div class="casebody">${fmt(T_(sl.c))}</div></div>`; }
