@@ -2328,10 +2328,10 @@ function viewCert(){
     const assess=hasExam(c)?(fr?"Quiz de module et examen final (seuil 75 %)":"Module quizzes and final exam (pass mark 75%)"):(fr?"Quiz de module (seuil 75 %)":"Module quizzes (pass mark 75%)");
     sheet=`<div class="ct ct-a"><div class="ct-a1"><div class="ct-a2">
       <div class="ct-head"><div><img class="ct-word" src="assets/ankaa-logo-dark.png" alt="Ankaa"><div class="ct-acad">ACADEMY</div><div class="ct-by">${fr?"PAR ANKAA PARTNERS":"BY ANKAA PARTNERS"}</div></div></div>
-      <div class="ct-kind">${fr?"CERTIFICAT DE RÉUSSITE · NIVEAU PRATICIEN":"CERTIFICATE OF ACHIEVEMENT · PRACTITIONER LEVEL"}</div>
+      <div class="ct-kind">${C.lvl?esc(tx(C.lvl)).toUpperCase():(fr?"CERTIFICAT DE RÉUSSITE · NIVEAU PRATICIEN":"CERTIFICATE OF ACHIEVEMENT · PRACTITIONER LEVEL")}</div>
       <div class="ct-small">${fr?"Nous certifions que":"This certifies that"}</div>
       <div class="ct-name" id="certWho">${nm}</div><div class="ct-rule"></div>
-      <div class="ct-small" style="margin-top:12px">${fr?"a obtenu le titre de":"has earned the credential"}</div>
+      ${C.prep?`<div class="ct-small" style="margin-top:12px">${esc(tx(C.prep))}</div><div class="ct-small" style="margin-top:6px">${fr?"Cours :":"Course:"}</div>`:`<div class="ct-small" style="margin-top:12px">${fr?"a obtenu le titre de":"has earned the credential"}</div>`}
       <div class="ct-title">${esc(tx(C.t))}</div>
       <div class="ct-sub">${esc(tx(C.sub))}</div>
       ${sk.length?`<div class="ct-sk">${sk.map(k=>`<div>◆&#160; ${esc(k)}</div>`).join("")}</div>`:""}
