@@ -958,6 +958,19 @@ footer{color:var(--muted)}
 .gscene .gfly{animation:gfly 3.2s ease-in-out infinite}@keyframes gfly{0%,100%{opacity:.25}50%{opacity:1}}
 @media (min-width:900px){.scene.gscene{height:620px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}}
 
+/* Slide decks fit the screen: no page scroll */
+html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:none}
+.lwrap.vfit{height:100dvh;box-sizing:border-box;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;display:flex;flex-direction:column;overflow:hidden}
+.lwrap.vfit>.stepcard{flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:0}
+.lwrap.vfit .learn.vis{flex:1;min-height:0;display:flex;flex-direction:column}
+.lwrap.vfit .deck{flex:1;min-height:0;align-items:stretch}
+.lwrap.vfit .slide{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.lwrap.vfit .slide::-webkit-scrollbar{display:none}
+.lwrap.vfit .slide .sl{min-height:100%!important;box-sizing:border-box;display:flex;flex-direction:column}
+.lwrap.vfit .slide .sl.v2c,.lwrap.vfit .slide .sl.hero,.lwrap.vfit .slide .sl.v2art{justify-content:center}
+.lwrap.vfit .deckctl{flex:none;padding-bottom:8px}
+.lwrap.vfit .deck+.deckctl+.muted{display:none}.lwrap.vfit .learn.vis .lband{padding-top:8px;padding-bottom:8px}
+.lwrap.vfit .v2art .artfig{max-width:min(380px,100%)}
 .gscene .gcard,.gscene [data-gcard]{cursor:pointer}
 .gscene .gcard.closed .gc-swing{animation:gcsw 3.4s ease-in-out infinite}@keyframes gcsw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .gscene .gc-glow{animation:gcgl 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes gcgl{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:.9;transform:scale(1.1)}}
@@ -1801,6 +1814,10 @@ function viewExplore(){
    <div class="grid g2 cgal" id="exlist">${list.length?list.map(x=>`<div data-t="${esc((tx(x.t)+" "+tx(x.d)).toLowerCase())}">${coverCard(x)}</div>`).join(""):`<p class="muted">${f==="opex"?t("soon"):xt("nores")}</p>`}</div>
    ${f==="all"||f==="sus"?`<h2 class="sec">${xt("curr")}</h2><div class="grid g2 cgal" id="excurr">${CURRICULUM.filter(m=>m.n!==1&&!LIVE["c"+m.n]&&!/^Script/.test(m.d.en)).map(m=>`<div data-t="${esc((tx(m.t)+" "+tx(m.d)).toLowerCase())}">${coverCard(null,m)}</div>`).join("")}</div>`:""}
    <p class="muted" id="exnone" hidden>${xt("nores")}</p></div>`;}
+/* Shrink a slide's text slightly when it would not fit the screen, so nothing needs scrolling */
+function fitSlides(){ document.querySelectorAll(".lwrap.vfit .slide").forEach(sd=>{ const sl=sd.querySelector(".sl"); if(!sl) return; sl.style.zoom="";
+  const h=sd.clientHeight; if(!h) return; let z=1; for(let k=0;k<4&&sd.scrollHeight>h+2&&z>.66;k++){ z=Math.max(.66,z*(h-2)/sd.scrollHeight); sl.style.zoom=z.toFixed(3); } }); }
+addEventListener("resize",()=>{ clearTimeout(fitSlides._t); fitSlides._t=setTimeout(fitSlides,150); });
 const STAGING=/\/staging\//.test(location.pathname)||location.protocol==="file:";
 function runDemo(k){ const O=window.ACAD_ONBOARD||{};
   if(k==="intro"){ go("home"); O.start&&O.start(); }
@@ -2299,7 +2316,7 @@ function viewLesson(mid,lid){
   if(!LS.started) return viewCover(c,m,mi,l,li);
   const st=l.steps[LS.step], n=l.steps.length;
   const anim=LS.anim; LS.anim=false; const shake=LS.justChecked&&!LS.ok; LS.justChecked=false;
-  return `<div class="lbg" style="--c:${COLORS[mi%4].bg}"></div><div class="wrap lwrap ${LS.checked?"withsheet":""} ${nn(c)?"nn":""} ${VIS2.includes(c.id)?"v2":""}">
+  return `<div class="lbg" style="--c:${COLORS[mi%4].bg}"></div><div class="wrap lwrap ${LS.checked?"withsheet":""} ${nn(c)?"nn":""} ${VIS2.includes(c.id)?"v2":""} ${nn(c)&&st&&st.k==="vis"&&st.v!=="mind"?"vfit":""}">
     <div class="ltop"><button class="xbtn" data-go="course" aria-label="${t("back")}">✕</button>
       ${elevSVG(l.steps,LS.step)}
       ${sayBtn("lesson")}<span class="pts mini">${LEAFI}${nf(S.pts+LS.earned)}</span></div>
@@ -2593,7 +2610,7 @@ function render(scroll=true){
     else if(S.sub.type==="coll") html=viewColl();
     else html=viewCert();
   } else { S.sub=null; html=r==="course"?viewCourse():r==="team"?viewTeam():r==="mycourses"?viewMyCourses():r==="explore"?viewExplore():r==="profile"?viewProfile():viewHome(); }
-  app.innerHTML=html; updateChrome(); postRender(); try{ window.ACAD_ONBOARD&&ACAD_ONBOARD.tipCheck(); }catch(e){}
+  app.innerHTML=html; updateChrome(); postRender(); try{ window.ACAD_ONBOARD&&ACAD_ONBOARD.tipCheck(); }catch(e){} fitSlides(); setTimeout(fitSlides,400);
   if(scroll) window.scrollTo(0,0);
 }
 function go(view){ S.sub=null; if(location.hash==="#"+view) render(); else location.hash=view; }
