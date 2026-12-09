@@ -928,6 +928,28 @@ footer{color:var(--muted)}
 #welc .wc-go[disabled]{opacity:.4;pointer-events:none}
 #welc .wc-pane{animation:wc-in .35s ease-out}@keyframes wc-in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#welc .wc-pane{animation:none}}
+#welc .wo-tr{display:flex;align-items:center;gap:6px}#welc .wo-lang{all:unset;cursor:pointer;font:700 11.5px Manrope,sans-serif;letter-spacing:.08em;padding:5px 9px;border-radius:999px;border:1px solid currentColor;opacity:.6}
+#welc .wo-pres{display:flex;flex-direction:column}#welc .wo-art{width:100%;max-width:300px;height:auto;align-self:center;margin:4px 0 18px;color:#E8D9B0;animation:wc-in .7s ease-out}#welc.day .wo-art{color:#1B2540}
+#welc .ac{stroke:#F3D58A}#welc.day .ac{stroke:#B7791F}#welc .ac-t{fill:#F3D58A}#welc.day .ac-t{fill:#9A6414}#welc .wo-bgf{fill:#13234A}#welc.day .wo-bgf{fill:#EEF2F2}
+#welc .wo-big{font:700 54px/1 "Cormorant Garamond",serif;color:#F3D58A;margin:12px 0 6px}#welc.day .wo-big{color:#B7791F}#welc h2.wo-q{font-size:26px;line-height:1.15}
+#welc .wo-o.ok{border-color:#5FB49C;background:rgba(95,180,156,.14)}#welc .wo-o.no{border-color:#D27A62;background:rgba(210,122,98,.12)}#welc .wo-o.dim{opacity:.55}#welc .wo-o[disabled]{cursor:default}
+#welc .wo-tk{margin-left:auto;color:#5FB49C;font-weight:700}#welc .wo-ex{font-size:14px;line-height:1.55;border-left:2px solid #F3D58A;padding-left:12px;margin-top:6px;animation:wc-in .35s ease-out}#welc.day .wo-ex{border-color:#B7791F}
+#welc .wo-dom .wc-opt{padding:11px 14px;margin-bottom:8px}#welc .wo-dom .wc-ic{width:34px;height:34px}
+#welc .wo-pace{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#welc .wo-pace .wc-opt{justify-content:center;margin:0}
+#welc .wo-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}#welc .wo-pills span{font-size:13px;font-weight:700;padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.08)}#welc.day .wo-pills span{background:rgba(255,255,255,.7)}
+#welc .wo-path{display:flex;flex-direction:column}#welc .wo-ps{display:flex;gap:12px;position:relative;padding-bottom:20px;animation:wc-in .5s ease-out both}#welc .wo-ps:nth-child(2){animation-delay:.25s}#welc .wo-ps:nth-child(3){animation-delay:.5s}
+#welc .wo-ps:not(:last-child)::before{content:"";position:absolute;left:15px;top:34px;bottom:4px;border-left:1.5px dashed #F3D58A}#welc.day .wo-ps:not(:last-child)::before{border-color:#B7791F}
+#welc .wo-pn{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}#welc .wo-ps.now .wo-pn{background:#F3D58A;border-color:#F3D58A;color:#0B1430}
+#welc .wo-ps b{display:block;font-size:15px}#welc .wo-ps span{font-size:13px;opacity:.72}
+#wtour{position:fixed;inset:0;z-index:95}#wtour .wt-hole{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,16,34,.66);transition:all .3s ease;pointer-events:none;animation:wtp 1.8s ease-in-out infinite}
+@keyframes wtp{0%,100%{outline:2px solid rgba(243,213,138,.9);outline-offset:0}50%{outline:2px solid rgba(243,213,138,.2);outline-offset:6px}}
+#wtour .wt-bub{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:#FBF6EE;color:#1B2540;border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:Manrope,sans-serif;animation:wc-in .3s ease-out}
+#wtour .wt-k{font:700 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9A6414;margin-bottom:4px}#wtour b{font:700 21px "Cormorant Garamond",serif}#wtour p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:#38405A}
+#wtour .wt-act{display:flex;justify-content:space-between;margin-top:12px}#wtour .wt-act button{all:unset;cursor:pointer;font-weight:700;font-size:14px;color:#6A7085;padding:6px 2px}#wtour .wt-act .go{color:#9A6414}
+#wtip{position:fixed;left:16px;right:16px;bottom:104px;max-width:440px;margin:0 auto;z-index:80;background:#1B2540;color:#F5EEDD;border-radius:16px;padding:13px 16px;font-size:14px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.22);animation:wc-in .35s ease-out}
+#wtip b{color:#F3D58A}#wtip button{all:unset;cursor:pointer;display:block;margin:6px 0 0 auto;font-weight:700;color:#F3D58A}
+@media (prefers-reduced-motion:reduce){#wtour .wt-hole{animation:none}}
+
 .s-dlg{display:flex;flex-direction:column;gap:10px;text-align:left}
 .s-dlg .dscene{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:2px}.s-dlg .dscene .ic{width:16px;height:16px}
 .s-dlg .dline{display:flex;gap:10px;align-items:flex-end}.s-dlg .dline.me{justify-content:flex-end}
@@ -1746,6 +1768,7 @@ function viewProfile(){
   const badge=(on,h,p)=>`<div class="badge ${on?"on":""}"><div class="bhex">${on?"✓":""}</div><b>${h}</b><span>${p}</span></div>`;
   return `<div class="wrap"><div class="herotop"><div><h1>${xt("prof_h")}</h1></div></div>
    <div class="card" style="margin-top:16px"><label class="num muted" for="profName">${xt("yname")}</label><input type="text" id="profName" value="${esc(S.name)}" placeholder="${xt('yname')}" style="margin-top:8px;width:100%"></div>${window.ACAD_AUTH&&ACAD_AUTH.email?`<div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px;justify-content:space-between"><div style="min-width:0"><div class="num muted">${L()==="fr"?"Compte":"Account"}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ACAD_AUTH.email)}</div><div class="muted" style="font-size:13px;margin-top:2px">${L()==="fr"?"Votre progression est enregistrée sur votre compte.":"Your progress is saved to your account."} <a href="privacy.html" target="_blank" rel="noopener">${L()==="fr"?"Confidentialité":"Privacy"}</a></div></div><button class="btn line" data-signout="1" style="flex:none">${L()==="fr"?"Se déconnecter":"Sign out"}</button></div>`:""}
+   <div style="margin-top:12px"><button class="btn line" data-tour="1">${L()==="fr"?"Revoir la visite guidée":"Replay the guided tour"}</button></div>
    <h2 class="sec">${xt("stats")}</h2>
    <div class="stats"><div class="chip"><b>${LEAFI}${nf(S.pts)}</b><span>${xt("leaves")}</span></div><div class="chip"><b>${started.length}</b><span>${xt("plants")}</span></div><div class="chip"><b>${ld}</b><span>${xt("lessonsdone")}</span></div><div class="chip"><b>${mp}</b><span>${xt("modpassed")}</span></div></div>
    <h2 class="sec">${xt("badges")}</h2>
@@ -2524,7 +2547,7 @@ function render(scroll=true){
     else if(S.sub.type==="coll") html=viewColl();
     else html=viewCert();
   } else { S.sub=null; html=r==="course"?viewCourse():r==="team"?viewTeam():r==="mycourses"?viewMyCourses():r==="explore"?viewExplore():r==="profile"?viewProfile():viewHome(); }
-  app.innerHTML=html; updateChrome(); postRender();
+  app.innerHTML=html; updateChrome(); postRender(); try{ window.ACAD_ONBOARD&&ACAD_ONBOARD.tipCheck(); }catch(e){}
   if(scroll) window.scrollTo(0,0);
 }
 function go(view){ S.sub=null; if(location.hash==="#"+view) render(); else location.hash=view; }
@@ -2535,6 +2558,7 @@ let _mode=null; setInterval(()=>{const m=modeNow(); if(_mode&&m!==_mode&&!(S.sub
 function curStep(){const {l}=findLesson(S.sub.m,S.sub.l);return {l,st:l.steps[LS.step]}}
 document.addEventListener("click",e=>{
   if(NOCLICK) return;
+  if(e.target.closest("[data-tour]")){ go("home"); setTimeout(()=>window.ACAD_ONBOARD&&ACAD_ONBOARD.tour(),500); return; }
   const ep=e.target.closest("[data-endprev]"); if(ep){ const c=cur(); if(ep.dataset.endprev==="c") showCourseEnd(c); else showModuleEnd(c,c.modules[0]); return; }
   const el=e.target.closest("[data-go],[data-lang],[data-rmask],[data-rmno],[data-rmyes],[data-rmundo],[data-open],[data-lesson],[data-quiz],[data-ans],[data-check],[data-retry],[data-cert],[data-pick],[data-spot],[data-tapsort],[data-tapbucket],[data-mv],[data-ml],[data-mr],[data-word],[data-blank],[data-chk],[data-retry2],[data-next],[data-mind],[data-slide],[data-start],[data-daily],[data-certc],[data-dans],[data-dshow],[data-drate],[data-coll],[data-collf],[data-collo],[data-trc],[data-printcert],[data-exam],[data-mock],[data-eans],[data-echeck],[data-eretry],[data-exf],[data-themeset],[data-say],[data-sndset],[data-hapset],[data-ttsset],[data-rateset],#copySum,#themeBtn");
   if(!el||el.disabled) return;
@@ -2638,55 +2662,10 @@ document.addEventListener("submit",e=>{
 })();
 render();
 
-(function(){
-  const IC2={"plant": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20v-8\"/><path d=\"M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z\"/><path d=\"M7 20h10\"/></svg>", "card": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"3\" width=\"12\" height=\"18\" rx=\"2\"/><path d=\"M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 14.2 9.5 15.6l.6-2.8L8 10.9l2.8-.3z\"/></svg>", "cert": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"9\" r=\"5\"/><path d=\"M9 13.5L7.5 21l4.5-2.5L16.5 21 15 13.5\"/></svg>"};
-  try{ if(store.get("welcomed",false)||Object.keys(S.done||{}).length) return; }catch(e){ return; }
-  const W={en:{skip:"Skip",k1:"Welcome",h1:"Ankaa Academy",p1:"Short, practical courses on sustainability, supply chain, AI and operational excellence. Five to ten minutes a day, on your phone.",lang:"Choose your language",next:"Continue",
-     k2:"Step 2 of 3",h2:"What would you like to learn?",p2:"Pick one or more. You can explore every course later.",
-     d:{sus:["Sustainability","ESG, reporting, climate, greenwashing"],sc:["Supply chain","Design, sourcing, logistics, risk"],ai:["Artificial intelligence","LLMs, automation, agents"],opex:["Operational excellence","Lean Six Sigma, White to Green Belt"],iso:["ISO standards","ISO 9001, management systems, internal audit"],ene:["Climate & energy","Climate science, renewables, storage, industry"]},
-     k3:"Step 3 of 3",h3:"How it works",
-     r:[[IC2.plant,"Each course is a plant","Every lesson you finish grows a leaf. Module by module, the seed becomes a mature tree in your garden."],[IC2.card,"A card every day","Flip the card of the day and answer one question to add it to your collection."],[IC2.cert,"Certificates you can show","Pass a course’s final exam with 15 out of 20 to earn its certificate. Complete a path to become a certified specialist."]],
-     go:"Go to my garden"},
-   fr:{skip:"Passer",k1:"Bienvenue",h1:"Ankaa Academy",p1:"Des cours courts et concrets sur la durabilité, la supply chain, l’IA et l’excellence opérationnelle. Cinq à dix minutes par jour, sur votre téléphone.",lang:"Choisissez votre langue",next:"Continuer",
-     k2:"Étape 2 sur 3",h2:"Que voulez-vous apprendre ?",p2:"Choisissez un ou plusieurs domaines. Tous les cours resteront accessibles.",
-     d:{sus:["Durabilité","ESG, reporting, climat, écoblanchiment"],sc:["Supply chain","Conception, achats, logistique, risques"],ai:["Intelligence artificielle","LLM, automatisation, agents"],opex:["Excellence opérationnelle","Lean Six Sigma, de la ceinture blanche à la verte"],iso:["Normes ISO","ISO 9001, systèmes de management, audit interne"],ene:["Climat et énergie","Science du climat, renouvelables, stockage, industrie"]},
-     k3:"Étape 3 sur 3",h3:"Comment ça marche",
-     r:[[IC2.plant,"Chaque cours est une plante","Chaque leçon terminée fait pousser une feuille. Module après module, la graine devient un arbre adulte dans votre jardin."],[IC2.card,"Une carte chaque jour","Retournez la carte du jour et répondez à une question pour l’ajouter à votre collection."],[IC2.cert,"Des certificats à montrer","Réussissez l’examen final d’un cours avec 15 sur 20 pour obtenir son certificat. Terminez un parcours pour devenir spécialiste certifié."]],
-     go:"Voir mon jardin"}};
-  const IC={"sus": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19c0-8 5-13 14-14-1 9-6 14-14 14z\"/><path d=\"M5 19l7-7\"/></svg>", "sc": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"9\" width=\"7\" height=\"6\" rx=\"3\"/><rect x=\"14\" y=\"9\" width=\"7\" height=\"6\" rx=\"3\"/><path d=\"M10 12h4\"/></svg>", "ai": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"7\" r=\"2\"/><circle cx=\"18\" cy=\"7\" r=\"2\"/><circle cx=\"12\" cy=\"17\" r=\"2\"/><path d=\"M7.6 8.4l3.2 7M16.4 8.4l-3.2 7M8 7h8\"/></svg>", "opex": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1\"/></svg>", "iso":"<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>", "ene":"<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2L5 13h6l-1 9 8-12h-6z\"/></svg>"}, FIRST={sus:"c1",sc:"sd",ai:"ai",opex:"lw",iso:"i0",ene:"e1"};
-  let step=0, picks=[];
-  const el=document.createElement("div"); el.id="welc"; el.className=modeNow(); document.body.appendChild(el);
-  const w=()=>W[L()];
-  function draw(){
-    const x=w(), dots=[0,1,2].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("");
-    let body="", foot="";
-    if(step===0){ body=`<div class="wc-kick">${x.k1}</div><h2>${x.h1}</h2><p class="wc-p">${x.p1}</p><div class="wc-kick" style="margin-bottom:10px">${x.lang}</div>
-      ${["en","fr"].map(l=>`<button class="wc-opt ${L()===l?"sel":""}" data-wl="${l}"><i class="wc-ic" style="font:700 12px Manrope,sans-serif;letter-spacing:.06em">${l==="en"?"EN":"FR"}</i><div><b>${l==="en"?"English":"Français"}</b></div><i class="wc-tick"></i></button>`).join("")}`;
-      foot=`<button class="wc-go" data-wn="1">${x.next}</button>`; }
-    else if(step===1){ body=`<div class="wc-kick">${x.k2}</div><h2>${x.h2}</h2><p class="wc-p">${x.p2}</p>
-      ${Object.keys(x.d).map(k=>`<button class="wc-opt ${picks.includes(k)?"sel":""}" data-wd="${k}"><i class="wc-ic">${IC[k]}</i><div><b>${x.d[k][0]}</b><span>${x.d[k][1]}</span></div><i class="wc-tick"></i></button>`).join("")}`;
-      foot=`<button class="wc-go" data-wn="1" ${picks.length?"":"disabled"}>${x.next}</button>`; }
-    else { body=`<div class="wc-kick">${x.k3}</div><h2>${x.h3}</h2>${x.r.map(r=>`<div class="wc-row"><i class="wc-ic">${r[0]}</i><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join("")}`;
-      foot=`<button class="wc-go" data-wn="1">${x.go}</button>`; }
-    el.innerHTML=`<div class="wc-top"><div class="wc-dots">${dots}</div><button class="wc-skip" data-wskip="1">${x.skip}</button></div><div class="wc-body"><div class="wc-pane">${body}</div></div><div class="wc-foot">${foot}</div>`;
-  }
-  function finish(){
-    store.set("welcomed",true);
-    if(picks.length){ store.set("ints",picks); const f=FIRST[picks[0]]; if(LIVE[f]){ S.course=f; } }
-    save(); el.classList.remove("on"); setTimeout(()=>el.remove(),420); render(false);
-  }
-  el.addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
-    try{ sfx&&sfx("tap"); }catch(_){}
-    if(d.wl){ S.lang=d.wl; save(); render(false); draw(); }
-    else if(d.wd){ picks=picks.includes(d.wd)?picks.filter(k=>k!==d.wd):picks.concat(d.wd); draw(); }
-    else if(d.wskip){ finish(); }
-    else if(d.wn){ if(step<2){ step++; draw(); } else finish(); }
-  });
-  draw(); requestAnimationFrame(()=>el.classList.add("on"));
-})();
 
 
 </script>
+<script src="onboard.js?v=1"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="currentColor" stroke-width=".45" opacity=".55"/></pattern></defs></svg>
 </body>
 </html>
