@@ -1763,12 +1763,20 @@ function viewExplore(){
    <div class="grid g2 cgal" id="exlist">${list.length?list.map(x=>`<div data-t="${esc((tx(x.t)+" "+tx(x.d)).toLowerCase())}">${coverCard(x)}</div>`).join(""):`<p class="muted">${f==="opex"?t("soon"):xt("nores")}</p>`}</div>
    ${f==="all"||f==="sus"?`<h2 class="sec">${xt("curr")}</h2><div class="grid g2 cgal" id="excurr">${CURRICULUM.filter(m=>m.n!==1&&!LIVE["c"+m.n]&&!/^Script/.test(m.d.en)).map(m=>`<div data-t="${esc((tx(m.t)+" "+tx(m.d)).toLowerCase())}">${coverCard(null,m)}</div>`).join("")}</div>`:""}
    <p class="muted" id="exnone" hidden>${xt("nores")}</p></div>`;}
+const STAGING=/\/staging\//.test(location.pathname)||location.protocol==="file:";
+function runDemo(k){ const O=window.ACAD_ONBOARD||{};
+  if(k==="intro"){ go("home"); O.start&&O.start(); }
+  else if(k==="tour"){ go("home"); setTimeout(()=>O.tour&&O.tour(),500); }
+  else if(k==="tips"){ store.set("tips",{}); toast(L()==="fr"?"Les astuces s’afficheront de nouveau dans les leçons":"Tips will show again in lessons"); }
+  else if(k==="endm"||k==="endc"){ const c=LIVE.c1; if(k==="endc") showCourseEnd(c); else showModuleEnd(c,c.modules[0]); }
+  else if(k==="esg"){ S.course="c1"; save(); go("course"); } }
 function viewProfile(){
   const lc=liveCourses(), started=lc.filter(x=>nDone(x)>0), ld=lc.reduce((a,x)=>a+nDone(x),0), mp=lc.reduce((a,x)=>a+x.modules.filter(quizPassed).length,0), certs=lc.filter(x=>certified(x));
   const badge=(on,h,p)=>`<div class="badge ${on?"on":""}"><div class="bhex">${on?"✓":""}</div><b>${h}</b><span>${p}</span></div>`;
   return `<div class="wrap"><div class="herotop"><div><h1>${xt("prof_h")}</h1></div></div>
    <div class="card" style="margin-top:16px"><label class="num muted" for="profName">${xt("yname")}</label><input type="text" id="profName" value="${esc(S.name)}" placeholder="${xt('yname')}" style="margin-top:8px;width:100%"></div>${window.ACAD_AUTH&&ACAD_AUTH.email?`<div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px;justify-content:space-between"><div style="min-width:0"><div class="num muted">${L()==="fr"?"Compte":"Account"}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ACAD_AUTH.email)}</div><div class="muted" style="font-size:13px;margin-top:2px">${L()==="fr"?"Votre progression est enregistrée sur votre compte.":"Your progress is saved to your account."} <a href="privacy.html" target="_blank" rel="noopener">${L()==="fr"?"Confidentialité":"Privacy"}</a></div></div><button class="btn line" data-signout="1" style="flex:none">${L()==="fr"?"Se déconnecter":"Sign out"}</button></div>`:""}
    <div style="margin-top:12px"><button class="btn line" data-tour="1">${L()==="fr"?"Revoir la visite guidée":"Replay the guided tour"}</button></div>
+   ${STAGING?`<div class="card" style="margin-top:12px;border:1.5px dashed #B7791F"><div class="num" style="color:#9A6414;font-weight:700">${L()==="fr"?"ZONE DE TEST · visible seulement sur la version test":"TEST AREA · test version only"}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${[["intro","Introduction complète","Full introduction"],["tour","Visite guidée","Guided tour"],["tips","Réafficher les astuces","Show tips again"],["endm","Écran fin de module","End-of-module screen"],["endc","Écran fin de cours","End-of-course screen"],["esg","Cours ESG (gravures)","ESG course (engravings)"]].map(x=>`<button class="btn line" data-demo="${x[0]}">${L()==="fr"?x[1]:x[2]}</button>`).join("")}</div></div>`:""}
    <h2 class="sec">${xt("stats")}</h2>
    <div class="stats"><div class="chip"><b>${LEAFI}${nf(S.pts)}</b><span>${xt("leaves")}</span></div><div class="chip"><b>${started.length}</b><span>${xt("plants")}</span></div><div class="chip"><b>${ld}</b><span>${xt("lessonsdone")}</span></div><div class="chip"><b>${mp}</b><span>${xt("modpassed")}</span></div></div>
    <h2 class="sec">${xt("badges")}</h2>
@@ -2558,6 +2566,7 @@ let _mode=null; setInterval(()=>{const m=modeNow(); if(_mode&&m!==_mode&&!(S.sub
 function curStep(){const {l}=findLesson(S.sub.m,S.sub.l);return {l,st:l.steps[LS.step]}}
 document.addEventListener("click",e=>{
   if(NOCLICK) return;
+  const dm=e.target.closest("[data-demo]"); if(dm){ runDemo(dm.dataset.demo); return; }
   if(e.target.closest("[data-tour]")){ go("home"); setTimeout(()=>window.ACAD_ONBOARD&&ACAD_ONBOARD.tour(),500); return; }
   const ep=e.target.closest("[data-endprev]"); if(ep){ const c=cur(); if(ep.dataset.endprev==="c") showCourseEnd(c); else showModuleEnd(c,c.modules[0]); return; }
   const el=e.target.closest("[data-go],[data-lang],[data-rmask],[data-rmno],[data-rmyes],[data-rmundo],[data-open],[data-lesson],[data-quiz],[data-ans],[data-check],[data-retry],[data-cert],[data-pick],[data-spot],[data-tapsort],[data-tapbucket],[data-mv],[data-ml],[data-mr],[data-word],[data-blank],[data-chk],[data-retry2],[data-next],[data-mind],[data-slide],[data-start],[data-daily],[data-certc],[data-dans],[data-dshow],[data-drate],[data-coll],[data-collf],[data-collo],[data-trc],[data-printcert],[data-exam],[data-mock],[data-eans],[data-echeck],[data-eretry],[data-exf],[data-themeset],[data-say],[data-sndset],[data-hapset],[data-ttsset],[data-rateset],#copySum,#themeBtn");
@@ -2665,7 +2674,7 @@ render();
 
 
 </script>
-<script src="onboard.js?v=1"></script>
+<script src="onboard.js?v=2"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="currentColor" stroke-width=".45" opacity=".55"/></pattern></defs></svg>
 </body>
 </html>

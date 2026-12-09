@@ -134,3 +134,5 @@ function tipCheck(){
 window.ACAD_ONBOARD={start,tour,tipCheck};
 try{ if(!store.get("welcomed",false)&&!Object.keys(S.done||{}).length) start(); }catch(e){}
 })();
+/* Test version: ?demo=intro|tour|tips|endm|endc|esg opens the screen directly */
+try{ const d=new URLSearchParams(location.search).get("demo"); if(d&&typeof STAGING!=="undefined"&&STAGING&&typeof runDemo==="function"){ if(d!=="intro") store.set("welcomed",true); setTimeout(()=>{ const w=document.getElementById("welc"); if(w&&d!=="intro") w.remove(); if(d!=="intro"||!w) runDemo(d); },1200); } }catch(e){}
