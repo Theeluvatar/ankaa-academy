@@ -1451,13 +1451,22 @@ function applyVis2(c){ if(!c||c._v2) return; c._v2=1; const chunk=(a,n)=>{const 
     st.slides=out; st._v2=1; })));
 }
 const SOBER_ROLE={i9:["Quality consultant","Consultant qualité"]};
+function mentions(o,nm){ try{ const t=JSON.stringify(o).toLowerCase(), k=String(nm).toLowerCase().split(/[\s×]+/)[0]; return t.includes(k); }catch(e){ return false; } }
 function applyNewNav(c){ if(!c||!c.modules||c._nn) return; c._nn=1; const nm=c.case&&c.case.name; if(!nm) return;
   c.modules.forEach(m=>(m.lessons||[]).forEach(l=>{ if(!l.steps) return; const out=[];
     l.steps.forEach(st=>{ if(!st.c){out.push(st);return;}
-      const card={l:"casecard",c:st.c,first:!c._caseSeen}; c._caseSeen=1; delete st.c;
-      if(st.k==="vis"&&st.v!=="mind"&&Array.isArray(st.slides)){ st.slides=st.slides.concat([card]); out.push(st); }
-      else { out.push(st, {k:"vis",v:"deck",h:_b("Course case study","Cas d’étude du cours"),slides:[card]}); }
+      const card={l:"casecard",c:st.c}; delete st.c;
+      /* the case slide goes before the first slide or step that already talks about the company */
+      if(st.k==="vis"&&st.v!=="mind"&&Array.isArray(st.slides)){ const j=st.slides.findIndex(x=>mentions(x,nm)); if(j<0) st.slides.push(card); else st.slides.splice(j,0,card); out.push(st); }
+      else { const deck={k:"vis",v:"deck",h:_b("Course case study","Cas d’étude du cours"),slides:[card]}; if(mentions(st,nm)) out.push(deck,st); else out.push(st,deck); }
     }); l.steps=out; }));
+  /* the company is introduced before its first mention anywhere in the course */
+  let seen=false;
+  c.modules.forEach(m=>(m.lessons||[]).forEach(l=>{ if(!l.steps) return; for(let i=0;i<l.steps.length;i++){ const st=l.steps[i];
+    if(st.k==="vis"&&Array.isArray(st.slides)){ for(let j=0;j<st.slides.length;j++){ const sl=st.slides[j];
+        if(sl.l==="casecard"){ sl.first=!seen; seen=true; }
+        else if(!seen&&mentions(sl,nm)){ st.slides.splice(j,0,{l:"casecard",first:true}); seen=true; j++; } } }
+    else if(!seen&&mentions(st,nm)){ l.steps.splice(i,0,{k:"vis",v:"deck",h:_b("Course case study","Cas d’étude du cours"),slides:[{l:"casecard",first:true}]}); seen=true; i++; } } }));
   if(!c.skills){ const en=[],fr=[]; c.modules.forEach(m=>{ const l=(m.lessons||[]).find(x=>x.goals&&x.goals.en&&x.goals.en.length); if(!l) return;
       const per=c.modules.length<4?2:1; let k=0; l.goals.en.forEach((g,i)=>{ if(k<per&&!g.includes(nm)){k++; en.push(g); fr.push((l.goals.fr||[])[i]||g);} }); });
     if(en.length>=3) c.skills=_b(en.slice(0,6),fr.slice(0,6)); }
@@ -1992,7 +2001,7 @@ function slideHTML(sl){ if(V2()){ const v=slideV2(sl); if(v) return v; }
       return `<div class="sl s-dlg">${sl.scene?`<div class="dscene">${ic("eye")}${T_(sl.scene)}</div>`:""}${sl.lines.map(ln=>{const me=ln.who==="you";const nm=tx(ln.name)||"";const ini=nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();return `<div class="dline ${me?"me":""}">${me?"":`<span class="dav" style="--dc:${ln.c||"#5B7DB1"}">${esc(ini)}</span>`}<div class="dbub">${me?`<div class="dwho">${L()==="fr"?"Vous":"You"}</div>`:`<div class="dwho">${esc(nm)}${ln.role?` · <span>${T_(ln.role)}</span>`:""}</div>`}<div class="dsay">${T_(ln.say)}</div></div></div>`}).join("")}</div>`;
     case "timeline": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="tl">${sl.ev.map(e=>`<div class="tev"><span class="td">${T_(e.d)}</span><span class="tt">${T_(e.t)}</span></div>`).join("")}</div></div>`;
     case "casecard": { const cc=LIVE[S.course]||{}, nm=(cc.case&&cc.case.name)||"", first=!!sl.first; /* intro on the course’s first case slide */
-      return `<div class="sl casesl"><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}</span></div><div class="slh">${L()==="fr"?`Application au cas : ${esc(nm)}`:`Applying it: ${esc(nm)}`}</div>${first?`<p class="casein">${L()==="fr"?`${esc(nm)} est l’entreprise fictive que vous suivez tout au long du cours. Au fil des leçons, une slide comme celle-ci applique la notion à sa situation.`:`${esc(nm)} is the fictional company you follow through the whole course. Throughout the lessons, a slide like this one applies the idea to its situation.`}</p>`:""}<div class="casebody">${fmt(T_(sl.c))}</div></div>`; }
+      return `<div class="sl casesl"><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}</span></div><div class="slh">${sl.c?(L()==="fr"?`Application au cas : ${esc(nm)}`:`Applying it: ${esc(nm)}`):(L()==="fr"?`Voici ${esc(nm)}`:`Meet ${esc(nm)}`)}</div>${first?`<p class="casein">${L()==="fr"?`${esc(nm)} est l’entreprise fictive que vous suivez tout au long du cours. Au fil des leçons, une slide comme celle-ci applique la notion à sa situation.`:`${esc(nm)} is the fictional company you follow through the whole course. Throughout the lessons, a slide like this one applies the idea to its situation.`}</p>`:""}${sl.c?`<div class="casebody">${fmt(T_(sl.c))}</div>`:(cc.case&&cc.case.p?`<div class="casebody">${fmt(T_(cc.case.p))}</div>`:"")}</div>`; }
     default: return "";
   }
 }
