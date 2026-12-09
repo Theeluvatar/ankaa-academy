@@ -85,7 +85,7 @@ function start(){
 
 /* Guided tour: 4 stops on the home screen */
 const STOPS=[
- [".garden",["Your garden","Votre jardin"],["Each course is a plant. Every lesson you finish makes it grow, from seed to tree.","Chaque cours est une plante. Chaque leçon terminée la fait grandir, de la graine à l’arbre."]],
+ [".gscene .gtree",["Your garden","Votre jardin"],["Each course is a plant. Every lesson you finish makes it grow, from seed to tree.","Chaque cours est une plante. Chaque leçon terminée la fait grandir, de la graine à l’arbre."]],
  [".campcard",["Your next lesson","Votre prochaine leçon"],["It is always here. One tap and you pick up where you left off.","Elle est toujours ici. Un tap et vous reprenez là où vous vous êtes arrêté."]],
  [".dcard",["The card of the day","La carte du jour"],["One question a day to review. Answer it right and the card joins your collection.","Une question par jour pour réviser. Répondez juste et la carte rejoint votre collection."]],
  ['[data-go="profile"]',["Your profile","Votre profil"],["Your certificates, your settings, and this tour if you want to see it again.","Vos certificats, vos réglages, et cette visite si vous voulez la revoir."]]];
@@ -99,7 +99,7 @@ function tour(){
     const r=t.getBoundingClientRect(), pad=8, vh=innerHeight, last=i===STOPS.length-1;
     const top=Math.max(8,r.top-pad), h=Math.min(r.height+pad*2, vh-16), below=top+h+190<vh;
     o.innerHTML=`<div class="wt-hole" style="top:${top}px;left:${Math.max(6,r.left-pad)}px;width:${Math.min(innerWidth-12,r.width+pad*2)}px;height:${h}px"></div>
-     <div class="wt-bub" role="dialog" aria-live="polite" style="${below?`top:${top+h+12}px`:`bottom:${vh-top+12}px`}"><div class="wt-k">${i+1} ${T("of","sur")} ${STOPS.length}</div><b>${tt(s[1])}</b><p>${tt(s[2])}</p>
+     <div class="wt-bub" role="dialog" aria-live="polite" style="${below?`top:${top+h+12}px`:top>200?`bottom:${vh-top+12}px`:`bottom:16px`}"><div class="wt-k">${i+1} ${T("of","sur")} ${STOPS.length}</div><b>${tt(s[1])}</b><p>${tt(s[2])}</p>
      <div class="wt-act"><button data-wt="skip">${last?"":T("Skip","Passer")}</button><button class="go" data-wt="next">${last?T("Done","Terminer"):T("Next","Suivant")} →</button></div></div>`;
   }
   function show(){ const t=vis(STOPS[i][0]); if(t&&t.scrollIntoView){ const r=t.getBoundingClientRect(); if(r.top<60||r.bottom>innerHeight-200) t.scrollIntoView({block:"center"}); } setTimeout(place,t?260:0); }

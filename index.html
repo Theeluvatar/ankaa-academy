@@ -949,6 +949,16 @@ footer{color:var(--muted)}
 #wtip{position:fixed;left:16px;right:16px;bottom:104px;max-width:440px;margin:0 auto;z-index:80;background:#1B2540;color:#F5EEDD;border-radius:16px;padding:13px 16px;font-size:14px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.22);animation:wc-in .35s ease-out}
 #wtip b{color:#F3D58A}#wtip button{all:unset;cursor:pointer;display:block;margin:6px 0 0 auto;font-weight:700;color:#F3D58A}
 @media (prefers-reduced-motion:reduce){#wtour .wt-hole{animation:none}}
+.herotop{position:relative;z-index:2}.scene.gscene{height:560px;margin:-110px -20px 0;overflow:hidden;border-radius:0}
+.gscene .gsvg{display:block;width:100%;height:100%}
+.gscene .gtree,.gscene .glabel{cursor:pointer}.gscene .gtree:hover,.gscene .gtree:focus-visible{filter:brightness(1.06)}.gscene .gtree:focus-visible{outline:none}
+.gscene .gtree.cur{animation:gsway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes gsway{0%,100%{transform:rotate(0)}50%{transform:rotate(.8deg)}}
+.gscene .grays{animation:gspin 60s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes gspin{to{transform:rotate(360deg)}}
+.gscene .gfly{animation:gfly 3.2s ease-in-out infinite}@keyframes gfly{0%,100%{opacity:.25}50%{opacity:1}}
+@media (min-width:900px){.scene.gscene{height:620px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}}
+@media (prefers-reduced-motion:reduce){.gscene .gtree.cur,.gscene .grays,.gscene .gfly{animation:none}}
+
 
 .s-dlg{display:flex;flex-direction:column;gap:10px;text-align:left}
 .s-dlg .dscene{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:2px}.s-dlg .dscene .ic{width:16px;height:16px}
@@ -1650,11 +1660,13 @@ function viewHome(){
   const terr=rowsArr.map((r,k)=>`<div class="terr t${Math.min(k,3)}" style="--k:${k}">${r.join("")}</div>`).join("");
   const nRows=rowsArr.length;
   const thirsty=planted.filter(isThirsty)[0];
+  const gItems=planted.map(x=>{const g=growth(x),n=nDone(x),tot=lessonsOf(x).length;const st=g>=1?4:n===0?0:g<.25?1:g<.5?2:3;
+    return {id:x.id,label:tx(x.short||x.t),prog:g>=1?(L()==="fr"?"Certifié":"Certified"):n+"/"+tot,stage:st,cur:x.id===c.id,thirsty:isThirsty(x),aria:tx(x.t)+" · "+stageName(g)+" · "+n+"/"+tot};});
   const sp=xt(spOf(c));
   return `<div class="wrap">
   <div class="herotop"><div><div class="num" style="color:var(--muted)">${greet()}${first?", "+esc(first):""}</div><h1>${modeNow()==="day"?(L()==="fr"?"Votre jardin,<br><em>au soleil</em>":"Your garden,<br><em>in the sun</em>"):(L()==="fr"?"Votre jardin,<br><em>à la lueur des étoiles</em>":"Your garden,<br><em>by starlight</em>")}</h1></div>
     <div class="alt"><b>${LEAFI}${nf(S.pts)}</b>${xt("leaves")}<br>${planted.length} ${planted.length===1?xt("plant1"):xt("plants")}</div></div>
-  <div class="scene" style="--rows:${nRows}"><svg class="sun" viewBox="0 0 80 80" aria-hidden="true"><g class="sunrays" stroke="#F2B544" stroke-width="2.5" stroke-linecap="round"><path d="M40 4v9M40 67v9M4 40h9M67 40h9M14.5 14.5l6.4 6.4M59.1 59.1l6.4 6.4M14.5 65.5l6.4-6.4M59.1 20.9l6.4-6.4"/></g><circle cx="40" cy="40" r="17" fill="#F7C35A"/><circle cx="40" cy="40" r="26" fill="#F7C35A" opacity=".18"/></svg><svg class="star" viewBox="0 0 60 60" aria-hidden="true"><g class="ankstar"><circle cx="30" cy="30" r="22" fill="#F3D58A" opacity=".08"/><circle cx="30" cy="30" r="13" fill="none" stroke="#F3D58A" stroke-width=".6" opacity=".55"/><g fill="#F3D58A"><path d="M30 6 L31.6 28.4 L30 30 L28.4 28.4Z M30 54 L31.6 31.6 L30 30 L28.4 31.6Z M6 30 L28.4 28.4 L30 30 L28.4 31.6Z M54 30 L31.6 28.4 L30 30 L31.6 31.6Z"/></g><g fill="#F3D58A" opacity=".7"><path d="M14 14 L29 28.2 L30 30 L28.2 29Z M46 46 L31 31.8 L30 30 L31.8 31Z M46 14 L31.8 29 L30 30 L31 28.2Z M14 46 L28.2 31 L30 30 L29 31.8Z"/></g><circle cx="30" cy="30" r="1.6" fill="#FFF6DC"/></g></svg><svg class="hills" viewBox="0 0 400 330" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop class="hs1" offset=".25" stop-color="#0F2530"/><stop class="hs2" offset="1" stop-color="#0F2530" stop-opacity="0"/></linearGradient></defs><path d="M0 40 C90 10 170 28 250 8 S360 0 400 12 L400 330 L0 330Z" class="hl1" fill="#14303A" opacity=".9"/><path class="hl2" d="M0 85 C100 62 180 78 260 64 S350 58 400 68 L400 330 L0 330Z" fill="url(#hf)"/><g class="ffs" fill="#F3D58A"><circle class="ff" cx="70" cy="40" r="2"/><circle class="ff" cx="180" cy="55" r="1.8"/><circle class="ff" cx="300" cy="30" r="2.2"/><circle class="ff" cx="350" cy="70" r="1.6"/></g></svg><div class="garden">${terr}</div></div>
+  <div class="scene gscene">${window.gardenScene?gardenScene(gItems,{mode:modeNow(),vh:560,vw:innerWidth*560/(innerWidth>=900?620:560),lang:L(),empty:Math.max(0,3-planted.length)}):""}</div>
   <div class="homerow">
   <div class="card campcard" ${nl?`data-lesson="${nl.m.id}:${nl.l.id}"`:`data-cert="1"`}>
     <div class="stub"><span>${xt("next")} · ${xt("grows")} ${sp}</span><span>${nl?`${nl.l.min} ${t("min")}`:""}</span></div>
@@ -2674,7 +2686,8 @@ render();
 
 
 </script>
-<script src="onboard.js?v=3"></script>
+<script src="garden.js?v=6"></script>
+<script src="onboard.js?v=5"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="currentColor" stroke-width=".45" opacity=".55"/></pattern></defs></svg>
 </body>
 </html>
