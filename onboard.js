@@ -87,7 +87,7 @@ function start(){
 const STOPS=[
  [".gscene .gtree",["Your garden","Votre jardin"],["Each course is a plant. Every lesson you finish makes it grow, from seed to tree.","Chaque cours est une plante. Chaque leçon terminée la fait grandir, de la graine à l’arbre."]],
  [".campcard",["Your next lesson","Votre prochaine leçon"],["It is always here. One tap and you pick up where you left off.","Elle est toujours ici. Un tap et vous reprenez là où vous vous êtes arrêté."]],
- [".dcard",["The card of the day","La carte du jour"],["One question a day to review. Answer it right and the card joins your collection.","Une question par jour pour réviser. Répondez juste et la carte rejoint votre collection."]],
+ [".gscene .gcard",["The card of the day","La carte du jour"],["A new card waits on this post every day: tap it to flip it and add it to your collection.","Chaque jour, une nouvelle carte vous attend sur ce poteau : touchez-la pour la retourner et l’ajouter à votre collection."]],
  ['[data-go="profile"]',["Your profile","Votre profil"],["Your certificates, your settings, and this tour if you want to see it again.","Vos certificats, vos réglages, et cette visite si vous voulez la revoir."]]];
 function vis(sel){ return [...document.querySelectorAll(sel)].find(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).visibility!=="hidden";}); }
 function tour(){

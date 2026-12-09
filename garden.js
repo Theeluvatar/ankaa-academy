@@ -95,6 +95,25 @@ function gardenScene(items,opt){
     const name=it.label.length>17?it.label.slice(0,16).trim()+"…":it.label, txt=`${name} · ${it.prog}`, w=Math.round(txt.length*5.6+(it.thirsty?36:24)), hl=it.stage===4, lx=Math.min(Math.max(x,w/2+6),VW-w/2-6); let ly=y+10; for(let g=0;g<6&&LB.some(r=>Math.abs(r[0]-lx)<(r[2]+w)/2+4&&Math.abs(r[1]-ly)<22);g++) ly+=22; LB.push([lx,ly,w]);
     labels.push(`<g class="glabel" data-open="${it.id}" transform="translate(${f1(lx)} ${ly})"><rect x="${-w/2}" y="0" width="${w}" height="20" rx="10" fill="${hl?p.acc:p.label}" stroke="${it.cur?p.acc:p.ink}" stroke-opacity="${it.cur?1:.25}" stroke-width="${it.cur?1.6:1}"/><text x="${it.thirsty?6:0}" y="13.5" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="700" fill="${hl?p.label:p.text}">${esc_(name)} <tspan font-weight="600" opacity=".75">· ${esc_(it.prog)}</tspan></text>${it.thirsty?`<path transform="translate(${-w/2+12} 10)" d="M0-5c-2 3-3.5 4.6-3.5 6.2a3.5 3.5 0 0 0 7 0C3.5-.4 2-2 0-5z" fill="#6FA8C8"/>`:""}</g>`);
   });
+  // card of the day on a signpost
+  if(opt.card){ const cx=X(.485), cy=478, closed=opt.card==="closed";
+    o.push(`<g class="gcard ${closed?"closed":"done"}" data-gcard="1" role="button" tabindex="0" aria-label="${fr?(closed?"Carte du jour : une carte vous attend":"Carte du jour"):(closed?"Card of the day: a card is waiting":"Card of the day")}">
+<rect x="${f1(cx-34)}" y="${cy-104}" width="68" height="110" fill="transparent"/>
+<ellipse cx="${f1(cx+6)}" cy="${cy+2}" rx="16" ry="4" fill="${p.shadow}"/>
+<path d="M${f1(cx-2.5)} ${cy} L${f1(cx-2)} ${cy-62} L${f1(cx+2)} ${cy-62} L${f1(cx+2.5)} ${cy}Z" fill="url(#gBark)" stroke="${p.ink}" stroke-width=".8"/>
+<path d="M${f1(cx-9)} ${cy-62}h18" stroke="${p.ink}" stroke-width="1.6" stroke-linecap="round"/>
+${closed?`<circle class="gc-glow" cx="${f1(cx)}" cy="${cy-78}" r="30" fill="url(#gSun)"/>`:""}
+<g class="gc-swing" style="transform-origin:${f1(cx)}px ${cy-62}px">
+<path d="M${f1(cx)} ${cy-62}v5" stroke="${p.ink}" stroke-width=".8"/>
+${closed?`<rect x="${f1(cx-15)}" y="${cy-99}" width="30" height="42" rx="4" fill="#16203A" stroke="#D9B45A" stroke-width="1.4"/><rect x="${f1(cx-12)}" y="${cy-96}" width="24" height="36" rx="2.5" fill="none" stroke="#D9B45A" stroke-width=".5" opacity=".7"/>
+<text x="${f1(cx)}" y="${cy-70}" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="22" font-weight="700" fill="#F3D58A">?</text>
+<path class="gc-shine" d="M${f1(cx-22)} ${cy-60} l14 -44 h5 l-14 44z" fill="#fff" opacity="0"/>`
+:`<rect x="${f1(cx-15)}" y="${cy-99}" width="30" height="42" rx="4" fill="#FBF6EA" stroke="#B7791F" stroke-width="1.2"/><path d="M${f1(cx-9)} ${cy-90}h18M${f1(cx-9)} ${cy-85}h13M${f1(cx-9)} ${cy-80}h16" stroke="${p.ink}" stroke-width=".6" opacity=".6"/><circle cx="${f1(cx)}" cy="${cy-68}" r="6" fill="#D9B45A"/><path d="M${f1(cx-3)} ${cy-68}l2 2 4-4" fill="none" stroke="#16203A" stroke-width="1.3"/>`}
+</g>
+${closed?[[-20,-96],[19,-88],[-17,-62],[22,-66]].map(([dx,dy],k)=>`<path class="gc-spark" style="animation-delay:${k*.45}s" transform="translate(${f1(cx+dx)} ${cy+dy})" d="M0-4L1 -1 4 0 1 1 0 4 -1 1 -4 0 -1 -1Z" fill="${p.acc}"/>`).join(""):""}
+</g>`);
+    labels.push(`<g class="glabel" data-gcard="1" transform="translate(${f1(cx)} ${cy+8})"><rect x="-40" y="0" width="80" height="18" rx="9" fill="${closed?"#16203A":p.label}" stroke="${closed?"#D9B45A":p.ink}" stroke-opacity="${closed?1:.25}"/><text y="12.5" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9.5" font-weight="700" fill="${closed?"#F3D58A":p.text}">${fr?"Carte du jour":"Card of the day"}</text></g>`);
+  }
   // foreground
   const pathX=y=>pa+ (y>440? (pa-10-pa)*(600-y)/160 : 20);
   for(let i=0;i<Math.round(160*VW/390);i++){const gx=R()*VW+(-5), gy=392+R()*168; if(Math.abs(gx-pathX(gy))<30&&gy>430) continue; const h=(4+R()*6)*(.6+(gy-380)/200);
