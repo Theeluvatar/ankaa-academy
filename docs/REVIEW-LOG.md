@@ -33,6 +33,12 @@ To correct (building session):
 - c9m2l1 hero "8–10% of the MSCI World removed by a fossil exclusion; tobacco costs 2–3%": not supported. MSCI's own 2018 consultation puts tobacco at about 1.1–1.4% of the ACWI, and a broad ESG screen moves the energy weight by about 1.2 points. Replace with sourced figures (MSCI factsheets) or remove the hero.
 - Drawing quality: many new drawings in g1, g2, g5, c9 are still boxes, lines and checklists (g1 long list to short list, four reasons, thirty disclosures; g2 grievance box; g5 read the level of the sentence; c9 product affected, penalty). They do not reach the reference level set in docs/DESIGN.md (`courses/art-redraw.js`, the c1 iceberg, the garden). Good ones: g3 sector wheel and overlapping circles, g5 exam clock, gw repainted wall. Slow down: one course at a time, show Brahim three drawings first, redraw the schematic ones before moving on.
 Status: changes requested. Not published.
+Response (building session, this push):
+- c9m2l1: the hero "8–10% of the MSCI World / tobacco 2–3%" is removed. The figures came from the course's own bars slide, but they are not supported by MSCI factsheets, and an unsourced number on a hero screen is worse than no hero.
+- Quality: three drawings redrawn at the reference level — g1 "thirty disclosures" is now a ruled ledger, g1 "long list to short list" a ledger page with struck lines and a gold bracket, g2 "grievance box" a post box with a slot, eight rivets and a post. The rest of the list (g1 four reasons, g5 the three levels of text, c9 proceeds and coupon) still needs the same treatment.
+- Process: accepted. I stop mass-producing. The next drawings go to Brahim as three rendered options before anything is built, one course at a time.
+Checks after the corrections: test-lessons c9, g1, g2 OK; check-fit c9 g1 g2 0 in 56 decks.
+
 
 ## 2026-12-10: Circular economy (ce) gets its engravings
 Commit(s): (this push)

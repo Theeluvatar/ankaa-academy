@@ -34,11 +34,13 @@ const reasons=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"><path d="M70 36 H230 M70 50 H198"/></g>
 ${[0,1,2,3].map(i=>{const x=70+(i%2)*90,y=72+Math.floor(i/2)*56;return `<rect x="${x}" y="${y}" width="76" height="40" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/><text x="${x+38}" y="${y+25}" text-anchor="middle" ${TC} font-size="11">${t.r[i]}</text>`}).join("")}</svg>`;
 
-/* Thirty disclosures in five sections */
-const blocks=t=>{const rows=[["5",16],["3",11],["13",35],["6",18],["3",11]];let y=22,d="";rows.forEach(([n,h],i)=>{d+=`<rect x="94" y="${y}" width="112" height="${h}" ${i%2?H:""} stroke="currentColor" stroke-width="1.2"/><text x="150" y="${y+h/2+4}" text-anchor="middle" ${TC} font-size="11">${n}</text>`;y+=h+5;});
+/* Thirty disclosures in five sections: a ruled ledger */
+const blocks=t=>{const rows=[["5",16],["3",11],["13",35],["6",18],["3",11]];let y=30,d="";
+d+=`<rect x="52" y="18" width="196" height="168" rx="2" ${sw}/><rect x="60" y="26" width="180" height="152" fill="none" stroke="currentColor" stroke-width=".7"/>`;
+rows.forEach(([n,h],i)=>{d+=`<rect x="72" y="${y}" width="140" height="${h}" ${i%2?H:""} stroke="currentColor" stroke-width="1.1"/><path d="M72 ${y} H212" stroke="currentColor" stroke-width=".8"/><text x="196" y="${y+h/2+4}" text-anchor="end" ${TC} font-size="11">${n}</text>`;y+=h+7;});
 return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">${d}
-<path d="M84 22 V150 M84 150 H216" fill="none" stroke="${G}" stroke-width="1.2" opacity=".7"/>
-<text x="150" y="184" text-anchor="middle" ${TC} font-size="20">${t.total}</text><text x="150" y="198" text-anchor="middle" ${T} font-size="8" fill="${G}">${t.disc}</text></svg>`;};
+<path d="M56 196 H244" fill="none" stroke="${G}" stroke-width="1.2"/>
+<text x="150" y="207" text-anchor="middle" ${T} font-size="8" fill="${G}">${t.total} ${t.disc}</text></svg>`;};
 
 /* Counting people */
 const crowd=t=>{let d="";for(let i=0;i<24;i++){const x=44+(i%12)*19,y=74+Math.floor(i/12)*26;d+=`<circle cx="${x}" cy="${y}" r="3.4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M${x} ${y+3.4} v7 M${x-3.4} ${y+6} h6.8" fill="none" stroke="currentColor" stroke-width="1.1"/>`;}
@@ -47,9 +49,12 @@ return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}"><g>${d}</g>
 <g ${T} font-size="8" fill="${G}"><text x="150" y="56" text-anchor="middle">${t.a}</text><text x="150" y="126" text-anchor="middle">${t.b}</text></g></svg>`;};
 
 /* From a long list to a short one */
-const shortlist=t=>{let d="";for(let i=0;i<10;i++){const y=44+i*13,keep=i<3;d+=`<path d="M60 ${y} H${keep?196:214}" fill="none" stroke="currentColor" stroke-width="${keep?2.2:1}" ${keep?"":'opacity=".55"'}/>`;if(!keep)d+=`<path d="M62 ${y-3} L${210} ${y+3}" fill="none" stroke="${G}" stroke-width="1.2"/>`;}
-return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}"><path d="M46 26 H254 V192 H46 Z" ${sw}/>${d}
-<g ${T} font-size="8.5" fill="${G}"><text x="60" y="188">${t.keep}</text></g></svg>`;};
+const shortlist=t=>{let d="";
+d+=`<rect x="46" y="16" width="208" height="180" rx="2" ${sw}/><path d="M58 26 V186 M242 26 V186" stroke="currentColor" stroke-width=".6" opacity=".6"/>`;
+for(let i=0;i<10;i++){const y=40+i*14,keep=i<3;d+=`<path d="M64 ${y} H${keep?206:226}" fill="none" stroke="currentColor" stroke-width="${keep?2:1}" ${keep?"":'opacity=".5"'}/>`;if(!keep)d+=`<path d="M66 ${y-4} L${222} ${y+4}" fill="none" stroke="${G}" stroke-width="1.1"/>`;}
+d+=`<path d="M52 30 V80" fill="none" stroke="${G}" stroke-width="1.6"/><path d="M52 30 h8 M52 80 h8" stroke="${G}" stroke-width="1.6"/>`;
+return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">${d}
+<text x="150" y="207" text-anchor="middle" ${T} font-size="8" fill="${G}">${t.keep}</text></svg>`;};
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{
  g1out:BI(insideout,{alt:"An arrow from the company to the world",firm:"the firm",world:"people and planet",out:"what it does"},{alt:"Une flèche de l’entreprise vers le monde",firm:"l’entreprise",world:"les personnes et la planète",out:"ce qu’elle fait"}),

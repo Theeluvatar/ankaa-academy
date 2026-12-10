@@ -43,11 +43,15 @@ const severity=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 ${[0,1,2].map(i=>{const x=70+i*66;return `<rect x="${x-14}" y="36" width="28" height="140" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="${x-14}" y="${36+(2-i)*46}" width="28" height="${140-(2-i)*46}" fill="url(#hatch)" stroke="none" opacity=".6"/><text x="${x}" y="196" text-anchor="middle" ${T} font-size="8">${t.d[i]}</text>`}).join("")}
 <g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="26">${t.total}</text></g></svg>`;
 
-/* The grievance box */
-const box=t=>{let ticks="";for(let i=0;i<8;i++){const x=62+i*24;ticks+=`<path d="M${x} 168 v-8" stroke="${G}" stroke-width="2" stroke-linecap="round"/>`;}
-return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}"><g ${sw}><rect x="76" y="58" width="148" height="88" rx="4"/><path d="M104 58 v-8 h92 v8"/><rect x="118" y="82" width="64" height="7" rx="3"/></g>
-<g ${sw}><path d="M150 40 v-12"/><path d="M138 28 h24"/></g>${ticks}
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="196">${t.eight}</text></g></svg>`;};
+/* The grievance box: a post box on a post, with its eight criteria as rivets */
+const box=t=>{let d="";
+d+=`<rect x="86" y="46" width="128" height="98" rx="10" ${sw}/><rect x="94" y="54" width="112" height="82" rx="7" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/>`;
+d+=`<path d="M116 74 h68" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M112 74 h4 M184 74 h4" stroke="currentColor" stroke-width="1.6"/>`;
+d+=`<path d="M150 144 V176 M132 176 H168" ${sw}/>`;
+d+=`<path d="M96 96 h108" fill="none" stroke="currentColor" stroke-width=".6" opacity=".5"/>`;
+for(let i=0;i<8;i++){const x=104+i*13.5;d+=`<circle cx="${x.toFixed(1)}" cy="118" r="3.6" fill="none" stroke="${G}" stroke-width="1.3"/>`;}
+d+=`<path d="M150 46 V34" fill="none" stroke="${G}" stroke-width="1.4"/><circle cx="150" cy="30" r="4" fill="${G}"/>`;
+return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">${d}<text x="150" y="200" text-anchor="middle" ${T} font-size="8" fill="${G}">${t.eight}</text></svg>`;};
 
 /* The 400 series on a shelf */
 const shelf=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
