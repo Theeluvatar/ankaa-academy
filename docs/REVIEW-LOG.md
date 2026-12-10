@@ -17,6 +17,14 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: GRI course 3 (Sector Standards) gets its engravings
+Commit(s): (this push)
+What changed: six engravings for g3 (the wheel of sectors, the overlapping sectors, the reference tag, the checklist of topics, the traceability chain, the mine headframe) and two key figures (412/520, 3,100).
+Where to look: g3m1l1 slide 2 · g3m1l2 slide 2 · g3m2l2 slide 2 · g3m2l3 slide 2 · g3m2l4 slides 3 and 4 · g3m2l5 last slide · g3m3l1 slide 2.
+Tested: test-lessons g3 OK (14 lessons, 49 steps); check-fit g3 0 in 15 decks; check-content g3 0; check-case-order 0.
+Uncertain / limits: one drawing had a missing aria-label, caught by test-lessons and fixed before this push.
+Status: waiting for review
+
 ## 2026-12-10: GRI course 2 (human rights) gets its engravings
 Commit(s): (this push)
 What changed: seven engravings for g2 (the label and three supplier tiers, the three-step cycle, the arrow to the person, the three rings of involvement, the severity gauges, the grievance box, the 400-series shelf) and two key figures (9.5/10, 61/86).
