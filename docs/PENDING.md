@@ -21,6 +21,7 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 - GRI 5 (g5, exam preparation) engravings done: 2 drawings, 2 key figures. The GRI track (g1 to g5) is complete.
 - Carbon accounting (ghg) engravings done: 5 drawings, 2 key figures.
 - Circular economy (ce) engravings done: 3 drawings. Fourteen remaining courses are mostly plain text cards (wa, jt, sp: one deck each), so engravings have little room there.
+- ISO 9001 (i9) engravings done: 9 drawings, approved in principle by Brahim on three samples.
 - Sober dialogue transcript on ISO 9001 (i9).
 - Certificate renaming for ISO courses ("Standard knowledge certificate", track "ISO Management Systems Specialist, attested by Ankaa Academy").
 - Onboarding (presentation, 3 questions, personal path), guided tour, first-time tips, test area in Profile.
