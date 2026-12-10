@@ -17,6 +17,15 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: GRI course 1 gets its engravings
+Commit(s): (this push)
+What changed: seven engravings for g1 (the outward arrow, the eight principles, the two stamps, the four reasons for omission, the thirty disclosures in five blocks, the people counted, the short list) and two key figures (410,000 m³, 30).
+Why: continuing the engravings course by course, GRI first as agreed.
+Where to look: g1m1l1 slide 2 · g1m2l1 slide 2 and last slide · g1m3l1 slide 2 · g1m3l3 slide 2 · g1m4l1 slides 3 and 5 · g1m4l3 slide 2 · g1m5l1 slide 2.
+Tested: test-lessons g1 OK (26 lessons, 116 steps); check-fit g1 0 in 26 decks; check-content g1 0; check-case-order 0.
+Uncertain / limits: drawings at the level of art-redraw.js but not reviewed by the reviewer yet; Brahim can ask for redraws.
+Status: waiting for review
+
 ## 2026-12-10: The visual upgrade reaches every course; courses 9 and gw get their engravings
 Commit(s): (this push)
 What changed: `VIS2` now lists all 50 courses, so every lesson opens on a cover slide, long icon, timeline, flow and bar lists are split, and the end-of-module and end-of-course screens are on everywhere. Two defects found while doing it are fixed: `applyVis2` now splits bar slides above five rows (this removed the only overflow, in `sim1l3` of the stocks course), and `applyArt` runs a second time after `applyNewNav`, because some lessons only become decks at that point and their art was silently dropped (this had cost two drawings in gw). Course 9 (sustainable finance) gets seven engravings and three key figures, course gw (greenwashing) seven engravings.
