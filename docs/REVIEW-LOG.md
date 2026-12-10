@@ -17,6 +17,13 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: Carbon accounting (ghg) gets its engravings
+Commit(s): (this push)
+What changed: five engravings (the four-step chain from source to total, the balance between gases and CO₂e, the boundary fence, the kiln, the leak) and two key figures (2,019.6 t, 56.4 t).
+Where to look: ghgm1l1 slides 2 and 3 · ghgm1l3 slide 2 · ghgm2l1 slide 2 and last slide · ghgm2l3 slide 2 and last slide.
+Tested: test-lessons ghg OK (23 lessons, 114 steps); check-fit ghg 0 in 20 decks; check-content ghg 11, exactly the existing debt; check-case-order 0.
+Status: waiting for review
+
 ## 2026-12-10: GRI course 5 (exam preparation) gets its engravings
 Commit(s): (this push)
 What changed: two engravings (the clock, the three levels of text in a Standard) and two key figures (30/40, 90 s). The GRI track is now complete: g1 to g5 all carry the upgrade.
