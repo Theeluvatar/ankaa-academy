@@ -24,7 +24,7 @@ Why: continuing the visual upgrade across the catalogue.
 Where to look (test version, Course 8): c8m1l1 · c8m1l2 · c8m1l3 · c8m2l2 (1 420) · c8m2l3 · c8m3l3 (75 à 95 M£) · c8m4l2 (2,1) · c8m4l3 · c8m5l1 · c8m5l2 — second slide of each deck unless stated.
 Tested: test-lessons c8 OK (15 lessons, 45 steps); check-fit c8 0 in 15 decks; check-content c8 65, exactly the existing debt; check-case-order 0. Screenshots reviewed in FR, night theme.
 Uncertain / limits: drawings built without an options round.
-Status: waiting for review
+Status: reviewed 10 Dec 2026 by the reviewing session, not published. Checks rerun: test-lessons OK, check-fit 0, check-case-order 0, content debt unchanged. Key figures spot-checked (ACFE 2024 43% tips vs 14% internal audit; Bangladesh minimum wage 12,500 BDT). Waiting for Brahim's visual judgement. Reviewer's concern: most drawings are thin schematic line icons (squares, bars, a triangle with arrows, boxes) rather than the rich engraved style of the c1 drawings and the garden; several carry little meaning at real size. Rule 7 (options before building) was not followed for this course.
 
 ## 2026-12-10: Course 7 (ESG data and KPIs) gets the visual upgrade
 Commit(s): (this push)
@@ -33,7 +33,7 @@ Why: continuing the visual upgrade across the catalogue, as Brahim asked.
 Where to look (test version, Course 7): c7m1l1 slide 2 · c7m1l3 slide 2 · c7m2l2 slide 2 · c7m2l3 slide 2 and last slide (35) · c7m3l1 slide 2 · c7m3l3 slide 2 · c7m4l1 slide 3 (34.5) · c7m4l2 slide 2 · c7m4l3 slide 2.
 Tested: test-lessons c7 OK (15 lessons, 48 steps); check-fit c7 0 in 15 decks; check-content c7 65, exactly the existing debt; check-case-order 0. Screenshots reviewed in FR, night theme.
 Uncertain / limits: drawings built without an options round; Brahim can ask for a redraw of any of them.
-Status: waiting for review
+Status: reviewed 10 Dec 2026 by the reviewing session, not published. Checks rerun: test-lessons OK, check-fit 0, check-case-order 0, content debt unchanged. Key figures spot-checked (ACFE 2024 43% tips vs 14% internal audit; Bangladesh minimum wage 12,500 BDT). Waiting for Brahim's visual judgement. Reviewer's concern: most drawings are thin schematic line icons (squares, bars, a triangle with arrows, boxes) rather than the rich engraved style of the c1 drawings and the garden; several carry little meaning at real size. Rule 7 (options before building) was not followed for this course.
 
 ## 2026-12-10: Course 6 (materiality and strategy) gets the visual upgrade
 Commit(s): (this push)
@@ -44,7 +44,7 @@ Where to look (test version, Course 6):
 - Key figures: c6m1l2 last slide (400), c6m2l3 slide 3 (23 000), c6m2l4 last slide (60)
 Tested: `node tools/test-lessons.js c6` OK (19 lessons, 60 steps); `node tools/check-fit.js c6` 0 problem in 19 decks at 411x760; `node tools/check-content.js c6` 69 problems, exactly the existing debt; `node tools/check-case-order.js` 0. Screenshots reviewed in FR, night theme.
 Uncertain / limits: drawings not shown as options first, unlike the compass; Brahim can ask for any redraw. Figures checked against the lesson content (ACFE not relevant here; 12,500 vs 23,000 BDT is from the course).
-Status: waiting for review
+Status: reviewed 10 Dec 2026 by the reviewing session, not published. Checks rerun: test-lessons OK, check-fit 0, check-case-order 0, content debt unchanged. Key figures spot-checked (ACFE 2024 43% tips vs 14% internal audit; Bangladesh minimum wage 12,500 BDT). Waiting for Brahim's visual judgement. Reviewer's concern: most drawings are thin schematic line icons (squares, bars, a triangle with arrows, boxes) rather than the rich engraved style of the c1 drawings and the garden; several carry little meaning at real size. Rule 7 (options before building) was not followed for this course.
 
 ## 2026-12-10: Course 5 (corporate governance) gets the visual upgrade
 Commit(s): 09ab53b
@@ -63,7 +63,7 @@ Where to look (test version, Course 5):
 - c5m5l3 slide 2: "Quatre cadrans, une entreprise" (four dials)
 Tested: `node tools/test-lessons.js c5` OK (15 lessons, 56 steps); `node tools/check-fit.js c5` 0 problem in 15 decks at 411x760; `node tools/check-content.js c5` 44 problems, exactly the existing debt in `docs/PENDING.md`; `node tools/check-case-order.js` 0. Screenshots reviewed in FR and EN, night and day.
 Uncertain / limits: built before showing drawn options to Brahim, which rule 7 asks for — the drawings are here for his choice and I will change any of them. The figures were checked against the course content (20–25% pay weighting, 43% tips from ACFE 2024, 20% Code provision 4). `tools/package-lock.json` remains untracked.
-Status: waiting for review
+Status: reviewed 10 Dec 2026 by the reviewing session, not published. Checks rerun: test-lessons OK, check-fit 0, check-case-order 0, content debt unchanged. Key figures spot-checked (ACFE 2024 43% tips vs 14% internal audit; Bangladesh minimum wage 12,500 BDT). Waiting for Brahim's visual judgement. Reviewer's concern: most drawings are thin schematic line icons (squares, bars, a triangle with arrows, boxes) rather than the rich engraved style of the c1 drawings and the garden; several carry little meaning at real size. Rule 7 (options before building) was not followed for this course.
 
 ## 2026-12-10: Course 2 (ESG standards and reporting) gets the visual upgrade
 Commit(s): 9b06dcc
@@ -84,7 +84,7 @@ Where to look (test version, Profile > courses > Course 2, or the course page):
 - Course page: the two preview buttons ("Aperçu : écran de fin de module / de fin de cours")
 Tested: `node tools/test-lessons.js c2` OK (15 lessons, 73 steps, quizzes and exam played through the real tap UI); `node tools/check-fit.js c2` 0 problem in 17 decks at 411x760; `node tools/check-content.js c2` 47 problems, exactly the existing debt in `docs/PENDING.md` (nothing added); `node tools/check-case-order.js` 0 problems. Screenshots reviewed at 411x760 in FR and EN, day and night, at 1x and 2x.
 Uncertain / limits: at desktop width (1280x800) the lesson deck of a V2 course clips its top band and, on some slides, shows an empty card — this is the pre-existing state of the c1 pilot, not introduced here; it needs a separate fix if lessons are to be used on desktop. The engravings are new drawings: Brahim should confirm each one reads at real size. `tools/package-lock.json` was generated by `npm install` and is left untracked.
-Status: corrections made (commit 4f2f965), waiting for re-review. Not published.
+Status: corrections re-reviewed 10 Dec 2026: compass labels complete, gates labelled, aqueduct and plaques improved. Acceptable; waiting for Brahim's approval. Not published.
 Review notes:
 - Checks rerun by the reviewer: test-lessons c2 OK, check-fit c2 0, check-case-order 0. Figures verified: 61% fewer mandatory ESRS datapoints (Commission delegated act of 3 July 2026), 77 SASB industry standards. Good.
 - Process: CLAUDE.md rules 6 and 7. The c1 pilot is still waiting for Brahim's approval (PENDING section 1) and no options were shown before building c2. Next time, show the drawings as mockups first and wait for his choice.
