@@ -17,6 +17,13 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: GRI course 4 (GRI in the landscape) gets its engravings
+Commit(s): (this push)
+What changed: six engravings for g4 (the three flags, climate and nature, one foundation two buildings, the disclosure-by-disclosure mapping, two pillars on one base, the two jigsaw pieces). No key figures: this course is about relationships, not numbers.
+Where to look: g4m1l1 slide 2 · g4m1l2 slide 2 · g4m2l1 slide 2 · g4m2l3 slide 2 · g4m3l1 slide 2 · g4m3l3 slide 2.
+Tested: test-lessons g4 OK (11 lessons, 36 steps); check-fit g4 0 in 12 decks; check-content g4 0; check-case-order 0.
+Status: waiting for review
+
 ## 2026-12-10: GRI course 3 (Sector Standards) gets its engravings
 Commit(s): (this push)
 What changed: six engravings for g3 (the wheel of sectors, the overlapping sectors, the reference tag, the checklist of topics, the traceability chain, the mine headframe) and two key figures (412/520, 3,100).

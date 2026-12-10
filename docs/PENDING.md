@@ -17,6 +17,7 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 - GRI 1 (g1) engravings done: 7 drawings, 2 key figures.
 - GRI 2 (g2, human rights) engravings done: 7 drawings, 2 key figures.
 - GRI 3 (g3, sector standards) engravings done: 6 drawings, 2 key figures.
+- GRI 4 (g4, the landscape) engravings done: 6 drawings.
 - Sober dialogue transcript on ISO 9001 (i9).
 - Certificate renaming for ISO courses ("Standard knowledge certificate", track "ISO Management Systems Specialist, attested by Ankaa Academy").
 - Onboarding (presentation, 3 questions, personal path), guided tour, first-time tips, test area in Profile.
