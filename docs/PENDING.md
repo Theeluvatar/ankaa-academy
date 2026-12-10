@@ -1,0 +1,45 @@
+# Pending work
+
+Updated 10 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for.
+
+## 1. On the test version, waiting for Brahim's approval before going live
+
+These are built on `staging` and not yet on `main`. Don't extend them to other courses until Brahim validates.
+
+- ESG Fundamentals (c1) visual pilot: cover slides, one idea per slide, 8 engravings, 3 key-figure screens, end-of-module and end-of-course screens.
+- Sober dialogue transcript on ISO 9001 (i9).
+- Certificate renaming for ISO courses ("Standard knowledge certificate", track "ISO Management Systems Specialist, attested by Ankaa Academy").
+- Onboarding (presentation, 3 questions, personal path), guided tour, first-time tips, test area in Profile.
+- Illustrated engraved garden on the home screen.
+- Card of the day on a signpost in the garden, with full-screen 3D flip.
+- No-scroll slide decks (all courses).
+- Case company introduced before its first mention (all courses).
+
+## 2. Priorities chosen by Brahim (in this order)
+
+1. **Extend the visual upgrade to every course** (after the c1 pilot is approved): cover slides, one idea per slide, engravings for the key notions of each course (6–8 per course, B1 style), A3 key-figure screens, end-of-module and end-of-course screens. One course at a time, screenshots to Brahim.
+2. **New reporting-standards courses**: ISSB (IFRS S1/S2), SASB, SA8000, CDP, AA1000 (principles, stakeholder engagement, assurance). Same standard as the GRI and ISO tracks (serious simulation, exam). Discuss the content plan with Brahim before writing.
+3. **Bring the four climate and energy courses (e1, e3, e4, e5, 6 lessons each) up to the level of the renewables course (e2, 21 lessons)**: depth, hand calculations, worked examples, exam.
+4. **Sober dialogue format everywhere**: extend the i9 transcript format to the other courses with scenes (21 courses, about 81 scenes), each with its own learner role in `SOBER_ROLE`. Only after the i9 format is approved.
+
+## 3. Content debt
+
+- **Answer length rule** (correct answer at most 1.45x the longest wrong option) is broken in older courses. Counts from `node tools/check-content.js` on 10 Dec 2026: c6 69, c9 68, c7 65, c8 65, co 59, c2 47, so 47, ai 47, sp 47, ce 46, sc 45, c5 44, c1 41, gw 39, wa 40, jt 38, sd 33, sl 29, sr 27, si 23, ghg 11, ly 4, lg 2. Fix course by course (lengthen distractors with real misconceptions, tighten correct answers), never by padding.
+- GRI 4 (11 lessons) and ISO 45001 (16 lessons) are below target depth.
+- GRI 5 mock exams have no timer.
+- Engraving labels inside the c1 drawings are French only; translate when the style is approved.
+- Long course names are truncated on garden labels; Brahim may want a short name per course.
+- Lesson covers sometimes name the case company in a goal before the in-lesson introduction (it is introduced on the course page). Brahim to decide whether to add a short mention.
+- **No-scroll debt:** at 411 x 760, 72 slides out of 603 decks still overflow inside their card (by 5 to 250 px) even after the automatic shrink, mostly first lessons of the supply chain, GHG, ISO, GRI, energy and AI courses. The page itself never scrolls. Fix by splitting the slide in two or tightening the text. List: `node tools/check-fit.js`.
+- Exercises (not decks) may still scroll on small phones; Brahim to decide.
+
+## 4. Later (Brahim said "after")
+
+- Supabase scripts, run by Brahim on his PC with guidance: `progress-safety.sql`, then `admin-setup.sql`.
+- SMTP sender for about 50 testers (Supabase default sender for the pre-test).
+- Serving the app at ankaapartners.com/ankaa-academy (rewrite in the website repo `Theeluvatar/ankaa-website`).
+- Google sign-in; installable app; Android closed test under the Ankaa Partners Google Play account.
+
+## 5. Reviews by people (not Claude)
+
+- Written exams global review; a Lean Black Belt for the Lean track (Green Belt project rubric); a lawyer for certificate wording; an ISO auditor and a GRI-certified reviewer. Optionally reword certificate "sub" lines to speak of knowledge rather than competence.

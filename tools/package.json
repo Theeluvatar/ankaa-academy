@@ -1,0 +1,6 @@
+{
+  "name": "ankaa-academy-tools",
+  "private": true,
+  "description": "Test scripts for Ankaa Academy. Run from the repo root: node tools/<script>.js",
+  "dependencies": { "jsdom": "^24.0.0", "puppeteer-core": "^22.0.0" }
+}
