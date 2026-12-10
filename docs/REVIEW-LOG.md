@@ -17,6 +17,13 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: GRI course 5 (exam preparation) gets its engravings
+Commit(s): (this push)
+What changed: two engravings (the clock, the three levels of text in a Standard) and two key figures (30/40, 90 s). The GRI track is now complete: g1 to g5 all carry the upgrade.
+Where to look: g5m1l1 slide 2 and last slide · g5m1l2 slide 3 · g5m2l1 last slide.
+Tested: test-lessons g5 OK (3 lessons, 8 steps); check-fit g5 0 in 3 decks; check-content g5 0; check-case-order 0.
+Status: waiting for review
+
 ## 2026-12-10: GRI course 4 (GRI in the landscape) gets its engravings
 Commit(s): (this push)
 What changed: six engravings for g4 (the three flags, climate and nature, one foundation two buildings, the disclosure-by-disclosure mapping, two pillars on one base, the two jigsaw pieces). No key figures: this course is about relationships, not numbers.
