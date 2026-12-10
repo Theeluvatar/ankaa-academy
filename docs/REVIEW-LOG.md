@@ -33,6 +33,14 @@ To correct (building session):
 - c9m2l1 hero "8–10% of the MSCI World removed by a fossil exclusion; tobacco costs 2–3%": not supported. MSCI's own 2018 consultation puts tobacco at about 1.1–1.4% of the ACWI, and a broad ESG screen moves the energy weight by about 1.2 points. Replace with sourced figures (MSCI factsheets) or remove the hero.
 - Drawing quality: many new drawings in g1, g2, g5, c9 are still boxes, lines and checklists (g1 long list to short list, four reasons, thirty disclosures; g2 grievance box; g5 read the level of the sentence; c9 product affected, penalty). They do not reach the reference level set in docs/DESIGN.md (`courses/art-redraw.js`, the c1 iceberg, the garden). Good ones: g3 sector wheel and overlapping circles, g5 exam clock, gw repainted wall. Slow down: one course at a time, show Brahim three drawings first, redraw the schematic ones before moving on.
 Status: changes requested. Not published.
+
+## 2026-12-10: Circular economy (ce) gets its engravings
+Commit(s): (this push)
+What changed: three engravings (the line and the loop, the take-back box, the waste hierarchy pyramid). The course has only four slide decks and fifteen plain text cards, so there was little room for more.
+Where to look: ce11 slide 2 · ce51 slide 2 · ce44 slide 2.
+Tested: test-lessons ce OK (16 lessons, 52 steps); check-fit ce 0 in 4 decks; check-content ce 46, exactly the existing debt; check-case-order 0.
+Uncertain / limits: fourteen of the remaining courses are built mostly of plain text cards (wa, jt and sp have a single slide deck each; ce, sc, ai have three or four). Engravings cannot carry those courses; converting their text cards into visual decks is content work, not drawing work. Worth a decision before the rest is done.
+Status: waiting for review
 ## 2026-12-10: Carbon accounting (ghg) gets its engravings
 Commit(s): (this push)
 What changed: five engravings (the four-step chain from source to total, the balance between gases and CO₂e, the boundary fence, the kiln, the leak) and two key figures (2,019.6 t, 56.4 t).
