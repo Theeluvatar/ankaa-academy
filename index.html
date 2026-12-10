@@ -971,6 +971,12 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 .lwrap.vfit .deckctl{flex:none;padding-bottom:8px}
 .lwrap.vfit .deck+.deckctl+.muted{display:none}.lwrap.vfit .learn.vis .lband{padding-top:8px;padding-bottom:8px}
 .lwrap.vfit .v2art .artfig{max-width:min(380px,100%)}
+/* Engraved plate around course drawings */
+.v2art .artfig{--engpaper:#FFFDF8;position:relative;padding:12px 12px 10px;border:1px solid rgba(183,121,31,.42);border-radius:4px;box-shadow:inset 0 0 0 4px rgba(255,253,248,.0),inset 0 0 0 5px rgba(183,121,31,.22);background:linear-gradient(180deg,rgba(251,246,238,.55),rgba(251,246,238,.15))}
+[data-theme=night] .v2art .artfig{--engpaper:#1A2747;border-color:rgba(243,213,138,.38);box-shadow:inset 0 0 0 5px rgba(243,213,138,.14);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))}
+.v2art .artfig::before,.v2art .artfig::after{content:"";position:absolute;width:10px;height:10px;border:1px solid rgba(183,121,31,.55);transform:rotate(45deg);background:var(--engpaper)}
+.v2art .artfig::before{left:-6px;top:50%;margin-top:-5px}.v2art .artfig::after{right:-6px;top:50%;margin-top:-5px}
+[data-theme=night] .v2art .artfig::before,[data-theme=night] .v2art .artfig::after{border-color:rgba(243,213,138,.5)}
 .gscene .gcard,.gscene [data-gcard]{cursor:pointer}
 .gscene .gcard.closed .gc-swing{animation:gcsw 3.4s ease-in-out infinite}@keyframes gcsw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .gscene .gc-glow{animation:gcgl 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes gcgl{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:.9;transform:scale(1.1)}}
@@ -1021,7 +1027,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 .v2b{justify-content:center}.v2b .v2big{font-family:var(--serif);font-size:24px;line-height:1.25;font-weight:600}.v2b.hero .v2big{font-size:44px;line-height:1.05;color:#B7791F;font-weight:700}
 [data-theme=night] .v2b.hero .v2big{color:#F3D58A}.v2b .v2sub{margin-top:14px;font-size:15px;line-height:1.55;color:var(--muted)}
 .v2b.hero .v2big.xl{font-size:68px;letter-spacing:-.5px}
-.v2art .artfig{color:#1B2540;margin:2px auto 8px;width:100%;max-width:360px}[data-theme=night] .v2art .artfig{color:#E8D9B0}.v2art .artfig svg{width:100%;height:auto;display:block}
+.v2art .artfig{color:#1B2540;margin:2px auto 8px;width:100%;max-width:360px}[data-theme=night] .v2art .artfig{color:#E8D9B0}.v2art .artfig svg{width:100%;height:auto;max-height:250px;display:block}
 [data-theme=night] .v2art .artfig rect[fill="#FBF6EE"],[data-theme=night] .v2art .artfig [fill="#FBF6EE"]{fill:#1B2540}
 [data-theme=night] #hatch line{stroke:#E8D9B0}
 .v2art .artcap{font-size:15px;line-height:1.5;color:var(--muted)}
@@ -1129,6 +1135,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/art-c2.js?v=1"></script>
 <script src="courses/art-c5.js?v=1"></script>
 <script src="courses/art-c6.js?v=1"></script>
+<script src="courses/art-redraw.js?v=1"></script>
 <script src="courses/art-c7.js?v=1"></script>
 <script src="courses/art-c8.js?v=1"></script>
 <script src="courses/c2-m1.js"></script>
@@ -1984,7 +1991,7 @@ function slideV2(sl){ const T_=x=>fmt(tx(x)); const pt=sl.part?` <span class="pt
     case "big": { const b=T_(sl.big)||"", hero=b.replace(/<[^>]+>/g,"").length<=26; return `<div class="sl v2b ${hero?"hero":""}">${sl.kick?`<div class="kick">${T_(sl.kick)}</div>`:""}<div class="v2big">${b}</div>${sl.sub?`<div class="v2sub">${T_(sl.sub)}</div>`:""}</div>`; }
     case "icons": return `<div class="sl"><div class="slh">${T_(sl.h)}${pt}</div><div class="ilist">${sl.items.map((it,i)=>`<div class="ili rv" style="--d:${.35+i*.55}s">${ENGR(it.ic)}<div><b>${T_(it.h)}</b>${it.p?`<span>${T_(it.p)}</span>`:""}</div></div>`).join("")}</div></div>`;
     case "flow": return `<div class="sl"><div class="slh">${T_(sl.h)}${pt}</div><div class="pflow">${sl.steps.map((x,i)=>`<div class="pst rv" style="--d:${.35+i*.55}s"><span class="pn">${(sl.start||0)+i+1}</span><div><b>${T_(x.h)}</b>${x.p?`<span>${T_(x.p)}</span>`:""}</div></div>`).join("")}</div></div>`;
-    case "art": { const A=(window.ACAD_ART||{})[sl.art], sv=typeof A==="string"?A:(A&&(A[L()]||A.en))||""; return `<div class="sl v2art"><div class="slh">${T_(sl.h)}</div><div class="artfig rv" style="--d:.2s">${sv}</div>${sl.p?`<div class="artcap rv" style="--d:.9s">${T_(sl.p)}</div>`:""}</div>`; }
+    case "art": { const A=(window.ACAD_ART||{})[sl.art]; let sv=typeof A==="string"?A:(A&&(A[L()]||A.en))||""; if(window.engraveArt) sv=engraveArt(sl.art+"|"+L(),sv); return `<div class="sl v2art"><div class="slh">${T_(sl.h)}</div><div class="artfig rv" style="--d:.2s">${sv}</div>${sl.p?`<div class="artcap rv" style="--d:.9s">${T_(sl.p)}</div>`:""}</div>`; }
     case "hero": return `<div class="sl v2b hero">${sl.kick?`<div class="kick">${T_(sl.kick)}</div>`:""}<div class="v2big xl rv" style="--d:.15s">${T_(sl.big)}</div>${sl.sub?`<div class="v2sub rv" style="--d:.8s">${T_(sl.sub)}</div>`:""}</div>`;
     case "timeline": return `<div class="sl"><div class="slh">${T_(sl.h)}${pt}</div><div class="pflow tl2">${sl.ev.map((e,i)=>`<div class="pst rv" style="--d:${.35+i*.55}s"><span class="pd">${T_(e.d)}</span><div><span>${T_(e.t)}</span></div></div>`).join("")}</div></div>`;
   }
@@ -2744,6 +2751,7 @@ render();
 
 
 </script>
+<script src="engrave.js?v=3"></script>
 <script src="garden.js?v=8"></script>
 <script src="card.js?v=1"></script>
 <script src="onboard.js?v=6"></script>

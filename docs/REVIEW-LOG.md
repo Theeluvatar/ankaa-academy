@@ -17,6 +17,15 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: Engraving finish for all course drawings, three drawings redrawn (reviewing session)
+Commit(s): (this push)
+What changed: every course drawing (c1, c2, c5–c8) now sits in an engraved plate (thin gold double frame with diamond studs) and gets an automatic engraving finish (`engrave.js`): solid paper face, hatched shadow offset down-right, crisper hatch, slight hand-drawn wobble, and the drawing is cropped to its content so it fills the plate instead of floating small. Three drawings judged too schematic were redrawn in `courses/art-redraw.js`: c5m4l3 three lines of defence (hill fort with three walls, numbered and labelled, keep "Board"), c6m3l3 one strategy three countries (one river splitting into three channels to three towns), c6m5l1 one label three realities (three jars filled to different levels under one ribbon).
+Why: Brahim asked the reviewing session to adjust what the review found weak.
+Where to look: any drawing in c1, c2, c5, c6, c7, c8; the three redrawn ones at c5m4l3, c6m3l3, c6m5l1 (second slide).
+Tested: test-lessons c1, c5, c6 OK; check-fit on c1, c2, c5–c8: 0 problem in 97 decks; screenshots of the three redrawn drawings in day and night, FR.
+Uncertain / limits: the other drawings of c5–c8 keep their original content; the finish improves them but several remain simple. Building session: use `courses/art-redraw.js` as the reference level for any new or redrawn drawing.
+Status: waiting for Brahim's approval
+
 ## 2026-12-10: Course 8 (practical ESG reporting) gets the visual upgrade
 Commit(s): (this push)
 What changed: `c8` joins `VIS2`. Seven engravings (three tiers, the weave, the calendar, the address book, the lamp over the report, the assurance stamp, the recipe card) and three key figures (1,420 tCO₂e, £75–95m, 2.1).

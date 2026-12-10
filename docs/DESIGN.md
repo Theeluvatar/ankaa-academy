@@ -13,6 +13,7 @@ The look is a **moonlit engraved garden**: navy and gold, cream paper, fine line
 
 - Inline SVG, navy line work (stroke 1–1.4, round caps), fills with the `#hatch` pattern (fine 45° lines), gold accents, labels in Cormorant or Manrope. Use `currentColor` so the drawing follows the theme. Reference: `courses/art-esg.js` (8 drawings for the ESG pilot) and the garden in `garden.js`.
 - Process or cycle diagrams: annotated case schema (B3) with dashed gold connectors and numbered steps.
+- Every drawing is shown in an engraved plate (thin gold double frame, diamond studs) and gets the automatic engraving finish from `engrave.js`. Draw real scenes and objects with texture (stone courses, water lines, hatched volumes), not boxes and arrows: the redrawn fort, river delta and jars in `courses/art-redraw.js` are the reference level for new drawings, with the c1 iceberg and the garden.
 - Every drawing must be immediately readable: a plant must read as a plant. Brahim rejected a sprout that looked like a shell. Check your drawing at real size before showing it.
 - No copyrighted characters, logos or artworks. No photos of real people.
 

@@ -13,6 +13,7 @@ Plain static site, no build step, no framework. Everything runs in the browser.
 | `courses/exams.js` | Final exams `window.ACAD_EXAMS[id]` (shuffled with a seed). `courses/g5.js` has `ACAD_MOCKS`. |
 | `courses/certs.js` | Certificate titles, levels (`lvl`), statements (`prep`, `sub`), specialisation tracks. |
 | `courses/cards.js` | Cards of the day. `courses/art-esg.js`: engravings and their placement for the ESG pilot. |
+| `engrave.js` | Engraving finish applied at render to every `ACAD_ART` drawing: paper face, hatched offset shadow, crisper hatch, slight hand-drawn wobble, viewBox cropped to the content. Drawings stay simple SVG; the finish is automatic. `courses/art-redraw.js` holds redrawn drawings that replace weak ones by key. |
 | `garden.js` | Procedural engraved garden (`gardenScene(items, opts)`). |
 | `card.js` | Card of the day overlay with 3D flip (`ACAD_CARD.open()`). |
 | `onboard.js` | Onboarding, guided tour, first-time tips (`ACAD_ONBOARD`), `?demo=` links on staging. |
