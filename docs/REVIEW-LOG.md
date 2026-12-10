@@ -17,6 +17,15 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: Course 7 (ESG data and KPIs) gets the visual upgrade
+Commit(s): (this push)
+What changed: `c7` joins `VIS2`. Eight engravings (the book with pages torn out, the chain of custody, the four quadrants, the living register, the bridge, the watermill, the cut axis, the two dashboards) and two key figures (34.5 sector median, 35 KPIs).
+Why: continuing the visual upgrade across the catalogue, as Brahim asked.
+Where to look (test version, Course 7): c7m1l1 slide 2 · c7m1l3 slide 2 · c7m2l2 slide 2 · c7m2l3 slide 2 and last slide (35) · c7m3l1 slide 2 · c7m3l3 slide 2 · c7m4l1 slide 3 (34.5) · c7m4l2 slide 2 · c7m4l3 slide 2.
+Tested: test-lessons c7 OK (15 lessons, 48 steps); check-fit c7 0 in 15 decks; check-content c7 65, exactly the existing debt; check-case-order 0. Screenshots reviewed in FR, night theme.
+Uncertain / limits: drawings built without an options round; Brahim can ask for a redraw of any of them.
+Status: waiting for review
+
 ## 2026-12-10: Course 6 (materiality and strategy) gets the visual upgrade
 Commit(s): (this push)
 What changed: `c6` joins `VIS2`. Eight engravings (the threshold, one assessment two locks, the falling dominoes, the reach/depth balance, the three-level staircase, the prism, the three drawers, the three columns) and three key figures (400 suppliers, 23,000 BDT, 60 candidates).

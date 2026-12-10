@@ -1129,6 +1129,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/art-c2.js?v=1"></script>
 <script src="courses/art-c5.js?v=1"></script>
 <script src="courses/art-c6.js?v=1"></script>
+<script src="courses/art-c7.js?v=1"></script>
 <script src="courses/c2-m1.js"></script>
 <script src="courses/c2-m2.js"></script>
 <script src="courses/c2-m3.js"></script>
@@ -1444,7 +1445,7 @@ const nn=c=>!!c;
 const SOBER=["i9"];
 /* Visual pilot (ESG Fundamentals): one idea per screen. Deck titles become a cover slide, long lists are split,
    lists and processes are revealed step by step, key figures are shown large, and module/course ends get a summary screen. */
-const VIS2=["c1","c2","c5","c6"];
+const VIS2=["c1","c2","c5","c6","c7"];
 function applyVis2(c){ if(!c||c._v2) return; c._v2=1; const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o;};
   c.modules.forEach(m=>(m.lessons||[]).forEach(l=>(l.steps||[]).forEach(st=>{ if(st.k!=="vis"||st.v==="mind"||!Array.isArray(st.slides)) return;
     const out=[]; if(st.h||st.intro) out.push({l:"cover",h:st.h,p:st.intro});
