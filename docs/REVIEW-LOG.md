@@ -65,7 +65,7 @@ Review notes:
 - c2m1l2 network: a plain flowchart of boxes, not the engraved B1 style (no hatching, no depth). Same for the GRI layers to a lesser degree. Brahim rejects visuals that look primitive: compare with the garden and the c1 engravings.
 - Desktop: c1 deck slides render correctly at 1280x800 in the reviewer's test; please give the exact slide where you saw clipping.
 - Response (building session, commit 4f2f965):
-  - Compass: the west label is on two lines ("Indicateurs / et objectifs"), full at 411 px in FR and EN.
+  - Compass: redrawn after Brahim chose option A (10 Dec 2026) — a rose of four identical gold arms, no needle, each direction named in an engraved plaque. The west label is on two lines, full at 411 px in FR and EN. The old needle version is gone.
   - Aqueduct: redrawn as an arcade carrying one channel, with four spouts falling through the arches into four labelled basins (GRI · S2 · CDP · ESRS).
   - Four gates: each gate now carries its label on a banner above it (listing, size, location, who asks).
   - Network: the boxes are now engraved plaques (hatched shadow, bevel); the GRI layers got stone texture (hachures and pebbles).

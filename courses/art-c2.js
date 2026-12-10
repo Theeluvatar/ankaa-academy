@@ -45,15 +45,14 @@ const strata=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M150 56 v-16 M150 48 c-7 -3 -11 -9 -11 -13 c6 0 9 4 11 9 M150 50 c7 -3 11 -9 11 -13 c-6 0 -9 4 -11 9" ${sw}/>
 <g ${T} font-size="10"><text x="36" y="77" fill="${G}">GRI 101–418</text><text x="36" y="118">GRI 11+</text><text x="36" y="172">GRI 1 · 2 · 3</text></g></svg>`;
 
-/* TCFD: four directions */
-const compass=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
-<circle cx="150" cy="104" r="62" ${sw}/><circle cx="150" cy="104" r="48" fill="none" stroke="currentColor" stroke-width=".8"/>
-<path d="M150 42 V166 M88 104 H212" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/>
-<g fill="${G}"><path d="M150 28 l6 12 h-12 Z"/><path d="M150 180 l6 -12 h-12 Z"/><path d="M226 104 l-12 6 v-12 Z"/><path d="M74 104 l12 6 v-12 Z"/></g>
-<path d="M150 104 L182 76 L168 108 Z" fill="${G}" stroke="currentColor" stroke-width="1"/><circle cx="150" cy="104" r="5" fill="currentColor"/>
-<g ${T} font-size="9.5" text-anchor="middle"><text x="150" y="20">${t.n}</text><text x="150" y="198">${t.s}</text></g>
-<text x="232" y="101" ${T} font-size="9.5" text-anchor="start">${t.e}</text>
-<text x="70" y="97" ${T} font-size="9.5" text-anchor="end">${t.w.map((l,i)=>`<tspan x="70" dy="${i?12:0}">${l}</tspan>`).join("")}</text></svg>`;
+/* TCFD: four directions, one reading (option A chosen by Brahim, 10 Dec 2026) */
+const compass=t=>{const plaque=(cx,cy,w,lines)=>`<rect x="${cx-w/2}" y="${cy-10}" width="${w}" height="${lines.length>1?26:20}" rx="4" ${H} stroke="currentColor" stroke-width="1.2"/><text x="${cx}" y="${cy-(lines.length>1?2:-3)}" text-anchor="middle" ${T} font-size="9">${lines.map((l,i)=>`<tspan x="${cx}" dy="${i?11:0}">${l}</tspan>`).join("")}</text>`;
+return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
+<circle cx="150" cy="104" r="42" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="150" cy="104" r="30" fill="none" stroke="currentColor" stroke-width=".7" opacity=".55"/>
+<g fill="none" stroke="${G}" stroke-width="2.4" stroke-linecap="round"><path d="M150 78 V54"/><path d="M176 104 H200"/><path d="M150 130 V154"/><path d="M124 104 H100"/></g>
+<g fill="${G}"><path d="M150 46 l7 11 h-14 Z"/><path d="M208 104 l-11 7 v-14 Z"/><path d="M150 162 l7 -11 h-14 Z"/><path d="M92 104 l11 7 v-14 Z"/></g>
+<circle cx="150" cy="104" r="14" ${H} stroke="currentColor" stroke-width="1.2"/><circle cx="150" cy="104" r="6.5" fill="none" stroke="${G}" stroke-width="1.2"/>
+${plaque(150,18,96,[t.n])}${plaque(254,104,80,[t.e])}${plaque(150,192,116,[t.s])}${plaque(42,104,76,t.w)}</svg>`;};
 
 /* The CSRD funnel after the Omnibus */
 const funnel=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
