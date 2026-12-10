@@ -10,7 +10,7 @@ const G="#B7791F";
 const T='font-family="Manrope,sans-serif" font-weight="700" fill="currentColor"';
 const TC='font-family="Cormorant Garamond,serif" font-weight="700" fill="'+G+'"';
 const BI=(f,en,fr)=>({en:f(en),fr:f(fr)});
-const node=(x,y,l)=>`<rect x="${x-29}" y="${y-12}" width="58" height="24" rx="4" ${sw}/><text x="${x}" y="${y+4}" text-anchor="middle" ${T} font-size="10">${l}</text>`;
+const node=(x,y,l)=>`<rect x="${x-26}" y="${y-8}" width="58" height="24" rx="4" ${H} stroke="currentColor" stroke-width="1.1"/><rect x="${x-29}" y="${y-12}" width="58" height="24" rx="4" fill="#FBF6EE" stroke="currentColor" stroke-width="1.3"/><text x="${x}" y="${y+4}" text-anchor="middle" ${T} font-size="10">${l}</text>`;
 
 /* A crowded landscape: signposts pointing in every direction */
 const landscape=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}"><path d="M12 190 H288" ${sw}/><path d="M26 190 l4 -8 M36 190 l3 -5 M196 190 l4 -8 M206 190 l3 -5 M272 190 l4 -8 M282 190 l3 -5" fill="none" stroke="currentColor" stroke-width=".8"/>
@@ -27,20 +27,20 @@ const network=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M89 164 H119"/><path d="M95 159 l-7 5 l7 5"/><path d="M113 159 l7 5 l-7 5"/></g>
 ${node(150,44,"TCFD")}${node(60,104,"SASB")}${node(150,104,"ISSB")}${node(240,104,"CDP")}${node(60,164,"GRI")}${node(150,164,"ESRS")}</svg>`;
 
-/* Four gates, in order */
-const gates=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
-<path d="M14 194 H286" ${sw}/>
-<path d="M26 66 H274 V192 H26 Z" ${sw}/><path d="M26 66 H274" fill="none" stroke="currentColor" stroke-width="2.2"/>
-<g ${H}><path d="M26 66 H45 V192 H26 Z"/><path d="M79 66 H103 V192 H79 Z"/><path d="M137 66 H161 V192 H137 Z"/><path d="M195 66 H219 V192 H195 Z"/><path d="M253 66 H274 V192 H253 Z"/></g>
-<g ${sw}><path d="M45 192 V143 a17 17 0 0 1 34 0 V192"/><path d="M103 192 V143 a17 17 0 0 1 34 0 V192"/><path d="M161 192 V143 a17 17 0 0 1 34 0 V192"/><path d="M219 192 V143 a17 17 0 0 1 34 0 V192"/></g>
-<g ${TC} font-size="14" text-anchor="middle"><text x="62" y="58">1</text><text x="120" y="58">2</text><text x="178" y="58">3</text><text x="236" y="58">4</text></g>
-<path d="M14 200 H286" fill="none" stroke="${G}" stroke-width="1.2" stroke-dasharray="5 4"/></svg>`;
+/* Four gates, each carrying its own label */
+const gates=t=>{const X=[47,101,155,209],W=44;const plaque=(cx,l)=>`<g ${sw}><path d="M${cx-24} 46 H${cx+24} V76 L${cx} 84 L${cx-24} 76 Z" fill="url(#hatch)"/></g><text x="${cx}" y="${l.length>1?62:68}" text-anchor="middle" ${T} font-size="7.5">${l.map((x,i)=>`<tspan x="${cx}" dy="${i?9:0}">${x}</tspan>`).join("")}</text>`;
+return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
+<path d="M8 166 H292" ${sw}/>
+${X.map((x,i)=>`<g ${sw}><path d="M${x} 166 V104 H${x+W} V166"/></g><text x="${x+W/2}" y="122" text-anchor="middle" ${TC} font-size="13">${i+1}</text>${plaque(x+W/2,t.l[i])}`).join("")}
+<path d="M8 174 H292" fill="none" stroke="${G}" stroke-width="1.2" stroke-dasharray="5 4"/></svg>`;};
 
 /* Three layers: universal, sector, topic */
 const strata=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M22 56 H278 V196 H22 Z" ${sw}/><path d="M22 56 H278" fill="none" stroke="currentColor" stroke-width="2"/>
 <path d="M22 90 H278 M22 136 H278" ${sw}/>
 <g ${H}><path d="M22 90 H278 V136 H22 Z" opacity=".45"/><path d="M22 136 H278 V196 H22 Z"/></g>
+<g fill="none" stroke="currentColor" stroke-width=".7" opacity=".55"><path d="M40 104 h10 M120 116 h14 M196 100 h9 M244 124 h12 M70 128 h8 M160 130 h11"/><path d="M52 158 h12 M96 176 h10 M150 152 h9 M206 184 h13 M250 160 h10 M64 188 h9 M178 168 h8"/></g>
+<g fill="none" stroke="currentColor" stroke-width=".9" opacity=".7"><circle cx="118" cy="112" r="2.6"/><circle cx="222" cy="118" r="2"/><circle cx="76" cy="168" r="3"/><circle cx="190" cy="180" r="2.4"/><circle cx="132" cy="186" r="2"/></g>
 <path d="M36 56 l4 -10 M46 56 l3 -7 M262 56 l4 -9 M272 56 l3 -6" fill="none" stroke="currentColor" stroke-width="1"/>
 <path d="M150 56 v-16 M150 48 c-7 -3 -11 -9 -11 -13 c6 0 9 4 11 9 M150 50 c7 -3 11 -9 11 -13 c-6 0 -9 4 -11 9" ${sw}/>
 <g ${T} font-size="10"><text x="36" y="77" fill="${G}">GRI 101–418</text><text x="36" y="118">GRI 11+</text><text x="36" y="172">GRI 1 · 2 · 3</text></g></svg>`;
@@ -53,7 +53,7 @@ const compass=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M150 104 L182 76 L168 108 Z" fill="${G}" stroke="currentColor" stroke-width="1"/><circle cx="150" cy="104" r="5" fill="currentColor"/>
 <g ${T} font-size="9.5" text-anchor="middle"><text x="150" y="20">${t.n}</text><text x="150" y="198">${t.s}</text></g>
 <text x="232" y="101" ${T} font-size="9.5" text-anchor="start">${t.e}</text>
-<text x="68" y="101" ${T} font-size="9.5" text-anchor="end">${t.w}</text></svg>`;
+<text x="70" y="97" ${T} font-size="9.5" text-anchor="end">${t.w.map((l,i)=>`<tspan x="70" dy="${i?12:0}">${l}</tspan>`).join("")}</text></svg>`;
 
 /* The CSRD funnel after the Omnibus */
 const funnel=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -72,26 +72,28 @@ const doubleMat=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><path d="M50 172 v-24"/><path d="M50 158 c-10 -2 -17 -9 -17 -16 c9 0 15 5 17 12 M50 160 c10 -2 17 -9 17 -16 c-9 0 -15 5 -17 12"/><circle cx="50" cy="146" r="13" ${H}/><circle cx="50" cy="146" r="13" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="92" cy="154" r="5.5"/><path d="M92 160 v15 M83 166 h18 M85 176 l7 -9 M99 176 l-7 -9"/><circle cx="114" cy="159" r="4.5"/><path d="M114 164 v12 M107 169 h14 M108 177 l6 -8 M120 177 l-6 -8"/></g>
 <g ${sw}><circle cx="236" cy="158" r="16"/><circle cx="236" cy="158" r="10" fill="none" stroke="${G}" stroke-width="1.2"/><path d="M236 148 v20" fill="none" stroke="${G}" stroke-width="1.2"/></g></svg>`;
 
-/* One source, several outlets */
-const aqueduct=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
-<path d="M10 158 C36 158 42 126 60 96 L70 96 L70 158 Z" ${sw} ${H}/><path d="M14 158 H70" ${sw}/>
-<path d="M24 140 c5 -5 10 -5 15 0 c5 5 10 5 15 0" fill="none" stroke="${G}" stroke-width="1.2"/><circle cx="40" cy="128" r="2.4" fill="${G}"/>
-<path d="M70 74 H272 V86 H70 Z" ${sw}/><path d="M74 80 H268" fill="none" stroke="${G}" stroke-width="1" stroke-dasharray="3 3"/>
-<g ${sw}><path d="M64 86 V158 M64 158 H56 M64 158 H72"/><path d="M248 86 V158 M248 158 H240 M248 158 H256"/></g>
-<g fill="none" stroke="${G}" stroke-width="1.2" stroke-dasharray="3 3"><path d="M84 86 V114"/><path d="M134 86 V114"/><path d="M184 86 V114"/><path d="M232 86 V114"/></g>
-<g ${sw}><path d="M66 114 H102 V130 H66 Z"/><path d="M116 114 H152 V130 H116 Z"/><path d="M166 114 H202 V130 H166 Z"/><path d="M214 114 H250 V130 H214 Z"/></g>
-<g fill="none" stroke="${G}" stroke-width="1"><path d="M68 124 H100"/><path d="M118 124 H150"/><path d="M168 124 H200"/><path d="M216 124 H248"/></g>
-<g ${T} font-size="9" text-anchor="middle"><text x="84" y="148">GRI</text><text x="134" y="148">S2</text><text x="184" y="148">CDP</text><text x="232" y="148">ESRS</text></g></svg>`;
+/* One source, several outlets: an arcade carrying one channel to four taps */
+const aqueduct=t=>{const P=[16,84,152,220,288],A=[50,118,186,254];
+return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
+<path d="M8 190 H292" ${sw}/>
+<path d="M8 36 H292 V52 H8 Z" ${sw}/><path d="M12 44 H288" fill="none" stroke="${G}" stroke-width="1.2" stroke-dasharray="4 3"/>
+<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">${A.map(x=>`<path d="M${x-34} 150 V116 a34 34 0 0 1 68 0 V150"/>`).join("")}</g>
+<g fill="url(#hatch)" stroke="currentColor" stroke-width="1.3">${P.map(x=>`<path d="M${x} 52 V150 h-10 v40 h20 v-40 h-10"/>`).join("")}</g>
+<g fill="none" stroke="${G}" stroke-width="1.3" stroke-dasharray="3 3">${A.map(x=>`<path d="M${x} 52 V96"/>`).join("")}</g>
+<g fill="none" stroke="currentColor" stroke-width="1.3">${A.map(x=>`<path d="M${x-22} 158 h44 v16 h-44 Z"/>`).join("")}</g>
+<g fill="none" stroke="${G}" stroke-width="1">${A.map(x=>`<path d="M${x-19} 166 h38"/>`).join("")}</g>
+<g ${T} font-size="9" text-anchor="middle">${A.map((x,i)=>`<text x="${x}" y="188">${t.out[i]}</text>`).join("")}</g>
+<g fill="none" stroke="${G}" stroke-width="1.3" stroke-linecap="round"><path d="M12 40 c4 3 8 3 12 0 c4 -3 8 -3 12 0"/><path d="M12 47 c4 3 8 3 12 0 c4 -3 8 -3 12 0" opacity=".65"/></g></svg>`;};
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{
  c2landscape:BI(landscape,{alt:"A crowded landscape"},{alt:"Un paysage encombré"}),
  c2network:BI(network,{alt:"Five systems and their links"},{alt:"Cinq systèmes et leurs liens"}),
- c2gates:BI(gates,{alt:"Four gates in a wall"},{alt:"Quatre portes dans un mur"}),
+ c2gates:BI(gates,{alt:"Four gates, each labelled",l:[["Listing"],["Size"],["Location"],["Who","asks"]]},{alt:"Quatre portes, chacune étiquetée",l:[["Cotation"],["Taille"],["Lieu"],["Qui","demande"]]}),
  c2strata:BI(strata,{alt:"Three layers of ground"},{alt:"Trois couches de sol"}),
- c2compass:BI(compass,{alt:"A compass with four directions",n:"Governance",e:"Strategy",s:"Risk management",w:"Metrics and targets"},{alt:"Une boussole à quatre directions",n:"Gouvernance",e:"Stratégie",s:"Gestion des risques",w:"Indicateurs et objectifs"}),
+ c2compass:BI(compass,{alt:"A compass with four directions",n:"Governance",e:"Strategy",s:"Risk management",w:["Metrics and","targets"]},{alt:"Une boussole à quatre directions",n:"Gouvernance",e:"Stratégie",s:"Gestion des risques",w:["Indicateurs","et objectifs"]}),
  c2funnel:BI(funnel,{alt:"A funnel",top:"≈ 50,000",bottom:"1,000 employees · €450m"},{alt:"Un entonnoir",top:"≈ 50 000",bottom:"1 000 salariés · 450 M€"}),
  c2double:BI(doubleMat,{alt:"Two directions between company and world",left:"Impact",right:"Financial"},{alt:"Deux sens entre l’entreprise et le monde",left:"Impact",right:"Financier"}),
- c2aqueduct:BI(aqueduct,{alt:"An aqueduct with four outlets"},{alt:"Un aqueduc à quatre sorties"})
+ c2aqueduct:BI(aqueduct,{alt:"An aqueduct feeding four outlets",out:["GRI","S2","CDP","ESRS"]},{alt:"Un aqueduc alimentant quatre sorties",out:["GRI","S2","CDP","ESRS"]})
 });
 
 /* where: [lesson id, visual step index (in the original course), insert before slide index of the ORIGINAL deck] */
