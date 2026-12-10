@@ -17,6 +17,15 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: Course 8 (practical ESG reporting) gets the visual upgrade
+Commit(s): (this push)
+What changed: `c8` joins `VIS2`. Seven engravings (three tiers, the weave, the calendar, the address book, the lamp over the report, the assurance stamp, the recipe card) and three key figures (1,420 tCO₂e, £75–95m, 2.1).
+Why: continuing the visual upgrade across the catalogue.
+Where to look (test version, Course 8): c8m1l1 · c8m1l2 · c8m1l3 · c8m2l2 (1 420) · c8m2l3 · c8m3l3 (75 à 95 M£) · c8m4l2 (2,1) · c8m4l3 · c8m5l1 · c8m5l2 — second slide of each deck unless stated.
+Tested: test-lessons c8 OK (15 lessons, 45 steps); check-fit c8 0 in 15 decks; check-content c8 65, exactly the existing debt; check-case-order 0. Screenshots reviewed in FR, night theme.
+Uncertain / limits: drawings built without an options round.
+Status: waiting for review
+
 ## 2026-12-10: Course 7 (ESG data and KPIs) gets the visual upgrade
 Commit(s): (this push)
 What changed: `c7` joins `VIS2`. Eight engravings (the book with pages torn out, the chain of custody, the four quadrants, the living register, the bridge, the watermill, the cut axis, the two dashboards) and two key figures (34.5 sector median, 35 KPIs).

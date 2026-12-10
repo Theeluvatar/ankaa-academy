@@ -11,6 +11,7 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 - Corporate Governance (c5) visual extension, same pattern: 7 engravings (chain of accountability, board table, two gears, shield, one scale, three lines of defence, four dials), 3 key-figure screens (20–25 %, 43 %, 20 %), end screens.
 - Materiality and ESG Strategy (c6) visual extension: 8 engravings, 3 key-figure screens (400, 23 000, 60).
 - ESG Data and KPIs (c7) visual extension: 8 engravings, 2 key-figure screens (34,5 and 35).
+- Practical ESG Reporting (c8) visual extension: 7 engravings, 3 key-figure screens (1 420, 75–95 M£, 2,1).
 - Sober dialogue transcript on ISO 9001 (i9).
 - Certificate renaming for ISO courses ("Standard knowledge certificate", track "ISO Management Systems Specialist, attested by Ankaa Academy").
 - Onboarding (presentation, 3 questions, personal path), guided tour, first-time tips, test area in Profile.
