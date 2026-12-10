@@ -32,10 +32,10 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          rsync -a --exclude .git --exclude .github live/ _site/
+          rsync -a --exclude .git --exclude .github --exclude .claude --exclude docs --exclude tools --exclude CLAUDE.md live/ _site/
           if [ -f stage/index.html ]; then
             mkdir -p _site/staging
-            rsync -a --exclude .git --exclude .github stage/ _site/staging/
+            rsync -a --exclude .git --exclude .github --exclude .claude --exclude docs --exclude tools --exclude CLAUDE.md stage/ _site/staging/
             # Show a "test version" banner so the two are never confused
             sed -i 's#<body\([^>]*\)>#<body\1><div style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:100000;background:\#C0392B;color:\#fff;font:600 11px/1 system-ui;padding:5px 12px;border-radius:0 0 10px 10px;letter-spacing:.08em">TEST VERSION</div>#' _site/staging/index.html
           fi
