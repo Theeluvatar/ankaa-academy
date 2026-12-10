@@ -1138,6 +1138,8 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/art-redraw.js?v=1"></script>
 <script src="courses/art-c7.js?v=1"></script>
 <script src="courses/art-c8.js?v=1"></script>
+<script src="courses/art-c9.js?v=1"></script>
+<script src="courses/art-gw.js?v=1"></script>
 <script src="courses/c2-m1.js"></script>
 <script src="courses/c2-m2.js"></script>
 <script src="courses/c2-m3.js"></script>
@@ -1453,12 +1455,12 @@ const nn=c=>!!c;
 const SOBER=["i9"];
 /* Visual pilot (ESG Fundamentals): one idea per screen. Deck titles become a cover slide, long lists are split,
    lists and processes are revealed step by step, key figures are shown large, and module/course ends get a summary screen. */
-const VIS2=["c1","c2","c5","c6","c7","c8"];
+const VIS2=["c1","c2","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"];
 function applyVis2(c){ if(!c||c._v2) return; c._v2=1; const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o;};
   c.modules.forEach(m=>(m.lessons||[]).forEach(l=>(l.steps||[]).forEach(st=>{ if(st.k!=="vis"||st.v==="mind"||!Array.isArray(st.slides)) return;
     const out=[]; if(st.h||st.intro) out.push({l:"cover",h:st.h,p:st.intro});
-    st.slides.forEach(sl=>{ const key=sl.l==="icons"?"items":sl.l==="flow"?"steps":sl.l==="timeline"?"ev":null, max=sl.l==="icons"?3:sl.l==="timeline"?3:4;
-      if(key&&Array.isArray(sl[key])&&sl[key].length>max){ const parts=chunk(sl[key],Math.ceil(sl[key].length/Math.ceil(sl[key].length/max))); parts.forEach((pt,i)=>out.push(Object.assign({},sl,{[key]:pt,part:[i+1,parts.length],start:i?parts.slice(0,i).reduce((n,x)=>n+x.length,0):0}))); }
+    st.slides.forEach(sl=>{ const key=sl.l==="icons"?"items":sl.l==="flow"?"steps":sl.l==="timeline"?"ev":sl.l==="bars"?"rows":null, max=sl.l==="icons"?3:sl.l==="timeline"?3:sl.l==="bars"?5:4;
+      if(key&&Array.isArray(sl[key])&&sl[key].length>max){ const parts=chunk(sl[key],Math.ceil(sl[key].length/Math.ceil(sl[key].length/max))); parts.forEach((pt,i)=>out.push(Object.assign({},sl,{[key]:pt,part:[i+1,parts.length],start:i?parts.slice(0,i).reduce((n,x)=>n+x.length,0):0},sl.l==="bars"&&i<parts.length-1?{note:null}:{}))); }
       else out.push(sl); });
     st.slides=out; st._v2=1; })));
 }
@@ -1491,10 +1493,12 @@ if(LIVE.co)LIVE.co.skills=_b(["Describe what ESG consultants deliver and choose 
 if(LIVE.wa)LIVE.wa.skills=_b(["Explain why water risk is local and name its three forms", "Build a site water balance: withdrawal, discharge, consumption", "Assess basin risk with recognised tools", "Set water targets that fit the basin", "Plan efficiency, reuse and collective action", "Report on water and avoid misleading claims"],["Expliquer pourquoi le risque eau est local et en citer les trois formes", "Établir le bilan hydrique d’un site : prélèvement, rejet, consommation", "Évaluer le risque à l’échelle du bassin avec des outils reconnus", "Fixer des objectifs eau adaptés au bassin", "Planifier efficacité, réutilisation et action collective", "Rendre compte sur l’eau et éviter les allégations trompeuses"]);
 if(LIVE.jt)LIVE.jt.skills=_b(["Define a just transition and identify who is affected", "Explain why it matters to business and investors", "Describe the public policy and finance landscape", "Map the social impacts of a transition", "Build a workforce transition plan", "Engage communities and suppliers and report progress"],["Définir la transition juste et identifier les personnes concernées", "Expliquer pourquoi elle compte pour les entreprises et les investisseurs", "Décrire le cadre des politiques publiques et du financement", "Cartographier les impacts sociaux d’une transition", "Construire un plan de transition pour les salariés", "Associer communautés et fournisseurs et rendre compte des progrès"]);
 if(LIVE.sp)LIVE.sp.skills=_b(["Define sustainable procurement and set policy, roles and incentives", "Find hotspots and opportunities across spend categories", "Write ESG requirements and weight the evaluation", "Compare offers on total cost of ownership", "Check supplier evidence and write ESG clauses and KPIs", "Develop suppliers and measure procurement performance"],["Définir les achats responsables et fixer politique, rôles et incitations", "Repérer les points chauds et les opportunités par catégorie d’achat", "Rédiger des exigences ESG et pondérer l’évaluation", "Comparer les offres en coût total de possession", "Vérifier les preuves des fournisseurs et rédiger clauses et indicateurs ESG", "Développer les fournisseurs et mesurer la performance achats"]);
-function applyArt(c){ const P=(window.ACAD_ART_PLACE||{})[c&&c.id]; if(!P||c._art) return; c._art=1; const L={}; c.modules.forEach(m=>(m.lessons||[]).forEach(l=>L[l.id]=l));
-  P.slice().sort((a,b)=>b[2]-a[2]).forEach(([id,si,j,sl])=>{ const st=L[id]&&L[id].steps[si]; if(st&&Array.isArray(st.slides)) st.slides.splice(j,0,sl); }); }
+/* Runs twice: some lessons only become decks in applyNewNav, so a second pass places their art. Each slide is placed once. */
+function applyArt(c){ const P=(window.ACAD_ART_PLACE||{})[c&&c.id]; if(!P) return; const L={}; c.modules.forEach(m=>(m.lessons||[]).forEach(l=>L[l.id]=l));
+  P.slice().sort((a,b)=>b[2]-a[2]).forEach(([id,si,j,sl])=>{ if(sl._placed) return; const st=L[id]&&L[id].steps[si]; if(st&&Array.isArray(st.slides)){ st.slides.splice(j,0,sl); sl._placed=1; } }); }
 VIS2.forEach(id=>applyArt(LIVE[id]));
 Object.values(LIVE).forEach(applyNewNav);
+VIS2.forEach(id=>applyArt(LIVE[id]));
 VIS2.forEach(id=>applyVis2(LIVE[id]));
 /* Mock exams (GRI 5): defined by the course file, shown as separate mock buttons. */
 Object.keys(window.ACAD_MOCKS||{}).forEach(id=>{const c=LIVE[id],m=window.ACAD_MOCKS[id];if(c&&Array.isArray(m)&&m.length){c.mocks=m;if(!c.exam||!c.exam.length)c.exam=m[0];}});

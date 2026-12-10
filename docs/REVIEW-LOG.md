@@ -17,6 +17,15 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: The visual upgrade reaches every course; courses 9 and gw get their engravings
+Commit(s): (this push)
+What changed: `VIS2` now lists all 50 courses, so every lesson opens on a cover slide, long icon, timeline, flow and bar lists are split, and the end-of-module and end-of-course screens are on everywhere. Two defects found while doing it are fixed: `applyVis2` now splits bar slides above five rows (this removed the only overflow, in `sim1l3` of the stocks course), and `applyArt` runs a second time after `applyNewNav`, because some lessons only become decks at that point and their art was silently dropped (this had cost two drawings in gw). Course 9 (sustainable finance) gets seven engravings and three key figures, course gw (greenwashing) seven engravings.
+Why: Brahim asked for the whole catalogue in one go.
+Where to look: any course now opens on a cover. Engravings: Course 9 (five channels, exclusion to impact, ring-fenced proceeds, the step-up coupon, 6/8/9, the painted wall, the coalition) and gw (the cup and its price, the spotlight, the two lines, the offset balance, the gavel, the mirror, the three labels).
+Tested: `node tools/check-fit.js` on all 50 courses (603 decks) at 411x760: 0 problem. `node tools/test-lessons.js c9` OK, `gw` OK. `node tools/check-case-order.js` 0. Content untouched.
+Uncertain / limits: the engravings for c9 and gw were drawn without an options round. Courses that are not in the list c1–c9 and gw now have the structure (covers, splits, end screens) but no engravings yet; they are added course by course. Desktop art slides still push the caption below the fold (pre-existing).
+Status: waiting for review
+
 ## 2026-12-10: Engraving finish for all course drawings, three drawings redrawn (reviewing session)
 Commit(s): (this push)
 What changed: every course drawing (c1, c2, c5–c8) now sits in an engraved plate (thin gold double frame with diamond studs) and gets an automatic engraving finish (`engrave.js`): solid paper face, hatched shadow offset down-right, crisper hatch, slight hand-drawn wobble, and the drawing is cropped to its content so it fills the plate instead of floating small. Three drawings judged too schematic were redrawn in `courses/art-redraw.js`: c5m4l3 three lines of defence (hill fort with three walls, numbered and labelled, keep "Board"), c6m3l3 one strategy three countries (one river splitting into three channels to three towns), c6m5l1 one label three realities (three jars filled to different levels under one ribbon).

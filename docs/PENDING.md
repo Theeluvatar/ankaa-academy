@@ -12,6 +12,8 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 - Materiality and ESG Strategy (c6) visual extension: 8 engravings, 3 key-figure screens (400, 23 000, 60).
 - ESG Data and KPIs (c7) visual extension: 8 engravings, 2 key-figure screens (34,5 and 35).
 - Practical ESG Reporting (c8) visual extension: 7 engravings, 3 key-figure screens (1 420, 75–95 M£, 2,1).
+- Sustainable Finance (c9) and Greenwashing (gw) visual extensions: 7 engravings each, 3 key figures in c9.
+- The other 40 courses have the structure of the upgrade (cover slides, split lists, end screens) but not yet their engravings: to be drawn course by course.
 - Sober dialogue transcript on ISO 9001 (i9).
 - Certificate renaming for ISO courses ("Standard knowledge certificate", track "ISO Management Systems Specialist, attested by Ankaa Academy").
 - Onboarding (presentation, 3 questions, personal path), guided tour, first-time tips, test area in Profile.
