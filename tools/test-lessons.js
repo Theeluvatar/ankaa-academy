@@ -33,7 +33,7 @@ w.addEventListener('load',async()=>{try{
     for(let s=0;s<l.steps.length;s++){
       const st=l.steps[s];nsteps++;types[st.k]=(types[st.k]||0)+1;
       if(st.k!=='learn'&&st.k!=='vis'){ solve(st); c('[data-chk]'); if(!d.querySelector('.sheet.ok'))errs.push(l.id+' step'+s+' '+st.k); }
-      const h=d.getElementById('app').innerHTML; if(/undefined|\[object|NaN/.test(h)) {errs.push(l.id+' render '+s);const mm=h.match(/.{80}(undefined|\[object|NaN).{40}/);console.log('CTX',mm&&mm[0]);}
+      const h=d.getElementById('app').innerHTML; if(/undefined|\[object|\bNaN\b/.test(h)) {errs.push(l.id+' render '+s);const mm=h.match(/.{80}(undefined|\[object|\bNaN\b).{40}/);console.log('CTX',mm&&mm[0]);}
       d.querySelectorAll('[data-deckbtn]').forEach(x=>x.removeAttribute('data-deckbtn'));c('[data-next]');
     }
     if(!d.querySelector('.finish'))errs.push(l.id+' no finish');

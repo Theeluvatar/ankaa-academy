@@ -17,6 +17,12 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: Review of the all-course structure change and the engravings of c9, gw, g1–g5 (reviewing session)
+Checks rerun by the reviewer on all 50 courses: test-lessons all OK (the e2 "render" error was a false positive on NaNO₃, fixed in `tools/test-lessons.js`); check-case-order 0; content debt 923 (down from 939). Facts checked: GRI exam 40 questions in 60 minutes, 75% pass mark (GRI policy documents) — correct.
+To correct (building session):
+- c9m2l1 hero "8–10% of the MSCI World removed by a fossil exclusion; tobacco costs 2–3%": not supported. MSCI's own 2018 consultation puts tobacco at about 1.1–1.4% of the ACWI, and a broad ESG screen moves the energy weight by about 1.2 points. Replace with sourced figures (MSCI factsheets) or remove the hero.
+- Drawing quality: many new drawings in g1, g2, g5, c9 are still boxes, lines and checklists (g1 long list to short list, four reasons, thirty disclosures; g2 grievance box; g5 read the level of the sentence; c9 product affected, penalty). They do not reach the reference level set in docs/DESIGN.md (`courses/art-redraw.js`, the c1 iceberg, the garden). Good ones: g3 sector wheel and overlapping circles, g5 exam clock, gw repainted wall. Slow down: one course at a time, show Brahim three drawings first, redraw the schematic ones before moving on.
+Status: changes requested. Not published.
 ## 2026-12-10: Carbon accounting (ghg) gets its engravings
 Commit(s): (this push)
 What changed: five engravings (the four-step chain from source to total, the balance between gases and CO₂e, the boundary fence, the kiln, the leak) and two key figures (2,019.6 t, 56.4 t).
