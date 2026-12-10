@@ -7,6 +7,7 @@ Updated 10 December 2026. Keep this file current: move items, mark them done, ad
 These are built on `staging` and not yet on `main`. Don't extend them to other courses until Brahim validates.
 
 - ESG Fundamentals (c1) visual pilot: cover slides, one idea per slide, 8 engravings, 3 key-figure screens, end-of-module and end-of-course screens.
+- ESG Standards and Reporting (c2) visual extension, built on the c1 pattern: cover slides, 8 engravings (landscape of standards, who feeds whom, four gates, GRI layers, TCFD compass, CSRD funnel, double materiality, one source/four outlets), 3 key-figure screens (130,000 t Scope 3, 61 %, 77 SASB industries), end screens. Drawing labels are bilingual from now on.
 - Sober dialogue transcript on ISO 9001 (i9).
 - Certificate renaming for ISO courses ("Standard knowledge certificate", track "ISO Management Systems Specialist, attested by Ankaa Academy").
 - Onboarding (presentation, 3 questions, personal path), guided tour, first-time tips, test area in Profile.
