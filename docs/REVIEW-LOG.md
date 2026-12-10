@@ -17,6 +17,17 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: Course 6 (materiality and strategy) gets the visual upgrade
+Commit(s): (this push)
+What changed: `c6` joins `VIS2`. Eight engravings (the threshold, one assessment two locks, the falling dominoes, the reach/depth balance, the three-level staircase, the prism, the three drawers, the three columns) and three key figures (400 suppliers, 23,000 BDT, 60 candidates).
+Why: Brahim asked to continue the visual upgrade with all the remaining courses.
+Where to look (test version, Course 6):
+- c6m1l1 slide 3 · c6m1l3 slide 2 · c6m1l4 slide 2 · c6m2l1 slide 2 · c6m3l1 slide 2 · c6m3l3 slide 2 · c6m3l4 slide 2 · c6m5l1 slide 2
+- Key figures: c6m1l2 last slide (400), c6m2l3 slide 3 (23 000), c6m2l4 last slide (60)
+Tested: `node tools/test-lessons.js c6` OK (19 lessons, 60 steps); `node tools/check-fit.js c6` 0 problem in 19 decks at 411x760; `node tools/check-content.js c6` 69 problems, exactly the existing debt; `node tools/check-case-order.js` 0. Screenshots reviewed in FR, night theme.
+Uncertain / limits: drawings not shown as options first, unlike the compass; Brahim can ask for any redraw. Figures checked against the lesson content (ACFE not relevant here; 12,500 vs 23,000 BDT is from the course).
+Status: waiting for review
+
 ## 2026-12-10: Course 5 (corporate governance) gets the visual upgrade
 Commit(s): 09ab53b
 What changed: `c5` joins `VIS2`, so its decks now open on a cover slide, split long icon and timeline lists, and get the end-of-module and end-of-course screens. Seven engravings and three key-figure screens were added in the same grammar as c1 and c2 (`courses/art-c5.js`).
