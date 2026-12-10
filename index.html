@@ -1126,6 +1126,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/c1-exercises.js"></script>
 <script src="courses/c1v2.js"></script>
 <script src="courses/art-esg.js?v=1"></script>
+<script src="courses/art-c2.js?v=1"></script>
 <script src="courses/c2-m1.js"></script>
 <script src="courses/c2-m2.js"></script>
 <script src="courses/c2-m3.js"></script>
@@ -1441,7 +1442,7 @@ const nn=c=>!!c;
 const SOBER=["i9"];
 /* Visual pilot (ESG Fundamentals): one idea per screen. Deck titles become a cover slide, long lists are split,
    lists and processes are revealed step by step, key figures are shown large, and module/course ends get a summary screen. */
-const VIS2=["c1"];
+const VIS2=["c1","c2"];
 function applyVis2(c){ if(!c||c._v2) return; c._v2=1; const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o;};
   c.modules.forEach(m=>(m.lessons||[]).forEach(l=>(l.steps||[]).forEach(st=>{ if(st.k!=="vis"||st.v==="mind"||!Array.isArray(st.slides)) return;
     const out=[]; if(st.h||st.intro) out.push({l:"cover",h:st.h,p:st.intro});
@@ -1979,7 +1980,7 @@ function slideV2(sl){ const T_=x=>fmt(tx(x)); const pt=sl.part?` <span class="pt
     case "big": { const b=T_(sl.big)||"", hero=b.replace(/<[^>]+>/g,"").length<=26; return `<div class="sl v2b ${hero?"hero":""}">${sl.kick?`<div class="kick">${T_(sl.kick)}</div>`:""}<div class="v2big">${b}</div>${sl.sub?`<div class="v2sub">${T_(sl.sub)}</div>`:""}</div>`; }
     case "icons": return `<div class="sl"><div class="slh">${T_(sl.h)}${pt}</div><div class="ilist">${sl.items.map((it,i)=>`<div class="ili rv" style="--d:${.35+i*.55}s">${ENGR(it.ic)}<div><b>${T_(it.h)}</b>${it.p?`<span>${T_(it.p)}</span>`:""}</div></div>`).join("")}</div></div>`;
     case "flow": return `<div class="sl"><div class="slh">${T_(sl.h)}${pt}</div><div class="pflow">${sl.steps.map((x,i)=>`<div class="pst rv" style="--d:${.35+i*.55}s"><span class="pn">${(sl.start||0)+i+1}</span><div><b>${T_(x.h)}</b>${x.p?`<span>${T_(x.p)}</span>`:""}</div></div>`).join("")}</div></div>`;
-    case "art": return `<div class="sl v2art"><div class="slh">${T_(sl.h)}</div><div class="artfig rv" style="--d:.2s">${(window.ACAD_ART||{})[sl.art]||""}</div>${sl.p?`<div class="artcap rv" style="--d:.9s">${T_(sl.p)}</div>`:""}</div>`;
+    case "art": { const A=(window.ACAD_ART||{})[sl.art], sv=typeof A==="string"?A:(A&&(A[L()]||A.en))||""; return `<div class="sl v2art"><div class="slh">${T_(sl.h)}</div><div class="artfig rv" style="--d:.2s">${sv}</div>${sl.p?`<div class="artcap rv" style="--d:.9s">${T_(sl.p)}</div>`:""}</div>`; }
     case "hero": return `<div class="sl v2b hero">${sl.kick?`<div class="kick">${T_(sl.kick)}</div>`:""}<div class="v2big xl rv" style="--d:.15s">${T_(sl.big)}</div>${sl.sub?`<div class="v2sub rv" style="--d:.8s">${T_(sl.sub)}</div>`:""}</div>`;
     case "timeline": return `<div class="sl"><div class="slh">${T_(sl.h)}${pt}</div><div class="pflow tl2">${sl.ev.map((e,i)=>`<div class="pst rv" style="--d:${.35+i*.55}s"><span class="pd">${T_(e.d)}</span><div><span>${T_(e.t)}</span></div></div>`).join("")}</div></div>`;
   }
