@@ -17,6 +17,14 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: GRI course 2 (human rights) gets its engravings
+Commit(s): (this push)
+What changed: seven engravings for g2 (the label and three supplier tiers, the three-step cycle, the arrow to the person, the three rings of involvement, the severity gauges, the grievance box, the 400-series shelf) and two key figures (9.5/10, 61/86).
+Where to look: g2m1l1 slide 3 · g2m1l2 slide 2 · g2m2l1 slide 3 · g2m2l2 slide 2 · g2m2l3 slide 2 · g2m3l1 slide 2 · g2m3l3 last slide · g2m4l1 slide 2.
+Tested: test-lessons g2 OK (15 lessons, 54 steps); check-fit g2 0 in 15 decks; check-content g2 0; check-case-order 0.
+Uncertain / limits: same as g1 — drawings not yet reviewed.
+Status: waiting for review
+
 ## 2026-12-10: GRI course 1 gets its engravings
 Commit(s): (this push)
 What changed: seven engravings for g1 (the outward arrow, the eight principles, the two stamps, the four reasons for omission, the thirty disclosures in five blocks, the people counted, the short list) and two key figures (410,000 m³, 30).
