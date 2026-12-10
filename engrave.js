@@ -23,12 +23,13 @@ function engrave(svgText){
   const defs=document.createElementNS(NS,"defs");
   defs.innerHTML=`<pattern id="${uid}h" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.6" stroke="currentColor" stroke-width=".55" opacity=".8"/></pattern>
 <pattern id="${uid}s" width="2.1" height="2.1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.1" stroke="currentColor" stroke-width=".7" opacity=".85"/></pattern>
-<filter id="${uid}w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter>`;
+<filter id="${uid}w" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1400" height="1200"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter>`;
   svg.insertBefore(defs,svg.firstChild);
   // crisper hatch everywhere the drawing used the global one
   svg.querySelectorAll('[fill="url(#hatch)"]').forEach(e=>e.setAttribute("fill",`url(#${uid}h)`));
   const all=[...svg.querySelectorAll(SHAPES)].filter(e=>!inSkip(e));
   const boxes=new Map(); all.forEach(e=>{ try{ const b=e.getBBox(); boxes.set(e,b); }catch(_){ } });
+  const texts=[...svg.querySelectorAll("text")].map(t=>{ try{ return [t,t.getBBox()]; }catch(_){ return null; } }).filter(Boolean);
   const vb=(svg.getAttribute("viewBox")||"0 0 300 210").split(/\s+/).map(Number), area=vb[2]*vb[3];
   all.forEach((e,i)=>{
     if(!stroked(e)||!closed(e)) return; const b=boxes.get(e); if(!b||b.width<6||b.height<6) return;
@@ -42,6 +43,7 @@ function engrave(svgText){
     sh.setAttribute("fill",`url(#${uid}s)`); sh.setAttribute("stroke","none");
     const g=document.createElementNS(NS,"g"); g.setAttribute("transform","translate(4 4)"); g.setAttribute("class","eng-sh"); g.appendChild(sh);
     e.parentNode.insertBefore(g,e);
+    if(!covers) for(const [t,o] of texts){ if((e.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_PRECEDING)&&o.x>=b.x-2&&o.y>=b.y-2&&o.x+o.width<=b.x+b.width+2&&o.y+o.height<=b.y+b.height+2){ covers=true; break; } }
     if(isNone&&!covers) e.setAttribute("style",(e.getAttribute("style")||"")+";fill:var(--engpaper,#FBF6EE)");
     e.setAttribute("filter",`url(#${uid}w)`);
   });

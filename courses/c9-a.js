@@ -95,11 +95,11 @@ lessons:[
     {ic:"doc",h:_("Inconsistent reporting","Un reporting hétérogène"),p:_("Segment reporting, joint ventures and geography change the figure.","Le reporting par segment, les coentreprises et la géographie changent le chiffre.")},
     {ic:"search",h:_("Definitions","Les définitions"),p:_("“Thermal coal” means different things to different data providers.","« Charbon thermique » ne veut pas dire la même chose selon les fournisseurs.")},
     {ic:"globe",h:_("Supply chains","Les chaînes d’approvisionnement"),p:_("Suppliers and logistics firms serving the activity are invisible to revenue screens.","Les fournisseurs et logisticiens de l’activité échappent aux filtres de chiffre d’affaires.")}]},
-  {l:"bars",h:_("Share of MSCI World removed (approximate)","Part du MSCI World retirée (approx.)"),rows:[
-    {lab:_("Thermal coal","Charbon thermique"),v:5,val:_("About 1%: minimal tracking error","Environ 1 % : écart de suivi minimal")},
-    {lab:_("Tobacco","Tabac"),v:13,val:_("About 2–3%","Environ 2 à 3 %")},
-    {lab:_("Broad fossil fuels","Énergies fossiles au sens large"),v:45,val:_("About 8–10%: material tracking error","Environ 8 à 10 % : écart de suivi notable")},
-    {lab:_("Heavy multi-exclusion","Exclusions multiples étendues"),v:90,val:_("15–20%: style bias risk","15 à 20 % : risque de biais de style")}]}
+  {l:"bars",h:_("Weight in the MSCI World of what a screen removes (approximate)","Poids dans le MSCI World de ce qu’un filtre retire (approx.)"),rows:[
+    {lab:_("Thermal coal","Charbon thermique"),v:12,val:_("Well under 1%: tracking error barely felt","Bien moins de 1 % : écart de suivi à peine sensible")},
+    {lab:_("Tobacco","Tabac"),v:20,val:_("About 1% (MSCI, 2018)","Environ 1 % (MSCI, 2018)")},
+    {lab:_("Energy sector (oil and gas)","Secteur de l’énergie (pétrole et gaz)"),v:70,val:_("About 4%, concentrated in a few large stocks: a visible tracking error","Environ 4 %, concentrés sur quelques grandes valeurs : un écart de suivi visible")}],
+   note:_("Sources: MSCI tobacco exclusion consultation (2018), MSCI World and MSCI World Energy factsheets (2025–2026). Weights move with markets.","Sources : consultation MSCI sur l’exclusion du tabac (2018), fiches MSCI World et MSCI World Energy (2025-2026). Les poids varient avec les marchés.")}
  ]},
  {k:"sort",q:_("Which type of screen is each rule?","Quel type de filtre est chaque règle ?"),cats:_(["Values-based","Norms-based","Activity-based"],["Valeurs","Normes","Activités"]),
   items:[[_("No adult entertainment companies, whatever the financial case","Aucune entreprise de divertissement pour adultes, quel que soit l’intérêt financier"),0],[_("Exclude persistent violators of the UN Global Compact principles","Exclure les auteurs de violations persistantes des principes du Pacte mondial"),1],[_("Exclude companies with more than 10% revenue from gambling","Exclure les entreprises tirant plus de 10 % de leur chiffre d’affaires des jeux d’argent"),2],[_("Exclude companies on a controversy watch list for labour abuses","Exclure les entreprises sur une liste de surveillance pour abus sociaux"),1],[_("Exclude oil sands producers above 5% of revenue","Exclure les producteurs de sables bitumineux au-delà de 5 % du chiffre d’affaires"),2]],

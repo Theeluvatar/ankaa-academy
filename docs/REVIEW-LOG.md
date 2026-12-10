@@ -17,6 +17,16 @@ Status: waiting for review
 
 ---
 
+## 2026-12-10: Corrections from the review: course 9 figures, nine drawings redrawn, engraving fix (reviewing session)
+Commit(s): (this push)
+What changed:
+- c9m2l1: the bar chart and the hero claimed that excluding tobacco removes 2–3% of the MSCI World and fossil fuels 8–10%. Replaced with sourced orders of magnitude: tobacco about 1% (MSCI exclusion consultation, 2018), energy sector about 4% (MSCI World and MSCI World Energy factsheets 2025–2026), thermal coal well under 1%; the unsourced "heavy multi-exclusion 15–20%" row is removed; a source note is added. Hero now "≈ 4%".
+- Nine schematic drawings redrawn in `courses/art-redraw2.js`: g1 four reasons for omission (facade with four shuttered windows, each reason named), g1 thirty disclosures (five books, thickness by number of disclosures), g1 long list to short list (scroll to a card), g2 severity (three engraved dials on one panel), g2 grievance mechanism (box on a post, a letter going in, eight checks), g5 levels of text (open standard, three kinds of line named shall / should / guidance), c9 values to value (a road past a barrier, a podium, gears, a sprout), c9 green bond (coins into a fenced field with a turbine and panels), c9 sustainability-linked bond (certificate with coupons, the next one stamped +0.25% after a missed target).
+- `engrave.js`: straight horizontal or vertical lines disappeared under the hand-drawn wobble filter (zero-height bounding box). The filter now uses user-space bounds, so these lines show again in every course's drawings. Shapes no longer get a paper face when text drawn earlier sits inside them.
+Where to look: g1m3l3, g1m4l1, g1m5l1, g2m2l3, g2m3l1, g5m1l2, c9m1l2, c9m3l1, c9m3l2, c9m2l1 (bar chart and hero).
+Tested: test-lessons g1, g2, g5, c9 OK; check-fit 0 in 59 decks; content check c9 unchanged (68, existing debt); drawings rendered in day and night.
+Status: waiting for Brahim's approval
+
 ## 2026-12-10: Review of the all-course structure change and the engravings of c9, gw, g1–g5 (reviewing session)
 Checks rerun by the reviewer on all 50 courses: test-lessons all OK (the e2 "render" error was a false positive on NaNO₃, fixed in `tools/test-lessons.js`); check-case-order 0; content debt 923 (down from 939). Facts checked: GRI exam 40 questions in 60 minutes, 75% pass mark (GRI policy documents) — correct.
 To correct (building session):
