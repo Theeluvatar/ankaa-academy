@@ -39,7 +39,7 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 
 ## 3. Content debt
 
-- **Answer length rule** (correct answer at most 1.45x the longest wrong option) is broken in older courses. Counts from `node tools/check-content.js` on 10 Dec 2026: c6 69, c9 68, c7 65, c8 65, co 59, c2 47, so 47, ai 47, sp 47, ce 46, sc 45, c5 44, c1 41, gw 39, wa 40, jt 38, sd 33, sl 29, sr 27, si 23, ghg 11, ly 4, lg 2. Fix course by course (lengthen distractors with real misconceptions, tighten correct answers), never by padding.
+- ~~**Answer length rule**~~ Done 11 Dec 2026: `node tools/check-content.js` reports 0 problems on all 50 courses (about 490 questions rewritten, EN and FR). Keep it at zero: run check-content before every push.
 - GRI 4 (11 lessons) and ISO 45001 (16 lessons) are below target depth.
 - GRI 5 mock exams have no timer.
 - Engraving labels inside the c1 drawings are French only; translate when the style is approved.

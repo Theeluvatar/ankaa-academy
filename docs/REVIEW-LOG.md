@@ -17,6 +17,15 @@ Status: waiting for review
 
 ---
 
+## 2026-12-11: Answer-length rule brought to zero on all 50 courses (reviewing session)
+Commit(s): series "Answer-length rule: …" (courses 1, 2, 5, 6, 7, 8, 9, sd, si, so, sl, sr, ai, gw, sc, ce, co, wa, jt, sp) plus this push
+What changed: about 490 quiz, exercise and exam questions rewritten in EN and FR so the correct answer is never more than 1.45x the longest wrong option. Mostly by writing fuller, plausible wrong options (real misconceptions), sometimes by tightening the correct answer; facts unchanged. Also in this push: four icons in the carbon accounting course (shield, briefcase, book, map) did not exist in the app and showed blank; mapped to check, bank, doc, globe.
+Why: Brahim's request to fix the 923 flagged answers (count per language).
+Where to look: any quiz in the courses above; examples co33 step 1 (FR), c8m2l3 step 1, wa42 step 1; ghg icon slides in ghgm1l1, ghgm5l3.
+Tested: check-content on all 50 courses: 0 problems. test-lessons OK on every course. Phone size 411x760: co33 FR, c8m2l3 EN, wa42 FR fit with no scroll.
+Uncertain / limits: a handful of correct answers were shortened (e.g. "Art. 8 promotes E/S characteristics; Art. 9 has a sustainable aim" in c9); wording reviewed, but Brahim may prefer the longer phrasing. Not every one of the ~490 screens was opened in a browser.
+Status: waiting for Brahim's approval to publish
+
 ## 2026-12-11: ISO 9001 and circular economy drawings redrawn (reviewing session)
 Commit(s): (this push)
 What changed: nine drawings redrawn in `courses/art-redraw3.js` (loaded after art-i9.js and art-ce.js, same keys): i9 seven principles (temple of seven named columns), i9 process approach (coil feeding a real C-frame stamping press, parts into a crate, people / measurement / documents hanging above; the press no longer reads as a door), i9 management review (board room in perspective, indicators on the wall screen), i9 objectives (three archery targets showing actual against target: 85/50 ppm, 95%/98% on time, 97.5%/97% first pass), i9 receiving dock (lorry at the dock, pallet held at the line, inspector with a clipboard), i9 process audit (footsteps following one part along five stations, the clause list crossed out), ce linear vs circular (road from mine to landfill; loop of repair, reuse, remanufacture, recycling around a product), ce take-back (a crate from factory to home and back), ce waste hierarchy (inverted pyramid of five named courses).
