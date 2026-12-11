@@ -17,6 +17,15 @@ Status: waiting for review
 
 ---
 
+## 2026-12-11: ISO 9001 and circular economy drawings redrawn (reviewing session)
+Commit(s): (this push)
+What changed: nine drawings redrawn in `courses/art-redraw3.js` (loaded after art-i9.js and art-ce.js, same keys): i9 seven principles (temple of seven named columns), i9 process approach (coil feeding a real C-frame stamping press, parts into a crate, people / measurement / documents hanging above; the press no longer reads as a door), i9 management review (board room in perspective, indicators on the wall screen), i9 objectives (three archery targets showing actual against target: 85/50 ppm, 95%/98% on time, 97.5%/97% first pass), i9 receiving dock (lorry at the dock, pallet held at the line, inspector with a clipboard), i9 process audit (footsteps following one part along five stations, the clause list crossed out), ce linear vs circular (road from mine to landfill; loop of repair, reuse, remanufacture, recycling around a product), ce take-back (a crate from factory to home and back), ce waste hierarchy (inverted pyramid of five named courses).
+Why: review of 11 Dec found these schematic; Brahim asked the reviewing session to fix them.
+Where to look: i9m1l1, i9m2l0, i9m2l1, i9m2l3, i9m3l2, i9m6l1, ce11, ce51, ce44.
+Tested: test-lessons i9, ce OK; check-fit 0 in 25 decks; drawings rendered in day and night.
+Building session: do not edit these keys in art-i9.js / art-ce.js (they are overridden); use art-redraw*.js as the reference level.
+Status: waiting for Brahim's approval
+
 ## 2026-12-11: Review of ghg, ce, i9 engravings and of commit 494951c (reviewing session)
 Checks rerun: test-lessons ghg, ce, i9 OK; check-fit 0 in 45 decks; check-case-order 0. Nothing has reached `main`: "publié" in the building session's message means the test version only. Keep saying "on the test version" to avoid confusion.
 - Commit 494951c redrew g1blocks, g1short and g2box in art-g1.js and art-g2.js, but `courses/art-redraw2.js` (reviewing session, already shown to Brahim) loads later and overrides the same keys, so those edits are not visible. Don't edit these three keys again; if you want to change them, edit art-redraw2.js. (Also: art-g1.js and art-g2.js kept ?v=1, so browsers would not have reloaded them anyway; bump ?v when you edit a loaded file.)
