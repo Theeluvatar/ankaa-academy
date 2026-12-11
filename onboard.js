@@ -22,7 +22,7 @@ const GOAL={cert:["Earn a certificate","Obtenir un certificat"],work:["Apply it 
 const IC={sus:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',sc:'<rect x="3" y="9" width="7" height="6" rx="3"/><rect x="14" y="9" width="7" height="6" rx="3"/><path d="M10 12h4"/>',ai:'<circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M7.6 8.4l3.2 7M16.4 8.4l-3.2 7M8 7h8"/>',opex:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',iso:'<path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/>',ene:'<path d="M13 2L5 13h6l-1 9 8-12h-6z"/>'};
 const ic=k=>`<i class="wc-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg></i>`;
 const tt=a=>a[fr()?1:0];
-const NSTEP=6;
+const NSTEP=6, INTRO_V=2; /* raise INTRO_V to show the intro and tour again to every user */
 
 function start(){
   let step=0, doms=[], goal="cert", mins=10;
@@ -52,8 +52,8 @@ function start(){
     el.innerHTML=`<div class="wc-top"><div class="wc-dots">${dots}</div><div class="wo-tr"><button class="wo-lang" data-wl="${fr()?"en":"fr"}" aria-label="${fr()?"English":"Français"}">${fr()?"EN":"FR"}</button>${step<NSTEP-1?`<button class="wc-skip" data-wskip="1">${T("Skip","Passer")}</button>`:""}</div></div><div class="wc-body"><div class="wc-pane">${body}</div></div><div class="wc-foot">${foot}</div>`;
   }
   function finish(full){
-    store.set("welcomed",true);
-    if(doms.length){ const P=path(); store.set("ints",doms.slice()); store.set("path",{dom:doms[0],doms:doms.slice(),goal,mins,ids:P.ids}); if(P.ids[0]) S.course=P.ids[0]; }
+    store.set("welcomed",true); store.set("introV",INTRO_V);
+    if(doms.length){ const P=path(); store.set("ints",doms.slice()); store.set("path",{dom:doms[0],doms:doms.slice(),goal,mins,ids:P.ids}); if(P.ids[0]&&!Object.keys(S.done||{}).length) S.course=P.ids[0]; }
     save(); el.classList.remove("on"); setTimeout(()=>el.remove(),420); go("home"); render(false);
     setTimeout(()=>tour(),full?700:900);
   }
@@ -118,7 +118,7 @@ function tipCheck(){
   document.body.appendChild(b);
 }
 window.ACAD_ONBOARD={start,tour,tipCheck};
-try{ if(!store.get("welcomed",false)&&!Object.keys(S.done||{}).length) start(); }catch(e){}
+try{ if(store.get("introV",0)<INTRO_V) start(); }catch(e){}
 })();
 /* Test version: ?demo=intro|tour|tips|endm|endc|esg opens the screen directly */
 try{ const d=new URLSearchParams(location.search).get("demo"); if(d&&typeof STAGING!=="undefined"&&STAGING&&typeof runDemo==="function"){ if(d!=="intro") store.set("welcomed",true); setTimeout(()=>{ const w=document.getElementById("welc"); if(w&&d!=="intro") w.remove(); if(d!=="intro"||!w) runDemo(d); },1200); } }catch(e){}

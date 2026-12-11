@@ -17,6 +17,13 @@ Status: waiting for review
 
 ---
 
+## 2026-12-11: Every user sees the new intro and tour once (reviewing session)
+Commit(s): this push
+What changed: `onboard.js` (v=8): the intro is now gated by a version number (`INTRO_V=2`, stored as `introV`) instead of "never welcomed and no progress". Every user, including existing learners, sees the new intro and then the guided tour once; after that it does not come back. For learners who already have progress, finishing the intro saves their chosen fields but does not change the course they are on. To show it to everyone again after a future change, raise `INTRO_V`.
+Why: Brahim's request: the intro is a new feature, all users should see it.
+Tested: puppeteer at 411x760 as an existing learner (course c7, one lesson done): intro shown, course kept as c7, tour shown, not shown again after reload; no errors.
+Status: approved by Brahim, published
+
 ## 2026-12-11: Intro without the 3 test questions; field choice is multi-select (reviewing session)
 Commit(s): this push
 What changed: `onboard.js` (v=7): the three test questions ($174 bn, ISO 9001, AI) are removed from the intro. After the three presentation screens, "Build my path" leads straight to "What would you like to learn?", where the learner can now tick one or more fields (square checkboxes, hint "Choose one or more fields"). The path combines the first course of each chosen field, then the second ones; the title joins the chosen paths. Saved as `ints` (all fields) and `path` (dom = first field, plus `doms`).
