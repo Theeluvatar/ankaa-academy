@@ -17,6 +17,15 @@ Status: waiting for review
 
 ---
 
+## 2026-12-11: Intro without the 3 test questions; field choice is multi-select (reviewing session)
+Commit(s): this push
+What changed: `onboard.js` (v=7): the three test questions ($174 bn, ISO 9001, AI) are removed from the intro. After the three presentation screens, "Build my path" leads straight to "What would you like to learn?", where the learner can now tick one or more fields (square checkboxes, hint "Choose one or more fields"). The path combines the first course of each chosen field, then the second ones; the title joins the chosen paths. Saved as `ints` (all fields) and `path` (dom = first field, plus `doms`).
+Why: Brahim's request of 11 Dec.
+Where to look: open the app with a fresh profile (or ?demo=intro on the test version).
+Tested: walked through EN and FR at 411x760: two fields selected, path built (c1, ai1, g1, ai), no errors; check-content 0 problems.
+Uncertain / limits: none known.
+Status: approved by Brahim, published
+
 ## 2026-12-11: Answer-length rule brought to zero on all 50 courses (reviewing session)
 Commit(s): series "Answer-length rule: …" (courses 1, 2, 5, 6, 7, 8, 9, sd, si, so, sl, sr, ai, gw, sc, ce, co, wa, jt, sp) plus this push
 What changed: about 490 quiz, exercise and exam questions rewritten in EN and FR so the correct answer is never more than 1.45x the longest wrong option. Mostly by writing fuller, plausible wrong options (real misconceptions), sometimes by tightening the correct answer; facts unchanged. Also in this push: four icons in the carbon accounting course (shield, briefcase, book, map) did not exist in the app and showed blank; mapped to check, bank, doc, globe.
@@ -24,7 +33,7 @@ Why: Brahim's request to fix the 923 flagged answers (count per language).
 Where to look: any quiz in the courses above; examples co33 step 1 (FR), c8m2l3 step 1, wa42 step 1; ghg icon slides in ghgm1l1, ghgm5l3.
 Tested: check-content on all 50 courses: 0 problems. test-lessons OK on every course. Phone size 411x760: co33 FR, c8m2l3 EN, wa42 FR fit with no scroll.
 Uncertain / limits: a handful of correct answers were shortened (e.g. "Art. 8 promotes E/S characteristics; Art. 9 has a sustainable aim" in c9); wording reviewed, but Brahim may prefer the longer phrasing. Not every one of the ~490 screens was opened in a browser.
-Status: waiting for Brahim's approval to publish
+Status: approved by Brahim, published
 
 ## 2026-12-11: ISO 9001 and circular economy drawings redrawn (reviewing session)
 Commit(s): (this push)

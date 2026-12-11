@@ -1,4 +1,4 @@
-/* Ankaa Academy onboarding: presentation (3 screens), 3 test questions, personal path, guided tour (4 stops), first-time tips.
+/* Ankaa Academy onboarding: presentation (3 screens), personal path, guided tour (4 stops), first-time tips.
    Loaded after the main script; uses its globals (store, S, L, LIVE, save, render, modeNow, lessonsOf, go). */
 (function(){
 const fr=()=>L()==="fr", T=(en,f)=>fr()?f:en;
@@ -12,13 +12,6 @@ const PRES=[
  [["Ankaa Academy","Ankaa Academy"],["The skills companies are looking for now.","Les compétences que les entreprises cherchent maintenant."],["50 short courses in sustainability, ISO standards, supply chain, energy and AI. In English and French, on your phone.","50 cours courts en durabilité, normes ISO, supply chain, énergie et IA. En français et en anglais, sur votre téléphone."]],
  [["The method","La méthode"],["One idea per screen, then you practise.","Une idée par écran, puis on s’exerce."],["Lessons of 5 to 10 minutes, an exercise after each idea, and a running company case to apply what you learn. Designed by the consultants of Ankaa Partners.","Des leçons de 5 à 10 minutes, un exercice après chaque notion et une entreprise fil rouge pour appliquer ce que vous apprenez. Conçu par les consultants d’Ankaa Partners."]],
  [["What you get","À la clé"],["A certificate for every course you pass.","Un certificat pour chaque cours réussi."],["Your garden grows with every lesson. Pass the final exam and earn a certificate you can share on LinkedIn.","Votre jardin grandit à chaque leçon. Réussissez l’examen final et obtenez un certificat à partager sur LinkedIn."]]];
-const Q=[
- {big:["$174 bn","174 Md$"],q:["Enron, BP, Volkswagen, Facebook. Were these losses foreseeable?","Enron, BP, Volkswagen, Facebook. Ces pertes étaient-elles prévisibles ?"],o:[["No, they were unforeseeable accidents","Non, c’étaient des accidents imprévisibles"],["Yes, the warning signs were there","Oui, les signaux étaient là"]],a:1,
-  e:["Fraud, safety, working conditions: ESG risks were visible long before they reached the balance sheet. Reading them is what you will learn here.","Fraude, sécurité, conditions de travail : des risques ESG visibles bien avant d’apparaître au bilan. C’est ce que vous apprendrez à lire."]},
- {big:["ISO 9001","ISO 9001"],q:["What does an ISO 9001 certificate attest?","Qu’atteste un certificat ISO 9001 ?"],o:[["That the company’s products are of high quality","Que les produits de l’entreprise sont de grande qualité"],["That its quality management system meets the standard","Que son système de management de la qualité respecte la norme"]],a:1,
-  e:["ISO 9001 certifies a management system, not a product. A distinction many buyers miss.","ISO 9001 certifie un système de management, pas un produit. Une nuance que beaucoup d’acheteurs ignorent."]},
- {big:["AI","IA"],q:["An AI assistant cites a report with a precise page number. Can that source be invented?","Un assistant IA cite un rapport avec un numéro de page précis. Cette source peut-elle être inventée ?"],o:[["No, a precise reference shows it is real","Non, une référence précise prouve qu’elle existe"],["Yes, models can invent credible sources","Oui, les modèles peuvent inventer des sources crédibles"]],a:1,
-  e:["A language model produces plausible text, not verified facts. Checking every source is part of the job.","Un modèle de langage produit du texte plausible, pas des faits vérifiés. Vérifier chaque source fait partie du métier."]}];
 const DOM={sus:[["Sustainability","Durabilité"],["ESG, reporting, climate","ESG, reporting, climat"],["ESG specialist","Spécialiste ESG"],["c1","g1"]],
  sc:[["Supply chain","Supply chain"],["Responsible sourcing, planning","Achats responsables, planification"],["Responsible supply chain","Supply chain responsable"],["sc","sd"]],
  ai:[["Artificial intelligence","Intelligence artificielle"],["LLMs at work, AI for ESG","LLM au travail, IA pour l’ESG"],["AI at work","L’IA au travail"],["ai1","ai"]],
@@ -29,52 +22,45 @@ const GOAL={cert:["Earn a certificate","Obtenir un certificat"],work:["Apply it 
 const IC={sus:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',sc:'<rect x="3" y="9" width="7" height="6" rx="3"/><rect x="14" y="9" width="7" height="6" rx="3"/><path d="M10 12h4"/>',ai:'<circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M7.6 8.4l3.2 7M16.4 8.4l-3.2 7M8 7h8"/>',opex:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',iso:'<path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/>',ene:'<path d="M13 2L5 13h6l-1 9 8-12h-6z"/>'};
 const ic=k=>`<i class="wc-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg></i>`;
 const tt=a=>a[fr()?1:0];
-const NSTEP=9;
+const NSTEP=6;
 
 function start(){
-  let step=0, ans={}, dom=null, goal="cert", mins=10;
+  let step=0, doms=[], goal="cert", mins=10;
   const el=document.createElement("div"); el.id="welc"; el.className=modeNow(); document.body.appendChild(el);
-  const score=()=>Q.filter((q,i)=>ans[i]===q.a).length;
-  function path(){ const d=DOM[dom]||DOM.sus, ids=d[3].filter(id=>LIVE[id]); const min=ids.reduce((s,id)=>s+lessonsOf(LIVE[id]).reduce((a,l)=>a+(+l.min||8),0),0);
-    return {d,ids,weeks:Math.max(1,Math.ceil(min/(mins*7)))}; }
+  function path(){ const ks=doms.length?doms:["sus"], d=DOM[ks[0]]; const ids=[...new Set([...ks.map(k=>DOM[k][3][0]),...ks.flatMap(k=>DOM[k][3].slice(1))])].filter(id=>LIVE[id]); const min=ids.reduce((s,id)=>s+lessonsOf(LIVE[id]).reduce((a,l)=>a+(+l.min||8),0),0);
+    return {d,ks,ids,weeks:Math.max(1,Math.ceil(min/(mins*7)))}; }
   function draw(){
     const dots=Array.from({length:NSTEP},(_,i)=>`<i class="${i<=step?"on":""}"></i>`).join("");
     let body="", foot="", next=T("Next","Suivant");
     if(step<3){ const p=PRES[step]; body=`<div class="wo-pres">${ART[step]()}<div class="wc-kick">${tt(p[0])}</div><h2>${tt(p[1])}</h2><p class="wc-p">${tt(p[2])}</p></div>`;
-      foot=`<button class="wc-go" data-wn="1">${step<2?next:T("Test my knowledge","Tester mes connaissances")}</button>`; }
-    else if(step<6){ const i=step-3, q=Q[i], a=ans[i], done=a!=null;
-      body=`<div class="wc-kick">${T(`Question ${i+1} of 3`,`Question ${i+1} sur 3`)}</div><div class="wo-big">${tt(q.big)}</div><h2 class="wo-q">${tt(q.q)}</h2>
-       ${q.o.map((o,k)=>`<button class="wc-opt wo-o ${done?(k===q.a?"ok":k===a?"no":"dim"):""}" data-wa="${k}" ${done?"disabled":""}><div><b>${tt(o)}</b></div>${done&&k===q.a?'<span class="wo-tk">✓</span>':""}</button>`).join("")}
-       ${done?`<div class="wo-ex"><b>${a===q.a?T("Well spotted.","Bien vu."):T("Not quite.","Pas tout à fait.")}</b> ${tt(q.e)}</div>`:""}`;
-      foot=`<button class="wc-go" data-wn="1" ${done?"":"disabled"}>${i<2?T("Next question","Question suivante"):T("Build my path","Construire mon parcours")}</button>`; }
-    else if(step===6){ body=`<div class="wc-kick">${T(`${score()} out of 3 · your path`,`${score()} sur 3 · votre parcours`)}</div><h2>${T("What would you like to learn first?","Par quoi voulez-vous commencer ?")}</h2><div class="wo-dom">
-       ${Object.keys(DOM).map(k=>`<button class="wc-opt ${dom===k?"sel":""}" data-wd="${k}">${ic(k)}<div><b>${tt(DOM[k][0])}</b><span>${tt(DOM[k][1])}</span></div><i class="wc-tick"></i></button>`).join("")}</div>`;
-      foot=`<button class="wc-go" data-wn="1" ${dom?"":"disabled"}>${next}</button>`; }
-    else if(step===7){ body=`<div class="wc-kick">${T("Your path","Votre parcours")}</div><h2>${T("Your goal and your pace","Votre objectif et votre rythme")}</h2>
+      foot=`<button class="wc-go" data-wn="1">${step<2?next:T("Build my path","Construire mon parcours")}</button>`; }
+    else if(step===3){ body=`<div class="wc-kick">${T("Your path","Votre parcours")}</div><h2>${T("What would you like to learn?","Que voulez-vous apprendre ?")}</h2><p class="wc-p wo-hint">${T("Choose one or more fields.","Choisissez un ou plusieurs domaines.")}</p><div class="wo-dom">
+       ${Object.keys(DOM).map(k=>`<button class="wc-opt ${doms.includes(k)?"sel":""}" data-wd="${k}">${ic(k)}<div><b>${tt(DOM[k][0])}</b><span>${tt(DOM[k][1])}</span></div><i class="wc-tick"></i></button>`).join("")}</div>`;
+      foot=`<button class="wc-go" data-wn="1" ${doms.length?"":"disabled"}>${next}</button>`; }
+    else if(step===4){ body=`<div class="wc-kick">${T("Your path","Votre parcours")}</div><h2>${T("Your goal and your pace","Votre objectif et votre rythme")}</h2>
        ${Object.keys(GOAL).map(k=>`<button class="wc-opt ${goal===k?"sel":""}" data-wg="${k}"><div><b>${tt(GOAL[k])}</b></div><i class="wc-tick"></i></button>`).join("")}
        <div class="wc-kick" style="margin:18px 0 10px">${T("Time per day","Temps par jour")}</div><div class="wo-pace">${[5,10,20].map(m=>`<button class="wc-opt ${mins===m?"sel":""}" data-wm="${m}"><b>${m} min</b></button>`).join("")}</div>`;
       foot=`<button class="wc-go" data-wn="1">${T("See my path","Voir mon parcours")}</button>`; }
     else { const P=path(), c0=LIVE[P.ids[0]], c1=LIVE[P.ids[1]];
-      body=`<div class="wc-kick">${T("Your path is ready","Votre parcours est prêt")}</div><h2>${tt(P.d[2])}</h2>
+      body=`<div class="wc-kick">${T("Your path is ready","Votre parcours est prêt")}</div><h2>${P.ks.map(k=>tt(DOM[k][2])).join(" · ")}</h2>
        <div class="wo-pills"><span>${P.ids.length} ${T("courses","cours")}</span><span>≈ ${P.weeks} ${T(P.weeks>1?"weeks":"week",P.weeks>1?"semaines":"semaine")}</span><span>${mins} min/${T("day","jour")}</span></div>
        <div class="wo-path">
         ${c0?`<div class="wo-ps now"><span class="wo-pn">1</span><div><b>${esc(tx(c0.t))}</b><span>${T("Start today","Commencez aujourd’hui")} · ${lessonsOf(c0).length} ${T("lessons","leçons")}</span></div></div>`:""}
         ${c1?`<div class="wo-ps"><span class="wo-pn">2</span><div><b>${esc(tx(c1.t))}</b><span>${T("Next","Ensuite")} · ${lessonsOf(c1).length} ${T("lessons","leçons")}</span></div></div>`:""}
         <div class="wo-ps"><span class="wo-pn">🎓</span><div><b>${T("Ankaa Academy certificates","Certificats Ankaa Academy")}</b><span>${goal==="cert"?T("Your goal, shareable on LinkedIn","Votre objectif, partageable sur LinkedIn"):T("One per course passed, shareable on LinkedIn","Un par cours réussi, partageable sur LinkedIn")}</span></div></div></div>`;
       foot=`<button class="wc-go" data-wn="1">${T("Let’s go","C’est parti")}</button>`; }
-    el.innerHTML=`<div class="wc-top"><div class="wc-dots">${dots}</div><div class="wo-tr"><button class="wo-lang" data-wl="${fr()?"en":"fr"}" aria-label="${fr()?"English":"Français"}">${fr()?"EN":"FR"}</button>${step<8?`<button class="wc-skip" data-wskip="1">${T("Skip","Passer")}</button>`:""}</div></div><div class="wc-body"><div class="wc-pane">${body}</div></div><div class="wc-foot">${foot}</div>`;
+    el.innerHTML=`<div class="wc-top"><div class="wc-dots">${dots}</div><div class="wo-tr"><button class="wo-lang" data-wl="${fr()?"en":"fr"}" aria-label="${fr()?"English":"Français"}">${fr()?"EN":"FR"}</button>${step<NSTEP-1?`<button class="wc-skip" data-wskip="1">${T("Skip","Passer")}</button>`:""}</div></div><div class="wc-body"><div class="wc-pane">${body}</div></div><div class="wc-foot">${foot}</div>`;
   }
   function finish(full){
     store.set("welcomed",true);
-    if(dom){ const P=path(); store.set("ints",[dom]); store.set("path",{dom,goal,mins,ids:P.ids}); if(P.ids[0]) S.course=P.ids[0]; }
+    if(doms.length){ const P=path(); store.set("ints",doms.slice()); store.set("path",{dom:doms[0],doms:doms.slice(),goal,mins,ids:P.ids}); if(P.ids[0]) S.course=P.ids[0]; }
     save(); el.classList.remove("on"); setTimeout(()=>el.remove(),420); go("home"); render(false);
     setTimeout(()=>tour(),full?700:900);
   }
   el.addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("button"); if(!b||b.disabled) return; const d=b.dataset;
     try{ sfx&&sfx("tap"); }catch(_){}
     if(d.wl){ S.lang=d.wl; save(); render(false); draw(); }
-    else if(d.wa!=null){ const i=step-3; ans[i]=+d.wa; try{ sfx&&sfx(ans[i]===Q[i].a?"ok":"no"); }catch(_){} draw(); }
-    else if(d.wd){ dom=d.wd; draw(); }
+    else if(d.wd){ const k=d.wd; doms=doms.includes(k)?doms.filter(x=>x!==k):[...doms,k]; draw(); }
     else if(d.wg){ goal=d.wg; draw(); }
     else if(d.wm){ mins=+d.wm; draw(); }
     else if(d.wskip){ finish(false); }
