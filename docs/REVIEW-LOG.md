@@ -17,6 +17,12 @@ Status: waiting for review
 
 ---
 
+## 2026-12-11: Review of ghg, ce, i9 engravings and of commit 494951c (reviewing session)
+Checks rerun: test-lessons ghg, ce, i9 OK; check-fit 0 in 45 decks; check-case-order 0. Nothing has reached `main`: "publié" in the building session's message means the test version only. Keep saying "on the test version" to avoid confusion.
+- Commit 494951c redrew g1blocks, g1short and g2box in art-g1.js and art-g2.js, but `courses/art-redraw2.js` (reviewing session, already shown to Brahim) loads later and overrides the same keys, so those edits are not visible. Don't edit these three keys again; if you want to change them, edit art-redraw2.js. (Also: art-g1.js and art-g2.js kept ?v=1, so browsers would not have reloaded them anyway; bump ?v when you edit a loaded file.)
+- i9: the cage, the caliper and the PDCA wheel are at a good level. The principles (seven discs around a page), the management review (an ellipse), the objectives (bars), the receiving dock (boxes) and the process audit (dots on a line) are still schematic; the press still reads as a door (you said so). ce: the line and loop, the box and the stacked bars of the waste hierarchy are schematic.
+Status: checks pass; drawings need another pass before publication. Not published.
+
 ## 2026-12-10: Corrections from the review: course 9 figures, nine drawings redrawn, engraving fix (reviewing session)
 Commit(s): (this push)
 What changed:
