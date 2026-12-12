@@ -17,6 +17,14 @@ Status: waiting for review
 
 ---
 
+## 2026-12-12: Account deletion made deliberate (reviewing session)
+Commit(s): this push
+What changed: the "Delete my account" button under the account card is gone. Deletion now sits at the very bottom of Profile: "Manage account" → "Delete account…" → a red card that offers the email route (contact@ankaapartners.com) and, to delete at once, asks the learner to type DELETE (SUPPRIMER in French) before "Delete permanently" becomes active. `delete-account.html` no longer has the email-and-password form: it explains the in-app path and the email route only. Privacy notice updated to the new path.
+Why: Brahim: deletion must not be one tap away; keep it in the options, keep the email option.
+Where to look: Profile, scroll to the bottom (signed in), Manage account.
+Tested: at 411x760 in both modes: Manage account → Delete account… → button stays disabled until DELETE is typed (any case), then enabled; error message shown with a stubbed failure. Real deletion still needs account-delete.sql run in Supabase.
+Status: on the test version, waiting for Brahim's go to publish
+
 ## 2026-12-12: Google Play readiness: account deletion, installable app, offline use (reviewing session)
 Commit(s): this push
 What changed: (1) Account deletion, required by Google Play: Profile now has "Delete my account" under the account card; it opens a red confirmation card (Cancel / Delete permanently). It calls `delete_my_account()` (new `account-delete.sql`, security definer, deletes the learner's own progress, history, admin rows and auth user, logs only the date), then clears the device and lands on `delete-account.html?done=1`. If the call fails, the card says to write to contact@ankaapartners.com. New public page `delete-account.html` (EN/FR) for the Play listing: what is deleted, the in-app path, deletion with email + password on the page, or by email within 30 days; linked from privacy.html. (2) Installable app: `manifest.webmanifest`, theme colour, icons 192/512/maskable and an Apple touch icon made from the Ankaa emblem. (3) Offline use: `sw.js` (pages network-first with cached fallback; scripts, drawings, fonts and icons cached and refreshed in the background; Supabase never cached; the live worker ignores /staging/ and admin.html), registered on https only. (4) Links inside cards now use gold (dark) or dark gold (light) instead of default blue, which failed contrast in dark mode.
