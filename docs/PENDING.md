@@ -53,7 +53,7 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 - Supabase scripts, run by Brahim on his PC with guidance: `progress-safety.sql`, then `admin-setup.sql`.
 - SMTP sender for about 50 testers (Supabase default sender for the pre-test).
 - Serving the app at ankaapartners.com/ankaa-academy (rewrite in the website repo `Theeluvatar/ankaa-website`).
-- Google sign-in; installable app; Android closed test under the Ankaa Partners Google Play account.
+- **Google Play release.** Done in the app (Dec 2026): account deletion (Profile → Delete my account, public page `delete-account.html`, SQL `account-delete.sql` that Brahim must run in Supabase), installable app (`manifest.webmanifest`, icons in `assets/icon-*.png`), offline use (`sw.js`), accessibility pass. Still to do: (1) Brahim runs `account-delete.sql`. (2) Decide the web address: the Android wrapper (Trusted Web Activity) needs `/.well-known/assetlinks.json` at the root of the domain, which a `github.io/ankaa-academy/` project site cannot serve; use a subdomain such as academy.ankaapartners.com pointed at GitHub Pages, or a `theeluvatar.github.io` user-site repo. (3) Build the Android package (PWABuilder or Bubblewrap, target API 36) and put its signing fingerprint in assetlinks.json; the signing key stays with Brahim. (4) Play Console: data safety form (email, first name, learning progress; deletion link), content rating, store listing, closed test with 12 testers for 14 days if the account is personal. Google sign-in still optional.
 
 ## 5. Reviews by people (not Claude)
 

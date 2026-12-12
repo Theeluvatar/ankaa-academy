@@ -348,6 +348,17 @@
     (pulled ? push() : Promise.resolve()).then(function () { return client.auth.signOut(); }).then(go, go);
   }
   window.ACAD_AUTH.signOut = signOut;
+  // Account deletion (Google Play): removes the account and all its data on the server, then everything on this device.
+  function deleteAccount() {
+    if (!client || !user) return Promise.reject(new Error("not signed in"));
+    return client.rpc("delete_my_account").then(function (r) {
+      if (r.error) throw r.error;
+      clearLocal();
+      try { Object.keys(LS).forEach(function (k) { if (k.indexOf(PREFIX) === 0 || /^sb-.*-auth-token$/.test(k)) rawRemove.call(LS, k); }); } catch (e) {}
+      return client.auth.signOut({ scope: "local" }).catch(function () {});
+    });
+  }
+  window.ACAD_AUTH.deleteAccount = deleteAccount;
   document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("[data-signout]")) { ev.preventDefault(); signOut(); } });
 
   function start() {

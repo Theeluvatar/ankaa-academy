@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="assets/ankaa-emblem.png">
+<meta name="theme-color" content="#0E1830">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ankaa Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1060,6 +1063,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 .omv{flex-direction:row !important;gap:0 !important}
 .brand{padding:12px 0;margin:-12px 0}
 [data-mv]{min-width:48px;min-height:48px;width:48px !important;height:48px !important}
+.card a[href]{color:var(--gold)}[data-theme=day] .card a[href]{color:#8A5A0B}
 </style>
 <style id="fixes">
 .cov-goals .cg{padding:10px 16px}
@@ -1143,7 +1147,8 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 </style>
 <script src="vendor-supabase.js"></script>
 <script src="supabase-config.js?v=3"></script>
-<script src="auth.js?v=7"></script>
+<script src="auth.js?v=8"></script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body><svg id="engdefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
 <pattern id="hD" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.2" height="3.2" fill="#F1E6CF"/><path d="M0 0v3.2" stroke="#4A3420" stroke-width=".8"/></pattern>
@@ -1903,11 +1908,22 @@ function runDemo(k){ const O=window.ACAD_ONBOARD||{};
   else if(k==="tips"){ store.set("tips",{}); toast(L()==="fr"?"Les astuces s’afficheront de nouveau dans les leçons":"Tips will show again in lessons"); }
   else if(k==="endm"||k==="endc"){ const c=LIVE.c1; if(k==="endc") showCourseEnd(c); else showModuleEnd(c,c.modules[0]); }
   else if(k==="esg"){ S.course="c1"; save(); go("course"); } }
+function delAcctCard(){ const fr=L()==="fr", st=window.__delSt||"";
+  if(!st) return `<div style="margin-top:10px;display:flex;justify-content:flex-end"><button class="btn line" data-delacct="ask" style="font-size:14px;width:auto;flex:none;white-space:nowrap;color:var(--muted)">${fr?"Supprimer mon compte":"Delete my account"}</button></div>`;
+  const msg=st==="err"?`<p style="margin:10px 0 0;color:var(--bad)">${fr?"La suppression n’a pas pu se faire. Écrivez à contact@ankaapartners.com et nous supprimerons le compte sous 30 jours.":"The deletion could not be completed. Write to contact@ankaapartners.com and we will delete the account within 30 days."}</p>`:"";
+  return `<div class="card" style="margin-top:12px;border:2px solid var(--bad)"><div class="num" style="color:var(--bad)">${fr?"Supprimer le compte":"Delete account"}</div>
+   <p style="margin:6px 0 0">${fr?"Votre compte, votre progression, vos feuilles et vos certificats seront supprimés définitivement, sur nos serveurs et sur cet appareil. Cette action est irréversible.":"Your account, progress, leaves and certificates will be permanently deleted, on our servers and on this device. This cannot be undone."}</p>${msg}
+   <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn line" data-delacct="cancel" ${st==="busy"?"disabled":""}>${fr?"Annuler":"Cancel"}</button><button class="btn" data-delacct="go" style="background:#B3412A;color:#fff;border:0" ${st==="busy"?"disabled":""}>${st==="busy"?(fr?"Suppression…":"Deleting…"):(fr?"Supprimer définitivement":"Delete permanently")}</button></div></div>`;}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-delacct]");if(!b)return;ev.preventDefault();const k=b.dataset.delacct;
+  if(k==="ask"){window.__delSt="ask";render();}
+  else if(k==="cancel"){window.__delSt="";render();}
+  else if(k==="go"&&window.ACAD_AUTH&&ACAD_AUTH.deleteAccount){window.__delSt="busy";render();
+    ACAD_AUTH.deleteAccount().then(()=>{location.replace("delete-account.html?done=1&lang="+L());}).catch(e=>{console.warn("[academy] delete",e);window.__delSt="err";render();});}});
 function viewProfile(){
   const lc=liveCourses(), started=lc.filter(x=>nDone(x)>0), ld=lc.reduce((a,x)=>a+nDone(x),0), mp=lc.reduce((a,x)=>a+x.modules.filter(quizPassed).length,0), certs=lc.filter(x=>certified(x));
   const badge=(on,h,p)=>`<div class="badge ${on?"on":""}"><div class="bhex">${on?"✓":""}</div><b>${h}</b><span>${p}</span></div>`;
   return `<div class="wrap"><div class="herotop"><div><h1>${xt("prof_h")}</h1></div></div>
-   <div class="card" style="margin-top:16px"><label class="num muted" for="profName">${xt("yname")}</label><input type="text" id="profName" value="${esc(S.name)}" placeholder="${xt('yname')}" style="margin-top:8px;width:100%"></div>${window.ACAD_AUTH&&ACAD_AUTH.email?`<div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px;justify-content:space-between"><div style="min-width:0"><div class="num muted">${L()==="fr"?"Compte":"Account"}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ACAD_AUTH.email)}</div><div class="muted" style="font-size:13px;margin-top:2px">${L()==="fr"?"Votre progression est enregistrée sur votre compte.":"Your progress is saved to your account."} <a href="privacy.html" target="_blank" rel="noopener">${L()==="fr"?"Confidentialité":"Privacy"}</a></div></div><button class="btn line" data-signout="1" style="flex:none">${L()==="fr"?"Se déconnecter":"Sign out"}</button></div>`:""}
+   <div class="card" style="margin-top:16px"><label class="num muted" for="profName">${xt("yname")}</label><input type="text" id="profName" value="${esc(S.name)}" placeholder="${xt('yname')}" style="margin-top:8px;width:100%"></div>${window.ACAD_AUTH&&ACAD_AUTH.email?`<div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px;justify-content:space-between"><div style="min-width:0"><div class="num muted">${L()==="fr"?"Compte":"Account"}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ACAD_AUTH.email)}</div><div class="muted" style="font-size:13px;margin-top:2px">${L()==="fr"?"Votre progression est enregistrée sur votre compte.":"Your progress is saved to your account."} <a href="privacy.html" target="_blank" rel="noopener">${L()==="fr"?"Confidentialité":"Privacy"}</a></div></div><button class="btn line" data-signout="1" style="flex:none">${L()==="fr"?"Se déconnecter":"Sign out"}</button></div>${delAcctCard()}`:""}
    <div style="margin-top:12px"><button class="btn line" data-tour="1">${L()==="fr"?"Revoir la visite guidée":"Replay the guided tour"}</button></div>
    ${STAGING?`<div class="card" style="margin-top:12px;border:1.5px dashed #B7791F"><div class="num" style="color:#9A6414;font-weight:700">${L()==="fr"?"ZONE DE TEST · visible seulement sur la version test":"TEST AREA · test version only"}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${[["intro","Introduction complète","Full introduction"],["tour","Visite guidée","Guided tour"],["tips","Réafficher les astuces","Show tips again"],["endm","Écran fin de module","End-of-module screen"],["endc","Écran fin de cours","End-of-course screen"],["esg","Cours ESG (gravures)","ESG course (engravings)"]].map(x=>`<button class="btn line" data-demo="${x[0]}">${L()==="fr"?x[1]:x[2]}</button>`).join("")}</div></div>`:""}
    <h2 class="sec">${xt("stats")}</h2>
