@@ -18,7 +18,7 @@ Deployment: `.github/workflows/pages.yml` (on `main`) builds both branches into 
 3. Run the checks (below). Look at the result at phone size.
 4. `git pull --rebase origin staging && git push origin staging`.
 5. Add an entry to `docs/REVIEW-LOG.md` (template inside), commit and push it.
-6. Tell Brahim in French what changed, where to see it on the test version, and send screenshots. Remind him to refresh once.
+6. Tell Brahim in English what changed, where to see it on the test version, and send screenshots. Remind him to refresh once.
 
 ## Before you push
 

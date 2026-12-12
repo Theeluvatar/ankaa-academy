@@ -17,6 +17,14 @@ Status: waiting for review
 
 ---
 
+## 2026-12-12: English labels on the ESG Fundamentals drawings; admin dashboard in English (reviewing session)
+Commit(s): cfcbc96 plus this push
+What changed: (1) `courses/art-esg.js` (v=2): the course 1 drawings (iceberg, temple, cascade, materiality matrix, five risks, coin, roadmap) had French-only labels, so English learners saw "Investisseurs", "Grands clients", "0-12 mois"... Each now has an English and a French version, picked by the app language. A scan of every course file found no other drawing with hard-coded French. (2) `admin.html` is now in English. (3) `CLAUDE.md` and `docs/WORKFLOW.md`: reply to Brahim in English.
+Why: Brahim's feedback of 12 Dec.
+Where to look: course 1, module 1, lesson 1, "Pressure flows down the chain", in English; admin.html.
+Tested: in the app in English the seven labelled drawings resolve to English (checked in the browser); three rendered and checked by eye; admin.html script parses, no French left in visible text; check-content 0 problems; test-lessons c1 OK.
+Status: on the test version, waiting for Brahim's go to publish
+
 ## 2026-12-11: Every user sees the new intro and tour once (reviewing session)
 Commit(s): this push
 What changed: `onboard.js` (v=8): the intro is now gated by a version number (`INTRO_V=2`, stored as `introV`) instead of "never welcomed and no progress". Every user, including existing learners, sees the new intro and then the guided tour once; after that it does not come back. For learners who already have progress, finishing the intro saves their chosen fields but does not change the course they are on. To show it to everyone again after a future change, raise `INTRO_V`.
