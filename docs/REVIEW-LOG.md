@@ -17,6 +17,15 @@ Status: waiting for review
 
 ---
 
+## 2026-12-12: Accessibility pass for the Android store, option A "clear outlines" (reviewing session)
+Commit(s): this push
+What changed: one CSS block at the end of the main style in `index.html` ("Accessibility pass"), applied to the whole app in dark and light mode. (1) Answer cells, matching and ordering items, drag chips, filter chips, search and text inputs now have a visible border that reaches 3:1 against the background (dark #6A7BA6, light #8F8168); selected, right and wrong states keep their gold, green and red borders. (2) The feedback popup dims the screen behind it, has a solid surface, a red or green top edge, a handle bar and an outlined button, so it reads as a popup in both modes. (3) Small text now reaches 4.5:1 in light mode: muted text darker (#4F5D72), gold labels darker (#8A5A0B), active tab and module labels darker, disabled "Check" text darker. (4) Touch targets are at least 48 x 48: buttons, filter chips, the close, listen and arrow buttons (round buttons keep their look through a transparent ring), the EN/FR switch and the logo link; the ordering arrows now sit side by side. New tool `tools/check-contrast.js` audits 13 screens per mode (tabs, course page, every exercise type, the popup); added to WORKFLOW.md.
+Why: feedback that the app might not pass Android's accessibility checks (Google's core app quality: text 4.5:1, graphics 3:1, targets 48 dp); popups looked like a bug in dark mode. Brahim chose option A from three rendered options.
+Where to look: Explore (search and filters), any question, answer wrong to see the popup, an ordering exercise; switch dark/light in Profile.
+Tested: check-contrast before 222 problems, after 4 known false positives; test-lessons c1 and c8 OK; screenshots at 411x760 in both modes checked by eye.
+Uncertain / limits: the audit covers the main screens and course 1 exercise types, not every screen of all 50 courses; the end-of-lesson, certificate and daily-card screens use the same components and were not audited one by one.
+Status: on the test version, waiting for Brahim's go to publish
+
 ## 2026-12-12: English labels on the ESG Fundamentals drawings; admin dashboard in English (reviewing session)
 Commit(s): cfcbc96 plus this push
 What changed: (1) `courses/art-esg.js` (v=2): the course 1 drawings (iceberg, temple, cascade, materiality matrix, five risks, coin, roadmap) had French-only labels, so English learners saw "Investisseurs", "Grands clients", "0-12 mois"... Each now has an English and a French version, picked by the app language. A scan of every course file found no other drawing with hard-coded French. (2) `admin.html` is now in English. (3) `CLAUDE.md` and `docs/WORKFLOW.md`: reply to Brahim in English.

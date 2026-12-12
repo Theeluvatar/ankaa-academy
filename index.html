@@ -1017,6 +1017,49 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 .rmbox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}.rmbox p{margin:0 0 10px}
 .rmlink{all:unset;cursor:pointer;display:block;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);width:100%;text-align:center;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .btn.rmyes{background:#B44A3C;color:#fff;border-color:#B44A3C}
+
+/* ===== Accessibility pass (Dec 2026, option A "clear outlines"): Android core app quality ===== */
+/* Edges of cells, inputs and filters reach 3:1 against what is behind them; text 4.5:1; touch targets 48 x 48. */
+:root,[data-theme=night]{--edge:#6A7BA6}
+[data-theme=day]{--edge:#8F8168}
+.opt,.mitem,.orow,.dchip,.fchip,.exq-in,input[type=text],input[type=search],input[type=email],input[type=password],input:not([type]),textarea,select{border:1.5px solid var(--edge) !important}
+[data-theme=night] .opt,[data-theme=night] .mitem,[data-theme=night] .orow,[data-theme=night] .dchip{background:#1B2A52}
+[data-theme=day] .opt,[data-theme=day] .mitem,[data-theme=day] .orow,[data-theme=day] .dchip{background:#fff}
+.bucket{border-color:var(--edge) !important;border-width:1.5px !important}
+.opt.sel,.mitem.picked,.dchip.picked{border:2px solid var(--gold) !important}
+[data-theme=day] .opt.sel,[data-theme=day] .mitem.picked,[data-theme=day] .dchip.picked{border-color:#8A5A0B !important}
+.opt.right,.orow.right,.dchip.right,.mitem.right{border:2px solid var(--ok) !important}
+.opt.wrong,.orow.wrong,.dchip.wrong,.mitem.wrong{border:2px solid var(--bad) !important}
+.fchip.on{border-color:var(--gold) !important}
+[data-theme=night] .stepcard{border:1px solid #3E5185}
+[data-theme=day] .stepcard{border:1px solid #CDBFA6}
+/* Feedback popup: dim the screen behind it, solid surface, coloured top edge, handle bar, outlined button */
+.sheet,.sheet.ok,.sheet.bad,[data-theme=night] .sheet.ok,[data-theme=night] .sheet.bad{background:#22335E;backdrop-filter:none;-webkit-backdrop-filter:none;border-top:4px solid var(--gold);box-shadow:0 0 0 100vmax rgba(5,10,24,.55),0 -10px 30px rgba(0,0,0,.35)}
+.sheet.bad,[data-theme=night] .sheet.bad{border-top-color:var(--bad)}
+.sheet.ok,[data-theme=night] .sheet.ok{border-top-color:var(--ok)}
+[data-theme=day] .sheet,[data-theme=day] .sheet.ok,[data-theme=day] .sheet.bad{background:#fff;box-shadow:0 0 0 100vmax rgba(8,14,30,.45),0 -10px 30px rgba(0,0,0,.2)}
+[data-theme=day] .sheet.bad{border-top-color:var(--bad)}[data-theme=day] .sheet.ok{border-top-color:var(--ok)}
+.sheet::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:currentColor;opacity:.35;margin:-6px auto 12px}
+.sheet .ghostb{border:2px solid currentColor}
+/* Text contrast */
+[data-theme=day]{--muted:#4F5D72}
+[data-theme=day] .num{opacity:1}
+[data-theme=day] .crow-n,[data-theme=day] .hand,[data-theme=day] .herotop h1 em,[data-theme=day] .alt b,[data-theme=day] .kick,[data-theme=day] .cov-k,[data-theme=day] .radio,[data-theme=day] .td,[data-theme=day] .daily.closed .num,[data-theme=day] .num{color:#8A5A0B}
+[data-theme=day] .num.muted,[data-theme=day] .gs-h{color:var(--muted)}
+[data-theme=day] .sheet.bad .radio{color:#A8432A}
+[data-theme=day] .btn.gold{color:#0B1430}
+[data-theme=day] .btn:disabled{color:#5E3F08 !important}
+[data-theme=day] .tabs button.on,[data-theme=day] .tabs button.on svg,[data-theme=day] .gs span{color:#8A5A0B !important}
+[data-theme=day] .tabs button:not(.on){color:#4F5D72 !important}
+.num.tv-only,[data-theme=night] .num{opacity:1}
+/* Touch targets: at least 48 x 48. Round icon buttons keep their look: a transparent ring widens the tap area. */
+.btn,.fchip,.sheetbtn{min-height:48px}
+.xbtn,.dbtn,.saybtn{width:48px !important;height:48px !important;flex:0 0 48px !important;border:6px solid transparent !important;background-clip:padding-box !important}
+.saybtn.lbl{width:auto !important;height:48px !important;flex:0 0 auto !important;border-width:5px !important}
+.lang button{min-width:48px;min-height:48px;border:11px solid transparent !important;border-left-width:4px !important;border-right-width:4px !important;background-clip:padding-box !important;margin:-11px -1px;padding:3px 8px}
+.omv{flex-direction:row !important;gap:0 !important}
+.brand{padding:12px 0;margin:-12px 0}
+[data-mv]{min-width:48px;min-height:48px;width:48px !important;height:48px !important}
 </style>
 <style id="fixes">
 .cov-goals .cg{padding:10px 16px}

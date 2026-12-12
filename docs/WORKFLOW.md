@@ -29,6 +29,7 @@ From the repo root (first time: `cd tools && npm install && cd ..`; Chrome must 
 | Lesson flow: every lesson, quiz and exam playable through the real tap UI | `node tools/test-lessons.js <courseId> ...` | `OK` for each course touched |
 | Content rules (answer length 1.45x, bilingual, icons, no `undefined`) | `node tools/check-content.js <courseId> ...` | 0 problems for courses you touched. Older courses still carry debt (see `PENDING.md`); never add to it |
 | No-scroll rule for slide decks | `node tools/check-fit.js <courseId> ...` | 0 problems at 411 x 760 |
+| Android accessibility (text 4.5:1, edges of cells 3:1, touch targets 48 x 48), dark and light | `node tools/check-contrast.js` | Only the known false positives: white text on the course photo banners, the staging-only test label, the light-mode "Correct" popup edge (the dimmed screen behind it does the job). Run it after any change to colours or controls |
 | Case company introduced before it is mentioned | `node tools/check-case-order.js` | 0 problems |
 
 Then open the change in headless Chrome at 411 x 760 (phone), in night and day themes, and in FR and EN, and look at the screenshots yourself. `tools/lib.js` has `openApp()` for this. Check also a desktop width (1280 x 800) when you touched layout.
