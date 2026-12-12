@@ -58,3 +58,15 @@ window.ACAD_ART_PLACE={c1:[
  ["c1m4l3",0,0,{l:"art",art:"roadmap",h:_("Three horizons","Trois horizons"),p:_("Lay the foundations, build credibility, then differentiate: each stage is financed by the one before.","Poser les bases, construire la crédibilité, puis se différencier : chaque étape est financée par la précédente.")}]
 ]};
 })();
+/* English versions: the drawings above were labelled in French only. Each drawing becomes {en, fr}. */
+(function(){
+const EN={"bilan":"balance sheet","fraude":"fraud","sécurité · climat":"safety · climate","conditions de travail":"working conditions",
+"GOUVERNANCE":"GOVERNANCE","Investisseurs":"Investors","Grands clients":"Major clients","Fournisseurs":"Suppliers",
+"Importance pour l’entreprise →":"Importance to the business →","Parties prenantes →":"Stakeholders →","prioritaires":"priorities",
+"Physique":"Physical","Réglementaire":"Regulatory","Chaîne d’appro.":"Supply chain","Réputation":"Reputation","Risque":"Risk",
+"Opportunité":"Opportunity","0-12 mois":"0-12 months","12-36 mois":"12-36 months","36-60 mois":"36-60 months"};
+const A=window.ACAD_ART||{};
+Object.keys(A).forEach(k=>{ const fr=A[k]; if(typeof fr!=="string") return;
+  const en=fr.replace(/>([^<]+)</g,(m,t)=>{ const s=t.trim(); return EN[s]?m.replace(s,EN[s]):m; });
+  if(en!==fr) A[k]={en,fr}; });
+})();

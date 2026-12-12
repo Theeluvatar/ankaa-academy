@@ -2,7 +2,7 @@
 
 Ankaa Academy is Ankaa Partners' bilingual (EN/FR) professional training app: 50 courses in sustainability, reporting standards, ISO management systems, supply chain, Lean Six Sigma, climate and energy, and AI. It is a static web app (`index.html` plus `courses/*.js`) served by GitHub Pages, with Supabase accounts.
 
-The owner is **Brahim Eloidii** (co-founder, Ankaa Partners). He is a sustainability expert (ex-Moody's ESG, GRI-certified, KPMG, RSM), not a developer. **Always reply to him in French**, in plain words, without jargon or code unless he asks. He often writes in English or by voice; reply in French anyway.
+The owner is **Brahim Eloidii** (co-founder, Ankaa Partners). He is a sustainability expert (ex-Moody's ESG, GRI-certified, KPMG, RSM), not a developer. **Reply to him in English** (the language he works in with Claude), in plain words, without jargon or code unless he asks. Switch to French only if he writes to you in French.
 
 Read these before any work. They are short and they are the standard:
 
@@ -25,7 +25,7 @@ Read these before any work. They are short and they are the standard:
 
 ## How to talk to Brahim
 
-- French, short, concrete. Lead with the result. Say where to look on the test version and what to tap.
+- English, short, concrete. Lead with the result. Say where to look on the test version and what to tap.
 - Screenshots of the actual app at phone size (411 x 760) are the best proof. Send them.
 - Never claim something works without having run it. If a check could not be run, say so.
 - When you made a mistake, say it plainly and fix it.
