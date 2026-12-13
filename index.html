@@ -1204,6 +1204,14 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/c2-m4.js"></script>
 <script src="courses/c2-m5.js"></script>
 <script src="courses/c2.js"></script>
+<script src="courses/c3-a.js"></script>
+<script src="courses/c3-b.js"></script>
+<script src="courses/c3-c.js"></script>
+<script src="courses/c3.js"></script>
+<script src="courses/c4-a.js"></script>
+<script src="courses/c4-b.js"></script>
+<script src="courses/c4-c.js"></script>
+<script src="courses/c4.js"></script>
 <script src="courses/c5-a.js"></script>
 <script src="courses/c5-b.js"></script>
 <script src="courses/c5.js"></script>
@@ -1248,6 +1256,8 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/restructure.js"></script>
 <script src="courses/ex-c1.js"></script>
 <script src="courses/ex-c2.js"></script>
+<script src="courses/ex-c3.js"></script>
+<script src="courses/ex-c4.js"></script>
 <script src="courses/ex-c5.js"></script>
 <script src="courses/ex-c6.js"></script>
 <script src="courses/ex-c7.js"></script>
@@ -1513,7 +1523,7 @@ const nn=c=>!!c;
 const SOBER=["i9"];
 /* Visual pilot (ESG Fundamentals): one idea per screen. Deck titles become a cover slide, long lists are split,
    lists and processes are revealed step by step, key figures are shown large, and module/course ends get a summary screen. */
-const VIS2=["c1","c2","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"];
+const VIS2=["c1","c2","c3","c4","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"];
 function applyVis2(c){ if(!c||c._v2) return; c._v2=1; const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o;};
   c.modules.forEach(m=>(m.lessons||[]).forEach(l=>(l.steps||[]).forEach(st=>{ if(st.k!=="vis"||st.v==="mind"||!Array.isArray(st.slides)) return;
     const out=[]; if(st.h||st.intro) out.push({l:"cover",h:st.h,p:st.intro});
@@ -1561,7 +1571,7 @@ VIS2.forEach(id=>applyVis2(LIVE[id]));
 /* Mock exams (GRI 5): defined by the course file, shown as separate mock buttons. */
 Object.keys(window.ACAD_MOCKS||{}).forEach(id=>{const c=LIVE[id],m=window.ACAD_MOCKS[id];if(c&&Array.isArray(m)&&m.length){c.mocks=m;if(!c.exam||!c.exam.length)c.exam=m[0];}});
 if(window.ACAD_EXAMS_READY&&window.ACAD_EXAMS_READY.c1) LIVE.c1.exam=window.ACAD_EXAMS_READY.c1;
-const SPEC = ["c2","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"].filter(id=>LIVE[id]);
+const SPEC = ["c2","c3","c4","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"].filter(id=>LIVE[id]);
 
 /* ---------- State ---------- */
 const store = {
@@ -1628,7 +1638,7 @@ const XT={en:{camp:"Module",lessons:"lessons",resume:"Continue",begin:"Plant the
   stage:"Stade",ex_title:"Examen final",ex_need:"seuil",ex_multi:"Plusieurs réponses possibles",ex_intro:"{n} questions sur l’ensemble du cours, appliquées à des cas réels. Obtenez {p} ou plus pour décrocher le certificat. Vous pouvez le repasser.",ex_lock:"Réussissez tous les quiz de module pour le débloquer.",ex_ready:"Débloqué. Passez-le quand vous êtes prêt.",ex_best:"Meilleur score",ex_start:"Passer l’examen final",ex_again:"Repasser l’examen",ex_submit:"Valider mes réponses",ex_answered:"répondues",ex_passmsg:"Réussi. Votre certificat est débloqué.",ex_failmsg:"Pas encore. Relisez les explications et les modules, puis réessayez.",ex_certlock:"Réussissez tous les quiz de module, puis l’examen final, pour débloquer votre certificat.",ex_pts:"+100 feuilles · examen réussi",my_h:"Mes cours",inprog:"En cours",completed:"Terminés",nostart:"Vous n’avez pas encore commencé de cours.",explore_h:"Explorer",ex_p:"Trouvez votre prochain cours. Chacun plante une nouvelle graine dans votre jardin.",all:"Tous",opex:"Excellence opérationnelle",iso:"Normes ISO",ene:"Climat et énergie",search:"Rechercher un cours",nores:"Aucun cours ne correspond.",live:"Disponibles",curr:"Bientôt disponibles",prof_h:"Profil",yname:"Votre nom",stats:"Votre progression",lessonsdone:"leçons terminées",modpassed:"modules validés",certs:"Certificats",nocert:"Réussissez les quiz de module et l’examen final d’un cours pour obtenir son certificat.",badges:"Badges",b1:"Première feuille",b1p:"Terminer une leçon",b2:"Premier module",b2p:"Réussir un quiz de module",b3:"Trois plantes",b3p:"Commencer trois cours",b4:"Plante adulte",b4p:"Terminer un cours",lang:"Langue",plans:"Formules",nextgrow:"Prochaine leçon",nextq:"Ensuite : le quiz du module",growth:"Croissance par module",gift:"Votre première graine est plantée. Chaque leçon la fait grandir."}};
 const xt=k=>XT[L()][k];
 const nf=n=>Number(n).toLocaleString(L()==="fr"?"fr-FR":"en-GB");
-const DOMAIN={c1:"sus",c2:"sus",c5:"sus",c6:"sus",c7:"sus",c8:"sus",c9:"sus",gw:"sus",ce:"sus",wa:"sus",jt:"sus",co:"sus",ai:"ai",sc:"sc",sp:"sc",sd:"sc",si:"sc",so:"sc",sl:"sc",sr:"sc",lw:"opex",ly:"opex",lg:"opex",g1:"sus",g2:"sus",g3:"sus",g4:"sus",g5:"sus",ghg:"sus",e5:"ene",e4:"ene",e3:"ene",e2:"ene",e1:"ene",i26:"iso",i28:"iso",i31:"iso",i37:"iso",i53:"iso",i50:"iso",i45:"iso",ai5:"ai",ai4:"ai",ai3:"ai",ai2:"ai",ai1:"ai",ic:"iso",i14:"iso",i9:"iso",i0:"iso"};
+const DOMAIN={c1:"sus",c2:"sus",c3:"sus",c4:"sus",c5:"sus",c6:"sus",c7:"sus",c8:"sus",c9:"sus",gw:"sus",ce:"sus",wa:"sus",jt:"sus",co:"sus",ai:"ai",sc:"sc",sp:"sc",sd:"sc",si:"sc",so:"sc",sl:"sc",sr:"sc",lw:"opex",ly:"opex",lg:"opex",g1:"sus",g2:"sus",g3:"sus",g4:"sus",g5:"sus",ghg:"sus",e5:"ene",e4:"ene",e3:"ene",e2:"ene",e1:"ene",i26:"iso",i28:"iso",i31:"iso",i37:"iso",i53:"iso",i50:"iso",i45:"iso",ai5:"ai",ai4:"ai",ai3:"ai",ai2:"ai",ai1:"ai",ic:"iso",i14:"iso",i9:"iso",i0:"iso"};
 const SPECIES={sus:"oak",sc:"bamboo",ai:"fern",opex:"bamboo",iso:"oak",ene:"fern"};
 const spOf=c=>SPECIES[DOMAIN[c.id]||"sus"];
 const growth=c=>pct(c)/100;

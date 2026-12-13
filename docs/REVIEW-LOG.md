@@ -17,6 +17,18 @@ Status: waiting for review
 
 ---
 
+## 2026-12-13: Courses 3 and 4 built from Brahim's scripts
+Commit(s): this push
+What changed: two new courses in the sustainability track. Course 3, Carbon Accounting and Climate Strategy (case NovaCast Industries): 5 modules, 15 lessons, 5 module quizzes, 20-question final exam. Course 4, Social Responsibility and Supply Chain Due Diligence (case Cascade Consumer Group): 5 modules, 16 lessons, 5 quizzes, 20-question exam. Both have certificates in certs.js and sit after Course 2 in the list.
+Why: Brahim sent Course3_Complete_Script and Course4_Complete_Script and asked to build them to the house standard and to double-check the quizzes and exams.
+Where to look: staging, Explore > Course 3 and Course 4. Good samples: c3m2l3 (scope 2 location vs market), c3m4l1 (SBTi maths), c4m2l3 (LTIFR), c4m5l3 (SROI). Final exams via each course's end screen.
+Quiz and exam corrections (each file's header lists sources): C3 — warming 1.44 °C (WMO 2025) not 1.1 °C; R-410A GWP 2,256 (AR6); NovaCast downstream is category 10 not 11; CSRD stays at limited assurance after the 2026 Omnibus; SBTi criteria as of V1.3 plus V2.0 (published June 2026, mandatory 2028); TCFD replaced by IFRS S2; CDP integrated questionnaire; EU ban on offset-based neutrality claims (Sept 2026); NovaCast target year moved 2030 → 2032 (2030 too close to a 2026 submission); exam Q15 marked a correct SBTi criterion as wrong. C4 — ILO now has five fundamental principles and ten instruments (2022); C190 is not fundamental; forced labour 27.6m; UK MSA threshold £36m not $; CSDDD after Omnibus I (EU civil liability regime deleted); McKinsey diversity figures replaced by a caveated statement; module 5 SROI answer in the script was wrong (2.1:1) — correct result with its own data is 0.76:1, now taught as an honest below-1 result; exam Q20 data contradicted the course baseline and was rewritten; script Q21 dropped to keep 20 questions. All multi-select quiz items became single-answer (the quiz format supports one answer).
+Tested: check-content on all 52 courses, 0 problems (answer-length rule holds EN and FR); test-lessons c3 (15 lessons, 50 steps) and c4 (16 lessons, 49 steps) OK; check-case-order 0; check-fit 31 decks at 411x760, 0 problems; screenshots EN and FR at 411x760 of course page, a slide and an exercise for each, no page errors.
+Uncertain / limits: no custom engravings yet (the course banners use the generic gradient); carbon prices, recycled-aluminium factor, wage ladder and Cascade figures are illustrative and labelled so; SBTi V2.0 details should be re-checked when the SBTi publishes its 2027 guidance. Day mode not screenshotted.
+Status: waiting for review
+
+---
+
 ## 2026-12-12: Account deletion made deliberate (reviewing session)
 Commit(s): this push
 What changed: the "Delete my account" button under the account card is gone. Deletion now sits at the very bottom of Profile: "Manage account" → "Delete account…" → a red card that offers the email route (contact@ankaapartners.com) and, to delete at once, asks the learner to type DELETE (SUPPRIMER in French) before "Delete permanently" becomes active. `delete-account.html` no longer has the email-and-password form: it explains the in-app path and the email route only. Privacy notice updated to the new path.
