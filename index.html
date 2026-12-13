@@ -428,9 +428,12 @@ body.inlesson .tabs{display:none}body.inlesson{padding-bottom:0}
 .clesson .ic{color:var(--gold2)}
 .s-sim{gap:6px;justify-content:flex-start}.simintro{font-size:13px;color:var(--muted);margin:-6px 0 6px}
 .simrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:13px;margin:4px 0}.simrow input{grid-column:1/3;width:100%;accent-color:var(--gold)}.simval{font-size:13px;color:var(--gold2)}
-.simouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.simout{background:var(--surface);border-radius:14px;padding:10px 12px;font-size:12px;display:flex;flex-direction:column;gap:2px}.simout b{font-size:22px;font-weight:800}.simout em{font-style:normal;color:var(--muted);font-size:11px}
+.simouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.s-sim .simrow{margin:2px 0}.s-sim .simouts{gap:6px;margin-top:6px}.s-sim .simout{padding:8px 10px}.s-sim .simout b{font-size:20px}.simout{background:var(--surface);border-radius:14px;padding:10px 12px;font-size:12px;display:flex;flex-direction:column;gap:2px}.simout b{font-size:22px;font-weight:800}.simout em{font-style:normal;color:var(--muted);font-size:11px}
 .simbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.simbar i{display:block;height:100%;background:var(--gold2);transition:width .2s}
 .bars{display:flex;flex-direction:column;gap:12px}
+/* value on the label line, track below: one line less per row, so five-row charts fit without shrinking */
+.bars.bcomp .brow{grid-template-columns:1fr auto;column-gap:10px;row-gap:5px;align-items:end}.bars.bcomp .blab{grid-column:1;grid-row:1}.bars.bcomp .bval{grid-column:2;grid-row:1;text-align:right;white-space:nowrap}.bars.bcomp .btrack{grid-column:1/-1;grid-row:2;height:18px}
 .brow{display:grid;grid-template-columns:1fr;gap:4px}
 .blab{font-size:13px;font-weight:600}.btrack{height:22px;background:var(--surface);border-radius:999px;overflow:hidden}.btrack i{display:block;height:100%;border-radius:999px}
 .bval{font-size:13px;font-weight:800}
@@ -778,6 +781,8 @@ footer{color:var(--muted)}
 .cov-info{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px}
 .ccov.soon{cursor:default;border:1px dashed rgba(255,255,255,.14)}.ccov.soon .cov-wrap{filter:saturate(.75)}
 .fic{width:13px;height:13px;margin-right:6px;vertical-align:-2px}
+#mockPill{position:fixed;top:calc(72px + env(safe-area-inset-top,0px));right:12px;z-index:60;margin:0!important;transition:opacity .2s}#mockPill.off{opacity:0;pointer-events:none}
+.mocktimer{display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;margin:8px 0 4px;border-radius:14px;background:var(--card,#1A2747);border:1.5px solid var(--edge,#6A7BA6);box-shadow:0 6px 18px rgba(0,0,0,.25)}.mocktimer b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--gold,#E8B84A)}.mocktimer.low{border-color:#C0563B}.mocktimer.low b{color:#E07A5F}
 .cbanner{margin:14px -20px 0;height:150px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
 .cbanner .cov{width:100%;height:100%;display:block}
 @media(min-width:760px){.cbanner{margin:14px 0 0;border-radius:22px}}
@@ -1204,10 +1209,12 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/c2-m4.js"></script>
 <script src="courses/c2-m5.js"></script>
 <script src="courses/c2.js"></script>
+<script src="courses/art-c3.js?v=2"></script>
 <script src="courses/c3-a.js"></script>
 <script src="courses/c3-b.js"></script>
 <script src="courses/c3-c.js"></script>
 <script src="courses/c3.js"></script>
+<script src="courses/art-c4.js?v=2"></script>
 <script src="courses/c4-a.js"></script>
 <script src="courses/c4-b.js"></script>
 <script src="courses/c4-c.js"></script>
@@ -1272,7 +1279,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/ex-jt.js"></script>
 <script src="courses/ex-sp.js"></script>
 <script src="courses/lw.js"></script>
-<script src="courses/ly.js"></script><script src="courses/lg.js"></script><script src="courses/g1.js"></script><script src="courses/g1-b.js?v=1"></script><script src="courses/g1-c.js?v=1"></script><script src="courses/g2.js"></script><script src="courses/g2-b.js?v=1"></script><script src="courses/g3.js"></script><script src="courses/g3-b.js?v=1"></script><script src="courses/g4.js"></script><script src="courses/g4-b.js?v=1"></script><script src="courses/g5.js"></script><script src="courses/ghg-a.js"></script><script src="courses/ghg-b.js"></script><script src="courses/i0.js"></script><script src="courses/i0-b.js?v=1"></script><script src="courses/i9.js"></script><script src="courses/i9-b.js?v=1"></script><script src="courses/i14.js"></script><script src="courses/i14-b.js?v=1"></script><script src="courses/i14-c.js?v=1"></script><script src="courses/ic.js"></script><script src="courses/ic-b.js?v=1"></script><script src="courses/i45.js"></script><script src="courses/i45-b.js?v=1"></script><script src="courses/i50.js"></script><script src="courses/i50-b.js?v=1"></script><script src="courses/i53.js"></script><script src="courses/i53-b.js?v=1"></script><script src="courses/i37.js"></script><script src="courses/i37-b.js?v=1"></script><script src="courses/i31.js"></script><script src="courses/i31-b.js?v=1"></script><script src="courses/i28.js"></script><script src="courses/i28-b.js?v=1"></script><script src="courses/i26.js"></script><script src="courses/i26-b.js?v=1"></script><script src="courses/e1.js"></script><script src="courses/e2-a.js"></script><script src="courses/e2-b.js"></script><script src="courses/e3.js"></script><script src="courses/e4.js"></script><script src="courses/e5.js"></script><script src="courses/ai1.js"></script><script src="courses/ai2.js"></script><script src="courses/ai3.js"></script><script src="courses/ai4.js"></script><script src="courses/ai5.js"></script>
+<script src="courses/ly.js"></script><script src="courses/lg.js"></script><script src="courses/g1.js"></script><script src="courses/g1-b.js?v=1"></script><script src="courses/g1-c.js?v=1"></script><script src="courses/g2.js"></script><script src="courses/g2-b.js?v=1"></script><script src="courses/g3.js"></script><script src="courses/g3-b.js?v=1"></script><script src="courses/g4.js"></script><script src="courses/g4-b.js?v=1"></script><script src="courses/g4-c.js?v=1"></script><script src="courses/g5.js"></script><script src="courses/ghg-a.js"></script><script src="courses/ghg-b.js"></script><script src="courses/i0.js"></script><script src="courses/i0-b.js?v=1"></script><script src="courses/i9.js"></script><script src="courses/i9-b.js?v=1"></script><script src="courses/i14.js"></script><script src="courses/i14-b.js?v=1"></script><script src="courses/i14-c.js?v=1"></script><script src="courses/ic.js"></script><script src="courses/ic-b.js?v=1"></script><script src="courses/i45.js"></script><script src="courses/i45-b.js?v=1"></script><script src="courses/i45-c.js?v=1"></script><script src="courses/i50.js"></script><script src="courses/i50-b.js?v=1"></script><script src="courses/i53.js"></script><script src="courses/i53-b.js?v=1"></script><script src="courses/i37.js"></script><script src="courses/i37-b.js?v=1"></script><script src="courses/i31.js"></script><script src="courses/i31-b.js?v=1"></script><script src="courses/i28.js"></script><script src="courses/i28-b.js?v=1"></script><script src="courses/i26.js"></script><script src="courses/i26-b.js?v=1"></script><script src="courses/e1.js"></script><script src="courses/e2-a.js"></script><script src="courses/e2-b.js"></script><script src="courses/e3.js"></script><script src="courses/e4.js"></script><script src="courses/e5.js"></script><script src="courses/ai1.js"></script><script src="courses/ai2.js"></script><script src="courses/ai3.js"></script><script src="courses/ai4.js"></script><script src="courses/ai5.js"></script>
 <script src="courses/exams.js"></script>
 <script src="courses/cards.js"></script>
 <script>
@@ -1364,8 +1371,8 @@ const CURRICULUM = [
  {n:1, live:true, t:{en:"ESG Fundamentals and Business Case",fr:"Fondamentaux de l’ESG et business case"},
   d:{en:"What ESG really is, how it creates and destroys value, the frameworks and ratings that run the field, and how to start a programme that works.",fr:"Ce qu’est vraiment l’ESG, comment il crée et détruit de la valeur, les référentiels et notations qui structurent le domaine, et comment lancer un programme qui fonctionne."}},
  {n:2, t:{en:"ESG Standards and Reporting Frameworks",fr:"Normes ESG et cadres de reporting"}, d:{en:"The framework landscape, GRI, TCFD and ISSB, CSRD and ESRS, SASB and CDP, and how to plan a reporting calendar. Case company: Denmore Group.",fr:"Le paysage des référentiels, GRI, TCFD et ISSB, CSRD et ESRS, SASB et CDP, et la planification d’un calendrier de reporting. Entreprise fil rouge : Denmore Group."}},
- {n:3, t:{en:"Course 3",fr:"Cours 3"}, d:{en:"Script to come.",fr:"Script à venir."}},
- {n:4, t:{en:"Course 4",fr:"Cours 4"}, d:{en:"Script to come.",fr:"Script à venir."}},
+ {n:3, t:{en:"Carbon Accounting and Climate Strategy",fr:"Comptabilité carbone et stratégie climat"}, d:{en:"Scope 1, 2 and 3 inventories, science-based targets, decarbonisation levers, IFRS S2 and CDP.",fr:"Inventaires des scopes 1, 2 et 3, objectifs fondés sur la science, leviers de décarbonation, IFRS S2 et CDP."}},
+ {n:4, t:{en:"Social Responsibility and Supply Chain Due Diligence",fr:"Responsabilité sociale et vigilance sur la chaîne d’approvisionnement"}, d:{en:"UN Guiding Principles, ILO standards, supplier due diligence, DEI metrics, communities and SROI.",fr:"Principes directeurs de l’ONU, normes de l’OIT, vigilance fournisseurs, indicateurs DEI, communautés et SROI."}},
  {n:5, t:{en:"Corporate Governance for ESG Integration",fr:"Gouvernance d’entreprise et intégration ESG"}, d:{en:"Board oversight, ESG committees and pay, ethics and anti-corruption, ESG risk management and stewardship. Case company: Hartfield Group.",fr:"Supervision du conseil, comités et rémunération ESG, éthique et anticorruption, gestion des risques ESG et engagement actionnarial. Entreprise fil rouge : Hartfield Group."}},
  {n:6, t:{en:"Materiality and ESG Strategy",fr:"Matérialité et stratégie ESG"}, d:{en:"Double materiality, running the assessment, setting goals and targets, and building the strategy roadmap.",fr:"Double matérialité, conduite de l’analyse, fixation d’objectifs et de cibles, et construction de la feuille de route stratégique."}},
  {n:7, t:{en:"ESG Data Collection, KPIs and Performance Measurement",fr:"Collecte de données ESG, KPI et mesure de la performance"}, d:{en:"Data governance, KPI selection, collection workflows, analysis and dashboards, and the ratings view. Case company: Volta.",fr:"Gouvernance des données, choix des KPI, circuits de collecte, analyse et tableaux de bord, et le regard des agences de notation. Entreprise fil rouge : Volta."}},
@@ -1527,11 +1534,37 @@ const VIS2=["c1","c2","c3","c4","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4
 function applyVis2(c){ if(!c||c._v2) return; c._v2=1; const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o;};
   c.modules.forEach(m=>(m.lessons||[]).forEach(l=>(l.steps||[]).forEach(st=>{ if(st.k!=="vis"||st.v==="mind"||!Array.isArray(st.slides)) return;
     const out=[]; if(st.h||st.intro) out.push({l:"cover",h:st.h,p:st.intro});
-    st.slides.forEach(sl=>{ const key=sl.l==="icons"?"items":sl.l==="flow"?"steps":sl.l==="timeline"?"ev":sl.l==="bars"?"rows":null, max=sl.l==="icons"?3:sl.l==="timeline"?3:sl.l==="bars"?5:4;
+    st.slides.forEach(sl=>{ if(sl.l==="bars"&&Array.isArray(sl.rows)&&sl._mx==null) sl._mx=Math.max(...sl.rows.map(r=>r.v)); /* split bars keep one scale */ const key=sl.l==="icons"?"items":sl.l==="flow"?"steps":sl.l==="timeline"?"ev":sl.l==="bars"?"rows":null, max=sl.l==="icons"?3:sl.l==="timeline"?3:sl.l==="bars"?5:4;
       if(key&&Array.isArray(sl[key])&&sl[key].length>max){ const parts=chunk(sl[key],Math.ceil(sl[key].length/Math.ceil(sl[key].length/max))); parts.forEach((pt,i)=>out.push(Object.assign({},sl,{[key]:pt,part:[i+1,parts.length],start:i?parts.slice(0,i).reduce((n,x)=>n+x.length,0):0},sl.l==="bars"&&i<parts.length-1?{note:null}:{}))); }
       else out.push(sl); });
-    st.slides=out; st._v2=1; })));
+    st.slides=out.flatMap(splitDense); st._v2=1; })));
 }
+/* Text budget per slide. A slide over budget used to be shrunk on screen (down to 66 %), which learners saw as crowded, tiny text.
+   Splitting it into two parts keeps the type size. Budgets are characters of visible text, measured on the longer of EN and FR,
+   calibrated at 411 x 760 with tools/check-fit.js (slides above them needed shrinking). */
+const SLIDE_BUDGET={sim:300,dialog:400,case:410,compare:380,icons:430,flow:330,timeline:430,bars:400};
+function slideChars(sl){ const n=lg=>{let k=0;const w=x=>{if(x==null)return;if(typeof x==="string"){k+=x.replace(/<[^>]+>/g,"").length;return;}if(Array.isArray(x)){x.forEach(w);return;}if(typeof x==="object"){if("en" in x&&"fr" in x){w(x[lg]);return;}for(const q in x){if(["l","ic","art","c","who","part","start","first","_placed","neutral","ok","v","stamp","_mx","_split"].includes(q))continue;w(x[q]);}}};w(sl);return k;}; return Math.max(n("en"),n("fr")); }
+function splitDense(sl){ const B=SLIDE_BUDGET[sl.l]; if(sl._split) return [sl];
+  /* five bars with long values (text, not figures) take three lines each: two parts, one shared scale */
+  const longVal=sl.l==="bars"&&Array.isArray(sl.rows)&&(sl.rows.length>=5||slideChars(sl)>300)&&sl.rows.length>=4&&sl.rows.some(r=>["en","fr"].some(g=>String((r.val&&(r.val[g]||r.val))||"").length>14));
+  const ch=slideChars(sl); if(!B||(!longVal&&ch<=B)) return [sl];
+  const nParts=max=>Math.max(2,Math.min(max,Math.ceil(ch/B)));
+  const cut=(a,n)=>{const k=Math.ceil(a.length/n),o=[];for(let i=0;i<a.length;i+=k)o.push(a.slice(i,i+k));return o;};
+  const tag=(arr)=>arr.map((x,i)=>Object.assign(x,{part:[i+1,arr.length],_split:1}));
+  if(sl.l==="sim"){ if(!sl.intro&&!sl.note) return [sl]; /* the explanation moves to a slide of its own, the tool keeps the screen */
+    const j=(a,b2)=>a&&b2?{en:(a.en||"")+" "+(b2.en||""),fr:(a.fr||a.en||"")+" "+(b2.fr||b2.en||"")}:(a||b2);
+    return [{l:"cover",h:sl.h,p:j(sl.intro,sl.note),_split:1},Object.assign({},sl,{intro:null,note:null,_split:1})]; }
+  if(sl.l==="dialog"&&sl.lines&&sl.lines.length>=3){ return tag(cut(sl.lines,nParts(Math.floor(sl.lines.length/2))).map(x=>Object.assign({},sl,{lines:x}))); }
+  if(sl.l==="case"&&sl.facts){ const F=sl.facts.en?sl.facts:{en:sl.facts,fr:sl.facts}; if(F.en.length<2) return [sl];
+    const n=nParts(F.en.length), E=cut(F.en,n), R=cut(F.fr,n);
+    return tag(E.map((e,i)=>Object.assign({},sl,{facts:{en:e,fr:R[i]||[]}},i<E.length-1?{lesson:null}:{}))); }
+  if(sl.l==="compare"&&sl.left&&sl.right){ const A=o=>o.en?o:{en:o,fr:o}, Lr=A(sl.left.items), Rr=A(sl.right.items), mx=Math.max(Lr.en.length,Rr.en.length); if(mx<2) return [sl];
+    const n=nParts(mx), Le=cut(Lr.en,n), Lf=cut(Lr.fr,n), Re=cut(Rr.en,n), Rf=cut(Rr.fr,n), k=Math.max(Le.length,Re.length);
+    return tag(Array.from({length:k},(_,i)=>Object.assign({},sl,{left:Object.assign({},sl.left,{items:{en:Le[i]||[],fr:Lf[i]||[]}}),right:Object.assign({},sl.right,{items:{en:Re[i]||[],fr:Rf[i]||[]}})}))); }
+  const key=sl.l==="icons"?"items":sl.l==="flow"?"steps":sl.l==="timeline"?"ev":sl.l==="bars"?"rows":null;
+  if(key&&Array.isArray(sl[key])&&sl[key].length>=2){ const base=sl.start||0, parts=cut(sl[key],nParts(sl[key].length)), pre=sl.part?sl.part[0]-1:0, tot=sl.part?sl.part[1]-1+parts.length:parts.length; let st=base;
+    return parts.map((a,i)=>{const o=Object.assign({},sl,{[key]:a,start:st,part:[pre+i+1,tot],_split:1},sl.l==="bars"&&i<parts.length-1?{note:null}:{});st+=a.length;return o;}); }
+  return [sl]; }
 const SOBER_ROLE={i9:["Quality consultant","Consultant qualité"]};
 function mentions(o,nm){ try{ const t=JSON.stringify(o).toLowerCase(), k=String(nm).toLowerCase().split(/[\s×]+/)[0]; return t.includes(k); }catch(e){ return false; } }
 function applyNewNav(c){ if(!c||!c.modules||c._nn) return; c._nn=1; const nm=c.case&&c.case.name; if(!nm) return;
@@ -1836,7 +1869,7 @@ const MOTIF={
  n10:`<rect x="238" y="44" width="64" height="64" rx="8" fill="${W_}.18)" stroke="${W_}.8)" stroke-width="2.5"/><text x="270" y="84" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="${W_}.9)">AI</text><g stroke="${W_}.6)" stroke-width="2"><path d="M254 44V30M270 44V30M286 44V30M254 108v14M270 108v14M286 108v14M238 60h-14M238 76h-14M238 92h-14M302 60h14M302 76h14M302 92h14"/></g>`,
  n3:``,n4:``
 };
-const CDOM={n2:"sus",n3:"soon",n4:"soon",n5:"sus",n6:"sus",n7:"sus",n8:"sus",n9:"sus",n10:"ai"};
+const CDOM={n2:"sus",n3:"sus",n4:"sus",n5:"sus",n6:"sus",n7:"sus",n8:"sus",n9:"sus",n10:"ai"};
 const CSHADE={c1:["#2E8B6E","#0E3B3C"],c2:["#2A9478","#0F3A44"],gw:["#3E9A5C","#123A2A"],ce:["#2A8C8C","#0C3540"],co:["#5C8F4A","#1D3A22"],wa:["#2F86A0","#0D3346"],jt:["#7A9A3E","#2A3A14"],
  n2:["#2A9478","#0F3A44"],n5:["#4E8A62","#16302C"],n6:["#2E7F8C","#0E2F3A"],n7:["#3C9C80","#103A35"],n8:["#5A9466","#18372A"],n9:["#2D8A6A","#0E2E34"],
  ai:["#4A62D8","#121B55"],n10:["#6A54D6","#1A1752"],sc:["#D08A33","#4E2410"],sp:["#C9693A","#4A1C12"]};
@@ -1870,6 +1903,8 @@ MOTIF.e3=`<g fill="none" stroke="rgba(255,255,255,.82)" stroke-width="2.5" strok
 MOTIF.e4=`<g fill="none" stroke="rgba(255,255,255,.82)" stroke-width="2.5" stroke-linejoin="round"><path d="M224 128V84l28 16V84l28 16V84l28 16v28z"/><path d="M316 128V52h14v76"/><path d="M323 44c-4-6 4-10 0-16" stroke-linecap="round"/></g>`;CSHADE.e4=["#8A5A3A","#2A1A10"];
 MOTIF.e5=`<g fill="none" stroke="rgba(255,255,255,.82)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M220 66h116M220 92h116M220 118h116" stroke-dasharray="2 8"/><path d="M278 34v70M266 92l12 12 12-12"/></g>`;CSHADE.e5=["#4E6A5A","#14201A"];
 MOTIF.ghg=`<g fill="none" stroke="rgba(255,255,255,.82)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="214" y="96" width="44" height="22" rx="2"/><rect x="262" y="96" width="44" height="22" rx="2"/><rect x="238" y="70" width="44" height="22" rx="2"/><path d="M300 62c0-10 8-18 18-18 4-8 16-10 22-2 8 0 14 6 14 14 0 8-6 14-14 14h-32c-5 0-8-4-8-8z"/><path d="M318 58h10M334 58h6"/></g>`;CSHADE.ghg=["#4E7A4A","#17301A"];
+MOTIF.c3=`<g fill="none" stroke="${W_}.8)" stroke-width="2.5" stroke-linejoin="round"><path d="M214 132V96l22-14v14l22-14v14l22-14v50z" fill="${W_}.14)"/><path d="M222 90V58M266 82V64"/></g><g fill="none" stroke="${W_}.6)" stroke-width="2.2" stroke-linecap="round"><path d="M222 52c-6-8 6-12 0-22M266 58c-6-8 6-12 0-20"/></g><path d="M300 40l14 92M300 40l-14 92M290 70h20" fill="none" stroke="${W_}.7)" stroke-width="2.2"/><path d="M196 132h140" stroke="${W_}.7)" stroke-width="2.5" stroke-linecap="round"/>`;CSHADE.c3=["#4C8F7A","#123437"];
+MOTIF.c4=`<g fill="none" stroke="${W_}.8)" stroke-width="2.4"><circle cx="276" cy="82" r="18"/><circle cx="276" cy="82" r="40" stroke-dasharray="5 4"/><circle cx="276" cy="82" r="62" stroke-dasharray="2 5"/></g><g fill="${W_}.85)"><circle cx="276" cy="78" r="5"/><circle cx="236" cy="82" r="4"/><circle cx="316" cy="82" r="4"/><circle cx="276" cy="42" r="4"/><circle cx="276" cy="122" r="4"/><circle cx="222" cy="44" r="3"/><circle cx="330" cy="120" r="3"/></g><path d="M262 100q14-16 28 0" fill="none" stroke="${W_}.85)" stroke-width="2.4"/>`;CSHADE.c4=["#3F8A8C","#12303C"];
 ["5","6","7","8","9"].forEach(n=>{MOTIF["c"+n]=MOTIF["c"+n]||MOTIF["n"+n];CSHADE["c"+n]=CSHADE["c"+n]||CSHADE["n"+n];});
 function coverSVG(key,dom){const [a,b]=CSHADE[key]||DGRAD[dom]||DGRAD.sus,id="cg"+key;
   return `<svg class="cov" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="360" height="160" fill="url(#${id})"/><circle cx="330" cy="-10" r="90" fill="rgba(255,255,255,.06)"/><circle cx="40" cy="190" r="110" fill="rgba(0,0,0,.12)"/>${MOTIF[key]||""}</svg>`;}
@@ -1911,6 +1946,9 @@ function viewExplore(){
 function fitSlides(){ document.querySelectorAll(".lwrap.vfit .slide").forEach(sd=>{ const sl=sd.querySelector(".sl"); if(!sl) return; sl.style.zoom="";
   const h=sd.clientHeight; if(!h) return; let z=1; for(let k=0;k<4&&sd.scrollHeight>h+2&&z>.66;k++){ z=Math.max(.66,z*(h-2)/sd.scrollHeight); sl.style.zoom=z.toFixed(3); } }); }
 addEventListener("resize",()=>{ clearTimeout(fitSlides._t); fitSlides._t=setTimeout(fitSlides,150); });
+/* Web fonts usually arrive after the first render on a phone; the shrink computed with fallback fonts is then too generous and the
+   slide spills out of its card. Refit once the real fonts are ready, and whenever another font face finishes loading. */
+try{ document.fonts&&document.fonts.ready.then(()=>fitSlides()); document.fonts&&document.fonts.addEventListener("loadingdone",()=>{ clearTimeout(fitSlides._t); fitSlides._t=setTimeout(fitSlides,50); }); }catch(e){}
 const STAGING=/\/staging\//.test(location.pathname)||location.protocol==="file:";
 function runDemo(k){ const O=window.ACAD_ONBOARD||{};
   if(k==="intro"){ go("home"); O.start&&O.start(); }
@@ -2095,15 +2133,15 @@ function slideHTML(sl){ if(V2()){ const v=slideV2(sl); if(v) return v; }
   switch(sl.l){
     case "big": return `<div class="sl s-big">${sl.kick?`<div class="kick">${T_(sl.kick)}</div>`:""}<div class="bigt">${T_(sl.big)}</div>${sl.sub?`<div class="subt">${T_(sl.sub)}</div>`:""}</div>`;
     case "icons": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="igrid n${sl.items.length}">${sl.items.map((it,i)=>`<div class="icard" style="--c:${PAIRC[i%PAIRC.length]}">${ic(it.ic)}<b>${T_(it.h)}</b>${it.p?`<span>${T_(it.p)}</span>`:""}</div>`).join("")}</div></div>`;
-    case "compare": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="cmp"><div class="cside ${sl.neutral?"neu":"bad"}"><div class="ch">${sl.neutral?"":ic("x")}${T_(sl.left.h)}</div>${tx(sl.left.items).map(x=>`<div class="ci">${fmt(x)}</div>`).join("")}</div><div class="cside ${sl.neutral?"neu":"good"}"><div class="ch">${sl.neutral?"":ic("check")}${T_(sl.right.h)}</div>${tx(sl.right.items).map(x=>`<div class="ci">${fmt(x)}</div>`).join("")}</div></div></div>`;
+    case "compare": return `<div class="sl"><div class="slh">${T_(sl.h)}${sl.part?` <span class="pt">${sl.part[0]}/${sl.part[1]}</span>`:""}</div><div class="cmp"><div class="cside ${sl.neutral?"neu":"bad"}"><div class="ch">${sl.neutral?"":ic("x")}${T_(sl.left.h)}</div>${tx(sl.left.items).map(x=>`<div class="ci">${fmt(x)}</div>`).join("")}</div><div class="cside ${sl.neutral?"neu":"good"}"><div class="ch">${sl.neutral?"":ic("check")}${T_(sl.right.h)}</div>${tx(sl.right.items).map(x=>`<div class="ci">${fmt(x)}</div>`).join("")}</div></div></div>`;
     case "flow": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="flow">${sl.steps.map((s,i)=>`<div class="fstep"><span class="fn">${i+1}</span><div><b>${T_(s.h)}</b>${s.p?`<span>${T_(s.p)}</span>`:""}</div></div>${i<sl.steps.length-1?`<div class="farrow">↓</div>`:""}`).join("")}</div></div>`;
-    case "case": return `<div class="sl s-case"><div class="stamp">${ic("scale")}${sl.stamp?T_(sl.stamp):t("bx_case")}</div><div class="cname">${T_(sl.name)}</div><div class="cmeta">${T_(sl.meta)}</div><div class="cfacts">${tx(sl.facts).map(f=>`<div class="cf">${fmt(f)}</div>`).join("")}</div>${sl.lesson?`<div class="clesson">${ic("target")}<span>${T_(sl.lesson)}</span></div>`:""}</div>`;
+    case "case": return `<div class="sl s-case"><div class="stamp">${ic("scale")}${sl.stamp?T_(sl.stamp):t("bx_case")}</div><div class="cname">${T_(sl.name)}${sl.part?` <span class="pt">${sl.part[0]}/${sl.part[1]}</span>`:""}</div><div class="cmeta">${T_(sl.meta)}</div><div class="cfacts">${tx(sl.facts).map(f=>`<div class="cf">${fmt(f)}</div>`).join("")}</div>${sl.lesson?`<div class="clesson">${ic("target")}<span>${T_(sl.lesson)}</span></div>`:""}</div>`;
     case "sim": return `<div class="sl s-sim" data-simf='${esc(JSON.stringify(sl.outs.map(o=>[o.f,o.d==null?0:o.d,o.max||0])))}'><div class="slh">${T_(sl.h)}</div>${sl.intro?`<div class="simintro">${T_(sl.intro)}</div>`:""}${sl.inputs.map(x=>`<label class="simrow"><span class="simlab">${T_(x.lab)}</span><b class="simval" data-simv="${x.k}">${x.v}${x.unit?" "+T_(x.unit):""}</b><input type="range" data-simin="${x.k}" data-unit="${esc(x.unit?T_(x.unit):"")}" min="${x.min}" max="${x.max}" step="${x.step||1}" value="${x.v}" aria-label="${esc(T_(x.lab))}"></label>`).join("")}<div class="simouts">${sl.outs.map((o,i)=>`<div class="simout"><span>${T_(o.lab)}</span><b data-simo="${i}">–</b>${o.unit?`<em>${T_(o.unit)}</em>`:""}${o.max?`<div class="simbar"><i data-simb="${i}"></i></div>`:""}</div>`).join("")}</div>${sl.note?`<div class="bnote">${T_(sl.note)}</div>`:""}</div>`;
-    case "bars": { const mx=Math.max(...sl.rows.map(r=>r.v)); return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="bars">${sl.rows.map((r,i)=>`<div class="brow"><div class="blab">${T_(r.lab)}</div><div class="btrack"><i style="width:${r.v/mx*100}%;background:${r.c||PAIRC[i%PAIRC.length]}"></i>${sl.ref?`<b class="bref" style="left:${sl.ref/mx*100}%"></b>`:""}</div><div class="bval">${T_(r.val)}</div></div>`).join("")}</div>${sl.note?`<div class="bnote">${T_(sl.note)}</div>`:""}</div>`; }
+    case "bars": { const mx=sl._mx||Math.max(...sl.rows.map(r=>r.v)); return `<div class="sl"><div class="slh">${T_(sl.h)}${sl.part?` <span class="pt">${sl.part[0]}/${sl.part[1]}</span>`:""}</div><div class="bars${sl.rows.every(r=>String(tx(r.val)||"").replace(/<[^>]+>/g,"").length<=14)?" bcomp":""}">${sl.rows.map((r,i)=>`<div class="brow"><div class="blab">${T_(r.lab)}</div><div class="btrack"><i style="width:${r.v/mx*100}%;background:${r.c||PAIRC[i%PAIRC.length]}"></i>${sl.ref?`<b class="bref" style="left:${sl.ref/mx*100}%"></b>`:""}</div><div class="bval">${T_(r.val)}</div></div>`).join("")}</div>${sl.note?`<div class="bnote">${T_(sl.note)}</div>`:""}</div>`; }
     case "claim": return `<div class="sl s-claim"><div class="slh">${T_(sl.h)}</div><div class="pack"><div class="packlab">${T_(sl.claim)}</div>${sl.small?`<div class="packsmall">${T_(sl.small)}</div>`:""}</div><div class="verdict ${sl.ok?"ok":"bad"}">${ic(sl.ok?"check":"alert")}<span>${T_(sl.verdict)}</span></div></div>`;
     case "dialog": if(SOBER.includes(S.course)){ const vr=SOBER_ROLE[S.course]||["Consultant","Consultant"];
       return `<div class="sl s-tr"><div class="trk">${L()==="fr"?"Situation":"Situation"}${sl.scene?` · <span>${T_(sl.scene)}</span>`:""}</div>${sl.lines.map(ln=>{const me=ln.who==="you";return `<div class="trl${me?" me":""}"><div class="trw">${me?(L()==="fr"?vr[1]:vr[0]):`${esc(tx(ln.name)||"")}${ln.role?`<span>, ${T_(ln.role)}</span>`:""}`}</div><div class="trs">${T_(ln.say)}</div></div>`}).join("")}</div>`; }
-      return `<div class="sl s-dlg">${sl.scene?`<div class="dscene">${ic("eye")}${T_(sl.scene)}</div>`:""}${sl.lines.map(ln=>{const me=ln.who==="you";const nm=tx(ln.name)||"";const ini=nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();return `<div class="dline ${me?"me":""}">${me?"":`<span class="dav" style="--dc:${ln.c||"#5B7DB1"}">${esc(ini)}</span>`}<div class="dbub">${me?`<div class="dwho">${L()==="fr"?"Vous":"You"}</div>`:`<div class="dwho">${esc(nm)}${ln.role?` · <span>${T_(ln.role)}</span>`:""}</div>`}<div class="dsay">${T_(ln.say)}</div></div></div>`}).join("")}</div>`;
+      return `<div class="sl s-dlg">${sl.scene?`<div class="dscene">${ic("eye")}${T_(sl.scene)}${sl.part?` · ${sl.part[0]}/${sl.part[1]}`:""}</div>`:""}${sl.lines.map(ln=>{const me=ln.who==="you";const nm=tx(ln.name)||"";const ini=nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();return `<div class="dline ${me?"me":""}">${me?"":`<span class="dav" style="--dc:${ln.c||"#5B7DB1"}">${esc(ini)}</span>`}<div class="dbub">${me?`<div class="dwho">${L()==="fr"?"Vous":"You"}</div>`:`<div class="dwho">${esc(nm)}${ln.role?` · <span>${T_(ln.role)}</span>`:""}</div>`}<div class="dsay">${T_(ln.say)}</div></div></div>`}).join("")}</div>`;
     case "timeline": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="tl">${sl.ev.map(e=>`<div class="tev"><span class="td">${T_(e.d)}</span><span class="tt">${T_(e.t)}</span></div>`).join("")}</div></div>`;
     case "casecard": { const cc=LIVE[S.course]||{}, nm=(cc.case&&cc.case.name)||"", first=!!sl.first; /* intro on the course’s first case slide */
       return `<div class="sl casesl"><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}</span></div><div class="slh">${sl.c?(L()==="fr"?`Application au cas : ${esc(nm)}`:`Applying it: ${esc(nm)}`):(L()==="fr"?`Voici ${esc(nm)}`:`Meet ${esc(nm)}`)}</div>${first?`<p class="casein">${L()==="fr"?`${esc(nm)} est l’entreprise fictive que vous suivez tout au long du cours. Au fil des leçons, une slide comme celle-ci applique la notion à sa situation.`:`${esc(nm)} is the fictional company you follow through the whole course. Throughout the lessons, a slide like this one applies the idea to its situation.`}</p>`:""}${sl.c?`<div class="casebody">${fmt(T_(sl.c))}</div>`:(cc.case&&cc.case.p?`<div class="casebody">${fmt(T_(cc.case.p))}</div>`:"")}</div>`; }
@@ -2570,6 +2608,21 @@ let examAns={}, examChecked=false;
 const exMulti=q=>Array.isArray(q.a);
 const exOK=(q,ans)=>exMulti(q)?(Array.isArray(ans)&&ans.length===q.a.length&&q.a.every(x=>ans.includes(x))):ans===q.a;
 const exDone=(q,ans)=>exMulti(q)?(Array.isArray(ans)&&ans.length>0):ans!=null;
+/* Mock exam timer (GRI 5): the real exam pace, 90 seconds a question (60 minutes for 40). Runs from opening the mock;
+   at zero the paper is marked as it stands, unanswered questions counting as wrong. */
+const MOCK_SEC=90; let mockEnd=0, mockUsed=null, mockTimedOut=false;
+function mockStart(c){ mockEnd=Date.now()+c.exam.length*MOCK_SEC*1000; mockUsed=null; mockTimedOut=false; }
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+function examSubmit(timeout){ const c=cur(); if(examChecked) return; examChecked=true; const sc=c.exam.reduce((s,q,i)=>s+(exOK(q,examAns[i])?1:0),0);
+  if(c.mocks&&mockEnd){ mockUsed=c.exam.length*MOCK_SEC-Math.max(0,(mockEnd-Date.now())/1000); mockTimedOut=!!timeout; mockEnd=0; }
+  const was=examPassed(c); S.exam[c.id]=Math.max(S.exam[c.id]||0,sc); if(c.mocks){const mk=c.id+"#"+(S.mockSel||0); S.exam[mk]=Math.max(S.exam[mk]||0,sc);} save();
+  if(examPassed(c)&&!was){ addPts(100,xt("ex_pts")); if(VIS2.includes(c.id)&&certified(c)) setTimeout(()=>showCourseEnd(c),700); } sfx(examPassed(c)?"pass":"fail"); render(); }
+setInterval(()=>{ const el=document.getElementById("mockT"); let pill=document.getElementById("mockPill");
+  if(!el||!mockEnd||examChecked){ if(pill) pill.remove(); return; } const left=(mockEnd-Date.now())/1000;
+  if(!pill){ pill=el.cloneNode(true); pill.id="mockPill"; pill.removeAttribute("role"); pill.setAttribute("aria-hidden","true"); document.body.appendChild(pill); }
+  pill.classList.toggle("off",el.getBoundingClientRect().bottom>70);
+  [el,pill].forEach(x=>{x.querySelector("b").textContent=mmss(left); x.classList.toggle("low",left<=300);});
+  if(left<=0){ const fr=L()==="fr"; toast(fr?"Temps écoulé : votre copie est corrigée.":"Time is up: your paper has been marked."); examSubmit(true); } },1000);
 function viewExam(){
   const c=cur(); if(!hasExam(c)||!allPassed(c)) return viewCourse();
   const E=c.exam, n=E.length, need=examPass(c);
@@ -2579,6 +2632,8 @@ function viewExam(){
     <div class="crumb" data-go="course">← ${t("back")}</div>
     <h1 class="ltitle">🎓 ${c.mocks?(L()==="fr"?"Examen blanc ":"Mock exam ")+((S.mockSel||0)+1):xt("ex_title")}</h1>
     <p class="muted">${esc(tx(c.t))}. ${xt("ex_intro").replace("{n}",n).replace("{p}",need)}</p>
+    ${c.mocks&&!examChecked&&mockEnd?`<div class="mocktimer" id="mockT" role="timer" aria-live="off"><span>${L()==="fr"?"Temps restant":"Time left"}</span><b>${mmss((mockEnd-Date.now())/1000)}</b></div><p class="muted" style="margin:4px 0 8px">${L()==="fr"?`Chronométré : ${n} questions, 90 secondes chacune, le rythme de l’examen réel.`:`Timed: ${n} questions, 90 seconds each, the pace of the real exam.`}</p>`:""}
+    ${examChecked&&c.mocks&&mockUsed!=null?`<div class="muted" style="margin:6px 0">${mockTimedOut?(L()==="fr"?"Temps écoulé : les questions sans réponse comptent comme fausses.":"Time ran out: unanswered questions count as wrong."):(L()==="fr"?"Terminé en "+mmss(mockUsed)+" sur "+mmss(n*MOCK_SEC)+".":"Finished in "+mmss(mockUsed)+" of "+mmss(n*MOCK_SEC)+".")}</div>`:""}
     ${examChecked?`<div class="card result"><b>${score}/${n}</b><div style="font-weight:700;color:${pass?"var(--ok)":"var(--bad)"}">${pass?xt("ex_passmsg"):xt("ex_failmsg")}</div></div>`:`<div class="num muted" style="margin:6px 0 10px">${answered}/${n} ${xt("ex_answered")}</div>`}
     ${E.map((q,i)=>{const mu=exMulti(q),A=examAns[i],isSel=j=>mu?(Array.isArray(A)&&A.includes(j)):A===j,isKey=j=>mu?q.a.includes(j):j===q.a;
       return `<div class="q card"><p>${i+1}. ${esc(tx(q.q))}</p>${mu?`<div class="exmulti">${xt("ex_multi")}</div>`:""}
@@ -2795,13 +2850,11 @@ document.addEventListener("click",e=>{
     if(quizPassed(m)&&!was){ addPts(50,t("pts_quiz")); const cc=cur(); if(VIS2.includes(cc.id)) setTimeout(()=>{ if(certified(cc)) showCourseEnd(cc); else showModuleEnd(cc,m); },700); }
     sfx(quizPassed(m)?"pass":"fail"); render(); }
   else if(d.retry){ quizAns={}; quizChecked=false; render(); }
-  else if(d.exam){ examAns={}; examChecked=false; S.course=d.exam; save(); openSub({type:"exam"}); }
-  else if(d.mock){ const [mid,mk]=d.mock.split(":"); const mc=LIVE[mid]; if(mc&&mc.mocks){ S.mockSel=+mk; mc.exam=mc.mocks[+mk]; } examAns={}; examChecked=false; S.course=mid; save(); openSub({type:"exam"}); }
+  else if(d.exam){ examAns={}; examChecked=false; S.course=d.exam; if(LIVE[d.exam]&&LIVE[d.exam].mocks) mockStart(LIVE[d.exam]); save(); openSub({type:"exam"}); }
+  else if(d.mock){ const [mid,mk]=d.mock.split(":"); const mc=LIVE[mid]; if(mc&&mc.mocks){ S.mockSel=+mk; mc.exam=mc.mocks[+mk]; mockStart(mc); } examAns={}; examChecked=false; S.course=mid; save(); openSub({type:"exam"}); }
   else if(d.eans){ sfx("tap"); const [q,a]=d.eans.split(":").map(Number); const Q=cur().exam[q]; if(exMulti(Q)){ const A=Array.isArray(examAns[q])?examAns[q]:[]; examAns[q]=A.includes(a)?A.filter(x=>x!==a):[...A,a]; } else examAns[q]=a; render(false); }
-  else if(d.echeck){ const c=cur(); examChecked=true; const sc=c.exam.reduce((s,q,i)=>s+(exOK(q,examAns[i])?1:0),0);
-    const was=examPassed(c); S.exam[c.id]=Math.max(S.exam[c.id]||0,sc); if(c.mocks){const mk=c.id+"#"+(S.mockSel||0); S.exam[mk]=Math.max(S.exam[mk]||0,sc);} save();
-    if(examPassed(c)&&!was){ addPts(100,xt("ex_pts")); if(VIS2.includes(c.id)&&certified(c)) setTimeout(()=>showCourseEnd(c),700); } sfx(examPassed(c)?"pass":"fail"); render(); }
-  else if(d.eretry){ examAns={}; examChecked=false; render(); }
+  else if(d.echeck){ examSubmit(); }
+  else if(d.eretry){ examAns={}; examChecked=false; if(cur().mocks) mockStart(cur()); render(); }
   else if(d.cert){ openSub({type:"cert"}); }
   else if(d.certc){ S.course=d.certc; save(); openSub({type:"cert"}); }
   else if(d.printcert){ document.body.classList.add("printing-cert"); setTimeout(()=>{window.print(); setTimeout(()=>document.body.classList.remove("printing-cert"),500);},50); }

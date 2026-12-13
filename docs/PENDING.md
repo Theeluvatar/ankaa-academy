@@ -1,6 +1,6 @@
 # Pending work
 
-Updated 10 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for.
+Updated 13 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for.
 
 ## 1. On the test version, waiting for Brahim's approval before going live
 
@@ -19,6 +19,7 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 - GRI 3 (g3, sector standards) engravings done: 6 drawings, 2 key figures.
 - GRI 4 (g4, the landscape) engravings done: 6 drawings.
 - GRI 5 (g5, exam preparation) engravings done: 2 drawings, 2 key figures. The GRI track (g1 to g5) is complete.
+- Carbon Accounting (c3) and Social Responsibility (c4) courses built from Brahim's scripts, with engravings: 7 drawings in c3, 7 drawings and 2 key figures in c4, plus cover motifs.
 - Carbon accounting (ghg) engravings done: 5 drawings, 2 key figures.
 - Circular economy (ce) engravings done: 3 drawings. Fourteen remaining courses are mostly plain text cards (wa, jt, sp: one deck each), so engravings have little room there.
 - ISO 9001 (i9) engravings done: 9 drawings, approved in principle by Brahim on three samples.
@@ -40,12 +41,12 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 ## 3. Content debt
 
 - ~~**Answer length rule**~~ Done 11 Dec 2026: `node tools/check-content.js` reports 0 problems on all 50 courses (about 490 questions rewritten, EN and FR). Keep it at zero: run check-content before every push.
-- GRI 4 (11 lessons) and ISO 45001 (16 lessons) are below target depth.
-- GRI 5 mock exams have no timer.
+- ~~GRI 4 and ISO 45001 below target depth~~ Done 13 Dec 2026 (staging): GRI 4 now 16 lessons and 5 modules (`g4-c.js`: CDP, sector lenses, GRI 102/103 and the 2026–27 changes, one content index, reporting calendar); ISO 45001 now 21 lessons and 5 modules (`i45-c.js`: context and climate amendment, psychosocial risk with ISO 45003 and NOM-035, heat, return to work, preparing for the 2027 edition). Final exams not yet extended to the new modules.
+- ~~GRI 5 mock exams have no timer~~ Done 13 Dec 2026 (staging): 90 seconds a question (60:00 for 40), floating timer, paper marked at zero.
 - Engraving labels inside the c1 drawings are French only; translate when the style is approved.
 - Long course names are truncated on garden labels; Brahim may want a short name per course.
 - Lesson covers sometimes name the case company in a goal before the in-lesson introduction (it is introduced on the course page). Brahim to decide whether to add a short mention.
-- **No-scroll debt:** at 411 x 760, 72 slides out of 603 decks still overflow inside their card (by 5 to 250 px) even after the automatic shrink, mostly first lessons of the supply chain, GHG, ISO, GRI, energy and AI courses. The page itself never scrolls. Fix by splitting the slide in two or tightening the text. List: `node tools/check-fit.js`.
+- **No-scroll and dense slides** (fixed 13 Dec 2026, staging): earlier checks ran without the real web fonts and did not count slides that the app shrank to fit, so they reported zero while about 100 EN and more FR slides showed reduced text on phones. Now `check-fit.js` uses the real fonts and flags any slide shrunk below 90 %; over-budget slides are split into parts automatically (`SLIDE_BUDGET` in index.html); bar values sit on the label line; simulator explanations get their own slide; the shrink is recomputed once web fonts load. Keep `check-fit.js` at 0 in EN and FR (`LANG_=fr`).
 - Exercises (not decks) may still scroll on small phones; Brahim to decide.
 
 ## 4. Later (Brahim said "after")

@@ -17,6 +17,39 @@ Status: waiting for review
 
 ---
 
+## 2026-12-13: Drawings for Courses 3 and 4, deeper GRI 4 and ISO 45001, mock exam timer, dense slides fixed
+Commit(s): this push
+What changed:
+- Courses 3 and 4: 7 engravings each (art-c3.js, art-c4.js), 2 key-figure screens in Course 4, cover motifs and catalogue titles. All drawing labels are bilingual and use French number formats.
+- GRI 4: 5 new lessons and a fifth module (g4-c.js). ISO 45001: 5 new lessons in a fifth module (i45-c.js). Sources are in each file header.
+- GRI 5 mock exams: a 90-second-per-question timer (60:00 for 40). It floats on screen while scrolling and marks the paper at zero; unanswered questions count as wrong.
+- Dense slides: earlier fit checks ran without the real fonts and did not count slides the app had shrunk to fit, so "0 problems" hid about 100 EN slides (more in FR) shown with smaller text. Fixes:
+  - tools/lib.js embeds the real fonts (npm @fontsource packages).
+  - check-fit.js reports any slide shrunk below 90 % and runs in FR with LANG_=fr.
+  - index.html splits slides over a text budget into numbered parts (SLIDE_BUDGET, splitDense); split bar charts keep one scale.
+  - Bar values sit on the label line when they are short figures, and simulator explanations get their own slide.
+  - Slides are refitted once web fonts load. On phones the first fit happened before the fonts arrived, which made slides spill out of their card.
+  - Six FR labels were shortened in sr, sd, ai1 and c2.
+Why: Brahim asked for the drawings, then for the three items in the pending list (GRI 4 and ISO 45001 depth, no mock timer, slides overflowing despite a claimed zero).
+Where to look:
+- Courses 3 and 4 decks (drawings), and both course pages (covers).
+- GRI 4 module 5; ISO 45001 module 5 (heat lesson).
+- GRI 5 > Mock exams (timer).
+- c2m1l3 (a split slide, now "1/2" and "2/2").
+Tested:
+- check-fit EN and FR on all 52 courses at 411x760 with real fonts: 0 problems, no slide below 90 %.
+- check-content: 0 problems on 52 courses.
+- test-lessons OK for g4, i45, c3, c4, sr, sd, ai1, c2, g5. check-case-order: 0.
+- Timer tested in EN and FR: countdown, floating pill, timeout marking, retry restart.
+Uncertain / limits:
+- The g4 and i45 final exams do not yet cover the new modules.
+- ISO 45001:2027 details come from certification bodies' summaries of the draft and may change.
+- Automatic splitting sometimes leaves a short second part.
+- Day mode was not re-screenshotted.
+Status: waiting for review
+
+---
+
 ## 2026-12-13: Courses 3 and 4 built from Brahim's scripts
 Commit(s): this push
 What changed: two new courses in the sustainability track. Course 3, Carbon Accounting and Climate Strategy (case NovaCast Industries): 5 modules, 15 lessons, 5 module quizzes, 20-question final exam. Course 4, Social Responsibility and Supply Chain Due Diligence (case Cascade Consumer Group): 5 modules, 16 lessons, 5 quizzes, 20-question exam. Both have certificates in certs.js and sit after Course 2 in the list.

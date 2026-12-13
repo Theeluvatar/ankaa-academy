@@ -159,9 +159,9 @@ lessons:[
  {k:"vis",v:"deck",h:_("A mixed plan","Un plan mixte"),
   slides:[
   {l:"sim",h:_("Try it: level, chase or in between","Essayez : nivelé, poursuite ou entre les deux"),intro:_("Biscuit family from the worked example. Choose a steady base rate; overtime covers anything above it at a premium, and inventory carries the rest.","Famille biscuits de l’exemple résolu. Choisissez une cadence de base ; les heures sup couvrent ce qui dépasse avec une prime, et le stock porte le reste."),
-   inputs:[{k:"b",lab:_("Base production per quarter (tonnes)","Production de base par trimestre (tonnes)"),min:900,max:1300,step:50,v:1100},{k:"h",lab:_("Holding cost per tonne per quarter (€)","Coût de stockage par tonne et par trimestre (€)"),min:1,max:10,step:1,v:2},{k:"o",lab:_("Overtime premium per tonne (€)","Prime d’heures sup par tonne (€)"),min:1,max:10,step:1,v:4}],
-   outs:[{lab:_("Overtime needed over the year","Heures sup nécessaires sur l’année"),f:"max(0,1300-b)+max(0,1100-b)*2+max(0,900-b)",d:0,unit:_("tonnes","tonnes")},
-         {lab:_("Inventory carried (sum of quarter ends)","Stock porté (somme des fins de trimestre)"),f:"max(0,b-900)+max(0,2*b-2000)+max(0,3*b-3300)",d:0,unit:_("tonne-quarters","tonnes-trimestres")},
+   inputs:[{k:"b",lab:_("Base production per quarter (tonnes)","Production de base par trimestre (t)"),min:900,max:1300,step:50,v:1100},{k:"h",lab:_("Holding cost per tonne per quarter (€)","Stockage par tonne et trimestre (€)"),min:1,max:10,step:1,v:2},{k:"o",lab:_("Overtime premium per tonne (€)","Prime d’heures sup par tonne (€)"),min:1,max:10,step:1,v:4}],
+   outs:[{lab:_("Overtime needed over the year","Heures sup sur l’année"),f:"max(0,1300-b)+max(0,1100-b)*2+max(0,900-b)",d:0,unit:_("tonnes","tonnes")},
+         {lab:_("Inventory carried (sum of quarter ends)","Stock porté (fins de trimestre)"),f:"max(0,b-900)+max(0,2*b-2000)+max(0,3*b-3300)",d:0,unit:_("tonne-quarters","tonnes-trimestres")},
          {lab:_("Approximate total cost","Coût total approximatif"),f:"(max(0,1300-b)+max(0,1100-b)*2+max(0,900-b))*o+(max(0,b-900)+max(0,2*b-2000)+max(0,3*b-3300))*h",d:0,unit:_("€","€")}],
    note:_("A simplified model: it ignores capacity limits and assumes stock built in one quarter can serve the next. Real S&OP scenarios add those constraints, but the trade-off is the same.","Modèle simplifié : il ignore les limites de capacité et suppose que le stock d’un trimestre sert au suivant. Les vrais scénarios S&OP ajoutent ces contraintes, mais l’arbitrage est le même.")}
  ]}
