@@ -33,7 +33,7 @@ Read these before any work. They are short and they are the standard:
 3. **Never handle passwords.** Each person signs in themselves. **Never ask for, store or use the Supabase `service_role` key.** Only the public anon key in `supabase-config.js` is used. Admin access is limited to brahim.eloidii@gmail.com. SQL scripts are run by Brahim himself in Supabase.
 4. **Test before every push** (`docs/WORKFLOW.md`, section "Before you push"). Never push a change you have not checked in a browser at phone size.
 5. **Log every push in `docs/REVIEW-LOG.md`**, with the author's name: what changed, why, where to look, how it was tested, what is uncertain. Nothing goes live without an entry.
-6. **Pilot first.** A new visual or content pattern is built on one course, shown to Brahim, validated, and only then extended to the others.
+6. **Pilot first.** A new visual or content pattern is built on one course, shown to Brahim, validated, and only then extended to the others. Validation exists only when `docs/PENDING.md` marks the item READY with a date; a pattern being on the live app is not a validation. The contributor builds only items marked READY `for <their name>`.
 7. **Show options before building anything visual.** Brahim chooses from concrete mockups (2 to 3 options, rendered, with a recommendation). Never build a design he has not seen.
 8. **Don't burn tokens on extras.** Do what was asked, well. No unrequested features, no rewrites of things that work.
 

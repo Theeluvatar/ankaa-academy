@@ -23,7 +23,9 @@ Good models to copy: `courses/issb.js` (a deep course in one file), `courses/sas
 
 ## What is expected from you
 
-- Take work from `docs/PENDING.md`, or what Brahim assigns. Say which item you are taking in your first log entry, so two people never build the same thing.
+- **Only take items marked READY and `for <your first name>` in `docs/PENDING.md`.** Anything else (no status, WAITING FOR BRAHIM, "only after X is approved", or someone else's IN PROGRESS) is not yours to build, even if it looks obvious or the pattern is already on the live app. If nothing is ready for you, ask Brahim.
+- When you start, change the item to IN PROGRESS (your name) in the same commit as your first change.
+- In your review-log entry, "Why" says where the go came from: the PENDING item and its READY date. Never write "Brahim's assignment" unless the file says so.
 - Build it to the standard of `docs/CONTENT.md`, with facts checked against current sources, in English and French.
 - Run every check, look at the result at phone size, and report honestly.
 - Never decide a new visual or content pattern alone: propose it to Brahim first (rules 6 and 7 in `CLAUDE.md`).
@@ -33,13 +35,13 @@ Good models to copy: `courses/issb.js` (a deep course in one file), `courses/sas
 1. Start from the latest test version:
    `git fetch origin && git checkout work/<first-name> 2>/dev/null || git checkout -b work/<first-name> origin/staging`
    then `git merge origin/staging` so you build on what Brahim pushed since.
-2. Set your name once, so every commit shows who made it: `git config user.name "<First Last>"` and `git config user.email "<your email>"`.
+2. Set your name and your own email once, so every commit shows who made it: `git config user.name "<First Last>"` and `git config user.email "<your email>"`. Never commit as noreply@anthropic.com.
 3. Work in small commits, one subject each, message in English.
 4. Run the checks in `docs/WORKFLOW.md` ("Before you push") for every course you touched. All must pass.
 5. Add your entry at the top of `docs/REVIEW-LOG.md` (template inside, **Author** filled in, status "waiting for audit").
 6. If you added or deepened a course, run `node tools/course-status.js` and commit `docs/COURSES.md`.
 7. Push your branch: `git push origin work/<first-name>`.
-8. Open a pull request into `staging` (not `main`): `gh pr create --base staging --head work/<first-name>`, and fill in the template.
+8. Open a pull request into `staging` (not `main`), and fill in the template: `gh pr create --base staging --head work/<first-name>`, or if that is refused, `gh api repos/Theeluvatar/ankaa-academy/pulls -f title='…' -f head='work/<first-name>' -f base='staging' -f body='…'`. Your work does not exist for Brahim until this pull request is open. Check it appears at https://github.com/Theeluvatar/ankaa-academy/pulls.
 9. Tell Brahim it is ready. His Claude session audits the pull request with `docs/AUDIT.md`; Brahim merges it, or you get a list of changes to make on the same branch.
 
 Your work appears on the test version only after the merge. Before that, test locally (`docs/WORKFLOW.md`, "Testing tips").
