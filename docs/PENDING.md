@@ -38,6 +38,51 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 3. **Bring the four climate and energy courses (e1, e3, e4, e5, 6 lessons each) up to the level of the renewables course (e2, 21 lessons)**: depth, hand calculations, worked examples, exam. Done 14 Dec 2026: e1, e3, e4, e5 each at 18 lessons, 6 modules, exam 30 (`e1-b.js`, `e3-b.js`, `e4-b.js`, `e5-b.js`). Engravings for the new lessons still to do.
 4. **Sober dialogue format everywhere**: extend the i9 transcript format to the other courses with scenes (21 courses, about 81 scenes), each with its own learner role in `SOBER_ROLE`. Only after the i9 format is approved.
 
+## 2a. Requested by Brahim on 14 December 2026 (not started; do nothing before he says go)
+
+Rule 7 applies to all three: show Brahim 2 to 3 rendered mockups before building. Pilot first.
+
+### Badges (achievements)
+
+A full set of badges users unlock by using the app, each shown with a short celebration animation in the spirit of Duolingo: a medal that pops in, a light burst, a haptic tap on Android, the badge name and one line. Engraved navy-and-gold style, not cartoon.
+
+**Not annoying (hard rules):**
+- At most one badge animation per screen change, and never in the middle of a lesson, quiz or exam: they wait for the end screen.
+- Several badges earned at once: one animation for the best, the others in a single "and 2 more" line.
+- Animation under 2 seconds, skippable with one tap, and a setting to turn animations off (reduced motion is respected by default).
+- Old progress counts: on first launch after release, badges already earned are granted silently and shown once in a summary, not one by one.
+
+**Where users see them:** Account > a "Badges" subsection with a grid of all badges, earned in colour, locked ones greyed with what is needed ("3 of 10 modules"), and the date each was earned.
+
+**Badge list (draft; tiers in brackets):**
+
+| Family | Badges |
+|---|---|
+| Streaks (days in a row with at least one lesson or card) | 3, 7, 14, 30, 60, 100, 200, 365 days; "Comeback": restart a streak after a break of 7+ days |
+| Lessons finished | 1 (first lesson), 10, 25, 50, 100, 250, 500, all lessons of the catalogue |
+| Modules finished | 1, 5, 10, 25, 50, 100 |
+| Module quizzes | First quiz passed; 10, 25, 50 quizzes passed; "Clean sheet": a quiz with every answer right first time (1, 10, 25) |
+| Final exams and certificates | First certificate; 3, 5, 10, 20, 30 certificates; "Top mark": an exam passed with 100 %; "Mock master": all GRI 5 mock exams passed in time |
+| Specialisations | First specialisation earned; one badge per specialisation (sustainability, GRI, ISO, supply chain, Lean Six Sigma, climate and energy, AI, reporting standards when its track exists); "Polymath": specialisations in 3 different domains |
+| Domains explored | First course started in each domain; "Explorer": a lesson finished in every domain |
+| Accuracy | 10, 50, 200 exercises right first time in a row (across sessions); "Number cruncher": 25, 100 calculation exercises right |
+| Leaves | 100, 500, 1 000, 5 000, 10 000 leaves earned; first course unlocked with leaves |
+| Card of the day and garden | 7, 30, 100 cards collected; a full card set of one domain; garden fully grown |
+| Habits | "Early bird" (a lesson before 7:00), "Night owl" (after 22:00), "Weekend learner" (4 weekends in a row), "Full week" (a lesson each day Monday to Sunday) |
+| Courses | Each course finished gets its own small badge shown in that course's colour (57 today, grows with the catalogue) |
+| Bilingual | A lesson finished in each language |
+| Profile and first steps | Onboarding finished, guided tour finished, profile picture or path set |
+
+To decide with Brahim: final list and tiers, names in English and French, whether badges show on the public certificate page, whether leaves are awarded for badges (probably not, to keep leaves tied to learning).
+
+### Specialisations page in Account
+
+A full, browsable list of all specialisations, reachable from Account (a section already exists on another screen; make it reachable here too). For each: the courses it requires, which are done, which are left, and a "next course to take" button, so a learner can plan a path.
+
+### Domains page in the introduction
+
+One page in the onboarding presentation listing the domains the app covers (sustainability, reporting standards, ISO management systems, supply chain, operational excellence and Lean Six Sigma, climate and energy, AI), each with an engraved icon and the number of courses, read from the catalogue so it stays current.
+
 ## 3. Content debt
 
 - ~~**Answer length rule**~~ Done 11 Dec 2026: `node tools/check-content.js` reports 0 problems on all 50 courses (about 490 questions rewritten, EN and FR). Keep it at zero: run check-content before every push.

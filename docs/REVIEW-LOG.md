@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-14 · To-do list: badges, specialisations page, domains page
+
+**Author**: Brahim (Claude session)
+**What changed**: docs only. New section 2a in `docs/PENDING.md` with Brahim's three requests: a full badge system with a short celebration animation and anti-annoyance rules, a Badges subsection in Account, a specialisations page reachable from Account, and a domains page in the introduction. Nothing built.
+**Why**: Brahim asked to record these on the to-do list without starting them.
+**Where to look**: `docs/PENDING.md`, section 2a.
+**Tested**: nothing to test; no change to the app.
+**Uncertain**: the badge list and tiers are a draft for Brahim to cut or extend.
+
+---
+
 ## 2026-12-14 · Team setup: onboarding, audit and catalogue status
 
 **Author**: Brahim (Claude session)
