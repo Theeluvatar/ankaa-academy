@@ -17,6 +17,17 @@ Status: waiting for review
 
 ---
 
+## 2026-12-14 · New course: CDP Disclosure in Practice, id `cdp`
+
+**What changed**: new standalone course `courses/cdp.js` (4 modules, 11 lessons, 33 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.cdp` / `CSHADE.cdp`), certificate in `courses/certs.js`.
+**Why**: third of the five reporting-standards courses, Alvorada Foods case.
+**Facts checked (Dec 2026)**: integrated questionnaire since 2024; 2026 cycle June–October, adaptation/resilience questions, revised plastics, first ocean datapoints, no new essential criteria, scoring on climate/forests/water; levels D- to A; F for non-response; alignment with IFRS S2; June 2026 split into CDP (Permira-backed) and CDP Foundation (shareholder); earlier, shorter 2027 cycle signalled.
+**Where to look**: staging, Catalogue, "CDP Disclosure in Practice".
+**Tested**: check-content 0 (all 55 courses); test-lessons 11 / 33 OK; check-case-order 0; check-fit EN 0 and FR 0 at 411×760; screenshots checked.
+**Uncertain**: essential criteria are described as "typical examples" (verification, target, public transition plan, board oversight); CDP changes the exact list each cycle. No engravings yet.
+
+---
+
 ## 2026-12-14 · New course: SASB Standards in Practice, id `sasb`
 
 **What changed**: new standalone course `courses/sasb.js` (4 modules, 11 lessons, 34 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.sasb` / `CSHADE.sasb`), certificate in `courses/certs.js`. Added a `drop` (water) icon to `ICON`.
