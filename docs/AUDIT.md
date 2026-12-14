@@ -11,7 +11,9 @@ gh pr diff <number> --name-only
 git fetch origin && git log --format='%h %an %ad %s' --date=short origin/staging..origin/work/<first-name>
 ```
 
-Check the pull request against its review-log entry: every changed file should be explained there.
+Check the pull request against its review-log entry: every changed file, and every course touched, should be explained there.
+
+Then check it was allowed: the matching item in `docs/PENDING.md` must have been READY `for <their name>` before the work started (`git log` on `docs/PENDING.md`). Work built on an item that was not ready is reported to Brahim as such, whatever its quality; he decides whether to keep it.
 
 ## 2. Test it yourself
 

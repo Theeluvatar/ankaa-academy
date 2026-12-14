@@ -1,12 +1,23 @@
 # Pending work
 
-Updated 14 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for. When you start an item, write your first name next to it so two people never build the same thing.
+Updated 14 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for.
 
-## 1. On the test version, waiting for Brahim's approval before going live
+**Every item carries one status. Only these words count:**
 
-- Tester welcome letter and tester questionnaire (`tester.js`, admin "Tester feedback" section). Needs Brahim to run `tester-feedback.sql` in Supabase before answers can be saved.
+| Status | Meaning | Who may build it |
+|---|---|---|
+| **READY** | Brahim said go, in his own words, on the date given | Brahim's sessions; the contributor only if the item also says `for <name>` |
+| **WAITING FOR BRAHIM** | A pilot to approve or a decision to make first | Nobody |
+| **IN PROGRESS (<name>)** | Someone is building it | Only that person |
+| **DONE (<date>)** | Built; see the review log | Nobody |
 
-These are built on `staging` and not yet on `main`. Don't extend them to other courses until Brahim validates.
+An item with no status, or one that says "only after X is approved", is **not ready**. Only Brahim's own sessions change a status to READY, and only after Brahim says so in chat; write the date. A course or pattern being on the live app does not mean its format is approved for other courses.
+
+## 1. Published on 14 December 2026, formats still to be approved
+
+Everything below went live with the 14 December release (pull request 1). Publishing them was not an approval of their format: **don't extend any of these patterns to other courses until Brahim validates it and the matching item in section 2 says READY.**
+
+- Tester welcome letter and tester questionnaire (`tester.js`, admin "Tester feedback" section); table created by Brahim on 14 Dec.
 
 - ESG Fundamentals (c1) visual pilot: cover slides, one idea per slide, 8 engravings, 3 key-figure screens, end-of-module and end-of-course screens.
 - ESG Standards and Reporting (c2) visual extension, built on the c1 pattern: cover slides, 8 engravings (landscape of standards, who feeds whom, four gates, GRI layers, TCFD compass, CSRD funnel, double materiality, one source/four outlets), 3 key-figure screens (130,000 t Scope 3, 61 %, 77 SASB industries), end screens. Drawing labels are bilingual from now on.
@@ -35,12 +46,12 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 
 ## 2. Priorities chosen by Brahim (in this order)
 
-1. **Extend the visual upgrade to every course** (after the c1 pilot is approved): cover slides, one idea per slide, engravings for the key notions of each course (6–8 per course, B1 style), A3 key-figure screens, end-of-module and end-of-course screens. One course at a time, screenshots to Brahim.
-2. **New reporting-standards courses**: ISSB (IFRS S1/S2), SASB, SA8000, CDP, AA1000 (principles, stakeholder engagement, assurance). Same standard as the GRI and ISO tracks (serious simulation, exam). Plan agreed (Dec 2026): five standalone courses in the order ISSB, SASB, CDP, AA1000, SA8000; ISSB deep (16 lessons), the others about 11; one shared case company, Alvorada Foods. **ISSB done (14 Dec, `issb`). SASB done (14 Dec, `sasb`). CDP done (14 Dec, `cdp`). AA1000 done (14 Dec, `aa1000`). SA8000 done (14 Dec, `sa8000`).** All five built; engravings still to do for them.
-3. **Bring the four climate and energy courses (e1, e3, e4, e5, 6 lessons each) up to the level of the renewables course (e2, 21 lessons)**: depth, hand calculations, worked examples, exam. Done 14 Dec 2026: e1, e3, e4, e5 each at 18 lessons, 6 modules, exam 30 (`e1-b.js`, `e3-b.js`, `e4-b.js`, `e5-b.js`). Engravings for the new lessons still to do.
-4. **Sober dialogue format everywhere** (Sicypher, 14 Dec: 27 courses switched on branch `work/sicypher`; pull request not opened yet, waiting for Brahim's go-ahead after the audit): extend the i9 transcript format to the other courses with scenes (21 courses, about 81 scenes), each with its own learner role in `SOBER_ROLE`. Only after the i9 format is approved.
+1. **IN PROGRESS (Brahim's sessions). Extend the visual upgrade to every course** (after the c1 pilot is approved): cover slides, one idea per slide, engravings for the key notions of each course (6–8 per course, B1 style), A3 key-figure screens, end-of-module and end-of-course screens. One course at a time, screenshots to Brahim.
+2. **DONE (14 Dec). New reporting-standards courses**: ISSB (IFRS S1/S2), SASB, SA8000, CDP, AA1000 (principles, stakeholder engagement, assurance). Same standard as the GRI and ISO tracks (serious simulation, exam). Plan agreed (Dec 2026): five standalone courses in the order ISSB, SASB, CDP, AA1000, SA8000; ISSB deep (16 lessons), the others about 11; one shared case company, Alvorada Foods. **ISSB done (14 Dec, `issb`). SASB done (14 Dec, `sasb`). CDP done (14 Dec, `cdp`). AA1000 done (14 Dec, `aa1000`). SA8000 done (14 Dec, `sa8000`).** All five built; engravings still to do for them.
+3. **DONE (14 Dec). Bring the four climate and energy courses (e1, e3, e4, e5, 6 lessons each) up to the level of the renewables course (e2, 21 lessons)**: depth, hand calculations, worked examples, exam. Done 14 Dec 2026: e1, e3, e4, e5 each at 18 lessons, 6 modules, exam 30 (`e1-b.js`, `e3-b.js`, `e4-b.js`, `e5-b.js`). Engravings for the new lessons still to do.
+4. **DONE (14 Dec; approved by Brahim on 14 Dec after audit, "adjust then and correct what should be corrected"). Sober dialogue format everywhere**: the ISO 9001 transcript format on 28 courses (i9 plus 27 by Sicypher, 95 scenes), each with a learner job title in `SOBER_ROLE`. ISO-track titles changed to in-house roles after audit. Pull request 2.
 
-## 2a. Requested by Brahim on 14 December 2026 (not started; do nothing before he says go)
+## 2a. WAITING FOR BRAHIM: requested on 14 December 2026, do nothing before he says go
 
 Rule 7 applies to all three: show Brahim 2 to 3 rendered mockups before building. Pilot first.
 
