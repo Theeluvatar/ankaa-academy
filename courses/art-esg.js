@@ -64,9 +64,9 @@ const EN={"bilan":"balance sheet","fraude":"fraud","sécurité · climat":"safet
 "GOUVERNANCE":"GOVERNANCE","Investisseurs":"Investors","Grands clients":"Major clients","Fournisseurs":"Suppliers",
 "Importance pour l’entreprise →":"Importance to the business →","Parties prenantes →":"Stakeholders →","prioritaires":"priorities",
 "Physique":"Physical","Réglementaire":"Regulatory","Chaîne d’appro.":"Supply chain","Réputation":"Reputation","Risque":"Risk",
-"Opportunité":"Opportunity","0-12 mois":"0-12 months","12-36 mois":"12-36 months","36-60 mois":"36-60 months"};
+"Opportunité":"Opportunity","Notation":"Rating","0-12 mois":"0-12 months","12-36 mois":"12-36 months","36-60 mois":"36-60 months"};
 const A=window.ACAD_ART||{};
 Object.keys(A).forEach(k=>{ const fr=A[k]; if(typeof fr!=="string") return;
-  const en=fr.replace(/>([^<]+)</g,(m,t)=>{ const s=t.trim(); return EN[s]?m.replace(s,EN[s]):m; });
+  const en=fr.replace(/>([^<]+)</g,(m,t)=>{ const s=t.trim(); return EN[s]?m.replace(s,EN[s]):m; }).replace(/aria-label="([^"]+)"/g,(m,t)=>EN[t]?`aria-label="${EN[t]}"`:m);
   if(en!==fr) A[k]={en,fr}; });
 })();

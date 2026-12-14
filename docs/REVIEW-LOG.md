@@ -17,6 +17,17 @@ Status: waiting for review
 
 ---
 
+## 2026-12-14: Content gaps closed; Climate Science (e1) brought to the depth of e2
+Commit(s): this push
+What changed: g4 and i45 final exams +6 questions each (36), on the new module 5 lessons. Last single-language drawing label fixed (art-esg.js "Notation" → "Rating" in EN). e1 extension (e1-b.js): a problem set for each of the three existing modules and three new modules (sea level, heat and rain; models, uncertainty and downscaling; scenarios for disclosure and adaptive pathways), 6 to 18 lessons, 4 quiz questions per new module, exam 20 → 30. Figures from IPCC AR6 WGI SPM, IGCC 2025 (sources in the file header).
+Why: Brahim asked to close the content gaps, then bring the four short climate and energy courses up to e2.
+Where to look: e1 modules 4 to 6 and the three problem sets; g4/i45 final exams (last six questions).
+Tested: check-content g4 i45 e1, 0 problems; test-lessons e1 OK (18 lessons, 79 steps); check-fit e1 EN and FR, 0 problems.
+Uncertain / limits: no engravings yet for the new e1 lessons. Every calculation was checked by hand, and the exercise answers match those workings.
+Status: waiting for review
+
+---
+
 ## 2026-12-13: Drawings for Courses 3 and 4, deeper GRI 4 and ISO 45001, mock exam timer, dense slides fixed
 Commit(s): this push
 What changed:

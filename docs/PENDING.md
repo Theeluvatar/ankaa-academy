@@ -35,15 +35,15 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 
 1. **Extend the visual upgrade to every course** (after the c1 pilot is approved): cover slides, one idea per slide, engravings for the key notions of each course (6–8 per course, B1 style), A3 key-figure screens, end-of-module and end-of-course screens. One course at a time, screenshots to Brahim.
 2. **New reporting-standards courses**: ISSB (IFRS S1/S2), SASB, SA8000, CDP, AA1000 (principles, stakeholder engagement, assurance). Same standard as the GRI and ISO tracks (serious simulation, exam). Discuss the content plan with Brahim before writing.
-3. **Bring the four climate and energy courses (e1, e3, e4, e5, 6 lessons each) up to the level of the renewables course (e2, 21 lessons)**: depth, hand calculations, worked examples, exam.
+3. **Bring the four climate and energy courses (e1, e3, e4, e5, 6 lessons each) up to the level of the renewables course (e2, 21 lessons)**: depth, hand calculations, worked examples, exam. e1 done 14 Dec 2026 (18 lessons, 6 modules, exam 30, `e1-b.js`); e3, e4, e5 in progress.
 4. **Sober dialogue format everywhere**: extend the i9 transcript format to the other courses with scenes (21 courses, about 81 scenes), each with its own learner role in `SOBER_ROLE`. Only after the i9 format is approved.
 
 ## 3. Content debt
 
 - ~~**Answer length rule**~~ Done 11 Dec 2026: `node tools/check-content.js` reports 0 problems on all 50 courses (about 490 questions rewritten, EN and FR). Keep it at zero: run check-content before every push.
-- ~~GRI 4 and ISO 45001 below target depth~~ Done 13 Dec 2026 (staging): GRI 4 now 16 lessons and 5 modules (`g4-c.js`: CDP, sector lenses, GRI 102/103 and the 2026–27 changes, one content index, reporting calendar); ISO 45001 now 21 lessons and 5 modules (`i45-c.js`: context and climate amendment, psychosocial risk with ISO 45003 and NOM-035, heat, return to work, preparing for the 2027 edition). Final exams not yet extended to the new modules.
+- ~~GRI 4 and ISO 45001 below target depth~~ Done 13 Dec 2026 (staging): GRI 4 now 16 lessons and 5 modules (`g4-c.js`: CDP, sector lenses, GRI 102/103 and the 2026–27 changes, one content index, reporting calendar); ISO 45001 now 21 lessons and 5 modules (`i45-c.js`: context and climate amendment, psychosocial risk with ISO 45003 and NOM-035, heat, return to work, preparing for the 2027 edition). Final exams extended 14 Dec 2026: 6 new questions each (36 per exam).
 - ~~GRI 5 mock exams have no timer~~ Done 13 Dec 2026 (staging): 90 seconds a question (60:00 for 40), floating timer, paper marked at zero.
-- Engraving labels inside the c1 drawings are French only; translate when the style is approved.
+- ~~Engraving labels inside the c1 drawings are French only~~ Done (art-esg.js EN map, 12–14 Dec 2026); no drawing is left in one language only.
 - Long course names are truncated on garden labels; Brahim may want a short name per course.
 - Lesson covers sometimes name the case company in a goal before the in-lesson introduction (it is introduced on the course page). Brahim to decide whether to add a short mention.
 - **No-scroll and dense slides** (fixed 13 Dec 2026, staging): earlier checks ran without the real web fonts and did not count slides that the app shrank to fit, so they reported zero while about 100 EN and more FR slides showed reduced text on phones. Now `check-fit.js` uses the real fonts and flags any slide shrunk below 90 %; over-budget slides are split into parts automatically (`SLIDE_BUDGET` in index.html); bar values sit on the label line; simulator explanations get their own slide; the shrink is recomputed once web fonts load. Keep `check-fit.js` at 0 in EN and FR (`LANG_=fr`).
