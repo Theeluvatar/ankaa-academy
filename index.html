@@ -1152,7 +1152,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 </style>
 <script src="vendor-supabase.js"></script>
 <script src="supabase-config.js?v=3"></script>
-<script src="auth.js?v=8"></script>
+<script src="auth.js?v=9"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body><svg id="engdefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -1991,7 +1991,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 function viewProfile(){
   const lc=liveCourses(), started=lc.filter(x=>nDone(x)>0), ld=lc.reduce((a,x)=>a+nDone(x),0), mp=lc.reduce((a,x)=>a+x.modules.filter(quizPassed).length,0), certs=lc.filter(x=>certified(x));
   const badge=(on,h,p)=>`<div class="badge ${on?"on":""}"><div class="bhex">${on?"✓":""}</div><b>${h}</b><span>${p}</span></div>`;
-  return `<div class="wrap"><div class="herotop"><div><h1>${xt("prof_h")}</h1></div></div>
+  return `<div class="wrap"><div class="herotop"><div><h1>${xt("prof_h")}</h1></div></div>${window.ACAD_TESTER?ACAD_TESTER.card():""}
    <div class="card" style="margin-top:16px"><label class="num muted" for="profName">${xt("yname")}</label><input type="text" id="profName" value="${esc(S.name)}" placeholder="${xt('yname')}" style="margin-top:8px;width:100%"></div>${window.ACAD_AUTH&&ACAD_AUTH.email?`<div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px;justify-content:space-between"><div style="min-width:0"><div class="num muted">${L()==="fr"?"Compte":"Account"}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ACAD_AUTH.email)}</div><div class="muted" style="font-size:13px;margin-top:2px">${L()==="fr"?"Votre progression est enregistrée sur votre compte.":"Your progress is saved to your account."} <a href="privacy.html" target="_blank" rel="noopener">${L()==="fr"?"Confidentialité":"Privacy"}</a></div></div><button class="btn line" data-signout="1" style="flex:none">${L()==="fr"?"Se déconnecter":"Sign out"}</button></div>`:""}
    <div style="margin-top:12px"><button class="btn line" data-tour="1">${L()==="fr"?"Revoir la visite guidée":"Replay the guided tour"}</button></div>
    ${STAGING?`<div class="card" style="margin-top:12px;border:1.5px dashed #B7791F"><div class="num" style="color:#9A6414;font-weight:700">${L()==="fr"?"ZONE DE TEST · visible seulement sur la version test":"TEST AREA · test version only"}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${[["intro","Introduction complète","Full introduction"],["tour","Visite guidée","Guided tour"],["tips","Réafficher les astuces","Show tips again"],["endm","Écran fin de module","End-of-module screen"],["endc","Écran fin de cours","End-of-course screen"],["esg","Cours ESG (gravures)","ESG course (engravings)"]].map(x=>`<button class="btn line" data-demo="${x[0]}">${L()==="fr"?x[1]:x[2]}</button>`).join("")}</div></div>`:""}
@@ -2790,6 +2790,7 @@ function render(scroll=true){
     else if(S.sub.type==="exam") html=viewExam();
     else if(S.sub.type==="coll") html=viewColl();
     else html=viewCert();
+  } else if(S.sub&&S.sub.type==="survey"&&r==="profile"&&window.ACAD_TESTER){ html=ACAD_TESTER.view();
   } else { S.sub=null; html=r==="course"?viewCourse():r==="team"?viewTeam():r==="mycourses"?viewMyCourses():r==="explore"?viewExplore():r==="profile"?viewProfile():viewHome(); }
   app.innerHTML=html; updateChrome(); postRender(); try{ window.ACAD_ONBOARD&&ACAD_ONBOARD.tipCheck(); }catch(e){} fitSlides(); setTimeout(fitSlides,400);
   if(scroll) window.scrollTo(0,0);
@@ -2913,6 +2914,7 @@ render();
 <script src="garden.js?v=8"></script>
 <script src="card.js?v=1"></script>
 <script src="onboard.js?v=8"></script>
+<script src="tester.js?v=1"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="currentColor" stroke-width=".45" opacity=".55"/></pattern></defs></svg>
 </body>
 </html>

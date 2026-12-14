@@ -18,6 +18,18 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-14 · Tester welcome letter and tester questionnaire
+
+**Author**: Brahim (Claude session)
+**What changed**: new `tester.js`. (1) A one-time welcome letter, "Welcome, dear tester", shown to every signed-in user after the intro: thanks, the aim of Ankaa Academy, a pointer to the questionnaire, two buttons. Navy and gold, engraved double frame, short gold sparkle on opening (off with reduced motion), fits 411 x 760 without scrolling. (2) Profile now opens with a "Tester questionnaire" card (status: not started / in progress n of 13 / sent). (3) The questionnaire screen: 13 questions agreed with Brahim (choices, 1–5 and 0–10 scales, text boxes), missing required answers outlined in red, answers kept on the device while typing, sent to Supabase. `auth.js` gained `ACAD_AUTH.sendFeedback` (v=9). `admin.html` gained a "Tester feedback" section: number of testers, averages, net promoter score, answer counts, a full table and a CSV download. New `tester-feedback.sql` (table `tester_feedback`, each learner sends and reads only their own answers; admins read all).
+**Why**: testers have started on the live app; Brahim asked for a welcome screen and a feedback questionnaire in the account section.
+**Where to look**: staging. The letter appears once after sign-in; to see it again: Profile > test area is not wired for it, so clear the site data or run `localStorage.removeItem('ankaaAcad_testerWelV')`. Profile > Tester questionnaire.
+**Tested**: headless Chrome 411 x 760, EN night and FR day, letter at 640, 760, 900 px high; questionnaire filled, missing-answer outline, send without sign-in (message shown, answers kept). test-lessons c1, issb OK; check-contrast 0 problems. Sending to Supabase not tested: the table does not exist until Brahim runs `tester-feedback.sql`.
+**Uncertain**: French title uses "cher testeur" (generic masculine); on phones shorter than about 700 px the letter scrolls inside its card. To end the programme later, set `ON=false` in `tester.js`.
+**Status**: waiting for Brahim's review; he asked for it to go live (testers are on the live app).
+
+---
+
 ## 2026-12-14 · To-do list: badges, specialisations page, domains page
 
 **Author**: Brahim (Claude session)

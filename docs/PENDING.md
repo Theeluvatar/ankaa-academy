@@ -4,6 +4,8 @@ Updated 14 December 2026. Keep this file current: move items, mark them done, ad
 
 ## 1. On the test version, waiting for Brahim's approval before going live
 
+- Tester welcome letter and tester questionnaire (`tester.js`, admin "Tester feedback" section). Needs Brahim to run `tester-feedback.sql` in Supabase before answers can be saved.
+
 These are built on `staging` and not yet on `main`. Don't extend them to other courses until Brahim validates.
 
 - ESG Fundamentals (c1) visual pilot: cover slides, one idea per slide, 8 engravings, 3 key-figure screens, end-of-module and end-of-course screens.

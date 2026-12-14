@@ -359,6 +359,11 @@
     });
   }
   window.ACAD_AUTH.deleteAccount = deleteAccount;
+  // Tester questionnaire (tester-feedback.sql): one row per submission, readable only by its author and admins.
+  window.ACAD_AUTH.sendFeedback = function (answers, lg) {
+    if (!client || !user) return Promise.reject(new Error("not signed in"));
+    return client.from("tester_feedback").insert({ user_id: user.id, answers: answers, lang: lg || lang() }).then(function (r) { if (r.error) throw r.error; });
+  };
   document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("[data-signout]")) { ev.preventDefault(); signOut(); } });
 
   function start() {

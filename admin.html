@@ -142,6 +142,8 @@ ${crs.map(c=>`<tr><td>${esc(c.title)}</td><td class="n">${c.learners}</td><td cl
 <div class="card"><table><thead><tr><th>Course</th><th class="n">Module</th><th class="n">Learners</th><th class="n">Average score</th></tr></thead><tbody>
 ${mq.slice(0,12).map(q=>`<tr><td>${esc(q.course)}</td><td class="n">${q.mod}</td><td class="n">${q.n}</td><td class="n">${Math.round(q.avg*100)}%</td></tr>`).join("")||`<tr><td colspan="4" class="muted">No quiz taken yet.</td></tr>`}
 </tbody></table><p class="note">Each learner’s best score; the app does not yet record answers question by question.</p></div>
+<h2>Tester feedback</h2>
+<div class="card" id="tfb"><p class="note">Loading…</p></div>
 <h2>Backups</h2>
 <div class="card"><div class="row"><button class="b p" id="expall">Export all progress (JSON file)</button>
 <label class="b" style="cursor:pointer">Import a backup file <input type="file" id="impf" accept="application/json,.json" hidden></label>
@@ -152,6 +154,24 @@ ${mq.slice(0,12).map(q=>`<tr><td>${esc(q.course)}</td><td class="n">${q.mod}</td
 <p class="note" style="margin-top:24px">Admin-only page. Data comes from the accounts and progress stored in Supabase; learners accepted this in the privacy notice when signing up.</p>`;
 
 let sortK="created_at", dir=-1;
+loadFeedback();
+async function loadFeedback(){
+  const box=$("#tfb"); if(!box) return;
+  const {data:fb,error:fe}=await sb.rpc("tester_feedback_all");
+  if(fe){ box.innerHTML=`<p class="note">Tester answers can't be read yet. Run <b>tester-feedback.sql</b> in Supabase → SQL Editor, then reload this page.</p>`; return; }
+  const last={}; (fb||[]).forEach(r=>{ if(!last[r.user_id]) last[r.user_id]=r; }); const L=Object.values(last);
+  if(!L.length){ box.innerHTML=`<p class="note">No answers yet. Testers find the questionnaire in Profile → Tester questionnaire.</p>`; return; }
+  const avg=k=>{const v=L.map(r=>Number(r.answers[k])).filter(x=>!isNaN(x));return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"–";};
+  const nv=L.map(r=>Number(r.answers.nps)).filter(x=>!isNaN(x)), nps=nv.length?Math.round(100*(nv.filter(x=>x>=9).length-nv.filter(x=>x<=6).length)/nv.length):"–";
+  const count=k=>{const m={};L.forEach(r=>{const v=r.answers[k];if(v!=null)m[v]=(m[v]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([v,n])=>`${esc(v)} <b>${n}</b>`).join(" · ")||"–";};
+  const cols=[["created_at","Date"],["first_name","Name"],["email","Email"],["device","Device"],["courses","Courses tried"],["overall","Overall /5"],["clarity","Clarity /5"],["difficulty","Exercises"],["design","Design /5"],["bugs","Problems"],["bugs_detail","Problem details"],["liked","Liked most"],["improve","Improve first"],["topics","Topics wanted"],["nps","Recommend /10"],["pay","Would pay"],["price","Fair price"],["contact","May contact"]];
+  const cell=(r,k)=>k==="created_at"?fmtD(r.created_at):k==="first_name"||k==="email"?esc(r[k]||""):esc(r.answers[k]==null?"":r.answers[k]);
+  box.innerHTML=`<div class="kpis"><div class="kpi"><b>${L.length}</b><span>testers answered</span></div><div class="kpi"><b>${avg("overall")}</b><span>overall rating /5</span></div><div class="kpi"><b>${avg("clarity")}</b><span>lesson clarity /5</span></div><div class="kpi"><b>${avg("design")}</b><span>design /5</span></div><div class="kpi"><b>${nps}</b><span>net promoter score</span></div></div>
+   <p class="note" style="margin:12px 0 4px">Would pay: ${count("pay")}<br>Exercises: ${count("difficulty")}<br>Problems reported: ${count("bugs")}</p>
+   <div class="row"><button class="b p" id="tfcsv">Download all answers (CSV)</button><span class="note">One row per tester (their latest answers).</span></div>
+   <div style="overflow:auto"><table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${L.map(r=>`<tr>${cols.map(c=>`<td style="white-space:normal;min-width:${/liked|improve|topics|detail/.test(c[0])?"220px":"auto"}">${cell(r,c[0])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  $("#tfcsv").onclick=()=>{const q=v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`;const csv=[cols.map(c=>q(c[1])).join(",")].concat(L.map(r=>cols.map(c=>q(c[0]==="created_at"?r.created_at:c[0]==="first_name"||c[0]==="email"?r[c[0]]:r.answers[c[0]])).join(","))).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="tester-feedback.csv";a.click();};
+}
 const val=(u,k)=>k==="ld"?u.doneIds.length:k==="cn"?u.certs.length:k==="courses"?Object.keys(u.byCourse).length:k==="state"?(u.confirmed?1:0):k==="created_at"?Date.parse(u.created_at):u[k]==null?"":u[k];
 function draw(){
   const q=($("#q").value||"").toLowerCase();
