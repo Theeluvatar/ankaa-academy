@@ -4,14 +4,15 @@
 
 | Branch | Site | Who changes it |
 |---|---|---|
-| `staging` | https://theeluvatar.github.io/ankaa-academy/staging/ (red "TEST VERSION" badge) | The building session (you) |
+| `staging` | https://theeluvatar.github.io/ankaa-academy/staging/ (red "TEST VERSION" badge) | Brahim's building sessions; the contributor only through an audited pull request |
+| `work/<first-name>` | None (test locally) | The contributor's sessions (see `docs/ONBOARDING.md`) |
 | `main` | https://theeluvatar.github.io/ankaa-academy/ (live, real learners) | Only the reviewing session, with Brahim's approval |
 
 Deployment: `.github/workflows/pages.yml` (on `main`) builds both branches into one Pages site; `staging/` is a subfolder. A push to `staging` triggers `staging.yml`, which asks the Pages workflow on `main` to run. Check a deploy with `gh run list -L 3`. The sandbox usually cannot open github.io, so don't try to fetch the deployed page; test locally (below).
 
 **You never touch `main`.** No `git push origin main`, no `git merge` into main, no `git checkout main` followed by commits, no PR merges, no `gh api` calls that move refs. `.claude/settings.json` denies these commands, and a GitHub rule on `main` blocks force-push and deletion. If you think something must go live, write it in `docs/REVIEW-LOG.md` and tell Brahim.
 
-## Daily routine
+## Daily routine (Brahim's sessions; contributors follow `docs/ONBOARDING.md`)
 
 1. `git fetch origin && git checkout staging && git pull --rebase origin staging` before starting. Another session may have pushed.
 2. Work in small, coherent commits. One subject per commit, message in English, imperative, explaining the change ("Lesson decks fit the screen: no page scroll").
@@ -43,6 +44,12 @@ If a script cannot run in your environment (no Chrome, no network for npm), say 
 - Open a lesson: `S.course='c1'; openSub({type:'lesson',m:'c1m1',l:'c1m1l1'}); LS.started=true; LS.step=0; initStep(curStep().st); render();` then `deckMove(1)` to go to the next slide.
 - Theme: `S.theme='day'|'night'`. Progress: set `S.done[lessonId]=1`, then `save(); render()`.
 - The test version has a **test area** in Profile (staging only) and `?demo=intro|tour|tips|endm|endc|esg` links, so Brahim can replay the onboarding, tour, tips, end screens and the ESG pilot.
+
+## Two people on one repo
+
+- Every commit carries its author's name (`git config user.name`), so `git log` shows who changed what and when.
+- The contributor never pushes to `staging`: they push `work/<first-name>` and open a pull request into `staging`. Brahim's session audits it with `docs/AUDIT.md`; Brahim merges it on GitHub.
+- Before starting, check `docs/PENDING.md` and the newest review-log entries so two people never build the same thing. Shared files (`index.html`, `courses/certs.js`, `tools/`) are where work collides: keep edits there small and say so in the log.
 
 ## Review handoff
 

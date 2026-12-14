@@ -1,6 +1,6 @@
 # Pending work
 
-Updated 13 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for.
+Updated 14 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for. When you start an item, write your first name next to it so two people never build the same thing.
 
 ## 1. On the test version, waiting for Brahim's approval before going live
 

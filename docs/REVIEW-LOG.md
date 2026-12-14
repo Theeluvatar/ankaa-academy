@@ -6,14 +6,26 @@ Template:
 
 ```
 ## YYYY-MM-DD: <short title>
+Author: <first name> (Brahim, or the contributor)
 Commit(s): <hash> <hash>
 What changed: <2–4 sentences, plain words>
 Why: <Brahim's request or the problem>
 Where to look: <course id, lesson id, screen, what to tap; Profile > test area links if useful>
 Tested: <commands run and results; screen sizes, FR/EN, day/night>
 Uncertain / limits: <anything not verified, figures to check, known issues>
-Status: waiting for review
+Status: waiting for review (contributor work: waiting for audit, then audited, merged into staging)
 ```
+
+---
+
+## 2026-12-14 · Team setup: onboarding, audit and catalogue status
+
+**Author**: Brahim (Claude session)
+**What changed**: docs only, no change to the app. `CLAUDE.md` now describes two people (Brahim and a contributor) and their branches. New `docs/ONBOARDING.md` (start-here page and routine for the contributor), `docs/AUDIT.md` (how Brahim's session audits a contributor's pull request), `.github/pull_request_template.md` (checklist), `tools/course-status.js` and the generated `docs/COURSES.md` (57 courses, 815 lessons, exam size and engravings per course). `WORKFLOW.md`, the review-log template (Author field) and `PENDING.md` (claim an item with your name) updated.
+**Why**: Brahim is bringing a second person onto the project and wants their Claude sessions to understand the standards, the plan and the routine, and every change logged and audited before it goes live.
+**Where to look**: the files above on the `staging` branch.
+**Tested**: `node tools/course-status.js` runs and writes the table; nothing in the app changed.
+**Uncertain**: to enforce "no direct push to staging" for the contributor, Brahim needs to add a GitHub rule on `staging` (require a pull request, with himself allowed to bypass). The contributor's first name is not known yet; branches are written `work/<first-name>`.
 
 ---
 
