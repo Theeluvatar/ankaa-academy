@@ -17,6 +17,31 @@ Status: waiting for review
 
 ---
 
+## 2026-12-14: Storage and grids (e3), Fuels and industry (e4), Capture and removal (e5) brought to the depth of e2
+Commit(s): this push
+What changed: e3-b.js, e4-b.js, e5-b.js. Each course now has:
+- a problem set for each of its three original modules;
+- three new modules (e3: batteries in depth, flexibility and adequacy, hydrogen cost/storage/safety; e4: efficiency and heat recovery, ammonia and aluminium, abatement costs and carbon contracts; e5: storage capacity and integrity, nature-based and hybrid removal, accounting/certification/portfolios);
+- 18 lessons (from 6), a 4-question quiz per new module, and a final exam of 30 questions (from 20).
+Teaching values and sources are in each file header. Prices are labelled as illustrative.
+Why: Brahim's priority 3.
+Where to look:
+- e3: module 4 (LCOS and arbitrage) and module 6 (LCOH).
+- e4: module 6 (abatement cost curve, carbon contract).
+- e5: module 4 (storage capacity), module 6 (removal accounting and the EU claims ban).
+Tested:
+- check-content on 52 courses, 0 problems.
+- test-lessons e3, e4, e5 OK (18 lessons each).
+- check-fit EN and FR on e3, e4, e5, 0 problems (one FR slide shortened).
+- Every numeric answer was recomputed by hand while writing.
+Uncertain / limits:
+- New lessons have no engravings yet.
+- Teaching values (LFP cycle life, capacity credits, storage efficiency, removal prices) are typical, not site data.
+- CBAM is deliberately not mentioned in e4.
+Status: waiting for review
+
+---
+
 ## 2026-12-14: Content gaps closed; Climate Science (e1) brought to the depth of e2
 Commit(s): this push
 What changed: g4 and i45 final exams +6 questions each (36), on the new module 5 lessons. Last single-language drawing label fixed (art-esg.js "Notation" → "Rating" in EN). e1 extension (e1-b.js): a problem set for each of the three existing modules and three new modules (sea level, heat and rain; models, uncertainty and downscaling; scenarios for disclosure and adaptive pathways), 6 to 18 lessons, 4 quiz questions per new module, exam 20 → 30. Figures from IPCC AR6 WGI SPM, IGCC 2025 (sources in the file header).
