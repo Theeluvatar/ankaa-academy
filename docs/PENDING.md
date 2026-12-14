@@ -1,8 +1,10 @@
 # Pending work
 
-Updated 10 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for.
+Updated 14 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for. When you start an item, write your first name next to it so two people never build the same thing.
 
 ## 1. On the test version, waiting for Brahim's approval before going live
+
+- Tester welcome letter and tester questionnaire (`tester.js`, admin "Tester feedback" section). Needs Brahim to run `tester-feedback.sql` in Supabase before answers can be saved.
 
 These are built on `staging` and not yet on `main`. Don't extend them to other courses until Brahim validates.
 
@@ -19,6 +21,7 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 - GRI 3 (g3, sector standards) engravings done: 6 drawings, 2 key figures.
 - GRI 4 (g4, the landscape) engravings done: 6 drawings.
 - GRI 5 (g5, exam preparation) engravings done: 2 drawings, 2 key figures. The GRI track (g1 to g5) is complete.
+- Carbon Accounting (c3) and Social Responsibility (c4) courses built from Brahim's scripts, with engravings: 7 drawings in c3, 7 drawings and 2 key figures in c4, plus cover motifs.
 - Carbon accounting (ghg) engravings done: 5 drawings, 2 key figures.
 - Circular economy (ce) engravings done: 3 drawings. Fourteen remaining courses are mostly plain text cards (wa, jt, sp: one deck each), so engravings have little room there.
 - ISO 9001 (i9) engravings done: 9 drawings, approved in principle by Brahim on three samples.
@@ -33,19 +36,64 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 ## 2. Priorities chosen by Brahim (in this order)
 
 1. **Extend the visual upgrade to every course** (after the c1 pilot is approved): cover slides, one idea per slide, engravings for the key notions of each course (6–8 per course, B1 style), A3 key-figure screens, end-of-module and end-of-course screens. One course at a time, screenshots to Brahim.
-2. **New reporting-standards courses**: ISSB (IFRS S1/S2), SASB, SA8000, CDP, AA1000 (principles, stakeholder engagement, assurance). Same standard as the GRI and ISO tracks (serious simulation, exam). Discuss the content plan with Brahim before writing.
-3. **Bring the four climate and energy courses (e1, e3, e4, e5, 6 lessons each) up to the level of the renewables course (e2, 21 lessons)**: depth, hand calculations, worked examples, exam.
+2. **New reporting-standards courses**: ISSB (IFRS S1/S2), SASB, SA8000, CDP, AA1000 (principles, stakeholder engagement, assurance). Same standard as the GRI and ISO tracks (serious simulation, exam). Plan agreed (Dec 2026): five standalone courses in the order ISSB, SASB, CDP, AA1000, SA8000; ISSB deep (16 lessons), the others about 11; one shared case company, Alvorada Foods. **ISSB done (14 Dec, `issb`). SASB done (14 Dec, `sasb`). CDP done (14 Dec, `cdp`). AA1000 done (14 Dec, `aa1000`). SA8000 done (14 Dec, `sa8000`).** All five built; engravings still to do for them.
+3. **Bring the four climate and energy courses (e1, e3, e4, e5, 6 lessons each) up to the level of the renewables course (e2, 21 lessons)**: depth, hand calculations, worked examples, exam. Done 14 Dec 2026: e1, e3, e4, e5 each at 18 lessons, 6 modules, exam 30 (`e1-b.js`, `e3-b.js`, `e4-b.js`, `e5-b.js`). Engravings for the new lessons still to do.
 4. **Sober dialogue format everywhere**: extend the i9 transcript format to the other courses with scenes (21 courses, about 81 scenes), each with its own learner role in `SOBER_ROLE`. Only after the i9 format is approved.
+
+## 2a. Requested by Brahim on 14 December 2026 (not started; do nothing before he says go)
+
+Rule 7 applies to all three: show Brahim 2 to 3 rendered mockups before building. Pilot first.
+
+### Badges (achievements)
+
+A full set of badges users unlock by using the app, each shown with a short celebration animation in the spirit of Duolingo: a medal that pops in, a light burst, a haptic tap on Android, the badge name and one line. Engraved navy-and-gold style, not cartoon.
+
+**Not annoying (hard rules):**
+- At most one badge animation per screen change, and never in the middle of a lesson, quiz or exam: they wait for the end screen.
+- Several badges earned at once: one animation for the best, the others in a single "and 2 more" line.
+- Animation under 2 seconds, skippable with one tap, and a setting to turn animations off (reduced motion is respected by default).
+- Old progress counts: on first launch after release, badges already earned are granted silently and shown once in a summary, not one by one.
+
+**Where users see them:** Account > a "Badges" subsection with a grid of all badges, earned in colour, locked ones greyed with what is needed ("3 of 10 modules"), and the date each was earned.
+
+**Badge list (draft; tiers in brackets):**
+
+| Family | Badges |
+|---|---|
+| Streaks (days in a row with at least one lesson or card) | 3, 7, 14, 30, 60, 100, 200, 365 days; "Comeback": restart a streak after a break of 7+ days |
+| Lessons finished | 1 (first lesson), 10, 25, 50, 100, 250, 500, all lessons of the catalogue |
+| Modules finished | 1, 5, 10, 25, 50, 100 |
+| Module quizzes | First quiz passed; 10, 25, 50 quizzes passed; "Clean sheet": a quiz with every answer right first time (1, 10, 25) |
+| Final exams and certificates | First certificate; 3, 5, 10, 20, 30 certificates; "Top mark": an exam passed with 100 %; "Mock master": all GRI 5 mock exams passed in time |
+| Specialisations | First specialisation earned; one badge per specialisation (sustainability, GRI, ISO, supply chain, Lean Six Sigma, climate and energy, AI, reporting standards when its track exists); "Polymath": specialisations in 3 different domains |
+| Domains explored | First course started in each domain; "Explorer": a lesson finished in every domain |
+| Accuracy | 10, 50, 200 exercises right first time in a row (across sessions); "Number cruncher": 25, 100 calculation exercises right |
+| Leaves | 100, 500, 1 000, 5 000, 10 000 leaves earned; first course unlocked with leaves |
+| Card of the day and garden | 7, 30, 100 cards collected; a full card set of one domain; garden fully grown |
+| Habits | "Early bird" (a lesson before 7:00), "Night owl" (after 22:00), "Weekend learner" (4 weekends in a row), "Full week" (a lesson each day Monday to Sunday) |
+| Courses | Each course finished gets its own small badge shown in that course's colour (57 today, grows with the catalogue) |
+| Bilingual | A lesson finished in each language |
+| Profile and first steps | Onboarding finished, guided tour finished, profile picture or path set |
+
+To decide with Brahim: final list and tiers, names in English and French, whether badges show on the public certificate page, whether leaves are awarded for badges (probably not, to keep leaves tied to learning).
+
+### Specialisations page in Account
+
+A full, browsable list of all specialisations, reachable from Account (a section already exists on another screen; make it reachable here too). For each: the courses it requires, which are done, which are left, and a "next course to take" button, so a learner can plan a path.
+
+### Domains page in the introduction
+
+One page in the onboarding presentation listing the domains the app covers (sustainability, reporting standards, ISO management systems, supply chain, operational excellence and Lean Six Sigma, climate and energy, AI), each with an engraved icon and the number of courses, read from the catalogue so it stays current.
 
 ## 3. Content debt
 
 - ~~**Answer length rule**~~ Done 11 Dec 2026: `node tools/check-content.js` reports 0 problems on all 50 courses (about 490 questions rewritten, EN and FR). Keep it at zero: run check-content before every push.
-- GRI 4 (11 lessons) and ISO 45001 (16 lessons) are below target depth.
-- GRI 5 mock exams have no timer.
-- Engraving labels inside the c1 drawings are French only; translate when the style is approved.
+- ~~GRI 4 and ISO 45001 below target depth~~ Done 13 Dec 2026 (staging): GRI 4 now 16 lessons and 5 modules (`g4-c.js`: CDP, sector lenses, GRI 102/103 and the 2026–27 changes, one content index, reporting calendar); ISO 45001 now 21 lessons and 5 modules (`i45-c.js`: context and climate amendment, psychosocial risk with ISO 45003 and NOM-035, heat, return to work, preparing for the 2027 edition). Final exams extended 14 Dec 2026: 6 new questions each (36 per exam).
+- ~~GRI 5 mock exams have no timer~~ Done 13 Dec 2026 (staging): 90 seconds a question (60:00 for 40), floating timer, paper marked at zero.
+- ~~Engraving labels inside the c1 drawings are French only~~ Done (art-esg.js EN map, 12–14 Dec 2026); no drawing is left in one language only.
 - Long course names are truncated on garden labels; Brahim may want a short name per course.
 - Lesson covers sometimes name the case company in a goal before the in-lesson introduction (it is introduced on the course page). Brahim to decide whether to add a short mention.
-- **No-scroll debt:** at 411 x 760, 72 slides out of 603 decks still overflow inside their card (by 5 to 250 px) even after the automatic shrink, mostly first lessons of the supply chain, GHG, ISO, GRI, energy and AI courses. The page itself never scrolls. Fix by splitting the slide in two or tightening the text. List: `node tools/check-fit.js`.
+- **No-scroll and dense slides** (fixed 13 Dec 2026, staging): earlier checks ran without the real web fonts and did not count slides that the app shrank to fit, so they reported zero while about 100 EN and more FR slides showed reduced text on phones. Now `check-fit.js` uses the real fonts and flags any slide shrunk below 90 %; over-budget slides are split into parts automatically (`SLIDE_BUDGET` in index.html); bar values sit on the label line; simulator explanations get their own slide; the shrink is recomputed once web fonts load. Keep `check-fit.js` at 0 in EN and FR (`LANG_=fr`).
 - Exercises (not decks) may still scroll on small phones; Brahim to decide.
 
 ## 4. Later (Brahim said "after")
@@ -53,7 +101,7 @@ These are built on `staging` and not yet on `main`. Don't extend them to other c
 - Supabase scripts, run by Brahim on his PC with guidance: `progress-safety.sql`, then `admin-setup.sql`.
 - SMTP sender for about 50 testers (Supabase default sender for the pre-test).
 - Serving the app at ankaapartners.com/ankaa-academy (rewrite in the website repo `Theeluvatar/ankaa-website`).
-- Google sign-in; installable app; Android closed test under the Ankaa Partners Google Play account.
+- **Google Play release.** Done in the app (Dec 2026): account deletion (Profile → Delete my account, public page `delete-account.html`, SQL `account-delete.sql` that Brahim must run in Supabase), installable app (`manifest.webmanifest`, icons in `assets/icon-*.png`), offline use (`sw.js`), accessibility pass. Still to do: (1) Brahim runs `account-delete.sql`. (2) Decide the web address: the Android wrapper (Trusted Web Activity) needs `/.well-known/assetlinks.json` at the root of the domain, which a `github.io/ankaa-academy/` project site cannot serve; use a subdomain such as academy.ankaapartners.com pointed at GitHub Pages, or a `theeluvatar.github.io` user-site repo. (3) Build the Android package (PWABuilder or Bubblewrap, target API 36) and put its signing fingerprint in assetlinks.json; the signing key stays with Brahim. (4) Play Console: data safety form (email, first name, learning progress; deletion link), content rating, store listing, closed test with 12 testers for 14 days if the account is personal. Google sign-in still optional.
 
 ## 5. Reviews by people (not Claude)
 

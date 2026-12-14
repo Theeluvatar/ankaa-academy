@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ankaa Academy · Delete your account</title>
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<style>
+body{margin:0;background:#FBF6EE;color:#162546;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 22px 60px}
+h1{font-family:Georgia,serif;font-size:30px;margin:18px 0 4px}
+h2{font-family:Georgia,serif;font-size:21px;margin:28px 0 6px}
+.muted{color:#4F5D72;font-size:14px}
+.sw{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;border:1.5px solid #8F8168;border-radius:999px;padding:0 16px;color:#162546;text-decoration:none;font-size:14px}
+.box{background:#fff;border:1.5px solid #8F8168;border-radius:16px;padding:18px 18px 20px;margin-top:12px}
+label{display:block;font-size:14px;font-weight:600;margin-top:12px}
+input{display:block;width:100%;box-sizing:border-box;min-height:48px;margin-top:6px;border:1.5px solid #8F8168;border-radius:12px;padding:0 14px;font:inherit;color:#162546;background:#fff}
+button{min-height:48px;border-radius:999px;padding:0 22px;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;margin-top:16px}
+.del{background:#B3412A;color:#fff;border:0}
+.del:disabled{opacity:.6;cursor:default}
+.msg{margin-top:12px;font-size:15px}
+.err{color:#A8432A}.ok{color:#1F6B4A}
+ul{padding-left:20px}
+a{color:#8A5A0B}
+[data-l=fr]{display:none}
+body.fr [data-l=en]{display:none}
+body.fr [data-l=fr]{display:revert}
+</style>
+</head>
+<body>
+<main>
+<div style="display:flex;align-items:center;gap:10px;font-family:Georgia,serif;letter-spacing:3px;font-size:14px"><img src="assets/ankaa-emblem.png" alt="" style="height:34px">ANKAA ACADEMY</div>
+<a class="sw" href="#" id="sw">English / Français</a>
+
+<div id="done" hidden>
+  <h1 data-l="en">Your account has been deleted</h1>
+  <h1 data-l="fr">Votre compte a été supprimé</h1>
+  <p data-l="en">Your account and all its data (progress, leaves, certificates) have been permanently deleted. Thank you for learning with Ankaa Academy.</p>
+  <p data-l="fr">Votre compte et toutes ses données (progression, feuilles, certificats) ont été supprimés définitivement. Merci d’avoir appris avec Ankaa Academy.</p>
+</div>
+
+<div id="main">
+  <h1 data-l="en">Delete your Ankaa Academy account</h1>
+  <h1 data-l="fr">Supprimer votre compte Ankaa Academy</h1>
+  <p class="muted" data-l="en">Ankaa Academy, by Ankaa Partners</p>
+  <p class="muted" data-l="fr">Ankaa Academy, par Ankaa Partners</p>
+
+  <h2 data-l="en">What is deleted</h2>
+  <h2 data-l="fr">Ce qui est supprimé</h2>
+  <ul data-l="en"><li>your account: email address, first name and password</li><li>your learning progress, leaves, quiz and exam results, and certificates</li><li>the backup copies of your progress</li></ul>
+  <ul data-l="fr"><li>votre compte : adresse e-mail, prénom et mot de passe</li><li>votre progression, vos feuilles, vos résultats aux quiz et examens, et vos certificats</li><li>les copies de sauvegarde de votre progression</li></ul>
+  <p data-l="en">Deletion is permanent and happens at once. We keep no copy. Certificates you downloaded or shared yourself stay with you.</p>
+  <p data-l="fr">La suppression est définitive et immédiate. Nous ne gardons aucune copie. Les certificats que vous avez téléchargés ou partagés vous-même restent en votre possession.</p>
+
+  <h2 data-l="en">Option 1 · In the app</h2>
+  <h2 data-l="fr">Option 1 · Dans l’application</h2>
+  <p data-l="en">Open Ankaa Academy, go to <b>Profile</b>, scroll to the bottom, tap <b>Manage account</b>, then <b>Delete account</b>, and confirm by typing DELETE.</p>
+  <p data-l="fr">Ouvrez Ankaa Academy, allez dans <b>Profil</b>, descendez tout en bas, touchez <b>Gérer le compte</b>, puis <b>Supprimer le compte</b>, et confirmez en tapant SUPPRIMER.</p>
+
+  <h2 data-l="en">Option 2 · By email</h2>
+  <h2 data-l="fr">Option 2 · Par e-mail</h2>
+  <p data-l="en">Write to <a href="mailto:contact@ankaapartners.com?subject=Delete%20my%20Ankaa%20Academy%20account">contact@ankaapartners.com</a> from the address of your account. We delete the account and all its data within 30 days and confirm by email.</p>
+  <p data-l="fr">Écrivez à <a href="mailto:contact@ankaapartners.com?subject=Suppression%20de%20mon%20compte%20Ankaa%20Academy">contact@ankaapartners.com</a> depuis l’adresse de votre compte. Nous supprimons le compte et toutes ses données sous 30 jours et vous le confirmons par e-mail.</p>
+
+  <p class="muted" style="margin-top:28px"><a href="privacy.html">Privacy notice</a> · <a href="./">Ankaa Academy</a></p>
+</div>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), fr = q.get("lang") === "fr" || (!q.get("lang") && /^fr/i.test(navigator.language || ""));
+  if (fr) document.body.classList.add("fr");
+  document.getElementById("sw").onclick = function (e) { e.preventDefault(); fr = !fr; document.body.classList.toggle("fr", fr); };
+  if (q.get("done")) { document.getElementById("done").hidden = false; document.getElementById("main").hidden = true; return; }
+})();
+</script>
+</body>
+</html>

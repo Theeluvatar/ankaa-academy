@@ -6,16 +6,221 @@ Template:
 
 ```
 ## YYYY-MM-DD: <short title>
+Author: <first name> (Brahim, or the contributor)
 Commit(s): <hash> <hash>
 What changed: <2–4 sentences, plain words>
 Why: <Brahim's request or the problem>
 Where to look: <course id, lesson id, screen, what to tap; Profile > test area links if useful>
 Tested: <commands run and results; screen sizes, FR/EN, day/night>
 Uncertain / limits: <anything not verified, figures to check, known issues>
-Status: waiting for review
+Status: waiting for review (contributor work: waiting for audit, then audited, merged into staging)
 ```
 
 ---
+
+## 2026-12-14 · Tester welcome letter and tester questionnaire
+
+**Author**: Brahim (Claude session)
+**What changed**: new `tester.js`. (1) A one-time welcome letter, "Welcome, dear tester", shown to every signed-in user after the intro: thanks, the aim of Ankaa Academy, a pointer to the questionnaire, two buttons. Navy and gold, engraved double frame, short gold sparkle on opening (off with reduced motion), fits 411 x 760 without scrolling. (2) Profile now opens with a "Tester questionnaire" card (status: not started / in progress n of 13 / sent). (3) The questionnaire screen: 13 questions agreed with Brahim (choices, 1–5 and 0–10 scales, text boxes), missing required answers outlined in red, answers kept on the device while typing, sent to Supabase. `auth.js` gained `ACAD_AUTH.sendFeedback` (v=9). `admin.html` gained a "Tester feedback" section: number of testers, averages, net promoter score, answer counts, a full table and a CSV download. New `tester-feedback.sql` (table `tester_feedback`, each learner sends and reads only their own answers; admins read all).
+**Why**: testers have started on the live app; Brahim asked for a welcome screen and a feedback questionnaire in the account section.
+**Where to look**: staging. The letter appears once after sign-in; to see it again: Profile > test area is not wired for it, so clear the site data or run `localStorage.removeItem('ankaaAcad_testerWelV')`. Profile > Tester questionnaire.
+**Tested**: headless Chrome 411 x 760, EN night and FR day, letter at 640, 760, 900 px high; questionnaire filled, missing-answer outline, send without sign-in (message shown, answers kept). test-lessons c1, issb OK; check-contrast 0 problems. Sending to Supabase not tested: the table does not exist until Brahim runs `tester-feedback.sql`.
+**Uncertain**: French title uses "cher testeur" (generic masculine); on phones shorter than about 700 px the letter scrolls inside its card. To end the programme later, set `ON=false` in `tester.js`.
+**Status**: waiting for Brahim's review; he asked for it to go live (testers are on the live app).
+
+---
+
+## 2026-12-14 · To-do list: badges, specialisations page, domains page
+
+**Author**: Brahim (Claude session)
+**What changed**: docs only. New section 2a in `docs/PENDING.md` with Brahim's three requests: a full badge system with a short celebration animation and anti-annoyance rules, a Badges subsection in Account, a specialisations page reachable from Account, and a domains page in the introduction. Nothing built.
+**Why**: Brahim asked to record these on the to-do list without starting them.
+**Where to look**: `docs/PENDING.md`, section 2a.
+**Tested**: nothing to test; no change to the app.
+**Uncertain**: the badge list and tiers are a draft for Brahim to cut or extend.
+
+---
+
+## 2026-12-14 · Team setup: onboarding, audit and catalogue status
+
+**Author**: Brahim (Claude session)
+**What changed**: docs only, no change to the app. `CLAUDE.md` now describes two people (Brahim and a contributor) and their branches. New `docs/ONBOARDING.md` (start-here page and routine for the contributor), `docs/AUDIT.md` (how Brahim's session audits a contributor's pull request), `.github/pull_request_template.md` (checklist), `tools/course-status.js` and the generated `docs/COURSES.md` (57 courses, 815 lessons, exam size and engravings per course). `WORKFLOW.md`, the review-log template (Author field) and `PENDING.md` (claim an item with your name) updated.
+**Why**: Brahim is bringing a second person onto the project and wants their Claude sessions to understand the standards, the plan and the routine, and every change logged and audited before it goes live.
+**Where to look**: the files above on the `staging` branch.
+**Tested**: `node tools/course-status.js` runs and writes the table; nothing in the app changed.
+**Uncertain**: to enforce "no direct push to staging" for the contributor, Brahim needs to add a GitHub rule on `staging` (require a pull request, with himself allowed to bypass). The contributor's first name is not known yet; branches are written `work/<first-name>`.
+
+---
+
+## 2026-12-14 · New course: SA8000:2026 in Practice, id `sa8000`
+
+**What changed**: new standalone course `courses/sa8000.js` (4 modules, 11 lessons, 34 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.sa8000` / `CSHADE.sa8000`), certificate in `courses/certs.js`.
+**Why**: last of the five reporting-standards courses, Alvorada Foods case (Campinas factory certification).
+**Facts checked (Dec 2026)**: SA8000:2026 published 1 Jan 2026 replacing 2014; M1–M10 first, D1–D7 with new D7 Privacy; D4 merges hours and pay, D4.13 alternative employment models; scope through business relationships, UNGP cause/contribute/linked; transition dates 31 Dec 2026, 1 Jan 2027, 31 May 2029; SAAS accreditation.
+**Where to look**: staging, Catalogue, "SA8000:2026 in Practice".
+**Tested**: check-content 0 (all 57 courses); test-lessons 11 / 34 OK; check-case-order 0; check-fit EN 0 and FR 0 at 411×760; screenshots and the five new covers checked by eye.
+**Uncertain**: the course avoids exact hour limits and clause numbers for forced labour, which the public summary of the 2026 edition does not state; wage figures are labelled illustrative. No engravings yet for any of the five new courses.
+
+---
+
+## 2026-12-14 · New course: AA1000 in Practice, id `aa1000`
+
+**What changed**: new standalone course `courses/aa1000.js` (4 modules, 11 lessons, 34 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.aa1000` / `CSHADE.aa1000`), certificate in `courses/certs.js`.
+**Why**: fourth of the five reporting-standards courses (principles, stakeholder engagement, assurance), Alvorada Foods case (cocoa, child labour).
+**Facts checked (Dec 2026)**: AA1000AP 2018 four principles; AA1000AS v3 (2020) unchanged with updated application guidance; Type 1/Type 2, moderate/high; licensed providers; AA1000SES v2 (2015) in use, v3 consulted June 2026 with launch planned Q4 2026; SES identification attributes.
+**Where to look**: staging, Catalogue, "AA1000 in Practice".
+**Tested**: check-content 0 (all 56 courses); test-lessons 11 / 34 OK; check-case-order 0; check-fit EN 0 and FR 0 at 411×760.
+**Uncertain**: if AA1000SES v3 is published before go-live, lesson aam1l1 and exam question 7 need a one-line update. The certificate says it is not an AccountAbility certification. No engravings yet.
+
+---
+
+## 2026-12-14 · New course: CDP Disclosure in Practice, id `cdp`
+
+**What changed**: new standalone course `courses/cdp.js` (4 modules, 11 lessons, 33 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.cdp` / `CSHADE.cdp`), certificate in `courses/certs.js`.
+**Why**: third of the five reporting-standards courses, Alvorada Foods case.
+**Facts checked (Dec 2026)**: integrated questionnaire since 2024; 2026 cycle June–October, adaptation/resilience questions, revised plastics, first ocean datapoints, no new essential criteria, scoring on climate/forests/water; levels D- to A; F for non-response; alignment with IFRS S2; June 2026 split into CDP (Permira-backed) and CDP Foundation (shareholder); earlier, shorter 2027 cycle signalled.
+**Where to look**: staging, Catalogue, "CDP Disclosure in Practice".
+**Tested**: check-content 0 (all 55 courses); test-lessons 11 / 33 OK; check-case-order 0; check-fit EN 0 and FR 0 at 411×760; screenshots checked.
+**Uncertain**: essential criteria are described as "typical examples" (verification, target, public transition plan, board oversight); CDP changes the exact list each cycle. No engravings yet.
+
+---
+
+## 2026-12-14 · New course: SASB Standards in Practice, id `sasb`
+
+**What changed**: new standalone course `courses/sasb.js` (4 modules, 11 lessons, 34 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.sasb` / `CSHADE.sasb`), certificate in `courses/certs.js`. Added a `drop` (water) icon to `ICON`.
+**Why**: second of the five reporting-standards courses, same case company (Alvorada Foods), lighter depth as agreed.
+**Facts checked (Dec 2026)**: 77 industries / 11 SICS sectors; ISSB maintains SASB; S1 "refer to and consider"; 2023 international applicability amendments; July 2025 ED (9 standards incl. Processed Foods) and March 2026 ED (3 standards) still under discussion in Nov 2026, not final. Processed Foods topics follow the current standard.
+**Where to look**: staging, Catalogue, "SASB Standards in Practice".
+**Tested**: check-content 0 problems (all 54 courses); test-lessons 11 lessons / 34 steps OK; check-case-order 0; check-fit EN 0 and FR 0 at 411×760; French screenshots checked by eye.
+**Uncertain**: SASB metric codes are quoted at topic level (e.g. FB-PF-140a.1); the course does not claim exact wording of each metric. No engravings yet.
+
+---
+
+## 2026-12-14 · New course: IFRS S1 and S2 in Practice (ISSB), id `issb`
+
+**What changed**: new standalone course `courses/issb.js` (6 modules, 16 lessons, 50 steps, 4-question quizzes, 30-question exam). Registered in `index.html` (script tag after g4-c, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.issb` / `CSHADE.issb`) and certificate in `courses/certs.js`.
+**Why**: Brahim asked for five new reporting-standards courses (ISSB, SASB, CDP, AA1000, SA8000), standalone, ISSB deep, the rest lighter, one shared case company. The case company is fictional: Alvorada Foods (São Paulo-listed food maker). It will run through all five courses.
+**Facts checked (Dec 2026)**: S1/S2 June 2023; IOSCO July 2023; TCFD disbanded Oct 2023; S1 materiality and "shall consider SASB"; first-year reliefs; seven cross-industry metric categories; amendments to IFRS S2 of 11 Dec 2025 (category 15, GICS, jurisdictional relief, effective 1 Jan 2027); Brazil CVM 244 (29 May 2026) made reporting voluntary with a three-year minimum once adopted.
+**Where to look**: staging, Catalogue, "IFRS S1 and S2 in Practice (ISSB)".
+**Tested**: check-content 0 problems; test-lessons 16 lessons / 50 steps OK; check-case-order 0; check-fit EN 0 and FR 0 at 411×760; screenshots of 5 slides checked by eye.
+**Uncertain**: the certificate disclaimer says the course is not part of the ISSB Training Partner Programme. Wording to confirm with Brahim. No engravings yet for this course.
+
+---
+
+## 2026-12-14: Storage and grids (e3), Fuels and industry (e4), Capture and removal (e5) brought to the depth of e2
+Commit(s): this push
+What changed: e3-b.js, e4-b.js, e5-b.js. Each course now has:
+- a problem set for each of its three original modules;
+- three new modules (e3: batteries in depth, flexibility and adequacy, hydrogen cost/storage/safety; e4: efficiency and heat recovery, ammonia and aluminium, abatement costs and carbon contracts; e5: storage capacity and integrity, nature-based and hybrid removal, accounting/certification/portfolios);
+- 18 lessons (from 6), a 4-question quiz per new module, and a final exam of 30 questions (from 20).
+Teaching values and sources are in each file header. Prices are labelled as illustrative.
+Why: Brahim's priority 3.
+Where to look:
+- e3: module 4 (LCOS and arbitrage) and module 6 (LCOH).
+- e4: module 6 (abatement cost curve, carbon contract).
+- e5: module 4 (storage capacity), module 6 (removal accounting and the EU claims ban).
+Tested:
+- check-content on 52 courses, 0 problems.
+- test-lessons e3, e4, e5 OK (18 lessons each).
+- check-fit EN and FR on e3, e4, e5, 0 problems (one FR slide shortened).
+- Every numeric answer was recomputed by hand while writing.
+Uncertain / limits:
+- New lessons have no engravings yet.
+- Teaching values (LFP cycle life, capacity credits, storage efficiency, removal prices) are typical, not site data.
+- CBAM is deliberately not mentioned in e4.
+Status: waiting for review
+
+---
+
+## 2026-12-14: Content gaps closed; Climate Science (e1) brought to the depth of e2
+Commit(s): this push
+What changed: g4 and i45 final exams +6 questions each (36), on the new module 5 lessons. Last single-language drawing label fixed (art-esg.js "Notation" → "Rating" in EN). e1 extension (e1-b.js): a problem set for each of the three existing modules and three new modules (sea level, heat and rain; models, uncertainty and downscaling; scenarios for disclosure and adaptive pathways), 6 to 18 lessons, 4 quiz questions per new module, exam 20 → 30. Figures from IPCC AR6 WGI SPM, IGCC 2025 (sources in the file header).
+Why: Brahim asked to close the content gaps, then bring the four short climate and energy courses up to e2.
+Where to look: e1 modules 4 to 6 and the three problem sets; g4/i45 final exams (last six questions).
+Tested: check-content g4 i45 e1, 0 problems; test-lessons e1 OK (18 lessons, 79 steps); check-fit e1 EN and FR, 0 problems.
+Uncertain / limits: no engravings yet for the new e1 lessons. Every calculation was checked by hand, and the exercise answers match those workings.
+Status: waiting for review
+
+---
+
+## 2026-12-13: Drawings for Courses 3 and 4, deeper GRI 4 and ISO 45001, mock exam timer, dense slides fixed
+Commit(s): this push
+What changed:
+- Courses 3 and 4: 7 engravings each (art-c3.js, art-c4.js), 2 key-figure screens in Course 4, cover motifs and catalogue titles. All drawing labels are bilingual and use French number formats.
+- GRI 4: 5 new lessons and a fifth module (g4-c.js). ISO 45001: 5 new lessons in a fifth module (i45-c.js). Sources are in each file header.
+- GRI 5 mock exams: a 90-second-per-question timer (60:00 for 40). It floats on screen while scrolling and marks the paper at zero; unanswered questions count as wrong.
+- Dense slides: earlier fit checks ran without the real fonts and did not count slides the app had shrunk to fit, so "0 problems" hid about 100 EN slides (more in FR) shown with smaller text. Fixes:
+  - tools/lib.js embeds the real fonts (npm @fontsource packages).
+  - check-fit.js reports any slide shrunk below 90 % and runs in FR with LANG_=fr.
+  - index.html splits slides over a text budget into numbered parts (SLIDE_BUDGET, splitDense); split bar charts keep one scale.
+  - Bar values sit on the label line when they are short figures, and simulator explanations get their own slide.
+  - Slides are refitted once web fonts load. On phones the first fit happened before the fonts arrived, which made slides spill out of their card.
+  - Six FR labels were shortened in sr, sd, ai1 and c2.
+Why: Brahim asked for the drawings, then for the three items in the pending list (GRI 4 and ISO 45001 depth, no mock timer, slides overflowing despite a claimed zero).
+Where to look:
+- Courses 3 and 4 decks (drawings), and both course pages (covers).
+- GRI 4 module 5; ISO 45001 module 5 (heat lesson).
+- GRI 5 > Mock exams (timer).
+- c2m1l3 (a split slide, now "1/2" and "2/2").
+Tested:
+- check-fit EN and FR on all 52 courses at 411x760 with real fonts: 0 problems, no slide below 90 %.
+- check-content: 0 problems on 52 courses.
+- test-lessons OK for g4, i45, c3, c4, sr, sd, ai1, c2, g5. check-case-order: 0.
+- Timer tested in EN and FR: countdown, floating pill, timeout marking, retry restart.
+Uncertain / limits:
+- The g4 and i45 final exams do not yet cover the new modules.
+- ISO 45001:2027 details come from certification bodies' summaries of the draft and may change.
+- Automatic splitting sometimes leaves a short second part.
+- Day mode was not re-screenshotted.
+Status: waiting for review
+
+---
+
+## 2026-12-13: Courses 3 and 4 built from Brahim's scripts
+Commit(s): this push
+What changed: two new courses in the sustainability track. Course 3, Carbon Accounting and Climate Strategy (case NovaCast Industries): 5 modules, 15 lessons, 5 module quizzes, 20-question final exam. Course 4, Social Responsibility and Supply Chain Due Diligence (case Cascade Consumer Group): 5 modules, 16 lessons, 5 quizzes, 20-question exam. Both have certificates in certs.js and sit after Course 2 in the list.
+Why: Brahim sent Course3_Complete_Script and Course4_Complete_Script and asked to build them to the house standard and to double-check the quizzes and exams.
+Where to look: staging, Explore > Course 3 and Course 4. Good samples: c3m2l3 (scope 2 location vs market), c3m4l1 (SBTi maths), c4m2l3 (LTIFR), c4m5l3 (SROI). Final exams via each course's end screen.
+Quiz and exam corrections (each file's header lists sources): C3 — warming 1.44 °C (WMO 2025) not 1.1 °C; R-410A GWP 2,256 (AR6); NovaCast downstream is category 10 not 11; CSRD stays at limited assurance after the 2026 Omnibus; SBTi criteria as of V1.3 plus V2.0 (published June 2026, mandatory 2028); TCFD replaced by IFRS S2; CDP integrated questionnaire; EU ban on offset-based neutrality claims (Sept 2026); NovaCast target year moved 2030 → 2032 (2030 too close to a 2026 submission); exam Q15 marked a correct SBTi criterion as wrong. C4 — ILO now has five fundamental principles and ten instruments (2022); C190 is not fundamental; forced labour 27.6m; UK MSA threshold £36m not $; CSDDD after Omnibus I (EU civil liability regime deleted); McKinsey diversity figures replaced by a caveated statement; module 5 SROI answer in the script was wrong (2.1:1) — correct result with its own data is 0.76:1, now taught as an honest below-1 result; exam Q20 data contradicted the course baseline and was rewritten; script Q21 dropped to keep 20 questions. All multi-select quiz items became single-answer (the quiz format supports one answer).
+Tested: check-content on all 52 courses, 0 problems (answer-length rule holds EN and FR); test-lessons c3 (15 lessons, 50 steps) and c4 (16 lessons, 49 steps) OK; check-case-order 0; check-fit 31 decks at 411x760, 0 problems; screenshots EN and FR at 411x760 of course page, a slide and an exercise for each, no page errors.
+Uncertain / limits: no custom engravings yet (the course banners use the generic gradient); carbon prices, recycled-aluminium factor, wage ladder and Cascade figures are illustrative and labelled so; SBTi V2.0 details should be re-checked when the SBTi publishes its 2027 guidance. Day mode not screenshotted.
+Status: waiting for review
+
+---
+
+## 2026-12-12: Account deletion made deliberate (reviewing session)
+Commit(s): this push
+What changed: the "Delete my account" button under the account card is gone. Deletion now sits at the very bottom of Profile: "Manage account" → "Delete account…" → a red card that offers the email route (contact@ankaapartners.com) and, to delete at once, asks the learner to type DELETE (SUPPRIMER in French) before "Delete permanently" becomes active. `delete-account.html` no longer has the email-and-password form: it explains the in-app path and the email route only. Privacy notice updated to the new path.
+Why: Brahim: deletion must not be one tap away; keep it in the options, keep the email option.
+Where to look: Profile, scroll to the bottom (signed in), Manage account.
+Tested: at 411x760 in both modes: Manage account → Delete account… → button stays disabled until DELETE is typed (any case), then enabled; error message shown with a stubbed failure. Real deletion still needs account-delete.sql run in Supabase.
+Status: on the test version, waiting for Brahim's go to publish
+
+## 2026-12-12: Google Play readiness: account deletion, installable app, offline use (reviewing session)
+Commit(s): this push
+What changed: (1) Account deletion, required by Google Play: Profile now has "Delete my account" under the account card; it opens a red confirmation card (Cancel / Delete permanently). It calls `delete_my_account()` (new `account-delete.sql`, security definer, deletes the learner's own progress, history, admin rows and auth user, logs only the date), then clears the device and lands on `delete-account.html?done=1`. If the call fails, the card says to write to contact@ankaapartners.com. New public page `delete-account.html` (EN/FR) for the Play listing: what is deleted, the in-app path, deletion with email + password on the page, or by email within 30 days; linked from privacy.html. (2) Installable app: `manifest.webmanifest`, theme colour, icons 192/512/maskable and an Apple touch icon made from the Ankaa emblem. (3) Offline use: `sw.js` (pages network-first with cached fallback; scripts, drawings, fonts and icons cached and refreshed in the background; Supabase never cached; the live worker ignores /staging/ and admin.html), registered on https only. (4) Links inside cards now use gold (dark) or dark gold (light) instead of default blue, which failed contrast in dark mode.
+Why: Brahim asked to build what the app still lacked for Google Play.
+Where to look: Profile → Delete my account (do not confirm on a real account); delete-account.html; on Android Chrome, the menu should offer "Install app".
+Tested: delete flow rendered at 411x760 in both modes with a stubbed deletion (confirm card, busy state, error message); public page rendered in EN and in the FR "done" state; manifest parses; sw.js and auth.js pass a syntax check; check-content 0 problems; test-lessons c1 OK.
+Uncertain / limits: the real deletion has not run: it needs `account-delete.sql` in Supabase first, then a test with a throwaway account. The offline worker has not been exercised in a browser here (an automatic safety check blocked the local test server I wanted to use); check on the test version: open it once online, then in airplane mode reload and open a lesson. The emblem source is 256 px, so the 512 px icon is upscaled and slightly soft; a larger emblem file would fix it.
+Status: on the test version, waiting for Brahim's go to publish
+
+## 2026-12-12: Accessibility pass for the Android store, option A "clear outlines" (reviewing session)
+Commit(s): this push
+What changed: one CSS block at the end of the main style in `index.html` ("Accessibility pass"), applied to the whole app in dark and light mode. (1) Answer cells, matching and ordering items, drag chips, filter chips, search and text inputs now have a visible border that reaches 3:1 against the background (dark #6A7BA6, light #8F8168); selected, right and wrong states keep their gold, green and red borders. (2) The feedback popup dims the screen behind it, has a solid surface, a red or green top edge, a handle bar and an outlined button, so it reads as a popup in both modes. (3) Small text now reaches 4.5:1 in light mode: muted text darker (#4F5D72), gold labels darker (#8A5A0B), active tab and module labels darker, disabled "Check" text darker. (4) Touch targets are at least 48 x 48: buttons, filter chips, the close, listen and arrow buttons (round buttons keep their look through a transparent ring), the EN/FR switch and the logo link; the ordering arrows now sit side by side. New tool `tools/check-contrast.js` audits 13 screens per mode (tabs, course page, every exercise type, the popup); added to WORKFLOW.md.
+Why: feedback that the app might not pass Android's accessibility checks (Google's core app quality: text 4.5:1, graphics 3:1, targets 48 dp); popups looked like a bug in dark mode. Brahim chose option A from three rendered options.
+Where to look: Explore (search and filters), any question, answer wrong to see the popup, an ordering exercise; switch dark/light in Profile.
+Tested: check-contrast before 222 problems, after 4 known false positives; test-lessons c1 and c8 OK; screenshots at 411x760 in both modes checked by eye.
+Uncertain / limits: the audit covers the main screens and course 1 exercise types, not every screen of all 50 courses; the end-of-lesson, certificate and daily-card screens use the same components and were not audited one by one.
+Status: on the test version, waiting for Brahim's go to publish
+
+## 2026-12-12: English labels on the ESG Fundamentals drawings; admin dashboard in English (reviewing session)
+Commit(s): cfcbc96 plus this push
+What changed: (1) `courses/art-esg.js` (v=2): the course 1 drawings (iceberg, temple, cascade, materiality matrix, five risks, coin, roadmap) had French-only labels, so English learners saw "Investisseurs", "Grands clients", "0-12 mois"... Each now has an English and a French version, picked by the app language. A scan of every course file found no other drawing with hard-coded French. (2) `admin.html` is now in English. (3) `CLAUDE.md` and `docs/WORKFLOW.md`: reply to Brahim in English.
+Why: Brahim's feedback of 12 Dec.
+Where to look: course 1, module 1, lesson 1, "Pressure flows down the chain", in English; admin.html.
+Tested: in the app in English the seven labelled drawings resolve to English (checked in the browser); three rendered and checked by eye; admin.html script parses, no French left in visible text; check-content 0 problems; test-lessons c1 OK.
+Status: on the test version, waiting for Brahim's go to publish
 
 ## 2026-12-11: Every user sees the new intro and tour once (reviewing session)
 Commit(s): this push

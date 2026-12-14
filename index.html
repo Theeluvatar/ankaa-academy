@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="assets/ankaa-emblem.png">
+<meta name="theme-color" content="#0E1830">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ankaa Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -425,9 +428,12 @@ body.inlesson .tabs{display:none}body.inlesson{padding-bottom:0}
 .clesson .ic{color:var(--gold2)}
 .s-sim{gap:6px;justify-content:flex-start}.simintro{font-size:13px;color:var(--muted);margin:-6px 0 6px}
 .simrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:13px;margin:4px 0}.simrow input{grid-column:1/3;width:100%;accent-color:var(--gold)}.simval{font-size:13px;color:var(--gold2)}
-.simouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.simout{background:var(--surface);border-radius:14px;padding:10px 12px;font-size:12px;display:flex;flex-direction:column;gap:2px}.simout b{font-size:22px;font-weight:800}.simout em{font-style:normal;color:var(--muted);font-size:11px}
+.simouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.s-sim .simrow{margin:2px 0}.s-sim .simouts{gap:6px;margin-top:6px}.s-sim .simout{padding:8px 10px}.s-sim .simout b{font-size:20px}.simout{background:var(--surface);border-radius:14px;padding:10px 12px;font-size:12px;display:flex;flex-direction:column;gap:2px}.simout b{font-size:22px;font-weight:800}.simout em{font-style:normal;color:var(--muted);font-size:11px}
 .simbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.simbar i{display:block;height:100%;background:var(--gold2);transition:width .2s}
 .bars{display:flex;flex-direction:column;gap:12px}
+/* value on the label line, track below: one line less per row, so five-row charts fit without shrinking */
+.bars.bcomp .brow{grid-template-columns:1fr auto;column-gap:10px;row-gap:5px;align-items:end}.bars.bcomp .blab{grid-column:1;grid-row:1}.bars.bcomp .bval{grid-column:2;grid-row:1;text-align:right;white-space:nowrap}.bars.bcomp .btrack{grid-column:1/-1;grid-row:2;height:18px}
 .brow{display:grid;grid-template-columns:1fr;gap:4px}
 .blab{font-size:13px;font-weight:600}.btrack{height:22px;background:var(--surface);border-radius:999px;overflow:hidden}.btrack i{display:block;height:100%;border-radius:999px}
 .bval{font-size:13px;font-weight:800}
@@ -775,6 +781,8 @@ footer{color:var(--muted)}
 .cov-info{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px}
 .ccov.soon{cursor:default;border:1px dashed rgba(255,255,255,.14)}.ccov.soon .cov-wrap{filter:saturate(.75)}
 .fic{width:13px;height:13px;margin-right:6px;vertical-align:-2px}
+#mockPill{position:fixed;top:calc(72px + env(safe-area-inset-top,0px));right:12px;z-index:60;margin:0!important;transition:opacity .2s}#mockPill.off{opacity:0;pointer-events:none}
+.mocktimer{display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;margin:8px 0 4px;border-radius:14px;background:var(--card,#1A2747);border:1.5px solid var(--edge,#6A7BA6);box-shadow:0 6px 18px rgba(0,0,0,.25)}.mocktimer b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--gold,#E8B84A)}.mocktimer.low{border-color:#C0563B}.mocktimer.low b{color:#E07A5F}
 .cbanner{margin:14px -20px 0;height:150px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
 .cbanner .cov{width:100%;height:100%;display:block}
 @media(min-width:760px){.cbanner{margin:14px 0 0;border-radius:22px}}
@@ -1017,6 +1025,50 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 .rmbox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}.rmbox p{margin:0 0 10px}
 .rmlink{all:unset;cursor:pointer;display:block;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);width:100%;text-align:center;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .btn.rmyes{background:#B44A3C;color:#fff;border-color:#B44A3C}
+
+/* ===== Accessibility pass (Dec 2026, option A "clear outlines"): Android core app quality ===== */
+/* Edges of cells, inputs and filters reach 3:1 against what is behind them; text 4.5:1; touch targets 48 x 48. */
+:root,[data-theme=night]{--edge:#6A7BA6}
+[data-theme=day]{--edge:#8F8168}
+.opt,.mitem,.orow,.dchip,.fchip,.exq-in,input[type=text],input[type=search],input[type=email],input[type=password],input:not([type]),textarea,select{border:1.5px solid var(--edge) !important}
+[data-theme=night] .opt,[data-theme=night] .mitem,[data-theme=night] .orow,[data-theme=night] .dchip{background:#1B2A52}
+[data-theme=day] .opt,[data-theme=day] .mitem,[data-theme=day] .orow,[data-theme=day] .dchip{background:#fff}
+.bucket{border-color:var(--edge) !important;border-width:1.5px !important}
+.opt.sel,.mitem.picked,.dchip.picked{border:2px solid var(--gold) !important}
+[data-theme=day] .opt.sel,[data-theme=day] .mitem.picked,[data-theme=day] .dchip.picked{border-color:#8A5A0B !important}
+.opt.right,.orow.right,.dchip.right,.mitem.right{border:2px solid var(--ok) !important}
+.opt.wrong,.orow.wrong,.dchip.wrong,.mitem.wrong{border:2px solid var(--bad) !important}
+.fchip.on{border-color:var(--gold) !important}
+[data-theme=night] .stepcard{border:1px solid #3E5185}
+[data-theme=day] .stepcard{border:1px solid #CDBFA6}
+/* Feedback popup: dim the screen behind it, solid surface, coloured top edge, handle bar, outlined button */
+.sheet,.sheet.ok,.sheet.bad,[data-theme=night] .sheet.ok,[data-theme=night] .sheet.bad{background:#22335E;backdrop-filter:none;-webkit-backdrop-filter:none;border-top:4px solid var(--gold);box-shadow:0 0 0 100vmax rgba(5,10,24,.55),0 -10px 30px rgba(0,0,0,.35)}
+.sheet.bad,[data-theme=night] .sheet.bad{border-top-color:var(--bad)}
+.sheet.ok,[data-theme=night] .sheet.ok{border-top-color:var(--ok)}
+[data-theme=day] .sheet,[data-theme=day] .sheet.ok,[data-theme=day] .sheet.bad{background:#fff;box-shadow:0 0 0 100vmax rgba(8,14,30,.45),0 -10px 30px rgba(0,0,0,.2)}
+[data-theme=day] .sheet.bad{border-top-color:var(--bad)}[data-theme=day] .sheet.ok{border-top-color:var(--ok)}
+.sheet::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:currentColor;opacity:.35;margin:-6px auto 12px}
+.sheet .ghostb{border:2px solid currentColor}
+/* Text contrast */
+[data-theme=day]{--muted:#4F5D72}
+[data-theme=day] .num{opacity:1}
+[data-theme=day] .crow-n,[data-theme=day] .hand,[data-theme=day] .herotop h1 em,[data-theme=day] .alt b,[data-theme=day] .kick,[data-theme=day] .cov-k,[data-theme=day] .radio,[data-theme=day] .td,[data-theme=day] .daily.closed .num,[data-theme=day] .num{color:#8A5A0B}
+[data-theme=day] .num.muted,[data-theme=day] .gs-h{color:var(--muted)}
+[data-theme=day] .sheet.bad .radio{color:#A8432A}
+[data-theme=day] .btn.gold{color:#0B1430}
+[data-theme=day] .btn:disabled{color:#5E3F08 !important}
+[data-theme=day] .tabs button.on,[data-theme=day] .tabs button.on svg,[data-theme=day] .gs span{color:#8A5A0B !important}
+[data-theme=day] .tabs button:not(.on){color:#4F5D72 !important}
+.num.tv-only,[data-theme=night] .num{opacity:1}
+/* Touch targets: at least 48 x 48. Round icon buttons keep their look: a transparent ring widens the tap area. */
+.btn,.fchip,.sheetbtn{min-height:48px}
+.xbtn,.dbtn,.saybtn{width:48px !important;height:48px !important;flex:0 0 48px !important;border:6px solid transparent !important;background-clip:padding-box !important}
+.saybtn.lbl{width:auto !important;height:48px !important;flex:0 0 auto !important;border-width:5px !important}
+.lang button{min-width:48px;min-height:48px;border:11px solid transparent !important;border-left-width:4px !important;border-right-width:4px !important;background-clip:padding-box !important;margin:-11px -1px;padding:3px 8px}
+.omv{flex-direction:row !important;gap:0 !important}
+.brand{padding:12px 0;margin:-12px 0}
+[data-mv]{min-width:48px;min-height:48px;width:48px !important;height:48px !important}
+.card a[href]{color:var(--gold)}[data-theme=day] .card a[href]{color:#8A5A0B}
 </style>
 <style id="fixes">
 .cov-goals .cg{padding:10px 16px}
@@ -1100,7 +1152,8 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 </style>
 <script src="vendor-supabase.js"></script>
 <script src="supabase-config.js?v=3"></script>
-<script src="auth.js?v=7"></script>
+<script src="auth.js?v=9"></script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body><svg id="engdefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
 <pattern id="hD" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.2" height="3.2" fill="#F1E6CF"/><path d="M0 0v3.2" stroke="#4A3420" stroke-width=".8"/></pattern>
@@ -1131,7 +1184,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 
 <script src="courses/c1-exercises.js"></script>
 <script src="courses/c1v2.js"></script>
-<script src="courses/art-esg.js?v=1"></script>
+<script src="courses/art-esg.js?v=3"></script>
 <script src="courses/art-c2.js?v=1"></script>
 <script src="courses/art-c5.js?v=1"></script>
 <script src="courses/art-c6.js?v=1"></script>
@@ -1156,6 +1209,16 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/c2-m4.js"></script>
 <script src="courses/c2-m5.js"></script>
 <script src="courses/c2.js"></script>
+<script src="courses/art-c3.js?v=2"></script>
+<script src="courses/c3-a.js"></script>
+<script src="courses/c3-b.js"></script>
+<script src="courses/c3-c.js"></script>
+<script src="courses/c3.js"></script>
+<script src="courses/art-c4.js?v=2"></script>
+<script src="courses/c4-a.js"></script>
+<script src="courses/c4-b.js"></script>
+<script src="courses/c4-c.js"></script>
+<script src="courses/c4.js"></script>
 <script src="courses/c5-a.js"></script>
 <script src="courses/c5-b.js"></script>
 <script src="courses/c5.js"></script>
@@ -1200,6 +1263,8 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/restructure.js"></script>
 <script src="courses/ex-c1.js"></script>
 <script src="courses/ex-c2.js"></script>
+<script src="courses/ex-c3.js"></script>
+<script src="courses/ex-c4.js"></script>
 <script src="courses/ex-c5.js"></script>
 <script src="courses/ex-c6.js"></script>
 <script src="courses/ex-c7.js"></script>
@@ -1214,7 +1279,8 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/ex-jt.js"></script>
 <script src="courses/ex-sp.js"></script>
 <script src="courses/lw.js"></script>
-<script src="courses/ly.js"></script><script src="courses/lg.js"></script><script src="courses/g1.js"></script><script src="courses/g1-b.js?v=1"></script><script src="courses/g1-c.js?v=1"></script><script src="courses/g2.js"></script><script src="courses/g2-b.js?v=1"></script><script src="courses/g3.js"></script><script src="courses/g3-b.js?v=1"></script><script src="courses/g4.js"></script><script src="courses/g4-b.js?v=1"></script><script src="courses/g5.js"></script><script src="courses/ghg-a.js"></script><script src="courses/ghg-b.js"></script><script src="courses/i0.js"></script><script src="courses/i0-b.js?v=1"></script><script src="courses/i9.js"></script><script src="courses/i9-b.js?v=1"></script><script src="courses/i14.js"></script><script src="courses/i14-b.js?v=1"></script><script src="courses/i14-c.js?v=1"></script><script src="courses/ic.js"></script><script src="courses/ic-b.js?v=1"></script><script src="courses/i45.js"></script><script src="courses/i45-b.js?v=1"></script><script src="courses/i50.js"></script><script src="courses/i50-b.js?v=1"></script><script src="courses/i53.js"></script><script src="courses/i53-b.js?v=1"></script><script src="courses/i37.js"></script><script src="courses/i37-b.js?v=1"></script><script src="courses/i31.js"></script><script src="courses/i31-b.js?v=1"></script><script src="courses/i28.js"></script><script src="courses/i28-b.js?v=1"></script><script src="courses/i26.js"></script><script src="courses/i26-b.js?v=1"></script><script src="courses/e1.js"></script><script src="courses/e2-a.js"></script><script src="courses/e2-b.js"></script><script src="courses/e3.js"></script><script src="courses/e4.js"></script><script src="courses/e5.js"></script><script src="courses/ai1.js"></script><script src="courses/ai2.js"></script><script src="courses/ai3.js"></script><script src="courses/ai4.js"></script><script src="courses/ai5.js"></script>
+<script src="courses/ly.js"></script><script src="courses/lg.js"></script><script src="courses/g1.js"></script><script src="courses/g1-b.js?v=1"></script><script src="courses/g1-c.js?v=1"></script><script src="courses/g2.js"></script><script src="courses/g2-b.js?v=1"></script><script src="courses/g3.js"></script><script src="courses/g3-b.js?v=1"></script><script src="courses/g4.js"></script><script src="courses/g4-b.js?v=1"></script><script src="courses/g4-c.js?v=1"></script><script src="courses/issb.js"></script><script src="courses/sasb.js"></script><script src="courses/cdp.js"></script><script src="courses/aa1000.js"></script><script src="courses/sa8000.js"></script>
+<script src="courses/g5.js"></script><script src="courses/ghg-a.js"></script><script src="courses/ghg-b.js"></script><script src="courses/i0.js"></script><script src="courses/i0-b.js?v=1"></script><script src="courses/i9.js"></script><script src="courses/i9-b.js?v=1"></script><script src="courses/i14.js"></script><script src="courses/i14-b.js?v=1"></script><script src="courses/i14-c.js?v=1"></script><script src="courses/ic.js"></script><script src="courses/ic-b.js?v=1"></script><script src="courses/i45.js"></script><script src="courses/i45-b.js?v=1"></script><script src="courses/i45-c.js?v=1"></script><script src="courses/i50.js"></script><script src="courses/i50-b.js?v=1"></script><script src="courses/i53.js"></script><script src="courses/i53-b.js?v=1"></script><script src="courses/i37.js"></script><script src="courses/i37-b.js?v=1"></script><script src="courses/i31.js"></script><script src="courses/i31-b.js?v=1"></script><script src="courses/i28.js"></script><script src="courses/i28-b.js?v=1"></script><script src="courses/i26.js"></script><script src="courses/i26-b.js?v=1"></script><script src="courses/e1.js"></script><script src="courses/e1-b.js"></script><script src="courses/e2-a.js"></script><script src="courses/e2-b.js"></script><script src="courses/e3.js"></script><script src="courses/e3-b.js"></script><script src="courses/e4.js"></script><script src="courses/e4-b.js"></script><script src="courses/e5.js"></script><script src="courses/e5-b.js"></script><script src="courses/ai1.js"></script><script src="courses/ai2.js"></script><script src="courses/ai3.js"></script><script src="courses/ai4.js"></script><script src="courses/ai5.js"></script>
 <script src="courses/exams.js"></script>
 <script src="courses/cards.js"></script>
 <script>
@@ -1306,8 +1372,8 @@ const CURRICULUM = [
  {n:1, live:true, t:{en:"ESG Fundamentals and Business Case",fr:"Fondamentaux de l’ESG et business case"},
   d:{en:"What ESG really is, how it creates and destroys value, the frameworks and ratings that run the field, and how to start a programme that works.",fr:"Ce qu’est vraiment l’ESG, comment il crée et détruit de la valeur, les référentiels et notations qui structurent le domaine, et comment lancer un programme qui fonctionne."}},
  {n:2, t:{en:"ESG Standards and Reporting Frameworks",fr:"Normes ESG et cadres de reporting"}, d:{en:"The framework landscape, GRI, TCFD and ISSB, CSRD and ESRS, SASB and CDP, and how to plan a reporting calendar. Case company: Denmore Group.",fr:"Le paysage des référentiels, GRI, TCFD et ISSB, CSRD et ESRS, SASB et CDP, et la planification d’un calendrier de reporting. Entreprise fil rouge : Denmore Group."}},
- {n:3, t:{en:"Course 3",fr:"Cours 3"}, d:{en:"Script to come.",fr:"Script à venir."}},
- {n:4, t:{en:"Course 4",fr:"Cours 4"}, d:{en:"Script to come.",fr:"Script à venir."}},
+ {n:3, t:{en:"Carbon Accounting and Climate Strategy",fr:"Comptabilité carbone et stratégie climat"}, d:{en:"Scope 1, 2 and 3 inventories, science-based targets, decarbonisation levers, IFRS S2 and CDP.",fr:"Inventaires des scopes 1, 2 et 3, objectifs fondés sur la science, leviers de décarbonation, IFRS S2 et CDP."}},
+ {n:4, t:{en:"Social Responsibility and Supply Chain Due Diligence",fr:"Responsabilité sociale et vigilance sur la chaîne d’approvisionnement"}, d:{en:"UN Guiding Principles, ILO standards, supplier due diligence, DEI metrics, communities and SROI.",fr:"Principes directeurs de l’ONU, normes de l’OIT, vigilance fournisseurs, indicateurs DEI, communautés et SROI."}},
  {n:5, t:{en:"Corporate Governance for ESG Integration",fr:"Gouvernance d’entreprise et intégration ESG"}, d:{en:"Board oversight, ESG committees and pay, ethics and anti-corruption, ESG risk management and stewardship. Case company: Hartfield Group.",fr:"Supervision du conseil, comités et rémunération ESG, éthique et anticorruption, gestion des risques ESG et engagement actionnarial. Entreprise fil rouge : Hartfield Group."}},
  {n:6, t:{en:"Materiality and ESG Strategy",fr:"Matérialité et stratégie ESG"}, d:{en:"Double materiality, running the assessment, setting goals and targets, and building the strategy roadmap.",fr:"Double matérialité, conduite de l’analyse, fixation d’objectifs et de cibles, et construction de la feuille de route stratégique."}},
  {n:7, t:{en:"ESG Data Collection, KPIs and Performance Measurement",fr:"Collecte de données ESG, KPI et mesure de la performance"}, d:{en:"Data governance, KPI selection, collection workflows, analysis and dashboards, and the ratings view. Case company: Volta.",fr:"Gouvernance des données, choix des KPI, circuits de collecte, analyse et tableaux de bord, et le regard des agences de notation. Entreprise fil rouge : Volta."}},
@@ -1465,15 +1531,41 @@ const nn=c=>!!c;
 const SOBER=["i9"];
 /* Visual pilot (ESG Fundamentals): one idea per screen. Deck titles become a cover slide, long lists are split,
    lists and processes are revealed step by step, key figures are shown large, and module/course ends get a summary screen. */
-const VIS2=["c1","c2","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"];
+const VIS2=["c1","c2","c3","c4","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","issb","sasb","cdp","aa1000","sa8000","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"];
 function applyVis2(c){ if(!c||c._v2) return; c._v2=1; const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o;};
   c.modules.forEach(m=>(m.lessons||[]).forEach(l=>(l.steps||[]).forEach(st=>{ if(st.k!=="vis"||st.v==="mind"||!Array.isArray(st.slides)) return;
     const out=[]; if(st.h||st.intro) out.push({l:"cover",h:st.h,p:st.intro});
-    st.slides.forEach(sl=>{ const key=sl.l==="icons"?"items":sl.l==="flow"?"steps":sl.l==="timeline"?"ev":sl.l==="bars"?"rows":null, max=sl.l==="icons"?3:sl.l==="timeline"?3:sl.l==="bars"?5:4;
+    st.slides.forEach(sl=>{ if(sl.l==="bars"&&Array.isArray(sl.rows)&&sl._mx==null) sl._mx=Math.max(...sl.rows.map(r=>r.v)); /* split bars keep one scale */ const key=sl.l==="icons"?"items":sl.l==="flow"?"steps":sl.l==="timeline"?"ev":sl.l==="bars"?"rows":null, max=sl.l==="icons"?3:sl.l==="timeline"?3:sl.l==="bars"?5:4;
       if(key&&Array.isArray(sl[key])&&sl[key].length>max){ const parts=chunk(sl[key],Math.ceil(sl[key].length/Math.ceil(sl[key].length/max))); parts.forEach((pt,i)=>out.push(Object.assign({},sl,{[key]:pt,part:[i+1,parts.length],start:i?parts.slice(0,i).reduce((n,x)=>n+x.length,0):0},sl.l==="bars"&&i<parts.length-1?{note:null}:{}))); }
       else out.push(sl); });
-    st.slides=out; st._v2=1; })));
+    st.slides=out.flatMap(splitDense); st._v2=1; })));
 }
+/* Text budget per slide. A slide over budget used to be shrunk on screen (down to 66 %), which learners saw as crowded, tiny text.
+   Splitting it into two parts keeps the type size. Budgets are characters of visible text, measured on the longer of EN and FR,
+   calibrated at 411 x 760 with tools/check-fit.js (slides above them needed shrinking). */
+const SLIDE_BUDGET={sim:300,dialog:400,case:410,compare:380,icons:430,flow:330,timeline:430,bars:400};
+function slideChars(sl){ const n=lg=>{let k=0;const w=x=>{if(x==null)return;if(typeof x==="string"){k+=x.replace(/<[^>]+>/g,"").length;return;}if(Array.isArray(x)){x.forEach(w);return;}if(typeof x==="object"){if("en" in x&&"fr" in x){w(x[lg]);return;}for(const q in x){if(["l","ic","art","c","who","part","start","first","_placed","neutral","ok","v","stamp","_mx","_split"].includes(q))continue;w(x[q]);}}};w(sl);return k;}; return Math.max(n("en"),n("fr")); }
+function splitDense(sl){ const B=SLIDE_BUDGET[sl.l]; if(sl._split) return [sl];
+  /* five bars with long values (text, not figures) take three lines each: two parts, one shared scale */
+  const longVal=sl.l==="bars"&&Array.isArray(sl.rows)&&(sl.rows.length>=5||slideChars(sl)>300)&&sl.rows.length>=4&&sl.rows.some(r=>["en","fr"].some(g=>String((r.val&&(r.val[g]||r.val))||"").length>14));
+  const ch=slideChars(sl); if(!B||(!longVal&&ch<=B)) return [sl];
+  const nParts=max=>Math.max(2,Math.min(max,Math.ceil(ch/B)));
+  const cut=(a,n)=>{const k=Math.ceil(a.length/n),o=[];for(let i=0;i<a.length;i+=k)o.push(a.slice(i,i+k));return o;};
+  const tag=(arr)=>arr.map((x,i)=>Object.assign(x,{part:[i+1,arr.length],_split:1}));
+  if(sl.l==="sim"){ if(!sl.intro&&!sl.note) return [sl]; /* the explanation moves to a slide of its own, the tool keeps the screen */
+    const j=(a,b2)=>a&&b2?{en:(a.en||"")+" "+(b2.en||""),fr:(a.fr||a.en||"")+" "+(b2.fr||b2.en||"")}:(a||b2);
+    return [{l:"cover",h:sl.h,p:j(sl.intro,sl.note),_split:1},Object.assign({},sl,{intro:null,note:null,_split:1})]; }
+  if(sl.l==="dialog"&&sl.lines&&sl.lines.length>=3){ return tag(cut(sl.lines,nParts(Math.floor(sl.lines.length/2))).map(x=>Object.assign({},sl,{lines:x}))); }
+  if(sl.l==="case"&&sl.facts){ const F=sl.facts.en?sl.facts:{en:sl.facts,fr:sl.facts}; if(F.en.length<2) return [sl];
+    const n=nParts(F.en.length), E=cut(F.en,n), R=cut(F.fr,n);
+    return tag(E.map((e,i)=>Object.assign({},sl,{facts:{en:e,fr:R[i]||[]}},i<E.length-1?{lesson:null}:{}))); }
+  if(sl.l==="compare"&&sl.left&&sl.right){ const A=o=>o.en?o:{en:o,fr:o}, Lr=A(sl.left.items), Rr=A(sl.right.items), mx=Math.max(Lr.en.length,Rr.en.length); if(mx<2) return [sl];
+    const n=nParts(mx), Le=cut(Lr.en,n), Lf=cut(Lr.fr,n), Re=cut(Rr.en,n), Rf=cut(Rr.fr,n), k=Math.max(Le.length,Re.length);
+    return tag(Array.from({length:k},(_,i)=>Object.assign({},sl,{left:Object.assign({},sl.left,{items:{en:Le[i]||[],fr:Lf[i]||[]}}),right:Object.assign({},sl.right,{items:{en:Re[i]||[],fr:Rf[i]||[]}})}))); }
+  const key=sl.l==="icons"?"items":sl.l==="flow"?"steps":sl.l==="timeline"?"ev":sl.l==="bars"?"rows":null;
+  if(key&&Array.isArray(sl[key])&&sl[key].length>=2){ const base=sl.start||0, parts=cut(sl[key],nParts(sl[key].length)), pre=sl.part?sl.part[0]-1:0, tot=sl.part?sl.part[1]-1+parts.length:parts.length; let st=base;
+    return parts.map((a,i)=>{const o=Object.assign({},sl,{[key]:a,start:st,part:[pre+i+1,tot],_split:1},sl.l==="bars"&&i<parts.length-1?{note:null}:{});st+=a.length;return o;}); }
+  return [sl]; }
 const SOBER_ROLE={i9:["Quality consultant","Consultant qualité"]};
 function mentions(o,nm){ try{ const t=JSON.stringify(o).toLowerCase(), k=String(nm).toLowerCase().split(/[\s×]+/)[0]; return t.includes(k); }catch(e){ return false; } }
 function applyNewNav(c){ if(!c||!c.modules||c._nn) return; c._nn=1; const nm=c.case&&c.case.name; if(!nm) return;
@@ -1513,7 +1605,7 @@ VIS2.forEach(id=>applyVis2(LIVE[id]));
 /* Mock exams (GRI 5): defined by the course file, shown as separate mock buttons. */
 Object.keys(window.ACAD_MOCKS||{}).forEach(id=>{const c=LIVE[id],m=window.ACAD_MOCKS[id];if(c&&Array.isArray(m)&&m.length){c.mocks=m;if(!c.exam||!c.exam.length)c.exam=m[0];}});
 if(window.ACAD_EXAMS_READY&&window.ACAD_EXAMS_READY.c1) LIVE.c1.exam=window.ACAD_EXAMS_READY.c1;
-const SPEC = ["c2","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"].filter(id=>LIVE[id]);
+const SPEC = ["c2","c3","c4","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","issb","sasb","cdp","aa1000","sa8000","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"].filter(id=>LIVE[id]);
 
 /* ---------- State ---------- */
 const store = {
@@ -1580,7 +1672,7 @@ const XT={en:{camp:"Module",lessons:"lessons",resume:"Continue",begin:"Plant the
   stage:"Stade",ex_title:"Examen final",ex_need:"seuil",ex_multi:"Plusieurs réponses possibles",ex_intro:"{n} questions sur l’ensemble du cours, appliquées à des cas réels. Obtenez {p} ou plus pour décrocher le certificat. Vous pouvez le repasser.",ex_lock:"Réussissez tous les quiz de module pour le débloquer.",ex_ready:"Débloqué. Passez-le quand vous êtes prêt.",ex_best:"Meilleur score",ex_start:"Passer l’examen final",ex_again:"Repasser l’examen",ex_submit:"Valider mes réponses",ex_answered:"répondues",ex_passmsg:"Réussi. Votre certificat est débloqué.",ex_failmsg:"Pas encore. Relisez les explications et les modules, puis réessayez.",ex_certlock:"Réussissez tous les quiz de module, puis l’examen final, pour débloquer votre certificat.",ex_pts:"+100 feuilles · examen réussi",my_h:"Mes cours",inprog:"En cours",completed:"Terminés",nostart:"Vous n’avez pas encore commencé de cours.",explore_h:"Explorer",ex_p:"Trouvez votre prochain cours. Chacun plante une nouvelle graine dans votre jardin.",all:"Tous",opex:"Excellence opérationnelle",iso:"Normes ISO",ene:"Climat et énergie",search:"Rechercher un cours",nores:"Aucun cours ne correspond.",live:"Disponibles",curr:"Bientôt disponibles",prof_h:"Profil",yname:"Votre nom",stats:"Votre progression",lessonsdone:"leçons terminées",modpassed:"modules validés",certs:"Certificats",nocert:"Réussissez les quiz de module et l’examen final d’un cours pour obtenir son certificat.",badges:"Badges",b1:"Première feuille",b1p:"Terminer une leçon",b2:"Premier module",b2p:"Réussir un quiz de module",b3:"Trois plantes",b3p:"Commencer trois cours",b4:"Plante adulte",b4p:"Terminer un cours",lang:"Langue",plans:"Formules",nextgrow:"Prochaine leçon",nextq:"Ensuite : le quiz du module",growth:"Croissance par module",gift:"Votre première graine est plantée. Chaque leçon la fait grandir."}};
 const xt=k=>XT[L()][k];
 const nf=n=>Number(n).toLocaleString(L()==="fr"?"fr-FR":"en-GB");
-const DOMAIN={c1:"sus",c2:"sus",c5:"sus",c6:"sus",c7:"sus",c8:"sus",c9:"sus",gw:"sus",ce:"sus",wa:"sus",jt:"sus",co:"sus",ai:"ai",sc:"sc",sp:"sc",sd:"sc",si:"sc",so:"sc",sl:"sc",sr:"sc",lw:"opex",ly:"opex",lg:"opex",g1:"sus",g2:"sus",g3:"sus",g4:"sus",g5:"sus",ghg:"sus",e5:"ene",e4:"ene",e3:"ene",e2:"ene",e1:"ene",i26:"iso",i28:"iso",i31:"iso",i37:"iso",i53:"iso",i50:"iso",i45:"iso",ai5:"ai",ai4:"ai",ai3:"ai",ai2:"ai",ai1:"ai",ic:"iso",i14:"iso",i9:"iso",i0:"iso"};
+const DOMAIN={c1:"sus",c2:"sus",c3:"sus",c4:"sus",c5:"sus",c6:"sus",c7:"sus",c8:"sus",c9:"sus",gw:"sus",ce:"sus",wa:"sus",jt:"sus",co:"sus",ai:"ai",sc:"sc",sp:"sc",sd:"sc",si:"sc",so:"sc",sl:"sc",sr:"sc",lw:"opex",ly:"opex",lg:"opex",g1:"sus",g2:"sus",g3:"sus",g4:"sus",g5:"sus",issb:"sus",sasb:"sus",cdp:"sus",aa1000:"sus",sa8000:"sus",ghg:"sus",e5:"ene",e4:"ene",e3:"ene",e2:"ene",e1:"ene",i26:"iso",i28:"iso",i31:"iso",i37:"iso",i53:"iso",i50:"iso",i45:"iso",ai5:"ai",ai4:"ai",ai3:"ai",ai2:"ai",ai1:"ai",ic:"iso",i14:"iso",i9:"iso",i0:"iso"};
 const SPECIES={sus:"oak",sc:"bamboo",ai:"fern",opex:"bamboo",iso:"oak",ene:"fern"};
 const spOf=c=>SPECIES[DOMAIN[c.id]||"sus"];
 const growth=c=>pct(c)/100;
@@ -1778,7 +1870,7 @@ const MOTIF={
  n10:`<rect x="238" y="44" width="64" height="64" rx="8" fill="${W_}.18)" stroke="${W_}.8)" stroke-width="2.5"/><text x="270" y="84" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="${W_}.9)">AI</text><g stroke="${W_}.6)" stroke-width="2"><path d="M254 44V30M270 44V30M286 44V30M254 108v14M270 108v14M286 108v14M238 60h-14M238 76h-14M238 92h-14M302 60h14M302 76h14M302 92h14"/></g>`,
  n3:``,n4:``
 };
-const CDOM={n2:"sus",n3:"soon",n4:"soon",n5:"sus",n6:"sus",n7:"sus",n8:"sus",n9:"sus",n10:"ai"};
+const CDOM={n2:"sus",n3:"sus",n4:"sus",n5:"sus",n6:"sus",n7:"sus",n8:"sus",n9:"sus",n10:"ai"};
 const CSHADE={c1:["#2E8B6E","#0E3B3C"],c2:["#2A9478","#0F3A44"],gw:["#3E9A5C","#123A2A"],ce:["#2A8C8C","#0C3540"],co:["#5C8F4A","#1D3A22"],wa:["#2F86A0","#0D3346"],jt:["#7A9A3E","#2A3A14"],
  n2:["#2A9478","#0F3A44"],n5:["#4E8A62","#16302C"],n6:["#2E7F8C","#0E2F3A"],n7:["#3C9C80","#103A35"],n8:["#5A9466","#18372A"],n9:["#2D8A6A","#0E2E34"],
  ai:["#4A62D8","#121B55"],n10:["#6A54D6","#1A1752"],sc:["#D08A33","#4E2410"],sp:["#C9693A","#4A1C12"]};
@@ -1786,6 +1878,16 @@ MOTIF.sd=`<g fill="rgba(255,255,255,.8)"><rect x="196" y="96" width="14" height=
 MOTIF.lw=`<g stroke="rgba(255,255,255,.75)" stroke-width="2"><rect x="186" y="66" width="170" height="22" rx="4" fill="#F4F1EA"/><path d="M262 60h36v34h-36z" fill="#F4F1EA"/><path d="M268 94l-16 56 18-4 10-50zM292 94l16 56-18-4-10-50z" fill="#F4F1EA"/></g><path d="M262 77h36" stroke="rgba(0,0,0,.18)" stroke-width="2"/>`;MOTIF.ly=`<g stroke="rgba(255,255,255,.75)" stroke-width="2"><rect x="186" y="66" width="170" height="22" rx="4" fill="#E9C24A"/><path d="M262 60h36v34h-36z" fill="#E9C24A"/><path d="M268 94l-16 56 18-4 10-50zM292 94l16 56-18-4-10-50z" fill="#E9C24A"/></g><path d="M262 77h36" stroke="rgba(0,0,0,.18)" stroke-width="2"/>`;MOTIF.lg=`<g stroke="rgba(255,255,255,.75)" stroke-width="2"><rect x="186" y="66" width="170" height="22" rx="4" fill="#3E9A5C"/><path d="M262 60h36v34h-36z" fill="#3E9A5C"/><path d="M268 94l-16 56 18-4 10-50zM292 94l16 56-18-4-10-50z" fill="#3E9A5C"/></g><path d="M262 77h36" stroke="rgba(0,0,0,.18)" stroke-width="2"/>`;
 MOTIF.g1=`<rect x="236" y="26" width="84" height="108" rx="6" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.8)" stroke-width="2.5"/><g stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-linecap="round"><path d="M252 50h52M252 64h40M252 78h48M252 92h30"/></g><circle cx="304" cy="112" r="22" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3"/><path d="M282 112h44M304 90c-10 12-10 32 0 44M304 90c10 12 10 32 0 44" stroke="rgba(255,255,255,.7)" stroke-width="2" fill="none"/>`;
 CSHADE.g1=["#2F8F82","#0D3238"];
+MOTIF.issb=`<g fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.8)" stroke-width="2.5"><rect x="214" y="40" width="56" height="84" rx="6"/><rect x="282" y="40" width="56" height="84" rx="6"/></g><g fill="rgba(255,255,255,.92)" font-family="Manrope,sans-serif" font-weight="800" font-size="22" text-anchor="middle"><text x="242" y="90">S1</text><text x="310" y="90">S2</text></g><path d="M206 136h140" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-linecap="round"/>`;
+CSHADE.issb=["#2B7F9A","#0C2E3E"];
+MOTIF.sasb=`<g fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.75)" stroke-width="2"><rect x="206" y="34" width="38" height="38" rx="5"/><rect x="252" y="34" width="38" height="38" rx="5"/><rect x="298" y="34" width="38" height="38" rx="5"/><rect x="206" y="80" width="38" height="38" rx="5"/><rect x="252" y="80" width="38" height="38" rx="5" fill="rgba(255,255,255,.75)"/><rect x="298" y="80" width="38" height="38" rx="5"/></g><path d="M206 136h130" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>`;
+CSHADE.sasb=["#3A8A6A","#0F3329"];
+MOTIF.cdp=`<g fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"><circle cx="272" cy="82" r="50"/></g><g fill="rgba(255,255,255,.9)" font-family="Manrope,sans-serif" font-weight="800" font-size="34" text-anchor="middle"><text x="272" y="94">A</text></g><g fill="rgba(255,255,255,.4)" font-family="Manrope,sans-serif" font-weight="700" font-size="14"><text x="196" y="40">D</text><text x="330" y="40">C</text><text x="336" y="136">B</text></g>`;
+CSHADE.cdp=["#2F7FA8","#0D2B44"];
+MOTIF.aa1000=`<g fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"><circle cx="272" cy="80" r="16" fill="rgba(255,255,255,.85)"/><circle cx="220" cy="48" r="11"/><circle cx="326" cy="50" r="11"/><circle cx="214" cy="118" r="11"/><circle cx="330" cy="116" r="11"/><path d="M230 54l28 18M316 56l-28 16M224 112l34-22M320 110l-34-22"/></g>`;
+CSHADE.aa1000=["#4C8A7E","#13302E"];
+MOTIF.sa8000=`<g fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.75)" stroke-width="2.5"><path d="M210 132V86l30-18v18l30-18v18l30-18v64z"/><rect x="306" y="40" width="20" height="92" rx="2"/></g><g fill="rgba(255,255,255,.9)"><circle cx="232" cy="112" r="6"/><circle cx="256" cy="112" r="6"/><circle cx="280" cy="112" r="6"/></g>`;
+CSHADE.sa8000=["#8A6A3A","#33240F"];
 MOTIF.g2=`<circle cx="278" cy="70" r="40" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.5"/><path d="M252 104c6-16 16-24 26-24s20 8 26 24" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.8)" stroke-width="2.5"/><circle cx="278" cy="60" r="12" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/><path d="M226 128h104" stroke="rgba(255,255,255,.6)" stroke-width="2.5" stroke-linecap="round"/><path d="M240 128v-14M316 128v-14" stroke="rgba(255,255,255,.6)" stroke-width="2.5"/>`;CSHADE.g2=["#7A4E8F","#2A1838"];
 MOTIF.g3=`<path d="M206 126l46-60 30 34 22-22 46 48z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-linejoin="round"/><path d="M200 126h160" stroke="rgba(255,255,255,.7)" stroke-width="2.5" stroke-linecap="round"/><g stroke="rgba(255,255,255,.75)" stroke-width="2.2" stroke-linecap="round"><path d="M226 140v-14M240 140v-10M254 140v-14"/><path d="M226 128c-4-6-2-10 0-12M240 130c4-5 3-9 0-11M254 128c-4-6-2-10 0-12"/></g><circle cx="320" cy="44" r="10" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.2"/>`;CSHADE.g3=["#8A6A2E","#2E2210"];
 MOTIF.g4=`<g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.5"><circle cx="252" cy="70" r="30"/><circle cx="300" cy="70" r="30"/><circle cx="276" cy="110" r="30"/></g><circle cx="276" cy="84" r="5" fill="rgba(255,255,255,.9)"/>`;CSHADE.g4=["#3D6A9E","#13243A"];
@@ -1812,6 +1914,8 @@ MOTIF.e3=`<g fill="none" stroke="rgba(255,255,255,.82)" stroke-width="2.5" strok
 MOTIF.e4=`<g fill="none" stroke="rgba(255,255,255,.82)" stroke-width="2.5" stroke-linejoin="round"><path d="M224 128V84l28 16V84l28 16V84l28 16v28z"/><path d="M316 128V52h14v76"/><path d="M323 44c-4-6 4-10 0-16" stroke-linecap="round"/></g>`;CSHADE.e4=["#8A5A3A","#2A1A10"];
 MOTIF.e5=`<g fill="none" stroke="rgba(255,255,255,.82)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M220 66h116M220 92h116M220 118h116" stroke-dasharray="2 8"/><path d="M278 34v70M266 92l12 12 12-12"/></g>`;CSHADE.e5=["#4E6A5A","#14201A"];
 MOTIF.ghg=`<g fill="none" stroke="rgba(255,255,255,.82)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="214" y="96" width="44" height="22" rx="2"/><rect x="262" y="96" width="44" height="22" rx="2"/><rect x="238" y="70" width="44" height="22" rx="2"/><path d="M300 62c0-10 8-18 18-18 4-8 16-10 22-2 8 0 14 6 14 14 0 8-6 14-14 14h-32c-5 0-8-4-8-8z"/><path d="M318 58h10M334 58h6"/></g>`;CSHADE.ghg=["#4E7A4A","#17301A"];
+MOTIF.c3=`<g fill="none" stroke="${W_}.8)" stroke-width="2.5" stroke-linejoin="round"><path d="M214 132V96l22-14v14l22-14v14l22-14v50z" fill="${W_}.14)"/><path d="M222 90V58M266 82V64"/></g><g fill="none" stroke="${W_}.6)" stroke-width="2.2" stroke-linecap="round"><path d="M222 52c-6-8 6-12 0-22M266 58c-6-8 6-12 0-20"/></g><path d="M300 40l14 92M300 40l-14 92M290 70h20" fill="none" stroke="${W_}.7)" stroke-width="2.2"/><path d="M196 132h140" stroke="${W_}.7)" stroke-width="2.5" stroke-linecap="round"/>`;CSHADE.c3=["#4C8F7A","#123437"];
+MOTIF.c4=`<g fill="none" stroke="${W_}.8)" stroke-width="2.4"><circle cx="276" cy="82" r="18"/><circle cx="276" cy="82" r="40" stroke-dasharray="5 4"/><circle cx="276" cy="82" r="62" stroke-dasharray="2 5"/></g><g fill="${W_}.85)"><circle cx="276" cy="78" r="5"/><circle cx="236" cy="82" r="4"/><circle cx="316" cy="82" r="4"/><circle cx="276" cy="42" r="4"/><circle cx="276" cy="122" r="4"/><circle cx="222" cy="44" r="3"/><circle cx="330" cy="120" r="3"/></g><path d="M262 100q14-16 28 0" fill="none" stroke="${W_}.85)" stroke-width="2.4"/>`;CSHADE.c4=["#3F8A8C","#12303C"];
 ["5","6","7","8","9"].forEach(n=>{MOTIF["c"+n]=MOTIF["c"+n]||MOTIF["n"+n];CSHADE["c"+n]=CSHADE["c"+n]||CSHADE["n"+n];});
 function coverSVG(key,dom){const [a,b]=CSHADE[key]||DGRAD[dom]||DGRAD.sus,id="cg"+key;
   return `<svg class="cov" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="360" height="160" fill="url(#${id})"/><circle cx="330" cy="-10" r="90" fill="rgba(255,255,255,.06)"/><circle cx="40" cy="190" r="110" fill="rgba(0,0,0,.12)"/>${MOTIF[key]||""}</svg>`;}
@@ -1853,6 +1957,9 @@ function viewExplore(){
 function fitSlides(){ document.querySelectorAll(".lwrap.vfit .slide").forEach(sd=>{ const sl=sd.querySelector(".sl"); if(!sl) return; sl.style.zoom="";
   const h=sd.clientHeight; if(!h) return; let z=1; for(let k=0;k<4&&sd.scrollHeight>h+2&&z>.66;k++){ z=Math.max(.66,z*(h-2)/sd.scrollHeight); sl.style.zoom=z.toFixed(3); } }); }
 addEventListener("resize",()=>{ clearTimeout(fitSlides._t); fitSlides._t=setTimeout(fitSlides,150); });
+/* Web fonts usually arrive after the first render on a phone; the shrink computed with fallback fonts is then too generous and the
+   slide spills out of its card. Refit once the real fonts are ready, and whenever another font face finishes loading. */
+try{ document.fonts&&document.fonts.ready.then(()=>fitSlides()); document.fonts&&document.fonts.addEventListener("loadingdone",()=>{ clearTimeout(fitSlides._t); fitSlides._t=setTimeout(fitSlides,50); }); }catch(e){}
 const STAGING=/\/staging\//.test(location.pathname)||location.protocol==="file:";
 function runDemo(k){ const O=window.ACAD_ONBOARD||{};
   if(k==="intro"){ go("home"); O.start&&O.start(); }
@@ -1860,10 +1967,31 @@ function runDemo(k){ const O=window.ACAD_ONBOARD||{};
   else if(k==="tips"){ store.set("tips",{}); toast(L()==="fr"?"Les astuces s’afficheront de nouveau dans les leçons":"Tips will show again in lessons"); }
   else if(k==="endm"||k==="endc"){ const c=LIVE.c1; if(k==="endc") showCourseEnd(c); else showModuleEnd(c,c.modules[0]); }
   else if(k==="esg"){ S.course="c1"; save(); go("course"); } }
+/* Account deletion: deliberately tucked away (Profile, very bottom → Manage account → Delete account → type DELETE). */
+function acctSection(){ if(!(window.ACAD_AUTH&&ACAD_AUTH.email)) return ""; const fr=L()==="fr", st=window.__delSt||"", word=fr?"SUPPRIMER":"DELETE";
+  const mail=`mailto:contact@ankaapartners.com?subject=${encodeURIComponent(fr?"Suppression de mon compte Ankaa Academy":"Delete my Ankaa Academy account")}`;
+  if(!st) return `<div style="margin:6px 0 24px;text-align:center"><button class="btn line" data-delacct="menu" style="font-size:14px;width:auto;color:var(--muted)">${fr?"Gérer le compte":"Manage account"}</button></div>`;
+  if(st==="menu") return `<div class="card" style="margin:6px 0 24px"><div class="num muted">${fr?"Gérer le compte":"Manage account"}</div><p style="margin:6px 0 0">${esc(ACAD_AUTH.email)}</p>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn line" data-delacct="cancel">${fr?"Fermer":"Close"}</button><button class="btn line" data-delacct="ask" style="color:var(--muted)">${fr?"Supprimer le compte…":"Delete account…"}</button></div></div>`;
+  const ready=(window.__delWord||"").trim().toUpperCase()===word, busy=st==="busy";
+  const err=st==="err"?`<p style="margin:10px 0 0;color:var(--bad)">${fr?"La suppression n’a pas pu se faire. Écrivez-nous à l’adresse ci-dessus et nous le ferons sous 30 jours.":"The deletion could not be completed. Write to us at the address above and we will do it within 30 days."}</p>`:"";
+  return `<div class="card" style="margin:6px 0 24px;border:2px solid var(--bad)"><div class="num" style="color:var(--bad)">${fr?"Supprimer le compte":"Delete account"}</div>
+   <p style="margin:6px 0 0">${fr?"Votre compte, votre progression, vos feuilles et vos certificats seront supprimés définitivement. Cette action est irréversible.":"Your account, progress, leaves and certificates will be permanently deleted. This cannot be undone."}</p>
+   <p style="margin:10px 0 0">${fr?"Vous préférez que nous le fassions ? Écrivez à":"Prefer us to do it? Write to"} <a href="${mail}">contact@ankaapartners.com</a> ${fr?"depuis l’adresse de votre compte.":"from your account’s address."}</p>
+   <label class="num muted" for="delWord" style="display:block;margin-top:14px">${fr?`Pour supprimer maintenant, tapez ${word}`:`To delete now, type ${word}`}</label>
+   <input type="text" id="delWord" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(window.__delWord||"")}" style="margin-top:8px;width:100%" ${busy?"disabled":""}>${err}
+   <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn line" data-delacct="cancel" ${busy?"disabled":""}>${fr?"Annuler":"Cancel"}</button><button class="btn" data-delacct="go" style="background:#B3412A;color:#fff;border:0;${ready?"":"opacity:.45"}" ${ready&&!busy?"":"disabled"}>${busy?(fr?"Suppression…":"Deleting…"):(fr?"Supprimer définitivement":"Delete permanently")}</button></div></div>`;}
+document.addEventListener("input",ev=>{if(ev.target&&ev.target.id==="delWord"){window.__delWord=ev.target.value;const fr=L()==="fr",ok=ev.target.value.trim().toUpperCase()===(fr?"SUPPRIMER":"DELETE"),b=document.querySelector('[data-delacct="go"]');if(b){b.disabled=!ok;b.style.opacity=ok?"1":".45";}}});
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-delacct]");if(!b)return;ev.preventDefault();const k=b.dataset.delacct;
+  if(k==="menu"){window.__delSt="menu";render();}
+  else if(k==="ask"){window.__delSt="ask";window.__delWord="";render();}
+  else if(k==="cancel"){window.__delSt="";window.__delWord="";render();}
+  else if(k==="go"&&!b.disabled&&window.ACAD_AUTH&&ACAD_AUTH.deleteAccount){window.__delSt="busy";render();
+    ACAD_AUTH.deleteAccount().then(()=>{location.replace("delete-account.html?done=1&lang="+L());}).catch(e=>{console.warn("[academy] delete",e);window.__delSt="err";render();});}});
 function viewProfile(){
   const lc=liveCourses(), started=lc.filter(x=>nDone(x)>0), ld=lc.reduce((a,x)=>a+nDone(x),0), mp=lc.reduce((a,x)=>a+x.modules.filter(quizPassed).length,0), certs=lc.filter(x=>certified(x));
   const badge=(on,h,p)=>`<div class="badge ${on?"on":""}"><div class="bhex">${on?"✓":""}</div><b>${h}</b><span>${p}</span></div>`;
-  return `<div class="wrap"><div class="herotop"><div><h1>${xt("prof_h")}</h1></div></div>
+  return `<div class="wrap"><div class="herotop"><div><h1>${xt("prof_h")}</h1></div></div>${window.ACAD_TESTER?ACAD_TESTER.card():""}
    <div class="card" style="margin-top:16px"><label class="num muted" for="profName">${xt("yname")}</label><input type="text" id="profName" value="${esc(S.name)}" placeholder="${xt('yname')}" style="margin-top:8px;width:100%"></div>${window.ACAD_AUTH&&ACAD_AUTH.email?`<div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px;justify-content:space-between"><div style="min-width:0"><div class="num muted">${L()==="fr"?"Compte":"Account"}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ACAD_AUTH.email)}</div><div class="muted" style="font-size:13px;margin-top:2px">${L()==="fr"?"Votre progression est enregistrée sur votre compte.":"Your progress is saved to your account."} <a href="privacy.html" target="_blank" rel="noopener">${L()==="fr"?"Confidentialité":"Privacy"}</a></div></div><button class="btn line" data-signout="1" style="flex:none">${L()==="fr"?"Se déconnecter":"Sign out"}</button></div>`:""}
    <div style="margin-top:12px"><button class="btn line" data-tour="1">${L()==="fr"?"Revoir la visite guidée":"Replay the guided tour"}</button></div>
    ${STAGING?`<div class="card" style="margin-top:12px;border:1.5px dashed #B7791F"><div class="num" style="color:#9A6414;font-weight:700">${L()==="fr"?"ZONE DE TEST · visible seulement sur la version test":"TEST AREA · test version only"}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${[["intro","Introduction complète","Full introduction"],["tour","Visite guidée","Guided tour"],["tips","Réafficher les astuces","Show tips again"],["endm","Écran fin de module","End-of-module screen"],["endc","Écran fin de cours","End-of-course screen"],["esg","Cours ESG (gravures)","ESG course (engravings)"]].map(x=>`<button class="btn line" data-demo="${x[0]}">${L()==="fr"?x[1]:x[2]}</button>`).join("")}</div></div>`:""}
@@ -1888,7 +2016,7 @@ function viewProfile(){
    <h2 class="sec">${xt("lang")}</h2>
    <div class="fchips"><button class="fchip ${L()==="en"?"on":""}" data-lang="en">English</button><button class="fchip ${L()==="fr"?"on":""}" data-lang="fr">Français</button></div>
    <h2 class="sec">${xt("plans")}</h2>
-   <div class="grid g2" style="margin-bottom:20px">${plan("p_ind","p_ind_s","p_ind_l","enrol","explore","gold")}${plan("p_team","p_team_s","p_team_l","quote","team","dark")}</div></div>`;}
+   <div class="grid g2" style="margin-bottom:20px">${plan("p_ind","p_ind_s","p_ind_l","enrol","explore","gold")}${plan("p_team","p_team_s","p_team_l","quote","team","dark")}</div>${acctSection()}</div>`;}
 
 function ccard(c,meta){
   if(!c) return `<div class="card ccard soon"><div class="pin"><span class="num">${L()==="fr"?"COURS":"COURSE"} ${meta.n}</span><h3>${esc(tx(meta.t))}</h3>
@@ -1976,6 +2104,7 @@ function rmBlock(c){
 /* ---------- Visual teaching: decks and mind maps ---------- */
 const ICON={
  leaf:"M5 19c8 0 14-6 14-14C11 5 5 11 5 19zM5 19l7-7",
+ drop:"M12 3c-4 5-6 8.5-6 11a6 6 0 0 0 12 0c0-2.5-2-6-6-11zM9 15a3 3 0 0 0 3 3",
  scale:"M12 3v18M5 21h14M5 7h14M6 7l-3 6h6l-3-6M18 7l-3 6h6l-3-6",
  eye:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6",
  alert:"M12 3l10 18H2L12 3zM12 10v5M12 18h.01",
@@ -2016,15 +2145,15 @@ function slideHTML(sl){ if(V2()){ const v=slideV2(sl); if(v) return v; }
   switch(sl.l){
     case "big": return `<div class="sl s-big">${sl.kick?`<div class="kick">${T_(sl.kick)}</div>`:""}<div class="bigt">${T_(sl.big)}</div>${sl.sub?`<div class="subt">${T_(sl.sub)}</div>`:""}</div>`;
     case "icons": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="igrid n${sl.items.length}">${sl.items.map((it,i)=>`<div class="icard" style="--c:${PAIRC[i%PAIRC.length]}">${ic(it.ic)}<b>${T_(it.h)}</b>${it.p?`<span>${T_(it.p)}</span>`:""}</div>`).join("")}</div></div>`;
-    case "compare": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="cmp"><div class="cside ${sl.neutral?"neu":"bad"}"><div class="ch">${sl.neutral?"":ic("x")}${T_(sl.left.h)}</div>${tx(sl.left.items).map(x=>`<div class="ci">${fmt(x)}</div>`).join("")}</div><div class="cside ${sl.neutral?"neu":"good"}"><div class="ch">${sl.neutral?"":ic("check")}${T_(sl.right.h)}</div>${tx(sl.right.items).map(x=>`<div class="ci">${fmt(x)}</div>`).join("")}</div></div></div>`;
+    case "compare": return `<div class="sl"><div class="slh">${T_(sl.h)}${sl.part?` <span class="pt">${sl.part[0]}/${sl.part[1]}</span>`:""}</div><div class="cmp"><div class="cside ${sl.neutral?"neu":"bad"}"><div class="ch">${sl.neutral?"":ic("x")}${T_(sl.left.h)}</div>${tx(sl.left.items).map(x=>`<div class="ci">${fmt(x)}</div>`).join("")}</div><div class="cside ${sl.neutral?"neu":"good"}"><div class="ch">${sl.neutral?"":ic("check")}${T_(sl.right.h)}</div>${tx(sl.right.items).map(x=>`<div class="ci">${fmt(x)}</div>`).join("")}</div></div></div>`;
     case "flow": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="flow">${sl.steps.map((s,i)=>`<div class="fstep"><span class="fn">${i+1}</span><div><b>${T_(s.h)}</b>${s.p?`<span>${T_(s.p)}</span>`:""}</div></div>${i<sl.steps.length-1?`<div class="farrow">↓</div>`:""}`).join("")}</div></div>`;
-    case "case": return `<div class="sl s-case"><div class="stamp">${ic("scale")}${sl.stamp?T_(sl.stamp):t("bx_case")}</div><div class="cname">${T_(sl.name)}</div><div class="cmeta">${T_(sl.meta)}</div><div class="cfacts">${tx(sl.facts).map(f=>`<div class="cf">${fmt(f)}</div>`).join("")}</div>${sl.lesson?`<div class="clesson">${ic("target")}<span>${T_(sl.lesson)}</span></div>`:""}</div>`;
+    case "case": return `<div class="sl s-case"><div class="stamp">${ic("scale")}${sl.stamp?T_(sl.stamp):t("bx_case")}</div><div class="cname">${T_(sl.name)}${sl.part?` <span class="pt">${sl.part[0]}/${sl.part[1]}</span>`:""}</div><div class="cmeta">${T_(sl.meta)}</div><div class="cfacts">${tx(sl.facts).map(f=>`<div class="cf">${fmt(f)}</div>`).join("")}</div>${sl.lesson?`<div class="clesson">${ic("target")}<span>${T_(sl.lesson)}</span></div>`:""}</div>`;
     case "sim": return `<div class="sl s-sim" data-simf='${esc(JSON.stringify(sl.outs.map(o=>[o.f,o.d==null?0:o.d,o.max||0])))}'><div class="slh">${T_(sl.h)}</div>${sl.intro?`<div class="simintro">${T_(sl.intro)}</div>`:""}${sl.inputs.map(x=>`<label class="simrow"><span class="simlab">${T_(x.lab)}</span><b class="simval" data-simv="${x.k}">${x.v}${x.unit?" "+T_(x.unit):""}</b><input type="range" data-simin="${x.k}" data-unit="${esc(x.unit?T_(x.unit):"")}" min="${x.min}" max="${x.max}" step="${x.step||1}" value="${x.v}" aria-label="${esc(T_(x.lab))}"></label>`).join("")}<div class="simouts">${sl.outs.map((o,i)=>`<div class="simout"><span>${T_(o.lab)}</span><b data-simo="${i}">–</b>${o.unit?`<em>${T_(o.unit)}</em>`:""}${o.max?`<div class="simbar"><i data-simb="${i}"></i></div>`:""}</div>`).join("")}</div>${sl.note?`<div class="bnote">${T_(sl.note)}</div>`:""}</div>`;
-    case "bars": { const mx=Math.max(...sl.rows.map(r=>r.v)); return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="bars">${sl.rows.map((r,i)=>`<div class="brow"><div class="blab">${T_(r.lab)}</div><div class="btrack"><i style="width:${r.v/mx*100}%;background:${r.c||PAIRC[i%PAIRC.length]}"></i>${sl.ref?`<b class="bref" style="left:${sl.ref/mx*100}%"></b>`:""}</div><div class="bval">${T_(r.val)}</div></div>`).join("")}</div>${sl.note?`<div class="bnote">${T_(sl.note)}</div>`:""}</div>`; }
+    case "bars": { const mx=sl._mx||Math.max(...sl.rows.map(r=>r.v)); return `<div class="sl"><div class="slh">${T_(sl.h)}${sl.part?` <span class="pt">${sl.part[0]}/${sl.part[1]}</span>`:""}</div><div class="bars${sl.rows.every(r=>String(tx(r.val)||"").replace(/<[^>]+>/g,"").length<=14)?" bcomp":""}">${sl.rows.map((r,i)=>`<div class="brow"><div class="blab">${T_(r.lab)}</div><div class="btrack"><i style="width:${r.v/mx*100}%;background:${r.c||PAIRC[i%PAIRC.length]}"></i>${sl.ref?`<b class="bref" style="left:${sl.ref/mx*100}%"></b>`:""}</div><div class="bval">${T_(r.val)}</div></div>`).join("")}</div>${sl.note?`<div class="bnote">${T_(sl.note)}</div>`:""}</div>`; }
     case "claim": return `<div class="sl s-claim"><div class="slh">${T_(sl.h)}</div><div class="pack"><div class="packlab">${T_(sl.claim)}</div>${sl.small?`<div class="packsmall">${T_(sl.small)}</div>`:""}</div><div class="verdict ${sl.ok?"ok":"bad"}">${ic(sl.ok?"check":"alert")}<span>${T_(sl.verdict)}</span></div></div>`;
     case "dialog": if(SOBER.includes(S.course)){ const vr=SOBER_ROLE[S.course]||["Consultant","Consultant"];
       return `<div class="sl s-tr"><div class="trk">${L()==="fr"?"Situation":"Situation"}${sl.scene?` · <span>${T_(sl.scene)}</span>`:""}</div>${sl.lines.map(ln=>{const me=ln.who==="you";return `<div class="trl${me?" me":""}"><div class="trw">${me?(L()==="fr"?vr[1]:vr[0]):`${esc(tx(ln.name)||"")}${ln.role?`<span>, ${T_(ln.role)}</span>`:""}`}</div><div class="trs">${T_(ln.say)}</div></div>`}).join("")}</div>`; }
-      return `<div class="sl s-dlg">${sl.scene?`<div class="dscene">${ic("eye")}${T_(sl.scene)}</div>`:""}${sl.lines.map(ln=>{const me=ln.who==="you";const nm=tx(ln.name)||"";const ini=nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();return `<div class="dline ${me?"me":""}">${me?"":`<span class="dav" style="--dc:${ln.c||"#5B7DB1"}">${esc(ini)}</span>`}<div class="dbub">${me?`<div class="dwho">${L()==="fr"?"Vous":"You"}</div>`:`<div class="dwho">${esc(nm)}${ln.role?` · <span>${T_(ln.role)}</span>`:""}</div>`}<div class="dsay">${T_(ln.say)}</div></div></div>`}).join("")}</div>`;
+      return `<div class="sl s-dlg">${sl.scene?`<div class="dscene">${ic("eye")}${T_(sl.scene)}${sl.part?` · ${sl.part[0]}/${sl.part[1]}`:""}</div>`:""}${sl.lines.map(ln=>{const me=ln.who==="you";const nm=tx(ln.name)||"";const ini=nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();return `<div class="dline ${me?"me":""}">${me?"":`<span class="dav" style="--dc:${ln.c||"#5B7DB1"}">${esc(ini)}</span>`}<div class="dbub">${me?`<div class="dwho">${L()==="fr"?"Vous":"You"}</div>`:`<div class="dwho">${esc(nm)}${ln.role?` · <span>${T_(ln.role)}</span>`:""}</div>`}<div class="dsay">${T_(ln.say)}</div></div></div>`}).join("")}</div>`;
     case "timeline": return `<div class="sl"><div class="slh">${T_(sl.h)}</div><div class="tl">${sl.ev.map(e=>`<div class="tev"><span class="td">${T_(e.d)}</span><span class="tt">${T_(e.t)}</span></div>`).join("")}</div></div>`;
     case "casecard": { const cc=LIVE[S.course]||{}, nm=(cc.case&&cc.case.name)||"", first=!!sl.first; /* intro on the course’s first case slide */
       return `<div class="sl casesl"><div class="whyk">${ic("target")}<span>${L()==="fr"?"Cas d’étude du cours":"Course case study"}</span></div><div class="slh">${sl.c?(L()==="fr"?`Application au cas : ${esc(nm)}`:`Applying it: ${esc(nm)}`):(L()==="fr"?`Voici ${esc(nm)}`:`Meet ${esc(nm)}`)}</div>${first?`<p class="casein">${L()==="fr"?`${esc(nm)} est l’entreprise fictive que vous suivez tout au long du cours. Au fil des leçons, une slide comme celle-ci applique la notion à sa situation.`:`${esc(nm)} is the fictional company you follow through the whole course. Throughout the lessons, a slide like this one applies the idea to its situation.`}</p>`:""}${sl.c?`<div class="casebody">${fmt(T_(sl.c))}</div>`:(cc.case&&cc.case.p?`<div class="casebody">${fmt(T_(cc.case.p))}</div>`:"")}</div>`; }
@@ -2491,6 +2620,21 @@ let examAns={}, examChecked=false;
 const exMulti=q=>Array.isArray(q.a);
 const exOK=(q,ans)=>exMulti(q)?(Array.isArray(ans)&&ans.length===q.a.length&&q.a.every(x=>ans.includes(x))):ans===q.a;
 const exDone=(q,ans)=>exMulti(q)?(Array.isArray(ans)&&ans.length>0):ans!=null;
+/* Mock exam timer (GRI 5): the real exam pace, 90 seconds a question (60 minutes for 40). Runs from opening the mock;
+   at zero the paper is marked as it stands, unanswered questions counting as wrong. */
+const MOCK_SEC=90; let mockEnd=0, mockUsed=null, mockTimedOut=false;
+function mockStart(c){ mockEnd=Date.now()+c.exam.length*MOCK_SEC*1000; mockUsed=null; mockTimedOut=false; }
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+function examSubmit(timeout){ const c=cur(); if(examChecked) return; examChecked=true; const sc=c.exam.reduce((s,q,i)=>s+(exOK(q,examAns[i])?1:0),0);
+  if(c.mocks&&mockEnd){ mockUsed=c.exam.length*MOCK_SEC-Math.max(0,(mockEnd-Date.now())/1000); mockTimedOut=!!timeout; mockEnd=0; }
+  const was=examPassed(c); S.exam[c.id]=Math.max(S.exam[c.id]||0,sc); if(c.mocks){const mk=c.id+"#"+(S.mockSel||0); S.exam[mk]=Math.max(S.exam[mk]||0,sc);} save();
+  if(examPassed(c)&&!was){ addPts(100,xt("ex_pts")); if(VIS2.includes(c.id)&&certified(c)) setTimeout(()=>showCourseEnd(c),700); } sfx(examPassed(c)?"pass":"fail"); render(); }
+setInterval(()=>{ const el=document.getElementById("mockT"); let pill=document.getElementById("mockPill");
+  if(!el||!mockEnd||examChecked){ if(pill) pill.remove(); return; } const left=(mockEnd-Date.now())/1000;
+  if(!pill){ pill=el.cloneNode(true); pill.id="mockPill"; pill.removeAttribute("role"); pill.setAttribute("aria-hidden","true"); document.body.appendChild(pill); }
+  pill.classList.toggle("off",el.getBoundingClientRect().bottom>70);
+  [el,pill].forEach(x=>{x.querySelector("b").textContent=mmss(left); x.classList.toggle("low",left<=300);});
+  if(left<=0){ const fr=L()==="fr"; toast(fr?"Temps écoulé : votre copie est corrigée.":"Time is up: your paper has been marked."); examSubmit(true); } },1000);
 function viewExam(){
   const c=cur(); if(!hasExam(c)||!allPassed(c)) return viewCourse();
   const E=c.exam, n=E.length, need=examPass(c);
@@ -2500,6 +2644,8 @@ function viewExam(){
     <div class="crumb" data-go="course">← ${t("back")}</div>
     <h1 class="ltitle">🎓 ${c.mocks?(L()==="fr"?"Examen blanc ":"Mock exam ")+((S.mockSel||0)+1):xt("ex_title")}</h1>
     <p class="muted">${esc(tx(c.t))}. ${xt("ex_intro").replace("{n}",n).replace("{p}",need)}</p>
+    ${c.mocks&&!examChecked&&mockEnd?`<div class="mocktimer" id="mockT" role="timer" aria-live="off"><span>${L()==="fr"?"Temps restant":"Time left"}</span><b>${mmss((mockEnd-Date.now())/1000)}</b></div><p class="muted" style="margin:4px 0 8px">${L()==="fr"?`Chronométré : ${n} questions, 90 secondes chacune, le rythme de l’examen réel.`:`Timed: ${n} questions, 90 seconds each, the pace of the real exam.`}</p>`:""}
+    ${examChecked&&c.mocks&&mockUsed!=null?`<div class="muted" style="margin:6px 0">${mockTimedOut?(L()==="fr"?"Temps écoulé : les questions sans réponse comptent comme fausses.":"Time ran out: unanswered questions count as wrong."):(L()==="fr"?"Terminé en "+mmss(mockUsed)+" sur "+mmss(n*MOCK_SEC)+".":"Finished in "+mmss(mockUsed)+" of "+mmss(n*MOCK_SEC)+".")}</div>`:""}
     ${examChecked?`<div class="card result"><b>${score}/${n}</b><div style="font-weight:700;color:${pass?"var(--ok)":"var(--bad)"}">${pass?xt("ex_passmsg"):xt("ex_failmsg")}</div></div>`:`<div class="num muted" style="margin:6px 0 10px">${answered}/${n} ${xt("ex_answered")}</div>`}
     ${E.map((q,i)=>{const mu=exMulti(q),A=examAns[i],isSel=j=>mu?(Array.isArray(A)&&A.includes(j)):A===j,isKey=j=>mu?q.a.includes(j):j===q.a;
       return `<div class="q card"><p>${i+1}. ${esc(tx(q.q))}</p>${mu?`<div class="exmulti">${xt("ex_multi")}</div>`:""}
@@ -2644,6 +2790,7 @@ function render(scroll=true){
     else if(S.sub.type==="exam") html=viewExam();
     else if(S.sub.type==="coll") html=viewColl();
     else html=viewCert();
+  } else if(S.sub&&S.sub.type==="survey"&&r==="profile"&&window.ACAD_TESTER){ html=ACAD_TESTER.view();
   } else { S.sub=null; html=r==="course"?viewCourse():r==="team"?viewTeam():r==="mycourses"?viewMyCourses():r==="explore"?viewExplore():r==="profile"?viewProfile():viewHome(); }
   app.innerHTML=html; updateChrome(); postRender(); try{ window.ACAD_ONBOARD&&ACAD_ONBOARD.tipCheck(); }catch(e){} fitSlides(); setTimeout(fitSlides,400);
   if(scroll) window.scrollTo(0,0);
@@ -2716,13 +2863,11 @@ document.addEventListener("click",e=>{
     if(quizPassed(m)&&!was){ addPts(50,t("pts_quiz")); const cc=cur(); if(VIS2.includes(cc.id)) setTimeout(()=>{ if(certified(cc)) showCourseEnd(cc); else showModuleEnd(cc,m); },700); }
     sfx(quizPassed(m)?"pass":"fail"); render(); }
   else if(d.retry){ quizAns={}; quizChecked=false; render(); }
-  else if(d.exam){ examAns={}; examChecked=false; S.course=d.exam; save(); openSub({type:"exam"}); }
-  else if(d.mock){ const [mid,mk]=d.mock.split(":"); const mc=LIVE[mid]; if(mc&&mc.mocks){ S.mockSel=+mk; mc.exam=mc.mocks[+mk]; } examAns={}; examChecked=false; S.course=mid; save(); openSub({type:"exam"}); }
+  else if(d.exam){ examAns={}; examChecked=false; S.course=d.exam; if(LIVE[d.exam]&&LIVE[d.exam].mocks) mockStart(LIVE[d.exam]); save(); openSub({type:"exam"}); }
+  else if(d.mock){ const [mid,mk]=d.mock.split(":"); const mc=LIVE[mid]; if(mc&&mc.mocks){ S.mockSel=+mk; mc.exam=mc.mocks[+mk]; mockStart(mc); } examAns={}; examChecked=false; S.course=mid; save(); openSub({type:"exam"}); }
   else if(d.eans){ sfx("tap"); const [q,a]=d.eans.split(":").map(Number); const Q=cur().exam[q]; if(exMulti(Q)){ const A=Array.isArray(examAns[q])?examAns[q]:[]; examAns[q]=A.includes(a)?A.filter(x=>x!==a):[...A,a]; } else examAns[q]=a; render(false); }
-  else if(d.echeck){ const c=cur(); examChecked=true; const sc=c.exam.reduce((s,q,i)=>s+(exOK(q,examAns[i])?1:0),0);
-    const was=examPassed(c); S.exam[c.id]=Math.max(S.exam[c.id]||0,sc); if(c.mocks){const mk=c.id+"#"+(S.mockSel||0); S.exam[mk]=Math.max(S.exam[mk]||0,sc);} save();
-    if(examPassed(c)&&!was){ addPts(100,xt("ex_pts")); if(VIS2.includes(c.id)&&certified(c)) setTimeout(()=>showCourseEnd(c),700); } sfx(examPassed(c)?"pass":"fail"); render(); }
-  else if(d.eretry){ examAns={}; examChecked=false; render(); }
+  else if(d.echeck){ examSubmit(); }
+  else if(d.eretry){ examAns={}; examChecked=false; if(cur().mocks) mockStart(cur()); render(); }
   else if(d.cert){ openSub({type:"cert"}); }
   else if(d.certc){ S.course=d.certc; save(); openSub({type:"cert"}); }
   else if(d.printcert){ document.body.classList.add("printing-cert"); setTimeout(()=>{window.print(); setTimeout(()=>document.body.classList.remove("printing-cert"),500);},50); }
@@ -2769,6 +2914,7 @@ render();
 <script src="garden.js?v=8"></script>
 <script src="card.js?v=1"></script>
 <script src="onboard.js?v=8"></script>
+<script src="tester.js?v=1"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="currentColor" stroke-width=".45" opacity=".55"/></pattern></defs></svg>
 </body>
 </html>
