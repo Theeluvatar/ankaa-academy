@@ -17,6 +17,17 @@ Status: waiting for review
 
 ---
 
+## 2026-12-14 · New course: SA8000:2026 in Practice, id `sa8000`
+
+**What changed**: new standalone course `courses/sa8000.js` (4 modules, 11 lessons, 34 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.sa8000` / `CSHADE.sa8000`), certificate in `courses/certs.js`.
+**Why**: last of the five reporting-standards courses, Alvorada Foods case (Campinas factory certification).
+**Facts checked (Dec 2026)**: SA8000:2026 published 1 Jan 2026 replacing 2014; M1–M10 first, D1–D7 with new D7 Privacy; D4 merges hours and pay, D4.13 alternative employment models; scope through business relationships, UNGP cause/contribute/linked; transition dates 31 Dec 2026, 1 Jan 2027, 31 May 2029; SAAS accreditation.
+**Where to look**: staging, Catalogue, "SA8000:2026 in Practice".
+**Tested**: check-content 0 (all 57 courses); test-lessons 11 / 34 OK; check-case-order 0; check-fit EN 0 and FR 0 at 411×760; screenshots and the five new covers checked by eye.
+**Uncertain**: the course avoids exact hour limits and clause numbers for forced labour, which the public summary of the 2026 edition does not state; wage figures are labelled illustrative. No engravings yet for any of the five new courses.
+
+---
+
 ## 2026-12-14 · New course: AA1000 in Practice, id `aa1000`
 
 **What changed**: new standalone course `courses/aa1000.js` (4 modules, 11 lessons, 34 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.aa1000` / `CSHADE.aa1000`), certificate in `courses/certs.js`.
