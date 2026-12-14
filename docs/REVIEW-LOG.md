@@ -17,6 +17,17 @@ Status: waiting for review
 
 ---
 
+## 2026-12-14 · New course: SASB Standards in Practice, id `sasb`
+
+**What changed**: new standalone course `courses/sasb.js` (4 modules, 11 lessons, 34 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.sasb` / `CSHADE.sasb`), certificate in `courses/certs.js`. Added a `drop` (water) icon to `ICON`.
+**Why**: second of the five reporting-standards courses, same case company (Alvorada Foods), lighter depth as agreed.
+**Facts checked (Dec 2026)**: 77 industries / 11 SICS sectors; ISSB maintains SASB; S1 "refer to and consider"; 2023 international applicability amendments; July 2025 ED (9 standards incl. Processed Foods) and March 2026 ED (3 standards) still under discussion in Nov 2026, not final. Processed Foods topics follow the current standard.
+**Where to look**: staging, Catalogue, "SASB Standards in Practice".
+**Tested**: check-content 0 problems (all 54 courses); test-lessons 11 lessons / 34 steps OK; check-case-order 0; check-fit EN 0 and FR 0 at 411×760; French screenshots checked by eye.
+**Uncertain**: SASB metric codes are quoted at topic level (e.g. FB-PF-140a.1); the course does not claim exact wording of each metric. No engravings yet.
+
+---
+
 ## 2026-12-14 · New course: IFRS S1 and S2 in Practice (ISSB), id `issb`
 
 **What changed**: new standalone course `courses/issb.js` (6 modules, 16 lessons, 50 steps, 4-question quizzes, 30-question exam). Registered in `index.html` (script tag after g4-c, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.issb` / `CSHADE.issb`) and certificate in `courses/certs.js`.
