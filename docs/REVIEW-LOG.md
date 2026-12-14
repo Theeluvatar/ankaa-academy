@@ -17,6 +17,17 @@ Status: waiting for review
 
 ---
 
+## 2026-12-14 · New course: AA1000 in Practice, id `aa1000`
+
+**What changed**: new standalone course `courses/aa1000.js` (4 modules, 11 lessons, 34 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.aa1000` / `CSHADE.aa1000`), certificate in `courses/certs.js`.
+**Why**: fourth of the five reporting-standards courses (principles, stakeholder engagement, assurance), Alvorada Foods case (cocoa, child labour).
+**Facts checked (Dec 2026)**: AA1000AP 2018 four principles; AA1000AS v3 (2020) unchanged with updated application guidance; Type 1/Type 2, moderate/high; licensed providers; AA1000SES v2 (2015) in use, v3 consulted June 2026 with launch planned Q4 2026; SES identification attributes.
+**Where to look**: staging, Catalogue, "AA1000 in Practice".
+**Tested**: check-content 0 (all 56 courses); test-lessons 11 / 34 OK; check-case-order 0; check-fit EN 0 and FR 0 at 411×760.
+**Uncertain**: if AA1000SES v3 is published before go-live, lesson aam1l1 and exam question 7 need a one-line update. The certificate says it is not an AccountAbility certification. No engravings yet.
+
+---
+
 ## 2026-12-14 · New course: CDP Disclosure in Practice, id `cdp`
 
 **What changed**: new standalone course `courses/cdp.js` (4 modules, 11 lessons, 33 steps, 4-question quizzes, 25-question exam). Registered in `index.html` (script tag, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.cdp` / `CSHADE.cdp`), certificate in `courses/certs.js`.
