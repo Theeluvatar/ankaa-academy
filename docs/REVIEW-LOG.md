@@ -31,6 +31,9 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 **Uncertain / limits**: all 27 titles are proposals for Brahim. In several ISO courses the learner says "our system", "our dock", "our gate" (i0, i28, ic, i50), which reads as an employee, while the title says "consultant"; Brahim may prefer in-house titles there. PENDING's estimate of "21 courses, about 81 scenes" does not match the 27 courses and 95 scenes found. g4, e3 and e4 each have a scene with no learner line, so no title shows there. The generic author email flagged by the audit is fixed: the commits were rewritten under Sicypher's own GitHub address, so their hashes changed.
 **Audit corrections (Brahim's session, 14 Dec)**: the learner in every ISO-track course works for Cordova Components ("our system", "our dock"; each case says "You set Cordova's…"), so the "consultant" titles were replaced with in-house titles on 10 courses, and on the i9 pilot for consistency: i9 Quality manager / Responsable qualité; i14 Environmental manager / Responsable environnement; i26 Sustainability manager / Responsable développement durable; i28 Supply chain security manager / Responsable sûreté de la chaîne logistique; i31 Risk manager / Responsable des risques; i37 Compliance manager / Responsable conformité; i45 Health and safety manager / Responsable santé et sécurité au travail; i50 Energy manager / Responsable énergie; i53 Sustainable development manager / Responsable du développement durable et des ODD; ic Carbon manager / Responsable carbone. i0 (Management systems coordinator) and the 17 non-ISO titles kept. Branch brought up to date with staging. Checks rerun after the corrections (see the audit entry).
 **Status**: audited and corrected; pull request 2 waiting for Brahim's merge
+
+---
+
 ## 2026-12-14 · Rules tightened after the dialogue work was built without approval
 
 **Author**: Brahim (Claude session)
