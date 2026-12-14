@@ -18,6 +18,19 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-14 · Sober dialogue transcript extended beyond the ISO track
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: 629fa72
+**What changed**: the 52 dialogue scenes of the 17 courses outside the ISO track (issb, sasb, cdp, aa1000, sa8000, g4, ghg, e1 to e5, ai1 to ai5) now render as the sober transcript already used on ISO 9001, instead of chat bubbles. The learner's lines carry a professional role per course, added to `SOBER_ROLE` in `index.html`: Sustainability reporting lead (issb), Sustainability disclosure lead (sasb), CDP response lead (cdp), Stakeholder engagement manager (aa1000), Social compliance manager (sa8000), Sustainability reporting manager (g4), Carbon analyst (ghg), Climate engineer (e1), Renewable energy analyst (e2), Power systems engineer (e3), Decarbonisation engineer (e4), Carbon capture engineer (e5), AI adoption lead (ai1), AI project lead (ai2), Automation consultant (ai3), Technical reviewer (ai4), Communications consultant (ai5), each with a French title. Scene texts were read and left unchanged: they are already sober.
+**Why**: Brahim's assignment: build the dialogue scenes pending after ISO 9001 (`docs/PENDING.md`, priority 4). Item taken by Sicypher.
+**Where to look**: issb, lesson issbm1l1, slides 5 and 6 ("Kick-off with the CFO"); ai4, lesson ai4m1l1, slides 2 and 3; any lesson with a "Situation" slide in the courses above.
+**Tested**: test-lessons on the 17 courses: all OK (the jsdom "requestAnimationFrame" messages also appear without this change). check-content 0 problems; check-case-order 0 problems; check-fit 0 problems at 411 x 760 in EN and FR (228 decks). Screenshots at 411 x 760: issb EN night, ai4 FR day, e1 EN night. check-contrast not run: no colour or control changed.
+**Uncertain / limits**: the 17 role titles are my proposal, chosen from each course's case text (for example "As its new carbon analyst" in ghg); Brahim may prefer other wording. ai4 places the learner as the reviewer guiding a non-coding consultant, hence "Technical reviewer". g4-c, e3-b and e4-b scenes have no learner line, so the role does not show there. Only `index.html` touched (shared file, 31 lines).
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-14 · Tester welcome letter and tester questionnaire
 
 **Author**: Brahim (Claude session)
