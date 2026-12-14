@@ -17,6 +17,17 @@ Status: waiting for review
 
 ---
 
+## 2026-12-14 · New course: IFRS S1 and S2 in Practice (ISSB), id `issb`
+
+**What changed**: new standalone course `courses/issb.js` (6 modules, 16 lessons, 50 steps, 4-question quizzes, 30-question exam). Registered in `index.html` (script tag after g4-c, VIS2, SPEC, DOMAIN "sus", cover `MOTIF.issb` / `CSHADE.issb`) and certificate in `courses/certs.js`.
+**Why**: Brahim asked for five new reporting-standards courses (ISSB, SASB, CDP, AA1000, SA8000), standalone, ISSB deep, the rest lighter, one shared case company. The case company is fictional: Alvorada Foods (São Paulo-listed food maker). It will run through all five courses.
+**Facts checked (Dec 2026)**: S1/S2 June 2023; IOSCO July 2023; TCFD disbanded Oct 2023; S1 materiality and "shall consider SASB"; first-year reliefs; seven cross-industry metric categories; amendments to IFRS S2 of 11 Dec 2025 (category 15, GICS, jurisdictional relief, effective 1 Jan 2027); Brazil CVM 244 (29 May 2026) made reporting voluntary with a three-year minimum once adopted.
+**Where to look**: staging, Catalogue, "IFRS S1 and S2 in Practice (ISSB)".
+**Tested**: check-content 0 problems; test-lessons 16 lessons / 50 steps OK; check-case-order 0; check-fit EN 0 and FR 0 at 411×760; screenshots of 5 slides checked by eye.
+**Uncertain**: the certificate disclaimer says the course is not part of the ISSB Training Partner Programme. Wording to confirm with Brahim. No engravings yet for this course.
+
+---
+
 ## 2026-12-14: Storage and grids (e3), Fuels and industry (e4), Capture and removal (e5) brought to the depth of e2
 Commit(s): this push
 What changed: e3-b.js, e4-b.js, e5-b.js. Each course now has:
