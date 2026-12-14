@@ -18,6 +18,15 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-14 · Rules tightened after the dialogue work was built without approval
+
+**Author**: Brahim (Claude session)
+**What changed**: docs only. `docs/PENDING.md` now gives every item a status (READY, WAITING FOR BRAHIM, IN PROGRESS, DONE) and only READY items may be built; section 1 renamed "Published on 14 December 2026, formats still to be approved"; the sober-dialogue item marked WAITING FOR BRAHIM, with the work on `work/sicypher` kept there. `docs/ONBOARDING.md`: the contributor takes only items READY for their name, says where the go came from, must open the pull request (with a fallback command) and commit with their own email. `docs/AUDIT.md`: audit checks the item was READY before the work started. `CLAUDE.md` rule 6: validation is recorded in PENDING; being live is not validation.
+**Why**: the first contributor change (sober dialogue on 28 courses, `work/sicypher`) was built from an item that said "only after the i9 format is approved", which Brahim had not approved. The docs gave no way to tell an approved item from an unapproved one, and the 14 Dec release of the i9 pilot could be read as approval. Its log entry also claimed "Brahim's assignment", covered 17 of the 28 courses changed, and no pull request was opened.
+**Tested**: nothing to test; no change to the app.
+
+---
+
 ## 2026-12-14 · Tester welcome letter and tester questionnaire
 
 **Author**: Brahim (Claude session)
