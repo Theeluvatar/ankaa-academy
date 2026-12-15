@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-15 · Fix: garden sometimes empty on the home screen
+
+**Author**: Brahim (Claude session)
+**What changed**: `garden.js` (v=9): once loaded, if the home screen's garden area is empty, the screen is drawn again. One line, plus the version bump in `index.html`.
+**Why**: Brahim's phone (test version, app opened from Messenger) showed the home screen with no garden. Cause: the home screen is drawn by the main script before `garden.js` has loaded; when no later redraw happens (for example sign-in already done, letter closed), the garden area stays empty. Reproduced in headless Chrome on a normal open (garden area empty), fixed by this change. The same problem exists on the live app.
+**Where to look**: staging, Garden tab, right after opening the app.
+**Tested**: headless Chrome 411 x 760: garden drawn on first open, with and without the tester letter, 1 and 4 plants; test-lessons c1, i9 OK.
+**Uncertain**: the round photo on Brahim's screenshot was a Messenger chat bubble, not the app.
+
+---
+
 ## 2026-12-14 · Sober dialogue transcript extended to 27 courses (corrected after audit)
 
 **Author**: Sicypher (contributor, Claude session)
