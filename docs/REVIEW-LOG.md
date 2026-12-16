@@ -18,6 +18,15 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-16 · To-do list: ISO-track drawings assigned to Sicypher
+
+**Author**: Brahim (Claude session)
+**What changed**: docs only. `docs/PENDING.md`: new item 1a, READY for Sicypher: drawings for the 10 ISO-track courses that have none (i0, i14, i26, i28, i31, i37, i45, i50, i53, ic), matching the ISO 9001 style, i14 first and audited before the rest. Item 1 no longer waits for the c1 pilot: Brahim approved the engraved drawing style on 16 Dec.
+**Why**: Sicypher asked for a READY item and the style decision; Brahim answered in chat on 16 Dec: "ISO track, 10 courses" and "Approved, match it".
+**Tested**: nothing to test; no change to the app.
+
+---
+
 ## 2026-12-15 · Fix: garden sometimes empty on the home screen
 
 **Author**: Brahim (Claude session)
