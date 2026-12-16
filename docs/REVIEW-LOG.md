@@ -18,6 +18,27 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-16 · Management Systems Foundations (i0): 7 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i0.js` with 7 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i0`, plus 1 key-figure screen. One line added to `index.html` to load it, after `art-i14.js` (shared file: that line only). `docs/PENDING.md` item 1a status updated; `docs/COURSES.md` regenerated (i0 shows 8). No lesson text, exercise or exam changed. Figures come from the i0 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a, second course after i14. Applies the note from the audit of PR #4: labels inside the drawings are three words at most and 8.5 px or more.
+**Where to look** (course i0, slide number in the deck):
+- i0m1l1 slide 5: three gears (policy, processes, people) turning toward the objectives
+- i0m1l3 slide 2: ISO, accreditation body, certification body, Cordova
+- i0m2l1 slide 4: the Harmonized Structure as seven columns, clauses 4 to 10, with 9001, 14001, 45001 flags
+- i0m2l2 slide 2: documents kept current (maintain) vs records kept unchanged (retain)
+- i0m2l3 slide 3: key figure 120 → 60 PPM, Cordova's measurable objective
+- i0m3l1 slide 2: evidence: pump part, caliper, signed record
+- i0m3l2 slide 2: three seals for major, minor, opportunity for improvement
+- i0m4l1 slide 4: one tree, two crowns: ISO 9001 and ISO 14001 on one shared core
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i0`: 0 problems. `check-fit i0`: 0 problems in EN and FR (13 decks). `test-lessons i0`: OK (12 lessons, 41 steps). `check-case-order`: 0 problems. `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: the slide texts state ISO's role and accreditation in the course's own words; I did not re-check them against outside sources. "One missed calibration is minor; no calibration process at all is major" is an example consistent with the grading slide, not a quote from a certification body's rules.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-16 · ISO 14001 (i14): 8 engravings and 2 key-figure screens
 
 **Author**: Sicypher (contributor, Claude session)
