@@ -18,6 +18,29 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-16 · ISO 14001 (i14): 8 engravings and 2 key-figure screens
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: ee4f51f (drawings), and the commit that adds this entry
+**What changed**: new file `courses/art-i14.js` with 8 engraved drawings in the ISO 9001 style (`art-i9.js`), placed with `ACAD_ART_PLACE.i14`, plus 2 key-figure screens. One line added to `index.html` to load it, right after `art-i9.js` (shared file: that line only). `docs/PENDING.md`: item 1a set to IN PROGRESS (Sicypher), i14 first. No lesson text, exercise or exam changed. All figures and facts on the new slides come from the i14 course itself (Cordova Components case); no new outside facts.
+**Why**: `docs/PENDING.md` item 1a, READY for Sicypher on 16 Dec 2026 (Brahim in chat: "ISO track first, style approved, match it"). i14 first, its pull request alone, audited before the other nine.
+**Where to look** (course i14, slide shown when you swipe the deck):
+- i14m1l2 slide 5: site plan with the scope boundary around every building, paint line included
+- i14m2l1 slide 2: aspect (solvent use) and impact (smog over the city)
+- i14m2l3 slide 4: city water tank running low, washing line, risk 16 / 25
+- i14m2l4 slide 5: key figure 80 L of water per part (2025 baseline)
+- i14m3l1 slide 2: hierarchy of controls as four stone blocks
+- i14m3l2 slide 5: waste drums, licensed carrier, final site unchecked
+- i14m3l3 slide 5: 1,000-litre container in its bund, storm drain beside it
+- i14m4l1 slide 2: key figure −34 % solvent purchased, year one
+- i14m6l1 slide 4: treatment tank, pH probe, discharge stopped (correction vs corrective action)
+- i14m7l2 slide 4: certification cycle, five standing stones, certificate valid 3 years
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night, looked at each screenshot. `check-content i14`: 0 problems. `check-fit i14`: 0 problems in EN and FR (21 decks). `test-lessons i14`: OK (20 lessons, 84 steps). `check-case-order`: 0 problems. `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: the course uses "ISO 14001:2026, published 15 April 2026"; I did not re-check that date, only reused the course's own facts. Drawing quality is matched to `art-i9.js`; Brahim to judge whether the control blocks and the standing stones read at first glance.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-16 · To-do list: ISO-track drawings assigned to Sicypher
 
 **Author**: Brahim (Claude session)
