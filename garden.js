@@ -128,4 +128,7 @@ ${closed?[[-20,-96],[19,-88],[-17,-62],[22,-66]].map(([dx,dy],k)=>`<path class="
 }
 function esc_(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 window.gardenScene=gardenScene;
+// The home screen can be drawn before this file has loaded (slow network, first visit, app opened from another app):
+// if the garden area is still empty, draw the screen again now that the garden exists.
+try{ const g=document.querySelector(".gscene"); if(g&&!g.firstElementChild&&typeof render==="function") render(false); }catch(e){}
 })();

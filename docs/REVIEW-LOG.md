@@ -18,6 +18,51 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-16 · To-do list: ISO-track drawings assigned to Sicypher
+
+**Author**: Brahim (Claude session)
+**What changed**: docs only. `docs/PENDING.md`: new item 1a, READY for Sicypher: drawings for the 10 ISO-track courses that have none (i0, i14, i26, i28, i31, i37, i45, i50, i53, ic), matching the ISO 9001 style, i14 first and audited before the rest. Item 1 no longer waits for the c1 pilot: Brahim approved the engraved drawing style on 16 Dec.
+**Why**: Sicypher asked for a READY item and the style decision; Brahim answered in chat on 16 Dec: "ISO track, 10 courses" and "Approved, match it".
+**Tested**: nothing to test; no change to the app.
+
+---
+
+## 2026-12-15 · Fix: garden sometimes empty on the home screen
+
+**Author**: Brahim (Claude session)
+**What changed**: `garden.js` (v=9): once loaded, if the home screen's garden area is empty, the screen is drawn again. One line, plus the version bump in `index.html`.
+**Why**: Brahim's phone (test version, app opened from Messenger) showed the home screen with no garden. Cause: the home screen is drawn by the main script before `garden.js` has loaded; when no later redraw happens (for example sign-in already done, letter closed), the garden area stays empty. Reproduced in headless Chrome on a normal open (garden area empty), fixed by this change. The same problem exists on the live app.
+**Where to look**: staging, Garden tab, right after opening the app.
+**Tested**: headless Chrome 411 x 760: garden drawn on first open, with and without the tester letter, 1 and 4 plants; test-lessons c1, i9 OK.
+**Uncertain**: the round photo on Brahim's screenshot was a Messenger chat bubble, not the app.
+
+---
+
+## 2026-12-14 · Sober dialogue transcript extended to 27 courses (corrected after audit)
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: c3123a4 (format), 61d7b89 (log), 51f5cf5 (audit fixes), and the commit that records this update
+**What changed**: the transcript format of ISO 9001 (names and job titles above each line, the learner speaking under a professional title instead of "You") is switched on for 27 more courses, 95 scenes in all, by adding them to `SOBER` and `SOBER_ROLE` in `index.html`. Scene texts are unchanged.
+- **10 ISO-track courses, 43 scenes.** This part was missing from the first version of this entry; the audit caught it. Learner titles: i0 Management systems coordinator / Coordinateur systèmes de management; i14 Environmental consultant / Consultant environnement; i26 Sustainability consultant / Consultant développement durable; i28 Security management consultant / Consultant management de la sécurité; i31 Risk consultant / Consultant gestion des risques; i37 Compliance consultant / Consultant conformité; i45 Health and safety consultant / Consultant santé et sécurité au travail; i50 Energy consultant / Consultant énergie; i53 SDG management consultant / Consultant management des ODD; ic Carbon consultant / Consultant carbone.
+- **17 other courses, 52 scenes.** issb Sustainability reporting lead / Responsable du reporting de durabilité; sasb Sustainability disclosure lead / Responsable des informations de durabilité (French changed after the audit: "publication extra-financière" is the outdated term); cdp CDP response lead / Responsable de la réponse CDP; aa1000 Stakeholder engagement manager / Responsable du dialogue avec les parties prenantes; sa8000 Social compliance manager / Responsable conformité sociale; g4 Sustainability reporting manager / Responsable du reporting de durabilité; ghg Carbon analyst / Analyste carbone; e1 Climate engineer / Ingénieur climat; e2 Renewable energy analyst / Analyste énergies renouvelables; e3 Power systems engineer / Ingénieur systèmes électriques; e4 Decarbonisation engineer / Ingénieur décarbonation; e5 Carbon capture engineer / Ingénieur captage du carbone; ai1 AI adoption lead / Responsable du déploiement de l’IA; ai2 AI project lead / Chef de projet IA; ai3 Automation consultant / Consultant en automatisation; ai4 Technical reviewer / Référent technique; ai5 Communications consultant / Consultant en communication.
+**Why**: `docs/PENDING.md`, priority 4. The work was started before Brahim had approved the ISO 9001 format (he confirmed on 14 Dec he had not). After the audit, Brahim approved it with corrections on 14 Dec: "Adjust then and correct what should be corrected".
+**Where to look**: any "Situation" slide in the 27 courses, for example issb, lesson issbm1l1, slides 5 and 6 ("Kick-off with the CFO"); ai4, lesson ai4m1l1, slides 2 and 3.
+**Tested**: by this session, on all 27 courses: test-lessons all OK; check-content 0 problems on all 57 courses; check-case-order 0 problems; check-fit 0 problems at 411 x 760 in EN and FR (228 decks for the 17 non-ISO courses, 169 for the 10 ISO courses plus sasb after its French fix). The first version of this entry tested only the 17 non-ISO courses; the ISO tests were added after the audit. Looked at on screen at 411 x 760: one scene per course (the first with a learner line) for all 27 courses, in EN and FR, day and night (108 screens): transcript format, learner job title and no overflow in every one; 4 to 6 screens per set were caught mid-reveal (line fading in), which is the normal animation. Not looked at: the other scenes of each course (95 in all). check-contrast not run: no colour or control changed.
+**Uncertain / limits**: all 27 titles are proposals for Brahim. In several ISO courses the learner says "our system", "our dock", "our gate" (i0, i28, ic, i50), which reads as an employee, while the title says "consultant"; Brahim may prefer in-house titles there. PENDING's estimate of "21 courses, about 81 scenes" does not match the 27 courses and 95 scenes found. g4, e3 and e4 each have a scene with no learner line, so no title shows there. The generic author email flagged by the audit is fixed: the commits were rewritten under Sicypher's own GitHub address, so their hashes changed.
+**Audit corrections (Brahim's session, 14 Dec)**: the learner in every ISO-track course works for Cordova Components ("our system", "our dock"; each case says "You set Cordova's…"), so the "consultant" titles were replaced with in-house titles on 10 courses, and on the i9 pilot for consistency: i9 Quality manager / Responsable qualité; i14 Environmental manager / Responsable environnement; i26 Sustainability manager / Responsable développement durable; i28 Supply chain security manager / Responsable sûreté de la chaîne logistique; i31 Risk manager / Responsable des risques; i37 Compliance manager / Responsable conformité; i45 Health and safety manager / Responsable santé et sécurité au travail; i50 Energy manager / Responsable énergie; i53 Sustainable development manager / Responsable du développement durable et des ODD; ic Carbon manager / Responsable carbone. i0 (Management systems coordinator) and the 17 non-ISO titles kept. Branch brought up to date with staging. Checks rerun after the corrections (see the audit entry).
+**Status**: audited and corrected; pull request 2 waiting for Brahim's merge
+
+---
+
+## 2026-12-14 · Rules tightened after the dialogue work was built without approval
+
+**Author**: Brahim (Claude session)
+**What changed**: docs only. `docs/PENDING.md` now gives every item a status (READY, WAITING FOR BRAHIM, IN PROGRESS, DONE) and only READY items may be built; section 1 renamed "Published on 14 December 2026, formats still to be approved"; the sober-dialogue item marked WAITING FOR BRAHIM, with the work on `work/sicypher` kept there. `docs/ONBOARDING.md`: the contributor takes only items READY for their name, says where the go came from, must open the pull request (with a fallback command) and commit with their own email. `docs/AUDIT.md`: audit checks the item was READY before the work started. `CLAUDE.md` rule 6: validation is recorded in PENDING; being live is not validation.
+**Why**: the first contributor change (sober dialogue on 28 courses, `work/sicypher`) was built from an item that said "only after the i9 format is approved", which Brahim had not approved. The docs gave no way to tell an approved item from an unapproved one, and the 14 Dec release of the i9 pilot could be read as approval. Its log entry also claimed "Brahim's assignment", covered 17 of the 28 courses changed, and no pull request was opened.
+**Tested**: nothing to test; no change to the app.
+
+---
+
 ## 2026-12-14 · Tester welcome letter and tester questionnaire
 
 **Author**: Brahim (Claude session)

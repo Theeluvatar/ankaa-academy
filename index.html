@@ -1527,8 +1527,9 @@ LIVE.c1 = {
 /* New lesson navigation (all courses): case boxes become a dedicated slide, a fixed "Next · n/N" button,
    a slide counter and explicit learning outcomes. Runs again after late-registered courses (see applyNewNav). */
 const nn=c=>!!c;
-/* Sober dialogue format (pilot): scenes shown as a case transcript, the learner's lines given a professional role. */
-const SOBER=["i9"];
+/* Sober dialogue format (i9 pilot, extended Dec 2026): scenes shown as a case transcript, the learner's lines given a professional role. */
+const SOBER=["i9","i0","i14","i26","i28","i31","i37","i45","i50","i53","ic",
+  "issb","sasb","cdp","aa1000","sa8000","g4","ghg","e1","e2","e3","e4","e5","ai1","ai2","ai3","ai4","ai5"];
 /* Visual pilot (ESG Fundamentals): one idea per screen. Deck titles become a cover slide, long lists are split,
    lists and processes are revealed step by step, key figures are shown large, and module/course ends get a summary screen. */
 const VIS2=["c1","c2","c3","c4","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","issb","sasb","cdp","aa1000","sa8000","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"];
@@ -1566,7 +1567,34 @@ function splitDense(sl){ const B=SLIDE_BUDGET[sl.l]; if(sl._split) return [sl];
   if(key&&Array.isArray(sl[key])&&sl[key].length>=2){ const base=sl.start||0, parts=cut(sl[key],nParts(sl[key].length)), pre=sl.part?sl.part[0]-1:0, tot=sl.part?sl.part[1]-1+parts.length:parts.length; let st=base;
     return parts.map((a,i)=>{const o=Object.assign({},sl,{[key]:a,start:st,part:[pre+i+1,tot],_split:1},sl.l==="bars"&&i<parts.length-1?{note:null}:{});st+=a.length;return o;}); }
   return [sl]; }
-const SOBER_ROLE={i9:["Quality consultant","Consultant qualité"]};
+const SOBER_ROLE={i9:["Quality manager","Responsable qualité"],
+  i0:["Management systems coordinator","Coordinateur systèmes de management"],
+  i14:["Environmental manager","Responsable environnement"],
+  i26:["Sustainability manager","Responsable développement durable"],
+  i28:["Supply chain security manager","Responsable sûreté de la chaîne logistique"],
+  i31:["Risk manager","Responsable des risques"],
+  i37:["Compliance manager","Responsable conformité"],
+  i45:["Health and safety manager","Responsable santé et sécurité au travail"],
+  i50:["Energy manager","Responsable énergie"],
+  i53:["Sustainable development manager","Responsable du développement durable et des ODD"],
+  ic:["Carbon manager","Responsable carbone"],
+  issb:["Sustainability reporting lead","Responsable du reporting de durabilité"],
+  sasb:["Sustainability disclosure lead","Responsable des informations de durabilité"],
+  cdp:["CDP response lead","Responsable de la réponse CDP"],
+  aa1000:["Stakeholder engagement manager","Responsable du dialogue avec les parties prenantes"],
+  sa8000:["Social compliance manager","Responsable conformité sociale"],
+  g4:["Sustainability reporting manager","Responsable du reporting de durabilité"],
+  ghg:["Carbon analyst","Analyste carbone"],
+  e1:["Climate engineer","Ingénieur climat"],
+  e2:["Renewable energy analyst","Analyste énergies renouvelables"],
+  e3:["Power systems engineer","Ingénieur systèmes électriques"],
+  e4:["Decarbonisation engineer","Ingénieur décarbonation"],
+  e5:["Carbon capture engineer","Ingénieur captage du carbone"],
+  ai1:["AI adoption lead","Responsable du déploiement de l’IA"],
+  ai2:["AI project lead","Chef de projet IA"],
+  ai3:["Automation consultant","Consultant en automatisation"],
+  ai4:["Technical reviewer","Référent technique"],
+  ai5:["Communications consultant","Consultant en communication"]};
 function mentions(o,nm){ try{ const t=JSON.stringify(o).toLowerCase(), k=String(nm).toLowerCase().split(/[\s×]+/)[0]; return t.includes(k); }catch(e){ return false; } }
 function applyNewNav(c){ if(!c||!c.modules||c._nn) return; c._nn=1; const nm=c.case&&c.case.name; if(!nm) return;
   c.modules.forEach(m=>(m.lessons||[]).forEach(l=>{ if(!l.steps) return; const out=[];
@@ -2911,7 +2939,7 @@ render();
 
 </script>
 <script src="engrave.js?v=4"></script>
-<script src="garden.js?v=8"></script>
+<script src="garden.js?v=9"></script>
 <script src="card.js?v=1"></script>
 <script src="onboard.js?v=8"></script>
 <script src="tester.js?v=1"></script>
