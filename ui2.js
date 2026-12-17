@@ -75,7 +75,7 @@ function lines(t,max){ const out=[""]; t.split(" ").forEach(x=>{const k=out.leng
 function scene(planted){
   const night=modeNow()==="night", R=seeded(7), W=411, n=planted.length;
   const vh=Math.round(innerHeight*W/Math.min(innerWidth,480));
-  const rows=Math.max(3,n+1), H=Math.max(vh,668+(rows-2)*118), base=H-262;
+  const rows=Math.max(3,n+1), H=Math.max(vh,600+(rows-2)*118), base=H-262;
   const far=night?"#1D4A52":"#A9DB86", near=night?"#163E46":"#93CF70", white=night?"#7F93C4":"#fff", ink=night?"#DCE5FF":"#1F4A2E";
   let o="";
   if(night){
