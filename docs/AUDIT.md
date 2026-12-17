@@ -8,7 +8,7 @@ Used by Brahim's Claude session before Brahim merges a contributor's work into `
 gh pr list --base staging
 gh pr view <number>
 gh pr diff <number> --name-only
-git fetch origin && git log --format='%h %an %ad %s' --date=short origin/staging..origin/work/<first-name>
+git fetch origin && git log --format='%h %an %ad %s' --date=short origin/staging..origin/<branch>
 ```
 
 Check the pull request against its review-log entry: every changed file, and every course touched, should be explained there.
@@ -20,7 +20,7 @@ Then check it was allowed: the matching item in `docs/PENDING.md` must have been
 Never trust a reported check: run it on the contributor's branch.
 
 ```
-git fetch origin && git checkout -B audit origin/work/<first-name>
+git fetch origin && git checkout -B audit origin/<branch>
 node tools/check-content.js <ids>
 node tools/test-lessons.js <ids>
 node tools/check-case-order.js

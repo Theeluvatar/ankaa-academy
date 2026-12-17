@@ -18,6 +18,15 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · i0 merged; one branch and pull request per course for contributors
+
+**Author**: Brahim (Claude session)
+**What changed**: PR #5 (Sicypher, i0 drawings) audited and merged into staging on Brahim's word ("Merge", 17 Dec): checks rerun (check-content 0 on 57 courses, test-lessons i0 OK, case order 0, check-fit 0 EN and FR on 13 decks), all 8 slides looked at in EN day and FR night. Note for later: in the "one trunk, two crowns" drawing the ISO labels cross the crown outlines. Docs: contributors now use one branch per course or task (`work/<first-name>-<task>`) with its own pull request, start each from staging, and push the day they finish. `CLAUDE.md`, `WORKFLOW.md`, `ONBOARDING.md`, `AUDIT.md`, `PENDING.md` (1a) updated.
+**Why**: with a single branch, Sicypher could not send the next 8 finished courses without mixing them into the open i0 request; they were kept only on his computer.
+**Tested**: nothing to test for the docs; i0 checks as above.
+
+---
+
 ## 2026-12-16 · Management Systems Foundations (i0): 7 engravings and 1 key-figure screen
 
 **Author**: Sicypher (contributor, Claude session)

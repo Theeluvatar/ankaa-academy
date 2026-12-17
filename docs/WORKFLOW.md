@@ -5,7 +5,7 @@
 | Branch | Site | Who changes it |
 |---|---|---|
 | `staging` | https://theeluvatar.github.io/ankaa-academy/staging/ (red "TEST VERSION" badge) | Brahim's building sessions; the contributor only through an audited pull request |
-| `work/<first-name>` | None (test locally) | The contributor's sessions (see `docs/ONBOARDING.md`) |
+| `work/<first-name>-<task>` | None (test locally) | The contributor's sessions (see `docs/ONBOARDING.md`) |
 | `main` | https://theeluvatar.github.io/ankaa-academy/ (live, real learners) | Only the reviewing session, with Brahim's approval |
 
 Deployment: `.github/workflows/pages.yml` (on `main`) builds both branches into one Pages site; `staging/` is a subfolder. A push to `staging` triggers `staging.yml`, which asks the Pages workflow on `main` to run. Check a deploy with `gh run list -L 3`. The sandbox usually cannot open github.io, so don't try to fetch the deployed page; test locally (below).
@@ -48,7 +48,7 @@ If a script cannot run in your environment (no Chrome, no network for npm), say 
 ## Two people on one repo
 
 - Every commit carries its author's name (`git config user.name`), so `git log` shows who changed what and when.
-- The contributor never pushes to `staging`: they push `work/<first-name>` and open a pull request into `staging`. Brahim's session audits it with `docs/AUDIT.md`; Brahim merges it on GitHub.
+- The contributor never pushes to `staging`: they push one branch per course or task (`work/<first-name>-<task>`, for example `work/sicypher-i26`) and open one pull request per branch into `staging`, so each piece is audited and merged on its own. Brahim's session audits it with `docs/AUDIT.md`; Brahim merges it on GitHub.
 - Before starting, check `docs/PENDING.md` and the newest review-log entries so two people never build the same thing. Shared files (`index.html`, `courses/certs.js`, `tools/`) are where work collides: keep edits there small and say so in the log.
 
 ## Review handoff

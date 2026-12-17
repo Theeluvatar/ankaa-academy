@@ -9,7 +9,7 @@ Two people work on this repo, each with their own Claude account.
 | Person | Role | Pushes to | Approves what goes live |
 |---|---|---|---|
 | **Brahim Eloidii** (owner, co-founder of Ankaa Partners) | Decides content, design and priorities; audits all work | `staging` | Yes, only him |
-| **A team member** (contributor) | Builds courses and fixes from `docs/PENDING.md` | Their own branch `work/<first-name>`, then a pull request into `staging` | No |
+| **A team member** (contributor) | Builds courses and fixes from `docs/PENDING.md` | Their own branches `work/<first-name>-<task>` (one per course or task), each with its own pull request into `staging` | No |
 
 Find out who you are working with at the start of a session: `git config user.name`, or ask. If you are working with the contributor, read `docs/ONBOARDING.md` first. If you are working with Brahim and a pull request from the contributor is open, audit it with `docs/AUDIT.md`.
 
@@ -28,7 +28,7 @@ Read these before any work. They are short and they are the standard:
 
 ## Rules that are never broken
 
-1. **Brahim's sessions work on `staging`. The contributor's sessions work on `work/<first-name>` only** and reach `staging` through a pull request that Brahim's session audits and Brahim merges.
+1. **Brahim's sessions work on `staging`. The contributor's sessions work on their own branches `work/<first-name>-<task>` only** (one branch per course or task) and reach `staging` through a pull request that Brahim's session audits and Brahim merges.
 2. **Never push to, merge into, rebase onto, reset or force-push `main`.** `main` is the live app used by real learners. Publishing is done by a separate reviewing session, together with Brahim, after his approval. If something must go live urgently, say so to Brahim and stop. Never merge pull requests yourself.
 3. **Never handle passwords.** Each person signs in themselves. **Never ask for, store or use the Supabase `service_role` key.** Only the public anon key in `supabase-config.js` is used. Admin access is limited to brahim.eloidii@gmail.com. SQL scripts are run by Brahim himself in Supabase.
 4. **Test before every push** (`docs/WORKFLOW.md`, section "Before you push"). Never push a change you have not checked in a browser at phone size.

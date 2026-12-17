@@ -33,15 +33,15 @@ Good models to copy: `courses/issb.js` (a deep course in one file), `courses/sas
 ## Your routine (every session)
 
 1. Start from the latest test version:
-   `git fetch origin && git checkout work/<first-name> 2>/dev/null || git checkout -b work/<first-name> origin/staging`
+   **one branch per course or task**, started from the latest staging: `git fetch origin && git checkout -b work/<first-name>-<task> origin/staging` (for example `work/sicypher-i26`). Never stack a second course on a branch whose pull request is still open: start a new branch from staging instead.
    then `git merge origin/staging` so you build on what Brahim pushed since.
 2. Set your name and your own email once, so every commit shows who made it: `git config user.name "<First Last>"` and `git config user.email "<your email>"`. Never commit as noreply@anthropic.com.
 3. Work in small commits, one subject each, message in English.
 4. Run the checks in `docs/WORKFLOW.md` ("Before you push") for every course you touched. All must pass.
 5. Add your entry at the top of `docs/REVIEW-LOG.md` (template inside, **Author** filled in, status "waiting for audit").
 6. If you added or deepened a course, run `node tools/course-status.js` and commit `docs/COURSES.md`.
-7. Push your branch: `git push origin work/<first-name>`.
-8. Open a pull request into `staging` (not `main`), and fill in the template: `gh pr create --base staging --head work/<first-name>`, or if that is refused, `gh api repos/Theeluvatar/ankaa-academy/pulls -f title='…' -f head='work/<first-name>' -f base='staging' -f body='…'`. Your work does not exist for Brahim until this pull request is open. Check it appears at https://github.com/Theeluvatar/ankaa-academy/pulls.
+7. Push your branch the same day you finish, even if earlier pull requests are still waiting: `git push origin work/<first-name>-<task>`. Work kept only on your computer can be lost.
+8. Open a pull request into `staging` (not `main`), and fill in the template: `gh pr create --base staging --head work/<first-name>-<task>`, or if that is refused, `gh api repos/Theeluvatar/ankaa-academy/pulls -f title='…' -f head='work/<first-name>-<task>' -f base='staging' -f body='…'`. Your work does not exist for Brahim until this pull request is open. Check it appears at https://github.com/Theeluvatar/ankaa-academy/pulls.
 9. Tell Brahim it is ready. His Claude session audits the pull request with `docs/AUDIT.md`; Brahim merges it, or you get a list of changes to make on the same branch.
 
 Your work appears on the test version only after the merge. Before that, test locally (`docs/WORKFLOW.md`, "Testing tips").
