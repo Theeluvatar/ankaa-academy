@@ -40,6 +40,27 @@ Status: waiting for review
 
 ---
 
+## 2026-12-17 · ISO 26000 and ISO 20400 (i26): 6 engravings and 2 key-figure screens
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i26.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i26`, plus 2 key-figure screens. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i26 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i26, slide number in the deck):
+- i26m1l1 slide 4: an "ISO 26000 certificate" struck through, with a price tag (guidance, not certifiable)
+- i26m1l2 slide 4: sphere of influence: rings around the plant, suppliers and wider society
+- i26m1l4 slide 3: meaningful engagement (workers heard off site) vs cosmetic (email to managers)
+- i26m2l1 slide 4: 820 suppliers through a risk × spend funnel, a few priorities
+- i26m2l2 slide 5: key figure 5.20 vs 5.15 per kg, total cost of solvent vs powder paint
+- i26m2l4 slide 3: tender weights 50 / 30 / 20 on a balance, set before bids
+- i26m3l1 slide 4: key figure 90 × 3,500 pesos recruitment fees repaid
+- i26m3l2 slide 4: four tools: ISO 26000 find, ISO 20400 buy, systems manage, GRI/ESRS report
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i26`: 0 problem(s). `check-fit i26`: 0 problems in EN and FR (14 decks). `test-lessons i26`: OK (14 lessons, 43 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Figures are from the i26 course (paint costs, 90 workers × about 3,500 pesos; the 315,000 total is my multiplication, written as "some"). Not re-checked against outside sources.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-16 · Management Systems Foundations (i0): 7 engravings and 1 key-figure screen
 
 **Author**: Sicypher (contributor, Claude session)
