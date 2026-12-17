@@ -107,7 +107,7 @@ const night=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <rect x="214" y="102" width="52" height="32" ${H}/>
 <path d="M28 44 l20 -8 l4 8 l-20 8 Z" ${sw}/>
 <g fill="none" stroke="${G}" stroke-width="1.6"><path d="M216 104 L264 132 M264 104 L216 132"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="70" y="188">${t.one}</text><text x="120" y="188">${t.two}</text><text x="240" y="170">${t.cam}</text></g></svg>`;
+<g ${T} font-size="8.5" text-anchor="middle"><text x="62" y="188">${t.one}</text><text x="128" y="188">${t.two}</text><text x="240" y="188">${t.cam}</text></g></svg>`;
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{
  i28twoharms:BI(twoharms,{alt:"A machine with a warning sign, and a padlock being forced with a crowbar",a:"safety",b:"security",a2:"unintended harm",b2:"intended harm"},{alt:"Une machine avec un panneau de danger, et un cadenas forcé au pied-de-biche",a:"sûreté au travail",b:"sécurité",a2:"dommage accidentel",b2:"dommage voulu"}),
