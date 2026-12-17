@@ -18,6 +18,12 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · Brahim (Claude session) · garden orchard for finished courses (test only)
+- What: with 3 or more finished courses, they gather into one "Your orchard" (a small fruit tree each, up to 15); tap opens My courses. In-progress courses stay as plants.
+- Where: test version, new look, Garden (needs 3+ completed courses).
+- Tested: simulated 14 completed at 411x760 day EN and 360x640 night FR, no errors, tap opens My courses, garden height 2522 to 1020. Contrast 0 problems. Not tried on a real phone.
+- Status: waiting for review.
+
 ## 2026-12-17 · Brahim (Claude session) · forest path, leaf flight, My courses, garden fix (test only)
 - What: new-look course path is now a walk through the woods (as in the approved preview); leaves fly to the counter after a lesson; My courses in the new style; "Plant a course" no longer floats in the sky (one free plot, always on grass).
 - Where: test version, new look: a course, then finish a lesson; My courses; Garden.
