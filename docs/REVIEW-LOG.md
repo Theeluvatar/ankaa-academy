@@ -18,6 +18,12 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · Brahim (Claude session) · tab bar pushed off screen on phone (test only)
+- What: on Brahim's phone the bottom tab bar sat below the visible screen on My courses. Added a correction that lifts the tab bar and the next-lesson card by the hidden height.
+- Where: test version, new look, My courses on a phone.
+- Tested: desktop browser at 411x650 (no change, lift is 0). The phone fault could not be reproduced here, so this is untested on the real device.
+- Status: waiting for review.
+
 ## 2026-12-17 · Brahim (Claude session) · preview features brought into the app (test only)
 - What: garden fits one screen (scene shrinks to fit, orchard from 2 finished courses), glass "next lesson" card, zoom from garden into a course, shake + buzz on locked stones, sticky glass course header with progress, plant on the path grows with progress, glass/glow lesson answers with shake on wrong, fade when switching day/night.
 - Where: test version, new look: Garden, tap a plant, tap a locked stone, open a lesson.

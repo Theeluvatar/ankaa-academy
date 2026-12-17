@@ -192,3 +192,5 @@ html.ui2 .slide .btn,html.ui2 .ltop~* .btn.gold{border-radius:27px}
 html.ui2 .ltop .xbtn{border-radius:50%;background:var(--u2glass);border:1px solid var(--u2edge)}
 html.ui2 .dots i{height:6px;border-radius:6px}
 html.ui2 .dots i.on{background:linear-gradient(90deg,#FFE7A8,#F2BE45);box-shadow:0 0 10px rgba(242,190,69,.7)}
+
+html.ui2 .tabs,html.ui2 .u2dock{translate:0 calc(var(--u2lift,0px) * -1)}

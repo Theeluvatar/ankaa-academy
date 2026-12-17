@@ -407,6 +407,10 @@ function fly(from,to){
     an.onfinish=()=>{l.remove(); show(k===n-1?S.pts:from+Math.round((to-from)*(k+1)/n)); chip.animate([{scale:1},{scale:1.22},{scale:1}],{duration:220}); try{navigator.vibrate&&S.hap&&navigator.vibrate(6)}catch(e){}};}
 }
 addEventListener("resize",()=>{chrome(); paintForest();});
+/* some phone browsers lay the page out taller than what is visible (custom tabs, hiding toolbars): lift fixed bars by the difference */
+function lift(){ const v=window.visualViewport; if(!v) return; const d=Math.round(document.documentElement.clientHeight-(v.height+v.offsetTop)); document.documentElement.style.setProperty("--u2lift",(d>8&&d<260?d:0)+"px"); }
+if(window.visualViewport){ visualViewport.addEventListener("resize",lift); visualViewport.addEventListener("scroll",lift); }
+addEventListener("scroll",lift,{passive:true}); addEventListener("resize",lift); setTimeout(lift,300);
 const shade=()=>document.body.classList.toggle("u2-scrolled",window.scrollY>24);
 addEventListener("scroll",shade,{passive:true});
 if(!document.getElementById("u2font")){const f=document.createElement("link"); f.id="u2font"; f.rel="stylesheet"; f.href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap"; document.head.appendChild(f);}
