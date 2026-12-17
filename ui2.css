@@ -193,4 +193,8 @@ html.ui2 .ltop .xbtn{border-radius:50%;background:var(--u2glass);border:1px soli
 html.ui2 .dots i{height:6px;border-radius:6px}
 html.ui2 .dots i.on{background:linear-gradient(90deg,#FFE7A8,#F2BE45);box-shadow:0 0 10px rgba(242,190,69,.7)}
 
-html.ui2 .tabs,html.ui2 .u2dock{translate:0 calc(var(--u2lift,0px) * -1)}
+/* anchor the bars to the SMALL viewport (browser toolbars shown), so a bottom toolbar never hides them */
+@supports (height:100svh){
+html.ui2 .tabs{bottom:auto;top:100svh;translate:0 calc(-100% - 12px)}
+html.ui2 .u2dock{bottom:auto;top:100svh;translate:0 calc(-100% - 98px - env(safe-area-inset-bottom,0px))}
+}

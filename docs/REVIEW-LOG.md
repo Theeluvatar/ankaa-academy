@@ -18,6 +18,12 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · Brahim (Claude session) · tab bar hidden under phone toolbar (test only)
+- What: on Brahim's phone (Chrome with a bottom toolbar) the tab bar slid under the toolbar on every page except the Garden, because those pages scroll. Bars are now anchored to the small viewport (100svh) instead of the bottom edge.
+- Where: test version, new look, any screen reached from the Garden, on a phone.
+- Tested: desktop browser at 411x700: bars end 12px and 98px above the bottom, as before. The phone fault cannot be reproduced here: untested on the real device.
+- Status: waiting for review.
+
 ## 2026-12-17 · Brahim (Claude session) · tab bar pushed off screen on phone (test only)
 - What: on Brahim's phone the bottom tab bar sat below the visible screen on My courses. Added a correction that lifts the tab bar and the next-lesson card by the hidden height.
 - Where: test version, new look, My courses on a phone.
