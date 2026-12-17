@@ -18,6 +18,27 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · Carbon standards (ISO 14064, 14067, 14068) (ic): 6 engravings and 2 key-figure screens
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-ic.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.ic`, plus 2 key-figure screens. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the ic course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course ic, slide number in the deck):
+- icm1l1 slide 5: inventory categories: direct (chimney), imported electricity (pylon), transport (truck)
+- icm1l1c slide 3: inventory total of 43,300 t kept apart from carbon credits: never netted
+- icm1l1d slide 5: key figure 72 %: category 4 (purchased products) is 31,000 of 43,300 tCO2e
+- icm4l1 slide 4: materiality: a 5 % slice of the GHG statement under a magnifying glass
+- icm2l1 slide 6: one 4-inch gate valve, cradle to gate: steel, valve, factory gate
+- icm2l3 slide 4: one gas meter, two products: allocation by mass, valves 60 % and brackets 40 %
+- icm2l4 slide 4: key figure 46 kg CO2e per valve, cradle to gate, 82 % from steel
+- icm3l1 slide 6: ISO 14068-1 order: reduce, remove, then offset what remains
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ic`: 0 problem(s). `check-fit ic`: 0 problems in EN and FR (16 decks). `test-lessons ic`: OK (16 lessons, 57 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the ic course. 72 % is my arithmetic (31,000 / 43,300 from the course's category chart). The 60 / 40 % allocation split follows the course's tonnages (1,800 / 1,200); the lesson's own exercise remains the reference.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-17: New app look (switchable layer), first version
 
 Author: Brahim (Claude session)
