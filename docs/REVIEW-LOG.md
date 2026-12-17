@@ -18,6 +18,26 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · ISO/UNDP 53001 (i53): 6 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i53.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i53`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i53 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i53, slide number in the deck):
+- i53m1l1 slide 5: a wall of eleven goal tiles beside an empty evidence folder (case: logos without evidence)
+- i53m1l2 slide 4: value chain: steel and paint, Cordova, truck makers, end of life
+- i53m1l4 slide 4: trade-off: air-dry washer saves water, uses 30 % more electricity
+- i53m2l2 slide 3: input, output, outcome, impact as four steps (120,000 spent, 40 trained, 31 hired)
+- i53m2l4 slide 4: data quality: water per part measured vs steel emissions estimated
+- i53m2l5 slide 3: key figure −18 % water per part at Monterrey since 2024
+- i53m3l2 slide 3: 53001 manages, GRI or ESRS disclose, assurance checks
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i53`: 0 problem(s). `check-fit i53`: 0 problems in EN and FR (13 decks). `test-lessons i53`: OK (13 lessons, 38 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i53 course. The goal tiles are plain squares on purpose: no UN SDG icons are reproduced.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-17: New app look (switchable layer), first version
 
 Author: Brahim (Claude session)
