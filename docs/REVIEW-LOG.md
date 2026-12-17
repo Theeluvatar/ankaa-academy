@@ -18,6 +18,16 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17: Path garden, lesson names on the course path, course drawings back
+
+- Author: Claude (Brahim's session)
+- What: in the switchable layer only. Garden is now one meadow growing upward along a path, with the daily card on a pole (mockup A). Each stone on the course path has its lesson name beside it. Explore shows each course's own drawing instead of the same pot; the course drawing is back on top of the course page.
+- Why: Brahim chose A, asked for lesson names, and found the Explore icons repetitive.
+- Where to look: test version, Garden, any course, Explore.
+- How tested: phone size 411x760 and 360x640, day and night, EN and FR; lesson test c1, contrast, fit, case order. Not tried on a real phone.
+- Uncertain: long course names are shortened with "…" under garden plants.
+- Status: waiting for review
+
 ## 2026-12-17: New look for Explore, Profile and Badges (test version)
 
 - Author: Claude (Brahim's session)

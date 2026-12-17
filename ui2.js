@@ -57,52 +57,50 @@ function chrome(){
     if(a){p.style.opacity=1; p.style.width=a.offsetWidth+"px"; p.style.transform=`translateX(${a.offsetLeft}px)`;} else p.style.opacity=0;}
 }
 
-/* ---------- garden ---------- */
+/* ---------- garden: one meadow that grows upward along a path, with a pole for the daily card ---------- */
 function seeded(s){return function(){s=(s*16807)%2147483647; return (s-1)/2147483646;};}
-const tree=(x,y,s,a,b)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="2" rx="26" ry="7" fill="#000" opacity=".15"/><rect x="-5" y="-26" width="10" height="28" rx="4" fill="#7A5230"/><circle cy="-48" r="28" fill="${b}"/><circle cx="-7" cy="-55" r="20" fill="${a}"/></g>`;
-const bush=(x,y,s,c,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="3" rx="30" ry="6" fill="#000" opacity=".14"/><circle cx="-14" cy="-8" r="14" fill="${d}"/><circle cx="13" cy="-8" r="15" fill="${d}"/><circle cy="-17" r="18" fill="${c}"/></g>`;
-/* growth stages 0..4: seed, sprout, young plant, tree, flowering */
+const lf=(x,y,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="5.5" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`;
+/* one size scale for every stage: seed, sprout, young plant, tree, flowering tree */
 function plant(st){
-  let s=`<ellipse cy="2" rx="${[18,22,26,30,38][st]}" ry="${[6,7,8,9,10][st]}" fill="#6B4428"/>`;
-  if(st===0) return s+`<ellipse cy="-4" rx="7" ry="5" fill="#C99A5B" transform="rotate(-20 0 -4)"/>`;
-  if(st===1) return s+`<g transform="scale(.6)"><path d="M0 0C0-22-2-34 0-48" stroke="#2F8F5B" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M0-42C-8-72-40-76-52-68-44-42-20-34 0-42z" fill="#4CC07A"/><path d="M0-48C6-82 38-90 54-80 48-54 24-40 0-48z" fill="#6BD98F"/></g>`;
-  if(st===2) return s+`<path d="M0 0V-56" stroke="#2F8F5B" stroke-width="5" stroke-linecap="round"/>`+[[-1,20,"#4CC07A"],[1,31,"#6BD98F"],[-1,43,"#6BD98F"],[1,52,"#4CC07A"]].map(([d,h,c])=>`<ellipse cx="${d*12}" cy="${-h}" rx="13" ry="6.5" fill="${c}" transform="rotate(${d*-28} ${d*12} ${-h})"/>`).join("")+`<circle cy="-60" r="8" fill="#6BD98F"/>`;
-  if(st===3) return s+tree(0,0,1.3,"#5DBB63","#3E9C55");
-  return s+tree(0,0,1.65,"#5DBB63","#3E9C55")+[[-25,-84],[7,-108],[27,-80],[-9,-68],[-34,-64],[21,-57],[-18,-100],[34,-97]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#FFB3C4"/><circle cx="${x}" cy="${y}" r="1.6" fill="#FFD45C"/>`).join("");
+  if(st===0) return `<ellipse cy="-27" rx="7" ry="5" fill="#C99A5B" transform="rotate(-20 0 -27)"/>`;
+  if(st===1) return `<path d="M0-25V-40" stroke="#2F8F5B" stroke-width="4" stroke-linecap="round"/>`+lf(-9,-42,28,"#4CC07A")+lf(9,-44,-28,"#6BD98F");
+  if(st===2) return `<path d="M0-25V-58" stroke="#2F8F5B" stroke-width="4" stroke-linecap="round"/>`+lf(-10,-38,26,"#4CC07A")+lf(10,-45,-26,"#6BD98F")+lf(-9,-53,30,"#6BD98F")+lf(8,-59,-34,"#4CC07A");
+  return `<rect x="-3.5" y="-52" width="7" height="28" rx="3" fill="#7A5230"/><circle cy="-60" r="21" fill="#3E9C55"/><circle cx="-5" cy="-65" r="15" fill="#5DBB63"/>`+(st===4?[[-13,-66],[4,-75],[13,-58],[-3,-53],[10,-70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#FFB3C4"/>`).join(""):"");
 }
 const stageOf=(c)=>{const g=growth(c),n=nDone(c); return g>=1?4:n===0?0:g<.34?1:g<.67?2:3;};
-/* positions in a 390 x 764 scene: the first is the current course, front left */
-const SPOTS=[[112,500,1.15],[314,486,.85],[72,374,.6],[292,388,.58],[186,372,.5]];
+const soil=`<ellipse rx="44" ry="13" fill="#8A5A36"/><ellipse cy="-2" rx="37" ry="9" fill="#70472A"/>`;
+const tree=(x,y,s,a,b)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity=".9"><rect x="-4" y="-18" width="8" height="20" rx="3" fill="#8E6A4C"/><circle cy="-32" r="20" fill="${b}"/><circle cx="-5" cy="-37" r="13" fill="${a}"/></g>`;
+function lines(t,max){ const out=[""]; t.split(" ").forEach(x=>{const k=out.length-1; if(!out[k]) out[k]=x; else if((out[k]+" "+x).length<=max) out[k]+=" "+x; else out.push(x);});
+  if(out.length>2){out.length=2; out[1]=out[1].slice(0,max-1)+"…";} return out.map(l=>l.length>max+2?l.slice(0,max)+"…":l); }
 function scene(planted){
-  const night=modeNow()==="night", R=seeded(11), lift=innerHeight<700?28:0;
-  let b;
-  const g=night?"#2E7A72":"#5DBB63", h=night?"#1F5A5C":"#3E9C55";
+  const night=modeNow()==="night", R=seeded(7), W=411, n=planted.length;
+  const vh=Math.round(innerHeight*W/Math.min(innerWidth,480));
+  const rows=Math.max(3,n+1), H=Math.max(vh,642+(rows-2)*118), base=H-236;
+  const far=night?"#1D4A52":"#A9DB86", near=night?"#163E46":"#93CF70", white=night?"#7F93C4":"#fff", ink=night?"#DCE5FF":"#1F4A2E";
+  let o="";
   if(night){
-    b=`<defs><linearGradient id="u2n" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0A1230"/><stop offset="1" stop-color="#17335A"/></linearGradient><radialGradient id="u2g"><stop stop-color="#FFD978" stop-opacity=".55"/><stop offset="1" stop-color="#FFD978" stop-opacity="0"/></radialGradient></defs><rect x="-300" y="-200" width="990" height="1200" fill="url(#u2n)"/>`;
-    for(let i=0;i<60;i++) b+=`<circle class="u2tw" style="animation-delay:-${f1(R()*4)}s" cx="${f1(R()*380+5)}" cy="${f1(R()*220+90)}" r="${[1,1,1.6,2][i%4]}" fill="#fff"/>`;
-    b+=`<circle cx="315" cy="165" r="60" fill="url(#u2g)"/><path d="M327 140a28 28 0 1 0 12 43 23 23 0 0 1-12-43z" fill="#FFE29A"/><path d="M-300 345H0Q100 270 210 335T390 310H690V1000H-300z" fill="#15304F"/><path d="M-300 450H0Q140 400 250 460T390 440H690V1000H-300z" fill="#122A44"/><path d="M-300 640H0Q120 600 230 650T390 620H690V1000H-300z" fill="#0E2238"/>`;
-  } else {
-    b=`<rect x="-300" y="-200" width="990" height="1200" fill="#BFE6F5"/><circle class="u2glow" cx="315" cy="165" r="48" fill="#FFD45C" opacity=".3"/><circle cx="315" cy="165" r="33" fill="#FFD45C"/><g class="u2cloud" fill="#fff"><ellipse cx="80" cy="190" rx="38" ry="13"/><ellipse cx="96" cy="181" rx="21" ry="15"/><ellipse cx="220" cy="245" rx="30" ry="10"/></g><path d="M-300 345H0Q90 270 190 335T390 312H690V1000H-300z" fill="#A9DB86"/><path d="M-300 450H0Q130 390 250 460T390 445H690V1000H-300z" fill="#8ECC6B"/><path d="M-300 660H0Q120 615 240 675T390 640H690V1000H-300z" fill="#79BC5B"/>`;
+    o+=`<defs><linearGradient id="u2n" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0A1230"/><stop offset="1" stop-color="#1B3A66"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#u2n)"/>`;
+    for(let i=0;i<40;i++) o+=`<circle class="u2tw" style="animation-delay:-${f1(R()*4)}s" cx="${f1(R()*400+5)}" cy="${f1(R()*170+60)}" r="${[1,1,1.5,2][i%4]}" fill="#fff"/>`;
+    o+=`<path d="M356 96a26 26 0 1 0 11 40 21 21 0 0 1-11-40z" fill="#FFE29A"/>`;
+  } else o+=`<rect width="${W}" height="${H}" fill="#BFE6F5"/><circle class="u2glow" cx="345" cy="116" r="40" fill="#FFD45C" opacity=".3"/><circle cx="345" cy="116" r="26" fill="#FFD45C"/><g class="u2cloud" fill="#fff"><ellipse cx="90" cy="104" rx="36" ry="11"/><ellipse cx="104" cy="95" rx="19" ry="13"/><ellipse cx="240" cy="166" rx="28" ry="9"/></g>`;
+  o+=`<path d="M0 ${H}V240Q100 190 210 232T411 215V${H}z" fill="${far}"/><path d="M0 ${H}V300Q180 262 411 300V${H}z" fill="${near}"/><path d="M0 246H411M0 256H411" stroke="${white}" stroke-width="4"/>`;
+  for(let x=6;x<411;x+=22) o+=`<path d="M${x-4} 264v-24l4-6 4 6v24z" fill="${white}"/>`;
+  const tg=night?["#2F6F6A","#245A5C"]:["#86C28A","#6FAF78"];
+  o+=tree(38,240,1,...tg)+tree(78,236,.7,...tg)+tree(372,232,1.05,...tg);
+  let d=`M205 ${H}`; for(let y=H-90,i=0;y>300;y-=118,i++) d+=` S${i%2?150:262} ${y+40} 205 ${y-40}`;
+  o+=`<path d="${d}" stroke="${night?"#31507E":"#F1DDB0"}" stroke-width="40" fill="none" stroke-linecap="round" opacity="${night?.6:1}"/>`;
+  o+=`<g pointer-events="none">`; for(let i=0;i<rows*11;i++){const x=f1(R()*W),y=f1(R()*(H-330)+310);
+    o+=night?(i%3?"":`<g class="u2fly" style="animation-delay:-${f1(R()*6)}s"><circle cx="${x}" cy="${y}" r="2" fill="#FFE29A"/></g>`):`<g transform="translate(${x} ${y})"><path d="M0 0v7" stroke="#4E9447" stroke-width="1.5"/><circle r="3.2" fill="${["#fff","#FFD45C","#FF9FB2","#C9B6FF"][i%4]}"/></g>`;}
+  o+="</g>";
+  for(let i=rows-1;i>=0;i--){
+    const left=i<2||i%2===1, x=left?92:318, y=i===0?base:base-150-(i-1)*118;
+    if(i<n){ const c=planted[i], name=lines(tx(c.short||c.t),22), sub=`${nDone(c)}/${lessonsOf(c).length}`, th=name.length*13+19, wd=Math.max(...name.map(l=>l.length*6.6),40)+22;
+      o+=`<g class="u2tree" data-open="${c.id}" role="button" tabindex="0" aria-label="${esc(tx(c.t))} · ${sub}" transform="translate(${x} ${y})"><rect x="-60" y="-100" width="120" height="${th+116}" fill="transparent"/>${soil}<g transform="scale(1.25) translate(0 22)"><g class="u2grow">${plant(stageOf(c))}</g></g><g transform="translate(0 15)"><rect x="${-wd/2}" width="${wd}" height="${th}" rx="12" fill="#fff"/>${name.map((l,k)=>`<text y="${14+k*13}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#162546">${esc(l)}</text>`).join("")}<text y="${14+name.length*13}" text-anchor="middle" font-size="10" font-weight="800" fill="#6C7890">${sub}</text></g></g>`;
+    } else if(i<n+2) o+=`<g class="u2plot" data-go="explore" role="button" tabindex="0" transform="translate(${x} ${y})"><rect x="-55" y="-48" width="110" height="86" fill="transparent"/><ellipse rx="44" ry="13" fill="#9C6B43" opacity=".75"/><path d="M-30-3h60M-33 4h66" stroke="#70472A" stroke-width="2" stroke-linecap="round" opacity=".6"/><circle cy="-22" r="15" fill="#fff"/><path d="M-6-22h12M0-28v12" stroke="#B9861B" stroke-width="3" stroke-linecap="round"/><text y="30" text-anchor="middle" font-size="11" font-weight="900" fill="${ink}">${w("Plant a course","Planter un cours")}</text></g>`;
   }
-  const sway=(x,y,d,inner)=>`<g class="u2sway" style="transform-origin:${x}px ${y}px;animation-delay:-${d}s">${inner}</g>`;
-  b+=sway(36,365,1,tree(36,365,.85,g,h))+sway(78,350,3,tree(78,350,.6,g,h))+sway(356,370,2,tree(356,370,1,g,h))+sway(365,520,4,tree(365,520,.8,g,h))+bush(26,540,1,g,h);
-  b+=`<path d="M150 900C130 690 250 650 215 570S150 470 205 400 190 350 200 330" stroke="${night?"#31507E":"#F1DDB0"}" stroke-width="30" fill="none" stroke-linecap="round" opacity="${night?.45:1}"/>`;
-  b+=`<ellipse cx="322" cy="418" rx="50" ry="15" fill="${night?"#1F4D78":"#8FD0EA"}"/>`;
-  const ink=night?"#C9D3F0":"#1F4A2E";
-  /* empty plots invite a new course */
-  for(let i=planted.length;i<3;i++){const [x,y0]=SPOTS[i], y=y0-lift;
-    b+=`<g class="u2plot" data-go="explore" role="button" tabindex="0" transform="translate(${x} ${y})"><rect x="-55" y="-52" width="110" height="94" fill="transparent"/><ellipse rx="36" ry="12" fill="none" stroke="${night?"#8FA2D6":"#fff"}" stroke-width="3" stroke-dasharray="7 7"/><circle cy="-24" r="17" fill="#fff"/><path d="M-7-24h14M0-31v14" stroke="#B9861B" stroke-width="3.5" stroke-linecap="round"/><text y="31" text-anchor="middle" font-size="12" font-weight="800" fill="${ink}">${w("Plant a course","Planter un cours")}</text></g>`;}
-  /* one plant per course, back to front */
-  planted.slice(0,SPOTS.length).map((c,i)=>({c,i})).sort((a,b)=>SPOTS[a.i][1]-SPOTS[b.i][1]).forEach(({c,i})=>{
-    const [x,y0,s]=SPOTS[i], y=y0-lift, st=stageOf(c), nm=tx(c.short||c.t), name=nm.length>14?nm.slice(0,13).trim()+"…":nm, lab=`${name} · ${nDone(c)}/${lessonsOf(c).length}`, wd=Math.round(lab.length*6.3+22), lx=Math.min(Math.max(x,wd/2+6),384-wd/2);
-    b+=`<g class="u2tree" data-open="${c.id}" role="button" tabindex="0" aria-label="${esc(tx(c.t))} · ${nDone(c)}/${lessonsOf(c).length}">${i===0&&night?`<circle cx="${x}" cy="${y-20}" r="80" fill="url(#u2g)"/>`:""}<rect x="${x-50}" y="${y-110*s}" width="100" height="${110*s+34}" fill="transparent"/><g transform="translate(${x} ${y}) scale(${s})"><g class="u2grow">${plant(st)}</g></g><g transform="translate(${lx} ${y+14})"><rect x="${-wd/2}" width="${wd}" height="22" rx="11" fill="#fff"/><text y="15" text-anchor="middle" font-size="11.5" font-weight="900" fill="#162546">${esc(lab)}</text></g></g>`;});
-  /* card of the day on a signpost */
-  if(todayCard()){const done=S.cardDay===today();
-    b+=`<g class="u2post ${done?"done":""}" data-gcard="1" role="button" tabindex="0" aria-label="${w("Card of the day","Carte du jour")}" transform="translate(204 456)"><rect x="-30" y="-56" width="60" height="96" fill="transparent"/><rect x="-4" y="-6" width="8" height="40" rx="3" fill="#7A5230"/><g class="u2swing"><rect x="-21" y="-48" width="42" height="52" rx="9" fill="${done?"#FBF6EA":"#1F3A6B"}" stroke="#F2BE45" stroke-width="3"/><text y="-13" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" font-weight="700" fill="${done?"#2E9E6B":"#F2BE45"}">${done?"✓":"?"}</text></g></g>`;}
-  b+=`<g pointer-events="none">`; for(let i=0;i<24;i++){const x=f1(R()*360+15),y=f1(R()*170+370);
-    b+=night?`<g class="u2fly" style="animation-delay:-${f1(R()*6)}s"><circle cx="${x}" cy="${y}" r="8" fill="url(#u2g)"/><circle cx="${x}" cy="${y}" r="2" fill="#FFE29A"/></g>`:`<circle cx="${x}" cy="${y}" r="3.2" fill="${["#fff","#FFD45C","#FF9FB2"][i%3]}"/>`;}
-  b+="</g>";
-  return `<svg class="u2scene" viewBox="0 0 390 764" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${w("Your garden","Votre jardin")}">${b}</svg>`;
+  if(todayCard()){ const done=S.cardDay===today(), lab=w("Card of the day","Carte du jour");
+    o+=`<g class="u2post ${done?"done":""}" data-gcard="1" role="button" tabindex="0" aria-label="${lab}" transform="translate(284 ${base+24})"><rect x="-55" y="-140" width="120" height="178" fill="transparent"/><ellipse rx="26" ry="7" fill="#000" opacity=".18"/><rect x="-6" y="-128" width="12" height="130" rx="4" fill="#8A5A36"/><rect x="-6" y="-128" width="4" height="130" rx="2" fill="#A8744A"/><circle cy="-132" r="8" fill="#F2BE45"/><path d="M0-112h44" stroke="#70472A" stroke-width="6" stroke-linecap="round"/><path d="M0-92 22-112" stroke="#70472A" stroke-width="4"/><g class="u2swing"><path d="M18-110v10M42-110v10" stroke="#B9861B" stroke-width="2"/><g transform="translate(30 -100)"><rect x="-23" width="46" height="60" rx="8" fill="${done?"#FBF6EA":"#1F3A6B"}" stroke="#F2BE45" stroke-width="3"/><text y="42" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="34" font-weight="700" fill="${done?"#2E9E6B":"#F2BE45"}">${done?"✓":"?"}</text></g></g><g transform="translate(8 14)"><rect x="-56" width="112" height="22" rx="11" fill="#1F3A6B"/><text y="15" text-anchor="middle" font-size="11" font-weight="900" fill="#FFE29A">${lab}</text></g></g>`; }
+  return `<svg class="u2scene" viewBox="0 0 ${W} ${H}" role="group" aria-label="${w("Your garden","Votre jardin")}">${o}</svg>`;
 }
 const classicHome=viewHome;
 viewHome=function(){
@@ -111,23 +109,19 @@ viewHome=function(){
     const planted=Object.values(LIVE).filter(x=>x&&x.modules&&(x.id===c.id||(nDone(x)>0&&!(S.hid||{})[x.id]))).sort((a,b)=>(b.id===c.id)-(a.id===c.id));
     const grown=planted.reduce((a,x)=>a+nDone(x),0);
     return `<div class="u2home">${scene(planted)}
-      <div class="u2title"><h1>${w("Your garden","Votre jardin")}</h1><p>${planted.length} ${w(planted.length>1?"courses planted":"course planted",planted.length>1?"cours plantés":"cours planté")} · ${grown} ${w(grown===1?"lesson done":"lessons done",grown===1?"leçon terminée":"leçons terminées")}</p>${planted.length>SPOTS.length?`<button class="u2more" data-go="mycourses">+${planted.length-SPOTS.length} ${w("more","autres")}</button>`:""}</div>
-      <div class="u2next"><p><b>${esc(nl?tx(nl.l.t):t("all_done"))}</b>${nl?` <span>· ${nl.l.min} ${t("min")}</span>`:""}</p>
-        <button class="btn gold u2cta" ${nl?`data-lesson="${nl.m.id}:${nl.l.id}"`:`data-cert="1"`}>${nl?(nDone(c)?xt("resume"):w("Plant the first leaf","Planter la première feuille")):t("cert_open")}</button></div></div>`;
+      <div class="u2title"><h1>${w("Your garden","Votre jardin")}</h1><p>${planted.length} ${w(planted.length>1?"courses planted":"course planted",planted.length>1?"cours plantés":"cours planté")} · ${grown} ${w(grown===1?"lesson done":"lessons done",grown===1?"leçon terminée":"leçons terminées")}</p></div>
+      <button class="btn gold u2cta u2next" ${nl?`data-lesson="${nl.m.id}:${nl.l.id}"`:`data-cert="1"`}>${nl?`${nDone(c)?xt("resume"):w("Plant the first leaf","Planter la première feuille")}<small>${esc(tx(c.short||c.t))}</small>`:t("cert_open")}</button></div>`;
   }catch(e){ console.error("ui2 home",e); return classicHome(); }
 };
 
-/* ---------- a plant in a pot (Explore tiles): one size scale for every stage ---------- */
-const lf=(x,y,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="5.5" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`;
-function pot(st,wd){let s="";
-  if(st<=1) s=`<path d="M0-25V-40" stroke="#2F8F5B" stroke-width="4" stroke-linecap="round"/>`+lf(-9,-42,28,"#4CC07A")+lf(9,-44,-28,"#6BD98F");
-  else if(st===2) s=`<path d="M0-25V-58" stroke="#2F8F5B" stroke-width="4" stroke-linecap="round"/>`+lf(-10,-38,26,"#4CC07A")+lf(10,-45,-26,"#6BD98F")+lf(-9,-53,30,"#6BD98F")+lf(8,-59,-34,"#4CC07A");
-  else s=`<rect x="-3.5" y="-52" width="7" height="28" rx="3" fill="#7A5230"/><circle cy="-60" r="21" fill="#3E9C55"/><circle cx="-5" cy="-65" r="15" fill="#5DBB63"/>`+(st===4?[[-13,-66],[4,-75],[13,-58],[-3,-53],[10,-70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#FFB3C4"/>`).join(""):"");
-  return `<svg viewBox="-34 -88 68 94" width="${wd}" height="${Math.round(wd*94/68)}" aria-hidden="true">${s}<path d="M-19-24h38l-6 22q-1 4-5 4h-16q-4 0-5-4z" fill="#C9744A"/><rect x="-22" y="-28" width="44" height="8" rx="3" fill="#DC8A5E"/></svg>`;
-}
+/* ---------- each course's own drawing, cropped to a thumbnail ---------- */
+const thumb=c=>coverSVG(c.id,domOf(c)).replace('viewBox="0 0 360 160"','viewBox="194 18 168 136"');
+const TILEART={sus:"c1",sc:"sl",ai:"ai1",iso:"i9",opex:"lg",ene:"jt"};
+const motif=k=>`<svg class="u2motif" viewBox="194 18 168 136" aria-hidden="true">${MOTIF[TILEART[k]]||""}</svg>`;
+
 const DOMS={sus:"#27795E",sc:"#A8651C",ai:"#4A59BE",iso:"#177389",opex:"#7A49AE",ene:"#B4532A"};
 const domOf=c=>DOMAIN[c.id]||"sus";
-const row=(c)=>`<button class="u2g u2li" data-open="${c.id}"><span class="u2ic" style="background:${DOMS[domOf(c)]}26">${pot(1,28)}</span><span class="u2tx"><b>${esc(tx(c.t))}</b><small>${lessonsOf(c).length} ${t("lessonsW")}${nDone(c)?` · ${pct(c)}%`:""}</small></span><em>›</em></button>`;
+const row=(c)=>`<button class="u2g u2li" data-open="${c.id}"><span class="u2thumb">${thumb(c)}</span><span class="u2tx"><b>${esc(tx(c.t))}</b><small>${lessonsOf(c).length} ${t("lessonsW")}${nDone(c)?` · ${pct(c)}%`:""}</small></span><em>›</em></button>`;
 
 /* ---------- Explore: themes first ---------- */
 const classicExplore=viewExplore;
@@ -138,7 +132,7 @@ viewExplore=function(){
     let body;
     if(f==="all"){
       const next=all.filter(c=>!nDone(c)&&c.id!==cur().id).sort((a,b)=>(domOf(b)===domOf(cur()))-(domOf(a)===domOf(cur()))).slice(0,3);
-      body=`<div class="u2doms">${keys.map((k,i)=>`<button class="u2dom" data-exf="${k}" style="background:${DOMS[k]}"><b>${xt(k)}</b><small>${all.filter(c=>domOf(c)===k).length} ${w("courses","cours")}</small>${pot(2+i%3,56)}</button>`).join("")}</div>
+      body=`<div class="u2doms">${keys.map((k,i)=>`<button class="u2dom" data-exf="${k}" style="background:${DOMS[k]}"><b>${xt(k)}</b><small>${all.filter(c=>domOf(c)===k).length} ${w("courses","cours")}</small>${motif(k)}</button>`).join("")}</div>
         <h2 class="u2h">${w("Good next step for you","Une bonne suite pour vous")}</h2>${next.map(row).join("")}`;
     } else {
       body=`<button class="u2pillbtn" data-exf="all">‹ ${w("All themes","Tous les thèmes")}</button><h2 class="u2h" style="color:${DOMS[f]}">${xt(f)}</h2>${all.filter(c=>domOf(c)===f).map(row).join("")||`<p class="muted">${t("soon")}</p>`}`;
@@ -271,18 +265,18 @@ function info(n,c){
 }
 viewCourse=function(){
   try{
-    const c=cur(), list=nodes(c), OFF=[0,-88,-112,-62,28,92,104,48];
+    const c=cur(), list=nodes(c), OFF=[-44,-96,-116,-70,44,96,116,70];
     let k=0;
     const rows=list.map((n,i)=>{
       if(n.banner) return `<div class="u2band"><small>${w("MODULE","MODULE")} ${n.mi+1} · ${n.m.lessons.filter(l=>S.done[l.id]).length}/${n.m.lessons.length}</small><b>${esc(tx(n.m.t))}</b></div>`;
       const dx=OFF[k++%OFF.length];
-      return `<button class="u2node ${n.state}" style="--dx:${dx}px" data-u2n="${i}" aria-label="${esc(info(n,c).t)}">${n.state==="now"?`<span class="u2bub">${nDone(c)?w("NEXT","SUITE"):w("START","DÉBUT")}</span>`:""}${stone(n,i)}</button>`;
+      return `<button class="u2node ${n.state}" style="--dx:${dx}px;--adx:${Math.abs(dx)}px" data-u2n="${i}" aria-label="${esc(info(n,c).t)}"><span class="u2lab ${dx<0?"r":"l"}">${esc(n.kind==="quiz"?w("Module quiz","Quiz du module"):info(n,c).t)}</span>${n.state==="now"?`<span class="u2bub">${nDone(c)?w("NEXT","SUITE"):w("START","DÉBUT")}</span>`:""}${stone(n,i)}</button>`;
     });
     let about="";
     if(showAbout[c.id]) about=`<div class="u2about" id="u2about">${classicCourse()}</div>`;
-    return `<div class="u2course"><div class="u2head"><button class="u2back" data-go="home" aria-label="${w("Back to the garden","Retour au jardin")}">‹</button><div><small>${pct(c)}% · ${nDone(c)}/${lessonsOf(c).length} ${xt("lessons")}</small><h1>${esc(tx(c.t))}</h1><div class="u2bar"><i style="width:${pct(c)}%"></i></div></div></div>
+    return `<div class="u2course"><div class="u2cover">${coverSVG(c.id,DOMAIN[c.id]||"sus")}</div><div class="u2head"><button class="u2back" data-go="home" aria-label="${w("Back to the garden","Retour au jardin")}">‹</button><div><small>${pct(c)}% · ${nDone(c)}/${lessonsOf(c).length} ${xt("lessons")}</small><h1>${esc(tx(c.t))}</h1><div class="u2bar"><i style="width:${pct(c)}%"></i></div></div></div>
       <button class="u2aboutbtn" data-u2about="1">${showAbout[c.id]?w("Hide course details","Masquer les détails"):w("Course details","Détails du cours")}</button>${about}
-      <div class="u2path">${rows.reverse().join("")}<svg class="u2sprout" viewBox="-60 -80 120 92" aria-hidden="true">${plant(1)}</svg></div></div>`;
+      <div class="u2path">${rows.reverse().join("")}<svg class="u2sprout" viewBox="-60 -80 120 92" aria-hidden="true">${soil}<g transform="scale(1.25) translate(0 22)">${plant(1)}</g></svg></div></div>`;
   }catch(e){ console.error("ui2 course",e); return classicCourse(); }
 };
 function closeSheet(){ const s=document.getElementById("u2sheet"), v=document.getElementById("u2veil"); if(s){s.classList.remove("on"); v.classList.remove("on");} sheetNode=null; }
@@ -324,6 +318,7 @@ render=function(scroll){
       if(r==="course"&&!S.sub){ const now=app.querySelector(".u2node.now");
         requestAnimationFrame(()=>{ if(now&&!showAbout[cur().id]) now.scrollIntoView({block:"center"}); else if(!showAbout[cur().id]) window.scrollTo(0,document.body.scrollHeight); }); }
     }
+    if(r==="home"&&!S.sub&&(scroll!==false||key!==last.key)) requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight));
     if(last.pts!==null&&S.pts>last.pts) fly();
     last={key,d,pts:S.pts};
   }catch(e){ console.error("ui2",e); }
@@ -337,6 +332,8 @@ function fly(){
     an.onfinish=()=>{l.remove(); t_.animate([{scale:1},{scale:1.18},{scale:1}],{duration:220});};}
 }
 addEventListener("resize",()=>chrome());
+const shade=()=>document.body.classList.toggle("u2-scrolled",window.scrollY>24);
+addEventListener("scroll",shade,{passive:true});
 if(!document.getElementById("u2font")){const f=document.createElement("link"); f.id="u2font"; f.rel="stylesheet"; f.href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap"; document.head.appendChild(f);}
 render(false);
 })();
