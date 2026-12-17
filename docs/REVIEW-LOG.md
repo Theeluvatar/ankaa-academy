@@ -18,6 +18,12 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · Brahim (Claude session) · tab bar still under phone toolbar: page no longer scrolls (test only)
+- What: the 100svh fix did not work on Brahim's phone. Now the page itself never scrolls in the new look; the app area scrolls inside it (same condition as the Garden, where the bar was already correct). Removed the earlier lift code.
+- Where: test version, new look, My courses / Explore / Profile / course path, scroll up and down, change screens.
+- Tested: desktop browser 411x700: page height equals screen height on every tab, content scrolls inside, bar bottom 12px from edge; contrast, lessons and fit checks pass. Phone toolbar still not reproducible here: needs Brahim's check.
+- Status: waiting for review.
+
 ## 2026-12-17 · Brahim (Claude session) · tab bar hidden under phone toolbar (test only)
 - What: on Brahim's phone (Chrome with a bottom toolbar) the tab bar slid under the toolbar on every page except the Garden, because those pages scroll. Bars are now anchored to the small viewport (100svh) instead of the bottom edge.
 - Where: test version, new look, any screen reached from the Garden, on a phone.
