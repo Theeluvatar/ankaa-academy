@@ -1,6 +1,6 @@
 # Course catalogue status
 
-Generated 2026-12-16 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
+Generated 2026-12-17 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
 
 57 courses, 815 lessons. "Engravings" counts the drawings and key-figure screens placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
 
@@ -22,7 +22,7 @@ Generated 2026-12-16 by `node tools/course-status.js` from the app itself. Do no
 | ISO management systems | `i26` | ISO 26000 Social Responsibility and ISO 20400 Sustainable Procurement | 3 | 14 | 44 | 30 | 0 |
 | ISO management systems | `i28` | ISO 28000 Supply Chain Security | 3 | 14 | 43 | 30 | 0 |
 | ISO management systems | `i31` | ISO 31000 Risk Management | 3 | 13 | 41 | 30 | 0 |
-| ISO management systems | `i37` | ISO 37001 Anti-Bribery and ISO 37301 Compliance | 3 | 14 | 46 | 30 | 0 |
+| ISO management systems | `i37` | ISO 37001 Anti-Bribery and ISO 37301 Compliance | 3 | 14 | 45 | 30 | 7 |
 | ISO management systems | `i45` | ISO 45001 Occupational Health and Safety | 5 | 21 | 68 | 36 | 0 |
 | ISO management systems | `i50` | ISO 50001 Energy Management | 4 | 14 | 45 | 30 | 0 |
 | ISO management systems | `i53` | ISO/UNDP 53001 SDG Management Systems | 3 | 13 | 38 | 30 | 0 |

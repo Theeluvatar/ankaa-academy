@@ -18,6 +18,26 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · ISO 37001 and ISO 37301 (i37): 6 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i37.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i37`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i37 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i37, slide number in the deck):
+- i37m1l1 slide 5: border customs booth: facilitation fee offered through the window, refused
+- i37m1l3 slide 4: organization chart: compliance function with direct access to the board
+- i37m2l1 slide 6: gift with value limit and the gifts register
+- i37m2l2 slide 4: unsigned report and a shield: reporter protected
+- i37m2l3 slide 4: separation of duties: order, approve, pay at three desks
+- i37m2l4 slide 5: key figure 39 / 46 high-risk business associates with due diligence completed
+- i37m3l1c slide 3: sealed scrap-tender bids, one tied to the buyer: undeclared conflict of interest
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i37`: 0 problem(s). `check-fit i37`: 0 problems in EN and FR (14 decks). `test-lessons i37`: OK (14 lessons, 45 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i37 course. The scrap-tender drawing shows an undeclared tie without naming its nature, which the course leaves to the lesson.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-17: New app look (switchable layer), first version
 
 Author: Brahim (Claude session)
