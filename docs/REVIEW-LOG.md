@@ -18,6 +18,27 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · ISO 31000 (i31): 7 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i31.js` with 7 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i31`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i31 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i31, slide number in the deck):
+- i31m1l1 slide 3: risk as the effect of uncertainty on an objective: arrow pushed off target, upside or downside
+- i31m1l4 slide 4: risk appetite per objective: worker safety dial near zero, new markets higher
+- i31m2l1 slide 5: bow-tie for the mill outage: causes, preventive and recovery barriers, consequences
+- i31m2l3 slide 5: workshop bias: loudest voice vs scores written alone first
+- i31m2l4 slide 3: key figure 66 k expected loss per year from steel supply (30 + 36)
+- i31m3l1 slide 3: physical climate risks: heat over 42 °C, water rationing, flooded highway
+- i31m3l1b slide 4: three registers (quality, environment, safety) merged into one against objectives
+- i31m3l1c slide 5: three lines model under the governing body
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i31`: 0 problem(s). `check-fit i31`: 0 problems in EN and FR (14 decks). `test-lessons i31`: OK (13 lessons, 41 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i31 course. The 66 k key figure adds the two scenario expected losses shown on the course's own bar chart (30 + 36).
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-17: New app look (switchable layer), first version
 
 Author: Brahim (Claude session)
