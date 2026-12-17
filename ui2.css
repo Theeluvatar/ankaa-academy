@@ -47,7 +47,12 @@ html.ui2 .u2title{position:absolute;left:max(18px,calc(50% - 222px));top:86px;ri
 html.ui2 .u2title h1{font:700 32px/1.05 "Cormorant Garamond",serif;margin:0;color:var(--ink)}
 html.ui2 .u2title p{margin:4px 0 0;font:800 12.5px var(--u2f);color:var(--ink);opacity:.75}
 html.ui2 .u2more{pointer-events:auto;margin-top:8px;border:1px solid var(--u2edge);background:var(--u2glass);color:var(--ink);border-radius:20px;min-height:48px;padding:4px 16px;font:800 12px var(--u2f)}
-html.ui2 .u2next{position:fixed;z-index:5;left:14px;right:14px;bottom:calc(98px + env(safe-area-inset-bottom,0px));max-width:440px;margin:0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:16px;padding-right:16px}
+html.ui2 .u2dock{position:fixed;z-index:5;left:14px;right:14px;bottom:calc(98px + env(safe-area-inset-bottom,0px));max-width:440px;margin:0 auto;padding:12px 14px 12px;border-radius:26px;background:var(--u2glass);border:1px solid var(--u2edge);box-shadow:0 14px 30px -16px rgba(8,16,40,.6),inset 0 1px 0 var(--u2edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html.ui2 .u2dt{margin:0 4px 9px;min-width:0}
+html.ui2 .u2dt small{display:block;font:900 10.5px var(--u2f);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ui2 .u2dt b{display:block;font:700 18px/1.15 "Cormorant Garamond",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+html.ui2 .u2dt b span{font:800 12px var(--u2f);opacity:.65}
+html.ui2 .u2dock .u2next{position:static;width:100% !important;display:block}
 html.ui2 .u2cta{width:100%;min-height:52px;font-size:16px;font-weight:900}
 html.ui2 .u2tree,html.ui2 .u2plot,html.ui2 .u2post{cursor:pointer;outline:none}
 html.ui2 .u2tree:focus-visible,html.ui2 .u2plot:focus-visible,html.ui2 .u2post:focus-visible{outline:2px solid #F2BE45}
@@ -170,3 +175,20 @@ html.ui2 .u2mine .u2tx{display:block;padding:11px 14px 13px}
 html.ui2 .u2mine .u2bar{display:block;margin:8px 0 6px}
 html.ui2 .u2mine small{display:block}
 html.ui2 .u2orch{cursor:pointer}
+@media (max-height:700px){html.ui2 .u2dt small{display:none}html.ui2 .u2dt{margin-bottom:7px}html.ui2 .u2dock{padding:10px 12px}html.ui2 .u2dock .u2cta{min-height:46px}}
+/* shake on locked stones, sticky course header */
+html.ui2 .u2node.u2shake{animation:u2shake .4s}
+@keyframes u2shake{25%{translate:-7px 0}50%{translate:7px 0}75%{translate:-4px 0}}
+html.ui2 .u2course .u2head{position:sticky;top:64px;z-index:6;margin:0 -6px;padding:10px 12px;border-radius:24px;background:var(--u2glass);border:1px solid var(--u2edge);box-shadow:0 10px 24px -14px rgba(8,16,40,.6),inset 0 1px 0 var(--u2edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html.ui2 .u2course .u2head h1{font-size:21px;margin-bottom:5px}
+html.ui2 .u2scene{transform-box:fill-box}
+/* lesson screens: glass options, glowing right answers, shake on wrong, pill buttons */
+html.ui2 .opt{border-radius:22px;background:var(--u2glass);border:1px solid var(--u2edge);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 20px -14px rgba(8,16,40,.5),inset 0 1px 0 var(--u2edge);transition:transform .15s,box-shadow .2s}
+html.ui2 .opt:active{transform:scale(.97)}
+html.ui2 .opt.sel{border-color:#F2BE45;box-shadow:0 0 22px -6px rgba(242,190,69,.8)}
+html.ui2 .opt.right{background:linear-gradient(180deg,rgba(95,210,154,.9),rgba(52,168,115,.9));border-color:#B9F3D3;color:#fff;box-shadow:0 0 26px -4px rgba(76,192,122,.8);animation:u2pop .45s cubic-bezier(.3,1.6,.5,1)}
+html.ui2 .opt.wrong{border-color:#E0795F;animation:u2shake .4s}
+html.ui2 .slide .btn,html.ui2 .ltop~* .btn.gold{border-radius:27px}
+html.ui2 .ltop .xbtn{border-radius:50%;background:var(--u2glass);border:1px solid var(--u2edge)}
+html.ui2 .dots i{height:6px;border-radius:6px}
+html.ui2 .dots i.on{background:linear-gradient(90deg,#FFE7A8,#F2BE45);box-shadow:0 0 10px rgba(242,190,69,.7)}

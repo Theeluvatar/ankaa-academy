@@ -18,6 +18,13 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · Brahim (Claude session) · preview features brought into the app (test only)
+- What: garden fits one screen (scene shrinks to fit, orchard from 2 finished courses), glass "next lesson" card, zoom from garden into a course, shake + buzz on locked stones, sticky glass course header with progress, plant on the path grows with progress, glass/glow lesson answers with shake on wrong, fade when switching day/night.
+- Where: test version, new look: Garden, tap a plant, tap a locked stone, open a lesson.
+- Tested: 411x650, 411x760, 360x640, day/night, EN/FR, no page errors, contrast 0 problems, c1 lessons and c1/gw fit OK, leaf flight still works. Not tried on a real phone.
+- Uncertain: with an orchard plus several in-progress courses on a very short phone the garden still scrolls a little.
+- Status: waiting for review.
+
 ## 2026-12-17 · Brahim (Claude session) · garden orchard for finished courses (test only)
 - What: with 3 or more finished courses, they gather into one "Your orchard" (a small fruit tree each, up to 15); tap opens My courses. In-progress courses stay as plants.
 - Where: test version, new look, Garden (needs 3+ completed courses).

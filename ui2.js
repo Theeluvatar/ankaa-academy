@@ -74,39 +74,40 @@ function lines(t,max){ const out=[""]; t.split(" ").forEach(x=>{const k=out.leng
   if(out.length>2){out.length=2; out[1]=out[1].slice(0,max-1)+"…";} return out.map(l=>l.length>max+2?l.slice(0,max)+"…":l); }
 function scene(all){
   const night=modeNow()==="night", R=seeded(7), W=411;
-  const fin=all.filter(x=>x.id!==cur().id&&pct(x)>=100), orch=fin.length>=3, planted=orch?all.filter(x=>!fin.includes(x)):all, n=planted.length;
+  const fin=all.filter(x=>x.id!==cur().id&&pct(x)>=100), orch=fin.length>=2, planted=orch?all.filter(x=>!fin.includes(x)):all, n=planted.length;
   const vh=Math.round(innerHeight*W/Math.min(innerWidth,480));
-  const rows=Math.max(2,n+1), H=Math.max(vh,752+(orch?150:0)+(rows-2)*118), base=H-262;
+  const rows=Math.max(2,n+1), G0=120, G=92, X0=-420, X1=831, topY=orch?455:340;
+  const H0=topY+G0+(rows-2)*G+335, H=Math.max(vh,H0), base=H-335, sc=H0>vh-32?Math.max(.72,(vh-32)/H0):1, VW=W/sc, VX=-(VW-W)/2;
   const far=night?"#1D4A52":"#A9DB86", near=night?"#163E46":"#93CF70", white=night?"#7F93C4":"#fff", ink=night?"#DCE5FF":"#1F4A2E";
   let o="";
   if(night){
-    o+=`<defs><linearGradient id="u2n" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0A1230"/><stop offset="1" stop-color="#1B3A66"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#u2n)"/>`;
-    for(let i=0;i<40;i++) o+=`<circle class="u2tw" style="animation-delay:-${f1(R()*4)}s" cx="${f1(R()*400+5)}" cy="${f1(R()*170+60)}" r="${[1,1,1.5,2][i%4]}" fill="#fff"/>`;
+    o+=`<defs><linearGradient id="u2n" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0A1230"/><stop offset="1" stop-color="#1B3A66"/></linearGradient></defs><rect x="${X0}" width="${X1-X0}" height="${H}" fill="url(#u2n)"/>`;
+    for(let i=0;i<40;i++) o+=`<circle class="u2tw" style="animation-delay:-${f1(R()*4)}s" cx="${f1(R()*(X1-X0)+X0)}" cy="${f1(R()*170+60)}" r="${[1,1,1.5,2][i%4]}" fill="#fff"/>`;
     o+=`<path d="M356 96a26 26 0 1 0 11 40 21 21 0 0 1-11-40z" fill="#FFE29A"/>`;
-  } else o+=`<rect width="${W}" height="${H}" fill="#BFE6F5"/><circle class="u2glow" cx="345" cy="116" r="40" fill="#FFD45C" opacity=".3"/><circle cx="345" cy="116" r="26" fill="#FFD45C"/><g class="u2cloud" fill="#fff"><ellipse cx="90" cy="104" rx="36" ry="11"/><ellipse cx="104" cy="95" rx="19" ry="13"/><ellipse cx="240" cy="166" rx="28" ry="9"/></g>`;
-  o+=`<path d="M0 ${H}V240Q100 190 210 232T411 215V${H}z" fill="${far}"/><path d="M0 ${H}V300Q180 262 411 300V${H}z" fill="${near}"/><path d="M0 246H411M0 256H411" stroke="${white}" stroke-width="4"/>`;
-  for(let x=6;x<411;x+=22) o+=`<path d="M${x-4} 264v-24l4-6 4 6v24z" fill="${white}"/>`;
+  } else o+=`<rect x="${X0}" width="${X1-X0}" height="${H}" fill="#BFE6F5"/><circle class="u2glow" cx="345" cy="116" r="40" fill="#FFD45C" opacity=".3"/><circle cx="345" cy="116" r="26" fill="#FFD45C"/><g class="u2cloud" fill="#fff"><ellipse cx="90" cy="104" rx="36" ry="11"/><ellipse cx="104" cy="95" rx="19" ry="13"/><ellipse cx="240" cy="166" rx="28" ry="9"/></g>`;
+  o+=`<path d="M${X0} ${H}V240H0Q100 190 210 232T411 215H${X1}V${H}z" fill="${far}"/><path d="M${X0} ${H}V300H0Q180 262 411 300H${X1}V${H}z" fill="${near}"/><path d="M${X0} 246H${X1}M${X0} 256H${X1}" stroke="${white}" stroke-width="4"/>`;
+  for(let x=X0+6;x<X1;x+=22) o+=`<path d="M${x-4} 264v-24l4-6 4 6v24z" fill="${white}"/>`;
   const tg=night?["#2F6F6A","#245A5C"]:["#86C28A","#6FAF78"];
   o+=tree(38,240,1,...tg)+tree(78,236,.7,...tg)+tree(372,232,1.05,...tg);
   let d=`M205 ${H}`; for(let y=H-90,i=0;y>300;y-=118,i++) d+=` S${i%2?150:262} ${y+40} 205 ${y-40}`;
   o+=`<path d="${d}" stroke="${night?"#31507E":"#F1DDB0"}" stroke-width="40" fill="none" stroke-linecap="round" opacity="${night?.6:1}"/>`;
-  o+=`<g pointer-events="none">`; for(let i=0;i<rows*11;i++){const x=f1(R()*W),y=f1(R()*(H-330)+310);
+  o+=`<g pointer-events="none">`; for(let i=0;i<rows*11;i++){const x=f1(R()*(X1-X0)+X0),y=f1(R()*(H-330)+310);
     o+=night?(i%3?"":`<g class="u2fly" style="animation-delay:-${f1(R()*6)}s"><circle cx="${x}" cy="${y}" r="2" fill="#FFE29A"/></g>`):`<g transform="translate(${x} ${y})"><path d="M0 0v7" stroke="#4E9447" stroke-width="1.5"/><circle r="3.2" fill="${["#fff","#FFD45C","#FF9FB2","#C9B6FF"][i%4]}"/></g>`;}
   o+="</g>";
   for(let i=rows-1;i>=0;i--){
-    const left=i<2||i%2===1, x=left?92:318, y=i===0?base:base-150-(i-1)*118;
+    const left=i<2||i%2===1, x=left?92:318, y=i===0?base:base-G0-(i-1)*G;
     if(i<n){ const c=planted[i], name=lines(tx(c.short||c.t),22), sub=`${nDone(c)}/${lessonsOf(c).length}`, th=name.length*13+19, wd=Math.max(...name.map(l=>l.length*6.6),40)+22;
       o+=`<g class="u2tree" data-open="${c.id}" role="button" tabindex="0" aria-label="${esc(tx(c.t))} · ${sub}" transform="translate(${x} ${y})"><rect x="-60" y="-100" width="120" height="${th+116}" fill="transparent"/>${soil}<g transform="scale(1.25) translate(0 22)"><g class="u2grow">${plant(stageOf(c))}</g></g><g transform="translate(0 15)"><rect x="${-wd/2}" width="${wd}" height="${th}" rx="12" fill="#fff"/>${name.map((l,k)=>`<text y="${14+k*13}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#162546">${esc(l)}</text>`).join("")}<text y="${14+name.length*13}" text-anchor="middle" font-size="10" font-weight="800" fill="#6C7890">${sub}</text></g></g>`;
     } else o+=`<g class="u2plot" data-go="explore" role="button" tabindex="0" transform="translate(${x} ${y})"><rect x="-55" y="-48" width="110" height="86" fill="transparent"/><ellipse rx="44" ry="13" fill="#9C6B43" opacity=".75"/><path d="M-30-3h60M-33 4h66" stroke="#70472A" stroke-width="2" stroke-linecap="round" opacity=".6"/><circle cy="-22" r="15" fill="#fff"/><path d="M-6-22h12M0-28v12" stroke="#B9861B" stroke-width="3" stroke-linecap="round"/><text y="30" text-anchor="middle" font-size="11" font-weight="900" fill="${ink}">${w("Plant a course","Planter un cours")}</text></g>`;
   }
   if(orch){ const show=fin.slice(0,15), lab=w("Your orchard","Votre verger"), cnt=fin.length;
     const ft=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="2" rx="24" ry="6" fill="#000" opacity=".15"/><rect x="-5" y="-24" width="10" height="26" rx="4" fill="#7A5230"/><circle cy="-44" r="27" fill="${night?"#1F5A5C":"#2F8F4E"}"/><circle cx="-7" cy="-51" r="19" fill="${night?"#2E7A72":"#52B55F"}"/><circle cx="9" cy="-52" r="5" fill="#F2BE45"/><circle cx="-12" cy="-38" r="5" fill="#F2BE45"/><circle cx="8" cy="-33" r="4.5" fill="#F2BE45"/></g>`;
-    o+=`<g class="u2orch" data-go="mycourses" role="button" tabindex="0" aria-label="${lab} · ${cnt}"><rect x="14" y="262" width="383" height="140" rx="60" fill="${night?"#123C46":"#7DBE5C"}"/>`;
-    show.forEach((c,i)=>{const r=Math.floor(i/5); o+=ft(62+(i%5)*72+(r%2?14:-6),304+r*34,.52+r*.04);});
-    o+=`<g transform="translate(205 392)"><rect x="-122" y="-24" width="244" height="46" rx="14" fill="#1F3A6B" stroke="#F2BE45" stroke-width="2.5"/><text y="-5" text-anchor="middle" style="font:700 16px 'Cormorant Garamond',serif" fill="#F2BE45">${lab}</text><text y="12" text-anchor="middle" style="font:800 10px Manrope,sans-serif" fill="#fff">${cnt} ${w("courses completed · tap to see them","cours terminés · touchez pour les voir")}</text></g></g>`; }
+    o+=`<g class="u2orch" data-go="mycourses" role="button" tabindex="0" aria-label="${lab} · ${cnt}"><rect x="14" y="262" width="383" height="96" rx="44" fill="${night?"#123C46":"#7DBE5C"}"/>`;
+    show.forEach((c,i)=>{const r=Math.floor(i/8); o+=ft(46+(i%8)*45+(r?22:0),300+r*36,.42);});
+    o+=`<g transform="translate(205 366)"><rect x="-122" y="-24" width="244" height="46" rx="14" fill="#1F3A6B" stroke="#F2BE45" stroke-width="2.5"/><text y="-5" text-anchor="middle" style="font:700 16px 'Cormorant Garamond',serif" fill="#F2BE45">${lab}</text><text y="12" text-anchor="middle" style="font:800 10px Manrope,sans-serif" fill="#fff">${cnt} ${w("courses completed · tap to see them","cours terminés · touchez pour les voir")}</text></g></g>`; }
   if(todayCard()){ const done=S.cardDay===today(), lab=w("Card of the day","Carte du jour");
     o+=`<g class="u2post ${done?"done":""}" data-gcard="1" role="button" tabindex="0" aria-label="${lab}" transform="translate(284 ${base+24})"><rect x="-55" y="-140" width="120" height="178" fill="transparent"/><ellipse rx="26" ry="7" fill="#000" opacity=".18"/><rect x="-6" y="-128" width="12" height="130" rx="4" fill="#8A5A36"/><rect x="-6" y="-128" width="4" height="130" rx="2" fill="#A8744A"/><circle cy="-132" r="8" fill="#F2BE45"/><path d="M0-112h44" stroke="#70472A" stroke-width="6" stroke-linecap="round"/><path d="M0-92 22-112" stroke="#70472A" stroke-width="4"/><g class="u2swing"><path d="M18-110v10M42-110v10" stroke="#B9861B" stroke-width="2"/><g transform="translate(30 -100)"><rect x="-23" width="46" height="60" rx="8" fill="${done?"#FBF6EA":"#1F3A6B"}" stroke="#F2BE45" stroke-width="3"/><text y="42" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="34" font-weight="700" fill="${done?"#2E9E6B":"#F2BE45"}">${done?"✓":"?"}</text></g></g><g transform="translate(8 14)"><rect x="-56" width="112" height="22" rx="11" fill="#1F3A6B"/><text y="15" text-anchor="middle" font-size="11" font-weight="900" fill="#FFE29A">${lab}</text></g></g>`; }
-  return `<svg class="u2scene" viewBox="0 0 ${W} ${H}" role="group" aria-label="${w("Your garden","Votre jardin")}">${o}</svg>`;
+  return `<svg class="u2scene" viewBox="${VX} 0 ${VW} ${H}" role="group" aria-label="${w("Your garden","Votre jardin")}">${o}</svg>`;
 }
 const classicHome=viewHome;
 viewHome=function(){
@@ -116,7 +117,8 @@ viewHome=function(){
     const grown=planted.reduce((a,x)=>a+nDone(x),0);
     return `<div class="u2home">${scene(planted)}
       <div class="u2title"><h1>${w("Your garden","Votre jardin")}</h1><p>${planted.length} ${w(planted.length>1?"courses planted":"course planted",planted.length>1?"cours plantés":"cours planté")} · ${grown} ${w(grown===1?"lesson done":"lessons done",grown===1?"leçon terminée":"leçons terminées")}</p></div>
-      <button class="btn gold u2cta u2next" ${nl?`data-lesson="${nl.m.id}:${nl.l.id}"`:`data-cert="1"`}>${nl?`${nDone(c)?xt("resume"):w("Plant the first leaf","Planter la première feuille")}<small>${esc(tx(c.short||c.t))}</small>`:t("cert_open")}</button></div>`;
+      <div class="u2dock"><div class="u2dt"><small>${esc(tx(c.short||c.t))}</small>${nl?`<b>${esc(tx(nl.l.t))}<span> · ${nl.l.min} ${t("min")}</span></b>`:`<b>${w("Course complete","Cours terminé")}</b>`}</div>
+      <button class="btn gold u2cta u2next" ${nl?`data-lesson="${nl.m.id}:${nl.l.id}"`:`data-cert="1"`}>${nl?(nDone(c)?w("Keep growing","Continuer à grandir"):w("Plant the first leaf","Planter la première feuille")):t("cert_open")}</button></div></div>`;
   }catch(e){ console.error("ui2 home",e); return classicHome(); }
 };
 
@@ -282,7 +284,7 @@ viewCourse=function(){
     if(showAbout[c.id]) about=`<div class="u2about" id="u2about">${classicCourse()}</div>`;
     return `<div class="u2course"><div class="u2cover">${coverSVG(c.id,DOMAIN[c.id]||"sus")}</div><div class="u2head"><button class="u2back" data-go="home" aria-label="${w("Back to the garden","Retour au jardin")}">‹</button><div><small>${pct(c)}% · ${nDone(c)}/${lessonsOf(c).length} ${xt("lessons")}</small><h1>${esc(tx(c.t))}</h1><div class="u2bar"><i style="width:${pct(c)}%"></i></div></div></div>
       <button class="u2aboutbtn" data-u2about="1">${showAbout[c.id]?w("Hide course details","Masquer les détails"):w("Course details","Détails du cours")}</button>${about}
-      <div class="u2path">${rows.reverse().join("")}<svg class="u2sprout" viewBox="-60 -80 120 92" aria-hidden="true">${soil}<g transform="scale(1.25) translate(0 22)">${plant(1)}</g></svg></div></div>`;
+      <div class="u2path">${rows.reverse().join("")}<svg class="u2sprout" viewBox="-60 -80 120 92" aria-hidden="true">${soil}<g transform="scale(${(0.9+stageOf(c)*.12).toFixed(2)}) translate(0 22)"><g class="u2grow">${plant(Math.max(1,stageOf(c)))}</g></g></svg></div></div>`;
   }catch(e){ console.error("ui2 course",e); return classicCourse(); }
 };
 function closeSheet(){ const s=document.getElementById("u2sheet"), v=document.getElementById("u2veil"); if(s){s.classList.remove("on"); v.classList.remove("on");} sheetNode=null; }
@@ -301,10 +303,24 @@ function openSheet(n){
 }
 document.addEventListener("click",e=>{
   const nb=e.target.closest("[data-u2n]");
-  if(nb){ const n=nodes(cur())[+nb.dataset.u2n]; if(n){ sfx("tap"); openSheet(n); } return; }
+  if(nb){ const n=nodes(cur())[+nb.dataset.u2n]; if(n){ sfx("tap");
+    if(n.state==="locked"&&!reduce()){ nb.classList.remove("u2shake"); void nb.offsetWidth; nb.classList.add("u2shake"); try{S.hap&&navigator.vibrate&&navigator.vibrate([15,40,15])}catch(e){} }
+    openSheet(n); } return; }
   if(e.target.closest("[data-u2about]")){ const id=cur().id; showAbout[id]=sheetNode?true:!showAbout[id]; closeSheet(); render(false); window.scrollTo(0,0); return; }
   if(e.target.closest("#u2sheet button")) setTimeout(closeSheet,0);
 });
+
+document.addEventListener("click",e=>{
+  const tr=e.target.closest(".u2tree"); if(!tr||tr.__go||reduce()) return;
+  const sv=tr.closest("svg"); if(!sv||!sv.animate) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  const r=tr.getBoundingClientRect(), sr=sv.getBoundingClientRect(), ox=r.left+r.width/2-sr.left, oy=r.top+r.height/2-sr.top;
+  sv.style.transformOrigin=`${ox}px ${oy}px`;
+  const a=sv.animate([{transform:"scale(1)",opacity:1},{transform:"scale(2.4)",opacity:0}],{duration:340,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});
+  document.querySelector(".u2dock")?.animate([{opacity:1},{opacity:0}],{duration:200,fill:"forwards"});
+  let done=false; const go=()=>{ if(done) return; done=true; tr.__go=1; zoomIn=true; tr.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true})); setTimeout(()=>{tr.__go=0},50); };
+  a.onfinish=go; setTimeout(go,420);
+},true);
 
 /* ---------- the course path as a walk through the woods (as in the approved preview) ---------- */
 function paintForest(){
@@ -353,7 +369,7 @@ viewMyCourses=function(){
 
 /* ---------- screen transitions, scroll to the current stone, leaves flying to the counter ---------- */
 const DEPTH={home:0,mycourses:1,explore:2,profile:3,course:4};
-let last={key:null,d:0,pts:null};
+let last={key:null,d:0,pts:null,mode:null}, zoomIn=false;
 const classicRender=render;
 render=function(scroll){
   classicRender(scroll);
@@ -361,11 +377,14 @@ render=function(scroll){
     const r=route(); if(r!=="profile") pv="home";
     const sub=(S.sub?S.sub.type+":"+(S.sub.l||S.sub.m||""):"")+(r==="profile"?pv:"")+(r==="explore"?S.exf||"all":""), key=r+"|"+sub+(sub.startsWith("lesson")?"|"+(LS.started?1:0)+(LS.done?1:0):"");
     closeSheet(); chrome();
+    const md=modeNow(); if(last.mode&&last.mode!==md&&!reduce()&&document.body.animate) document.body.animate([{opacity:.15},{opacity:1}],{duration:600,easing:"ease-out"}); last.mode=md;
     const b=document.body; b.classList.toggle("u2-home",r==="home"&&!S.sub); b.classList.toggle("u2-path",r==="course"&&!S.sub);
     const app=document.getElementById("app"), d=S.sub?5:(DEPTH[r]??0)+(r==="profile"&&pv!=="home"?.5:0);
     if(key!==last.key){
       if(!reduce()&&last.key!==null&&app.animate){ const dir=d>=last.d?1:-1;
-        app.animate([{opacity:0,translate:`${28*dir}px 0`},{opacity:1,translate:"0 0"}],{duration:300,easing:"cubic-bezier(.2,.9,.25,1)"}); }
+        if(zoomIn&&r==="course") app.animate([{opacity:0,scale:1.18},{opacity:1,scale:1}],{duration:420,easing:"cubic-bezier(.2,.9,.25,1)"});
+        else app.animate([{opacity:0,translate:`${28*dir}px 0`},{opacity:1,translate:"0 0"}],{duration:300,easing:"cubic-bezier(.2,.9,.25,1)"}); }
+      zoomIn=false;
       if(r==="course"&&!S.sub){ const now=app.querySelector(".u2node.now");
         requestAnimationFrame(()=>{ if(now&&!showAbout[cur().id]) now.scrollIntoView({block:"center"}); else if(!showAbout[cur().id]) window.scrollTo(0,document.body.scrollHeight); }); }
     }
@@ -374,7 +393,7 @@ render=function(scroll){
     let shown=last.pts;
     if(!S.sub){ if(shown!==null&&S.pts>shown){ const from=shown,to=S.pts; setTimeout(()=>fly(from,to),r==="course"?650:420); } shown=S.pts; }
     else if(shown===null) shown=S.pts;
-    last={key,d,pts:shown};
+    last={key,d,pts:shown,mode:last.mode};
   }catch(e){ console.error("ui2",e); }
 };
 function fly(from,to){
