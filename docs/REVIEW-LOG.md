@@ -18,6 +18,19 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17: New app look (switchable layer), first version
+
+Author: Brahim (Claude session)
+Commit(s): 1c3ab0b
+What changed: New shell in `ui2.js` + `ui2.css`: flat full-screen garden home, lesson path climbing bottom to top, floating tab bar, gold glass buttons, new logo lockup, streak and leaf chips, screen transitions. On by default on the test version and local files, OFF by default on live, so publishing it changes nothing for learners until they switch or the default is changed. Profile > Design switches New / Classic. `tools/test-lessons.js` now runs on the classic course page.
+Why: Brahim asked for a more app-like, high-end look, approved from mockups on 17 Dec, with a full way back.
+Where to look: Garden; tap a plant; tap a stone; "Course details"; Profile > Design and Language.
+Tested: test-lessons c1 gw OK; check-contrast 0 problems on 26 screens; check-fit c1 gw 0; check-case-order 0; screenshots at 411x760 and 360x640, night and day, EN and FR; tap-through of garden, path, sheet, lesson start, plots, card of the day; classic screen looked at with the switch.
+Uncertain / limits: not tried on a real phone (blur may stutter on old Android). test-lessons does not exercise the new path. Lesson, quiz, Explore, My courses and Profile screens only got the new buttons, header and tab bar. New badges not built. Restore points: branches `backup/live-2026-12-17` and `backup/test-2026-12-17`.
+Status: waiting for review
+
+---
+
 ## 2026-12-17 · i0 merged; one branch and pull request per course for contributors
 
 **Author**: Brahim (Claude session)
