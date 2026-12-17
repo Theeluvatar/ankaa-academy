@@ -75,7 +75,7 @@ function lines(t,max){ const out=[""]; t.split(" ").forEach(x=>{const k=out.leng
 function scene(planted){
   const night=modeNow()==="night", R=seeded(7), W=411, n=planted.length;
   const vh=Math.round(innerHeight*W/Math.min(innerWidth,480));
-  const rows=Math.max(3,n+1), H=Math.max(vh,600+(rows-2)*118), base=H-262;
+  const rows=Math.max(2,n+1), H=Math.max(vh,752+(rows-2)*118), base=H-262;
   const far=night?"#1D4A52":"#A9DB86", near=night?"#163E46":"#93CF70", white=night?"#7F93C4":"#fff", ink=night?"#DCE5FF":"#1F4A2E";
   let o="";
   if(night){
@@ -96,7 +96,7 @@ function scene(planted){
     const left=i<2||i%2===1, x=left?92:318, y=i===0?base:base-150-(i-1)*118;
     if(i<n){ const c=planted[i], name=lines(tx(c.short||c.t),22), sub=`${nDone(c)}/${lessonsOf(c).length}`, th=name.length*13+19, wd=Math.max(...name.map(l=>l.length*6.6),40)+22;
       o+=`<g class="u2tree" data-open="${c.id}" role="button" tabindex="0" aria-label="${esc(tx(c.t))} · ${sub}" transform="translate(${x} ${y})"><rect x="-60" y="-100" width="120" height="${th+116}" fill="transparent"/>${soil}<g transform="scale(1.25) translate(0 22)"><g class="u2grow">${plant(stageOf(c))}</g></g><g transform="translate(0 15)"><rect x="${-wd/2}" width="${wd}" height="${th}" rx="12" fill="#fff"/>${name.map((l,k)=>`<text y="${14+k*13}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#162546">${esc(l)}</text>`).join("")}<text y="${14+name.length*13}" text-anchor="middle" font-size="10" font-weight="800" fill="#6C7890">${sub}</text></g></g>`;
-    } else if(i<n+2) o+=`<g class="u2plot" data-go="explore" role="button" tabindex="0" transform="translate(${x} ${y})"><rect x="-55" y="-48" width="110" height="86" fill="transparent"/><ellipse rx="44" ry="13" fill="#9C6B43" opacity=".75"/><path d="M-30-3h60M-33 4h66" stroke="#70472A" stroke-width="2" stroke-linecap="round" opacity=".6"/><circle cy="-22" r="15" fill="#fff"/><path d="M-6-22h12M0-28v12" stroke="#B9861B" stroke-width="3" stroke-linecap="round"/><text y="30" text-anchor="middle" font-size="11" font-weight="900" fill="${ink}">${w("Plant a course","Planter un cours")}</text></g>`;
+    } else o+=`<g class="u2plot" data-go="explore" role="button" tabindex="0" transform="translate(${x} ${y})"><rect x="-55" y="-48" width="110" height="86" fill="transparent"/><ellipse rx="44" ry="13" fill="#9C6B43" opacity=".75"/><path d="M-30-3h60M-33 4h66" stroke="#70472A" stroke-width="2" stroke-linecap="round" opacity=".6"/><circle cy="-22" r="15" fill="#fff"/><path d="M-6-22h12M0-28v12" stroke="#B9861B" stroke-width="3" stroke-linecap="round"/><text y="30" text-anchor="middle" font-size="11" font-weight="900" fill="${ink}">${w("Plant a course","Planter un cours")}</text></g>`;
   }
   if(todayCard()){ const done=S.cardDay===today(), lab=w("Card of the day","Carte du jour");
     o+=`<g class="u2post ${done?"done":""}" data-gcard="1" role="button" tabindex="0" aria-label="${lab}" transform="translate(284 ${base+24})"><rect x="-55" y="-140" width="120" height="178" fill="transparent"/><ellipse rx="26" ry="7" fill="#000" opacity=".18"/><rect x="-6" y="-128" width="12" height="130" rx="4" fill="#8A5A36"/><rect x="-6" y="-128" width="4" height="130" rx="2" fill="#A8744A"/><circle cy="-132" r="8" fill="#F2BE45"/><path d="M0-112h44" stroke="#70472A" stroke-width="6" stroke-linecap="round"/><path d="M0-92 22-112" stroke="#70472A" stroke-width="4"/><g class="u2swing"><path d="M18-110v10M42-110v10" stroke="#B9861B" stroke-width="2"/><g transform="translate(30 -100)"><rect x="-23" width="46" height="60" rx="8" fill="${done?"#FBF6EA":"#1F3A6B"}" stroke="#F2BE45" stroke-width="3"/><text y="42" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="34" font-weight="700" fill="${done?"#2E9E6B":"#F2BE45"}">${done?"✓":"?"}</text></g></g><g transform="translate(8 14)"><rect x="-56" width="112" height="22" rx="11" fill="#1F3A6B"/><text y="15" text-anchor="middle" font-size="11" font-weight="900" fill="#FFE29A">${lab}</text></g></g>`; }
@@ -300,6 +300,51 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#u2sheet button")) setTimeout(closeSheet,0);
 });
 
+/* ---------- the course path as a walk through the woods (as in the approved preview) ---------- */
+function paintForest(){
+  const box=document.querySelector(".u2course .u2path"); if(!box) return;
+  const old=box.querySelector(".u2forest"); if(old) old.remove();
+  const br=box.getBoundingClientRect(), W=br.width, H=box.scrollHeight; if(!W) return;
+  const night=modeNow()==="night", R=seeded(23);
+  /* stone centres, measured from the layout (offsets ignore the pop-in animation) */
+  const pts=[...box.querySelectorAll(".u2node")].map(n=>[n.offsetLeft+n.offsetWidth/2,n.offsetTop+52]).sort((a,b)=>b[1]-a[1]);
+  if(!pts.length) return;
+  const all=[[W/2,H+20],...pts,[W/2,pts[pts.length-1][1]-80]];
+  let d=`M${all[0][0]} ${all[0][1]}`;
+  for(let i=1;i<all.length;i++){const [x0,y0]=all[i-1],[x,y]=all[i],m=(y0+y)/2; d+=` C${f1(x0)} ${f1(m)} ${f1(x)} ${f1(m)} ${f1(x)} ${f1(y)}`;}
+  const lo=night?"#1F5A5C":"#3E9C55", hi=night?"#2E7A72":"#5DBB63";
+  const oak=(x,y,s)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})"><g class="u2sway" style="transform-origin:0px 0px;animation-delay:-${f1(R()*4)}s"><ellipse cy="2" rx="26" ry="7" fill="#000" opacity=".15"/><rect x="-5" y="-26" width="10" height="28" rx="4" fill="#7A5230"/><circle cy="-48" r="28" fill="${lo}"/><circle cx="-7" cy="-55" r="20" fill="${hi}"/></g></g>`;
+  const pine=(x,y,s)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})"><ellipse cy="2" rx="22" ry="6" fill="#000" opacity=".15"/><rect x="-4" y="-12" width="8" height="14" fill="#7A5230"/><path d="M0-84 20-46H8L28-8H-28L-8-46h-12z" fill="${lo}"/><path d="M0-84-20-46h12L-28-8H0z" fill="${hi}"/></g>`;
+  const bush=(x,y,s)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})"><ellipse cy="3" rx="30" ry="6" fill="#000" opacity=".14"/><circle cx="-14" cy="-8" r="14" fill="${lo}"/><circle cx="13" cy="-8" r="15" fill="${lo}"/><circle cy="-17" r="18" fill="${hi}"/></g>`;
+  const fill=night?["#122A44","#15304F","#0E2238"]:["#A9DB86","#93CF70","#86C765"];
+  let o=`<path d="M0 ${H}V46Q${W*.25} 0 ${W*.55} 36T${W} 22V${H}z" fill="${fill[0]}"/>`;
+  for(let y=240,i=0;y<H;y+=420,i++) o+=`<path d="M0 ${y}Q${W*.3} ${y-60} ${W*.65} ${y+10}T${W} ${y-10}V${y+210}Q${W*.6} ${y+150} ${W*.3} ${y+210}T0 ${y+190}z" fill="${fill[1+i%2]}"/>`;
+  o+=night?`<path d="${d}" stroke="#F2BE45" stroke-width="5" stroke-dasharray="2 16" fill="none" stroke-linecap="round"/>`
+          :`<path d="${d}" stroke="#F1DDB0" stroke-width="42" fill="none" stroke-linecap="round"/>`;
+  const woods=[oak,pine,bush,oak,pine];
+  for(let y=120,i=0;y<H-20;y+=74,i++){ const left=i%2===0, t=woods[i%woods.length];
+    o+=t(left?8+R()*20:W-8-R()*20, y+R()*22, +(0.8+R()*.45).toFixed(2));
+    if(i%3===0) o+=bush(left?W-4-R()*14:4+R()*14, y+44, .7); }
+  for(let i=0;i<H/22;i++){ const x=f1(R()*W), y=f1(R()*(H-80)+70);
+    o+=night?(i%4?"":`<g class="u2fly" style="animation-delay:-${f1(R()*6)}s"><circle cx="${x}" cy="${y}" r="7" fill="#FFD978" opacity=".18"/><circle cx="${x}" cy="${y}" r="2" fill="#FFE29A"/></g>`)
+      :`<circle cx="${x}" cy="${y}" r="3.2" fill="${["#fff","#FFD45C","#FF9FB2"][i%3]}"/>`; }
+  box.insertAdjacentHTML("afterbegin",`<svg class="u2forest" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}</svg>`);
+}
+
+/* ---------- My courses, in the same style as Explore ---------- */
+const classicMine=viewMyCourses;
+viewMyCourses=function(){
+  try{
+    const mine=liveCourses().filter(x=>(nDone(x)>0||x.id===S.course)&&!(S.hid||{})[x.id]);
+    const prog=mine.filter(x=>pct(x)<100).sort((a,b)=>(b.id===S.course)-(a.id===S.course)), done=mine.filter(x=>pct(x)>=100);
+    const big=x=>{const nl=nextLesson(x); return `<button class="u2g u2mine" data-open="${x.id}"><span class="u2cover">${coverSVG(x.id,domOf(x))}</span><span class="u2tx"><b>${esc(tx(x.t))}</b><span class="u2bar"><i style="width:${pct(x)}%"></i></span><small>${nDone(x)}/${lessonsOf(x).length} ${xt("lessons")} · ${pct(x)}%</small><small class="u2nl">${w("Next","Ensuite")}: ${nl?esc(tx(nl.l.t)):w("final exam","examen final")}</small></span></button>`;};
+    return `<div class="u2page"><h1>${xt("my_h")}</h1><p class="u2sub">${prog.length} ${w("in progress","en cours")} · ${done.length} ${w("completed",done.length>1?"terminés":"terminé")}</p>
+      ${prog.length?prog.map(big).join(""):`<p class="muted">${xt("nostart")}</p>`}
+      ${done.length?`<h2 class="u2h">${xt("completed")}</h2>${done.map(row).join("")}`:""}
+      <button class="u2pillbtn" data-go="explore">${xt("explore_h")} →</button></div>`;
+  }catch(e){ console.error("ui2 mine",e); return classicMine(); }
+};
+
 /* ---------- screen transitions, scroll to the current stone, leaves flying to the counter ---------- */
 const DEPTH={home:0,mycourses:1,explore:2,profile:3,course:4};
 let last={key:null,d:0,pts:null};
@@ -318,20 +363,25 @@ render=function(scroll){
       if(r==="course"&&!S.sub){ const now=app.querySelector(".u2node.now");
         requestAnimationFrame(()=>{ if(now&&!showAbout[cur().id]) now.scrollIntoView({block:"center"}); else if(!showAbout[cur().id]) window.scrollTo(0,document.body.scrollHeight); }); }
     }
-    if(r==="home"&&!S.sub&&(scroll!==false||key!==last.key)) requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight));
-    if(last.pts!==null&&S.pts>last.pts) fly();
-    last={key,d,pts:S.pts};
+    if(r==="home"&&!S.sub&&(scroll!==false||key!==last.key)){ const down=()=>window.scrollTo(0,document.body.scrollHeight); requestAnimationFrame(down); setTimeout(down,350); }
+    if(r==="course"&&!S.sub){ requestAnimationFrame(paintForest); setTimeout(paintForest,400); }
+    let shown=last.pts;
+    if(!S.sub){ if(shown!==null&&S.pts>shown){ const from=shown,to=S.pts; setTimeout(()=>fly(from,to),r==="course"?650:420); } shown=S.pts; }
+    else if(shown===null) shown=S.pts;
+    last={key,d,pts:shown};
   }catch(e){ console.error("ui2",e); }
 };
-function fly(){
-  const t_=document.getElementById("ptsBadge"); if(!t_||reduce()||!t_.animate) return;
-  const r=t_.getBoundingClientRect(); if(!r.width) return;
-  const x0=innerWidth/2, y0=innerHeight*.55;
-  for(let k=0;k<5;k++){const l=document.createElement("div"); l.className="u2fl"; l.innerHTML=LEAF2; document.body.appendChild(l);
+function fly(from,to){
+  const chip=document.getElementById("ptsBadge"); if(!chip||reduce()||!chip.animate) return;
+  const r=chip.getBoundingClientRect(); if(!r.width) return;
+  const src=document.querySelector(".u2node.now svg")||document.querySelector(".u2tree"), sr=src&&src.getBoundingClientRect();
+  const x0=sr&&sr.width?sr.left+sr.width/2:innerWidth/2, y0=sr&&sr.width?Math.min(Math.max(sr.top+sr.height/2,120),innerHeight-140):innerHeight*.55;
+  const show=v=>chip.innerHTML=LEAFI+nf(v), n=Math.min(5,to-from); show(from);
+  for(let k=0;k<n;k++){const l=document.createElement("div"); l.className="u2fl"; l.innerHTML=LEAF2; document.body.appendChild(l);
     const an=l.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`,opacity:0},{transform:`translate(${x0+(k-2)*34}px,${y0-70}px) scale(1.5)`,opacity:1,offset:.35},{transform:`translate(${r.left+8}px,${r.top+6}px) scale(1)`,opacity:1}],{duration:850,delay:k*90,easing:"cubic-bezier(.45,0,.25,1)",fill:"both"});
-    an.onfinish=()=>{l.remove(); t_.animate([{scale:1},{scale:1.18},{scale:1}],{duration:220});};}
+    an.onfinish=()=>{l.remove(); show(k===n-1?S.pts:from+Math.round((to-from)*(k+1)/n)); chip.animate([{scale:1},{scale:1.22},{scale:1}],{duration:220}); try{navigator.vibrate&&S.hap&&navigator.vibrate(6)}catch(e){}};}
 }
-addEventListener("resize",()=>chrome());
+addEventListener("resize",()=>{chrome(); paintForest();});
 const shade=()=>document.body.classList.toggle("u2-scrolled",window.scrollY>24);
 addEventListener("scroll",shade,{passive:true});
 if(!document.getElementById("u2font")){const f=document.createElement("link"); f.id="u2font"; f.rel="stylesheet"; f.href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap"; document.head.appendChild(f);}

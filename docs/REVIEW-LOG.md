@@ -18,6 +18,13 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · Brahim (Claude session) · forest path, leaf flight, My courses, garden fix (test only)
+- What: new-look course path is now a walk through the woods (as in the approved preview); leaves fly to the counter after a lesson; My courses in the new style; "Plant a course" no longer floats in the sky (one free plot, always on grass).
+- Where: test version, new look: a course, then finish a lesson; My courses; Garden.
+- Tested: browser at 411x760 day EN and 360x640 night FR, no page errors; leaf counter climbs 200 to 220; contrast 0 problems; c1 lessons and c1/gw fit OK. Not tried on a real phone.
+- Open: the garden gets very long with many finished courses (about four screens with 15). Options to be shown to Brahim.
+- Status: waiting for review.
+
 ## 2026-12-17: Path garden, lesson names on the course path, course drawings back
 
 - Author: Claude (Brahim's session)
