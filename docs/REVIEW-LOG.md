@@ -18,6 +18,16 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17: New look for Explore, Profile and Badges (test version)
+
+- Author: Claude (Brahim's session)
+- What: in the switchable layer only. Explore shows six theme tiles, a suggestion list and search. Profile shows name, stats, badges, collection and a "Settings and account" page. Badges go from 4 to 8, all worked out from saved progress (nothing new stored).
+- Why: Brahim chose Explore A, Profile A and Badges A from mockups.
+- Where to look: test version, Explore and Profile tabs.
+- How tested: phone size 411x760 and 360x640, day and night, EN and FR; lesson tests c1 and gw, contrast, fit, case order; classic look still switches back. Account deletion screens opened with a fake signed-in email, not a real account. Not tried on a real phone.
+- Uncertain: the "coming soon" curriculum list is not shown in the new Explore. The new garden with the card pole is still a mockup awaiting Brahim's choice.
+- Status: waiting for review
+
 ## 2026-12-17: New app look (switchable layer), first version
 
 Author: Brahim (Claude session)

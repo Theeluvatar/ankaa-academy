@@ -17,16 +17,8 @@ function switchCard(){
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ui]"); if(b){e.stopPropagation(); setUI(b.dataset.ui);}},true);
 
-/* The switch is offered in Profile on the test version, or to anyone already on the new look */
 const classicProfile=viewProfile;
-viewProfile=function(){
-  let h=classicProfile();
-  if(!isTest&&!on) return h;
-  let extra=switchCard();
-  if(on) extra=`<div class="card" style="margin-top:12px"><div class="num muted">${w("Language","Langue")}</div><div class="fchips"><button class="fchip ${L()==="en"?"on":""}" data-lang="en">English</button><button class="fchip ${L()==="fr"?"on":""}" data-lang="fr">Français</button></div></div>`+extra;
-  const i=h.indexOf('<h2 class="sec">'); return i<0?h+extra:h.slice(0,i)+extra+h.slice(i);
-};
-if(!on){ if(isTest) render(false); return; }
+if(!on){ if(isTest){ viewProfile=function(){const h=classicProfile(), i=h.indexOf('<h2 class="sec">'); return i<0?h+switchCard():h.slice(0,i)+switchCard()+h.slice(i);}; render(false);} return; }
 
 document.documentElement.classList.add("ui2");
 const reduce=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -125,6 +117,129 @@ viewHome=function(){
   }catch(e){ console.error("ui2 home",e); return classicHome(); }
 };
 
+/* ---------- a plant in a pot (Explore tiles): one size scale for every stage ---------- */
+const lf=(x,y,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="5.5" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`;
+function pot(st,wd){let s="";
+  if(st<=1) s=`<path d="M0-25V-40" stroke="#2F8F5B" stroke-width="4" stroke-linecap="round"/>`+lf(-9,-42,28,"#4CC07A")+lf(9,-44,-28,"#6BD98F");
+  else if(st===2) s=`<path d="M0-25V-58" stroke="#2F8F5B" stroke-width="4" stroke-linecap="round"/>`+lf(-10,-38,26,"#4CC07A")+lf(10,-45,-26,"#6BD98F")+lf(-9,-53,30,"#6BD98F")+lf(8,-59,-34,"#4CC07A");
+  else s=`<rect x="-3.5" y="-52" width="7" height="28" rx="3" fill="#7A5230"/><circle cy="-60" r="21" fill="#3E9C55"/><circle cx="-5" cy="-65" r="15" fill="#5DBB63"/>`+(st===4?[[-13,-66],[4,-75],[13,-58],[-3,-53],[10,-70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#FFB3C4"/>`).join(""):"");
+  return `<svg viewBox="-34 -88 68 94" width="${wd}" height="${Math.round(wd*94/68)}" aria-hidden="true">${s}<path d="M-19-24h38l-6 22q-1 4-5 4h-16q-4 0-5-4z" fill="#C9744A"/><rect x="-22" y="-28" width="44" height="8" rx="3" fill="#DC8A5E"/></svg>`;
+}
+const DOMS={sus:"#27795E",sc:"#A8651C",ai:"#4A59BE",iso:"#177389",opex:"#7A49AE",ene:"#B4532A"};
+const domOf=c=>DOMAIN[c.id]||"sus";
+const row=(c)=>`<button class="u2g u2li" data-open="${c.id}"><span class="u2ic" style="background:${DOMS[domOf(c)]}26">${pot(1,28)}</span><span class="u2tx"><b>${esc(tx(c.t))}</b><small>${lessonsOf(c).length} ${t("lessonsW")}${nDone(c)?` · ${pct(c)}%`:""}</small></span><em>›</em></button>`;
+
+/* ---------- Explore: themes first ---------- */
+const classicExplore=viewExplore;
+viewExplore=function(){
+  try{
+    const f=S.exf||"all", all=liveCourses(), keys=Object.keys(DOMS);
+    const search=`<input type="search" id="u2q" class="u2g u2search" placeholder="${xt("search")}" aria-label="${xt("search")}" autocomplete="off"><div id="u2res" hidden></div>`;
+    let body;
+    if(f==="all"){
+      const next=all.filter(c=>!nDone(c)&&c.id!==cur().id).sort((a,b)=>(domOf(b)===domOf(cur()))-(domOf(a)===domOf(cur()))).slice(0,3);
+      body=`<div class="u2doms">${keys.map((k,i)=>`<button class="u2dom" data-exf="${k}" style="background:${DOMS[k]}"><b>${xt(k)}</b><small>${all.filter(c=>domOf(c)===k).length} ${w("courses","cours")}</small>${pot(2+i%3,56)}</button>`).join("")}</div>
+        <h2 class="u2h">${w("Good next step for you","Une bonne suite pour vous")}</h2>${next.map(row).join("")}`;
+    } else {
+      body=`<button class="u2pillbtn" data-exf="all">‹ ${w("All themes","Tous les thèmes")}</button><h2 class="u2h" style="color:${DOMS[f]}">${xt(f)}</h2>${all.filter(c=>domOf(c)===f).map(row).join("")||`<p class="muted">${t("soon")}</p>`}`;
+    }
+    return `<div class="u2page"><h1>${xt("explore_h")}</h1><p class="u2sub">${all.length} ${w("courses. Each one plants a new seed.","cours. Chacun plante une nouvelle graine.")}</p>${search}<div id="u2body">${body}</div></div>`;
+  }catch(e){ console.error("ui2 explore",e); return classicExplore(); }
+};
+const fold=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+document.addEventListener("input",e=>{
+  if(e.target.id!=="u2q") return;
+  const q=fold(e.target.value.trim()), res=document.getElementById("u2res"), body=document.getElementById("u2body");
+  res.hidden=!q; body.hidden=!!q; if(!q) return;
+  // match from the start of a word, titles first
+  const starts=x=>(" "+fold(x).replace(/[^a-z0-9]+/g," ")).includes(" "+q.replace(/[^a-z0-9]+/g," "));
+  const hit=[...liveCourses().filter(c=>starts(tx(c.t))),...liveCourses().filter(c=>!starts(tx(c.t))&&starts(tx(c.d)))];
+  res.innerHTML=hit.length?hit.map(row).join(""):`<p class="muted">${xt("nores")}</p>`;
+});
+
+/* ---------- badges (all worked out from saved progress, nothing new is stored) ---------- */
+function bestRun(){ const d=[...new Set(S.cardLog||[])].sort(); let best=0,n=0,prev=null;
+  d.forEach(k=>{const at=Date.parse(k); n=prev!==null&&Math.round((at-prev)/864e5)===1?n+1:1; prev=at; best=Math.max(best,n);}); return best; }
+const ART={
+  leaf:'<path d="M-15 13C-17-6-4-17 17-17 17 3 5 15-15 13z" fill="#fff"/><path d="M-13 12 6-6" stroke="C" stroke-width="3" stroke-linecap="round"/>',
+  bloom:[0,72,144,216,288].map(a=>`<ellipse cy="-11" rx="7" ry="10" fill="#fff" transform="rotate(${a})"/>`).join("")+'<circle r="6" fill="#FFD45C"/>',
+  water:'<path d="M0-19C7-9 13-2 13 6A13 13 0 0 1-13 6C-13-2-7-9 0-19z" fill="#fff"/><path d="M-7 7q1 7 8 7" stroke="C" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  beds:'<g fill="#fff"><rect x="-21" y="7" width="12" height="8" rx="2"/><rect x="-6" y="7" width="12" height="8" rx="2"/><rect x="9" y="7" width="12" height="8" rx="2"/><path d="M-15 7v-8M0 7v-18M15 7v-12" stroke="#fff" stroke-width="3"/><circle cx="-15" cy="-4" r="5"/><circle cy="-13" r="7"/><circle cx="15" cy="-8" r="6"/></g>',
+  suns:'<circle r="9" fill="#fff"/>'+[0,51,103,154,206,257,309].map(a=>`<path d="M0-14v-6" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(${a})"/>`).join(""),
+  cards:'<g stroke="C" stroke-width="2" fill="#fff"><rect x="-19" y="-12" width="19" height="27" rx="4" transform="rotate(-14 -9 2)"/><rect x="1" y="-12" width="19" height="27" rx="4" transform="rotate(14 10 2)"/><rect x="-9.5" y="-17" width="19" height="29" rx="4"/></g><path d="M0-9l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#FFD45C"/>',
+  tree:'<rect x="-3.5" width="7" height="18" rx="2" fill="#fff"/><g fill="#fff"><circle cy="-7" r="14"/><circle cx="-10" cy="1" r="8"/><circle cx="10" cy="1" r="8"/></g>',
+  stars:'<path d="M-17 9-6-6 5 3 16-14" stroke="#fff" stroke-width="2" fill="none"/><g fill="#fff"><circle cx="-17" cy="9" r="4"/><circle cx="-6" cy="-6" r="5"/><circle cx="5" cy="3" r="3.5"/><circle cx="16" cy="-14" r="6"/></g>'};
+function badges(){
+  const lc=liveCourses(), mods=lc.flatMap(c=>c.modules), started=lc.filter(c=>nDone(c)>0).length;
+  const B=(art,col,en,f,den,df,have,need)=>({art,col,n:w(en,f),d:w(den,df),have:Math.min(have,need),need,on:have>=need});
+  return [
+    B("leaf","#2E9E6B","First leaf","Première feuille","Finish a lesson","Terminer une leçon",lc.reduce((a,c)=>a+nDone(c),0),1),
+    B("bloom","#D6608A","First bloom","Première fleur","Pass a module quiz","Réussir un quiz de module",mods.filter(quizPassed).length,1),
+    B("water","#2D8FC4","Clear water","Eau claire","A quiz with no mistakes","Un quiz sans faute",mods.filter(m=>m.quiz&&m.quiz.length&&S.quiz[m.id]===m.quiz.length).length,1),
+    B("beds","#B4763A","Three beds","Trois parterres","Start three courses","Commencer trois cours",started,3),
+    B("suns","#E09A1F","Seven suns","Sept soleils","Open the daily card seven days in a row","Ouvrir la carte du jour sept jours de suite",bestRun(),7),
+    B("cards","#5B6BD0","Collector","Collectionneur","Collect ten cards","Réunir dix cartes",collected().size,10),
+    B("tree","#3E7F4A","First tree","Premier arbre","Complete a course","Terminer un cours",lc.filter(c=>certified(c)).length,1),
+    B("stars","#27376E","Constellation","Constellation","Earn a specialisation","Obtenir une spécialisation",TRACKS().filter(tr=>trackEarned(tr)).length,1)];
+}
+function medal(b,size){
+  const c=b.on?b.col:"#C3CAD8";
+  return `<svg viewBox="-40 -40 80 80" width="${size}" height="${size}" aria-hidden="true"><circle r="37" fill="${b.on?"#F2BE45":"#BCC4D3"}"/><circle r="32" fill="${b.on?b.col:"#D9DEE8"}"/><circle r="28" fill="none" stroke="#fff" stroke-dasharray="1 4" opacity=".7"/><path d="M-24-12A27 27 0 0 1-6-27" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>${ART[b.art].split('"C"').join(`"${c}"`)}</svg>`;
+}
+
+/* ---------- Profile: gardener card, with the classic blocks regrouped behind it ---------- */
+let pv="home";
+const glyph=(c,p)=>`<span class="u2ic" style="background:${c}26"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+const G={cert:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/>',card:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v5M12 16v.5"/>',track:'<path d="M4 20 10 8l4 7 3-4 3 9z"/>',plan:'<path d="M12 3 21 8v8l-9 5-9-5V8z"/>',set:'<circle cx="12" cy="8" r="4"/><path d="M4 21q8-9 16 0"/>'};
+/* the classic Profile, cut at its own section titles, so every control keeps working as it did */
+function sections(){
+  const box=document.createElement("div"); box.innerHTML=classicProfile();
+  const wrap=box.querySelector(".wrap"), out={top:""}; let k="top";
+  const names={[xt("stats")]:"stats",[xt("badges")]:"badges",[xt("certs")]:"certs","Collection":"coll",[w("Specialisations","Spécialisations")]:"tracks",[w("Appearance","Apparence")]:"look",[w("Sound","Son")]:"sound",[xt("lang")]:"lang",[xt("plans")]:"plans"};
+  [...wrap.children].forEach(el=>{ if(el.classList.contains("herotop")) return;
+    if(el.matches("h2.sec")){ k=names[el.textContent.trim()]||k; out[k]=out[k]||""; return; }
+    if(k==="top"&&window.ACAD_TESTER&&el.outerHTML.includes("data-tsurvey")) { out.tester=el.outerHTML; return; }
+    out[k]+=el.outerHTML; });
+  return out;
+}
+viewProfile=function(){
+  try{
+    const sec=sections(), back=title=>`<button class="u2pillbtn" data-pv="home">‹ ${xt("prof_h")}</button><h1>${title}</h1>`;
+    const lc=liveCourses(), certs=lc.filter(c=>certified(c)).length, B=badges(), got=B.filter(b=>b.on).length;
+    const nxt=B.filter(b=>!b.on).sort((a,b)=>b.have/b.need-a.have/a.need)[0];
+    if(pv==="badges") return `<div class="u2page">${back(xt("badges"))}<p class="u2sub">${got} ${w("of","sur")} ${B.length} ${w("earned","obtenus")}</p>
+      ${nxt?`<div class="u2g u2next1">${medal(Object.assign({},nxt,{on:true}),84)}<div><small>${w("NEXT BADGE","PROCHAIN BADGE")}</small><b class="u2serif">${nxt.n}</b><span class="u2bar"><i style="width:${Math.round(nxt.have/nxt.need*100)}%"></i></span><small>${nxt.d} · ${nxt.have}/${nxt.need}</small></div></div>`:""}
+      <div class="u2medals">${B.map(b=>`<div>${medal(b,92)}<b>${b.n}</b><small>${b.on?w("Earned","Obtenu"):b.have+" / "+b.need}</small><small class="u2how">${b.d}</small></div>`).join("")}</div></div>`;
+    if(pv==="certs") return `<div class="u2page">${back(xt("certs"))}${sec.certs||""}</div>`;
+    if(pv==="tracks") return `<div class="u2page">${back(w("Specialisations","Spécialisations"))}${sec.tracks||""}</div>`;
+    if(pv==="plans") return `<div class="u2page">${back(xt("plans"))}${sec.plans.split('<div style="margin:6px 0 24px')[0]}</div>`;
+    if(pv==="settings"){
+      const acct=(sec.plans||"").indexOf("data-delacct")>-1?[...new DOMParser().parseFromString(sec.plans,"text/html").body.children].filter(el=>el.querySelector("[data-delacct]")&&!el.classList.contains("grid")).map(el=>el.outerHTML).join(""):"";
+      const h=x=>`<h2 class="u2h">${x}</h2>`;
+      return `<div class="u2page">${back(w("Settings and account","Réglages et compte"))}${sec.top}${h(w("Appearance","Apparence"))}${sec.look||""}${switchCard()}${h(w("Sound","Son"))}${sec.sound||""}${h(xt("lang"))}${sec.lang||""}${acct}</div>`;
+    }
+    const name=(S.name||"").trim(), show=[...B.filter(b=>b.on),...B.filter(b=>!b.on)].slice(0,4);
+    const tile=(k,c,title,sub,attr)=>`<button class="u2g u2tile" ${attr}>${glyph(c,G[k])}<span class="u2tx"><b>${title}</b><small>${sub}</small></span></button>`;
+    return `<div class="u2page u2prof"><div class="u2ava">${esc((name[0]||"A").toUpperCase())}</div><h1>${esc(name||w("Gardener","Jardinier"))}</h1>
+      <div class="u2stats">${[[nf(S.pts),xt("leaves")],[dailyStreak(),w("day streak","jours de suite")],[lc.reduce((a,c)=>a+nDone(c),0),xt("lessonsdone")]].map(([a,b])=>`<div class="u2g"><b>${a}</b><small>${b}</small></div>`).join("")}</div>
+      ${sec.tester||""}
+      <div class="u2hrow"><h2 class="u2h">${xt("badges")}</h2><button class="u2link" data-pv="badges">${w("See all","Tout voir")} ${B.length} ›</button></div>
+      <button class="u2g u2four" data-pv="badges">${show.map(b=>`<span>${medal(b,66)}<small>${b.n}</small></span>`).join("")}</button>
+      <h2 class="u2h">${w("My collection","Ma collection")}</h2><div class="u2two">
+        ${tile("cert","#A9781A",xt("certs"),`${certs} ${w("earned","obtenus")}`,'data-pv="certs"')}
+        ${tile("card","#5B6BD0",w("Cards of the day","Cartes du jour"),`${collected().size} ${w("collected","réunies")}`,'data-coll="1"')}
+        ${tile("track","#2E8B6E",w("Specialisations","Spécialisations"),`${TRACKS().filter(tr=>trackEarned(tr)).length} ${w("earned","obtenues")}`,'data-pv="tracks"')}
+        ${tile("plan","#1E8FA8",xt("plans"),w("Individual · Team","Individuel · Équipe"),'data-pv="plans"')}
+      </div>
+      <button class="u2g u2li" data-pv="settings" style="margin-top:12px">${glyph("#6C7FB8",G.set)}<span class="u2tx"><b>${w("Settings and account","Réglages et compte")}</b></span><em>›</em></button></div>`;
+  }catch(e){ console.error("ui2 profile",e); return classicProfile(); }
+};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-pv]");
+  if(b){ pv=b.dataset.pv; render(false); window.scrollTo(0,0); return; }
+  if(e.target.closest('nav.tabs [data-go="profile"]')&&pv!=="home"){ pv="home"; setTimeout(()=>render(false),0); }
+});
+
 /* ---------- course path, climbing from bottom to top ---------- */
 let sheetNode=null, showAbout={};
 const classicCourse=viewCourse;
@@ -198,10 +313,11 @@ const classicRender=render;
 render=function(scroll){
   classicRender(scroll);
   try{
-    const sub=S.sub?S.sub.type+":"+(S.sub.l||S.sub.m||""):"", r=route(), key=r+"|"+sub+(sub.startsWith("lesson")?"|"+(LS.started?1:0)+(LS.done?1:0):"");
+    const r=route(); if(r!=="profile") pv="home";
+    const sub=(S.sub?S.sub.type+":"+(S.sub.l||S.sub.m||""):"")+(r==="profile"?pv:"")+(r==="explore"?S.exf||"all":""), key=r+"|"+sub+(sub.startsWith("lesson")?"|"+(LS.started?1:0)+(LS.done?1:0):"");
     closeSheet(); chrome();
     const b=document.body; b.classList.toggle("u2-home",r==="home"&&!S.sub); b.classList.toggle("u2-path",r==="course"&&!S.sub);
-    const app=document.getElementById("app"), d=S.sub?5:(DEPTH[r]??0);
+    const app=document.getElementById("app"), d=S.sub?5:(DEPTH[r]??0)+(r==="profile"&&pv!=="home"?.5:0);
     if(key!==last.key){
       if(!reduce()&&last.key!==null&&app.animate){ const dir=d>=last.d?1:-1;
         app.animate([{opacity:0,translate:`${28*dir}px 0`},{opacity:1,translate:"0 0"}],{duration:300,easing:"cubic-bezier(.2,.9,.25,1)"}); }
