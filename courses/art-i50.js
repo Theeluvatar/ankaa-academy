@@ -66,7 +66,7 @@ const mv=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M122 40 H246 M246 40 V76 M240 40 V76" fill="none" stroke="${G}" stroke-width="1.2" stroke-dasharray="4 3"/>
 <path d="M246 40 V76" stroke="${G}" stroke-width="3"/>
 <g ${T} font-size="8.5" text-anchor="middle"><text x="94" y="186">${t.base}</text><text x="206" y="186">${t.act}</text></g>
-<g ${T} font-size="8.5" fill="${G}"><text x="252" y="62">${t.sav}</text></g>
+<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="270" y="56">${t.sav.split(" ")[0]}</text><text x="270" y="67">${t.sav.split(" ").slice(1).join(" ")}</text></g>
 <g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="94" y="30">${t.same}</text></g></svg>`;
 
 /* Correction and corrective action: the idling oven and the automatic standby */
