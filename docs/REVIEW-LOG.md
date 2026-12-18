@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Games tab: five mini-games in the app (bottom menu, between Explore and Profile)
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: a new Games tab (game-controller icon) sits between Explore and Profile, in the bottom menu on phones and in the top menu on desktop. It opens a hub: a "Game of the day" card (changes daily) and a grid of the five games with their icons, names and topic tags (Grid Keeper, Cargo Rush, Boardroom, Sort It / Tri Express, Pick & Pack), plus a locked "More soon" tile. Tapping a game opens a sheet from the bottom: what it practises, the player's best score, rounds played and recent rounds, Play and Back. Play opens the game full screen with a "← Games" bar on top (the phone's back button also returns). The games open in the app's language (EN/FR). New files: `games.js` (the tab, sheet and player) and `games/<name>/index.html` (the five games). `index.html`: menu buttons, `nav_games` strings, the `games` route and one click rule; shared file, small edits only.
+**Why**: Brahim, 18 Dec: mini-games section in the bottom menu between Explore and Profile; chose icon A (game controller) and the grid layout from the mockups; no "Game of the day" card on the garden.
+**Where to look**: test version, bottom menu → Games. Tap any icon, then Play. Try FR and day/night in Profile.
+**Tested**: headless Chrome 411 x 760, EN night and FR day: hub fits the screen without scrolling, sheet and player open with no script errors; desktop 1280 x 800. Each of the five games loaded from `games/` and started with no errors. `check-contrast`: 26 screens, 0 problems (it does not cover the new tab; tag colours were chosen dark on day, light on night).
+**Uncertain / limits**: scores stay on the device (the games save them in the browser, not in the Supabase account), so they don't follow a learner to another phone; games earn no leaves, as decided. The games use their own Nunito font from Google Fonts. Not tested on a real iPhone/Android.
+**Status**: waiting for review
+
 ## 2026-12-18 · To-do list: all remaining course drawings handed to Sicypher (item 1b)
 
 **Author**: Brahim's session

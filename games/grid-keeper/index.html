@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en" id="root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Grid Keeper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0B1530;--ink:#F4EFE3;--mute:#9FA9C4;--gold:#E9C46A;--green:#6BC489;--coral:#EF7D63;--blue:#7FA6F5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#081028;color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Power grid map"></canvas>
+
+<style>
+#hud{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none;display:flex;flex-direction:column;gap:8px}
+#hud .r{display:flex;align-items:center;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(10,19,44,.88);border:1px solid rgba(233,196,106,.28);font-weight:900;font-size:15px;white-space:nowrap}
+.chip small{font-size:12px;color:var(--mute);font-weight:800}
+#tl{flex:1;position:relative;height:34px;padding:0 10px;border-radius:999px;background:rgba(10,19,44,.88);border:1px solid rgba(233,196,106,.28);display:flex;align-items:center}
+#tlbar{position:relative;flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#1A2550 0 25%,#3E5C9E 25% 75%,#1A2550 75%)}
+#tlpeak{position:absolute;left:72%;width:17%;top:-3px;bottom:-3px;border-radius:5px;border:2px solid var(--coral)}
+#tlhead{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 6px #fff}
+#tlnote{position:absolute;left:0;right:0;top:100%;margin-top:3px;text-align:center;font-size:11px;font-weight:900;color:#FFB4A2;white-space:nowrap}
+#bal{flex:1;display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:16px;background:rgba(10,19,44,.88);border:1px solid rgba(233,196,106,.28);font-weight:900;font-size:14px}
+#balbar{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+#balfill{height:100%;width:0;border-radius:5px;background:var(--green);transition:width .15s linear,background-color .3s}
+#baltxt{white-space:nowrap}
+#foot{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-inset-bottom) + 14px);display:flex;align-items:flex-end;justify-content:space-between;gap:8px;pointer-events:none}
+#foot .l{display:flex;gap:8px;flex-wrap:wrap}
+.rb{pointer-events:auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,19,44,.88);border:1.5px solid rgba(233,196,106,.5)}
+.rb:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#cab{font-size:16px;padding:9px 14px}
+#cab.bump{animation:bump .45s}
+@keyframes bump{30%{transform:scale(1.15);border-color:var(--coral)}}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 104px);transform:translate(-50%,-10px);width:max-content;max-width:min(92vw,420px);padding:10px 16px;border-radius:16px;background:rgba(10,19,44,.95);border:1px solid var(--gold);font-weight:800;font-size:14px;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.warn{border-color:var(--coral);color:#FFD2C6}
+#coach{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 74px);margin:0 auto;max-width:440px;padding:14px 16px;border-radius:20px;background:rgba(14,26,58,.96);border:1.5px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.45);display:none;gap:12px;align-items:center}
+#coach.on{display:flex;animation:cin .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes cin{from{transform:translateY(16px);opacity:0}}
+#coach .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#0B1530;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+#coach p{margin:0;flex:1;font-weight:800;font-size:15px;line-height:1.35}
+#coach button{flex:none;padding:9px 14px;border-radius:12px;border:1.5px solid var(--gold);background:rgba(233,196,106,.15);color:var(--gold);font-weight:900;font-size:14px}
+#skip{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 74px);display:none}
+</style>
+<div id="hud">
+  <div class="r">
+    <div class="chip" id="clock"><svg id="sunico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"></svg><span id="time">07:00</span><small id="dayl">Day 1</small></div>
+    <div id="tl" aria-hidden="true"><div id="tlbar"><div id="tlpeak"></div><div id="tlhead"></div></div></div>
+    <div class="chip" id="lives" aria-label="Lives"></div>
+  </div>
+  <div class="r">
+    <div id="bal"><span id="powl" style="font-size:12px;color:var(--mute)">POWER</span><div id="balbar"><div id="balfill"></div></div><span id="baltxt">0 / 0 MW</span></div>
+    <div class="chip"><small>CO₂</small><span id="co2">0 t</span></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="coach" role="status" aria-live="polite"><div class="n" id="coachn">1</div><p id="coacht"></p><button id="coachb" style="display:none">OK</button></div>
+<div id="foot">
+  <div class="l">
+    <div class="chip" id="cab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 18c4 0 4-12 8-12s4 12 8 12"/><circle cx="4" cy="18" r="1.6" fill="#E9C46A"/><circle cx="20" cy="18" r="1.6" fill="#E9C46A"/></svg><span id="cabn">7</span><small id="cabl">cables</small></div>
+    <div class="chip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#6BC489"/></svg><span id="mwh">0</span><small>MWh</small></div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="rb" id="mute" aria-label="Sound on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path id="wave" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg></button>
+    <button class="rb" id="replay" aria-label="Replay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
+    <button class="rb" id="pause" aria-label="Pause"><svg width="20" height="20" viewBox="0 0 24 24" fill="#E9C46A" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></button>
+  </div>
+</div>
+
+<style>
+#ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,12,32,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#ov.on{display:flex;animation:fade .3s ease-out}
+@keyframes fade{from{opacity:0}}
+.panel{width:min(100%,400px);max-height:100%;overflow:auto;padding:26px 22px 22px;border-radius:28px;background:linear-gradient(180deg,#16244D,#0D1838);border:1px solid rgba(233,196,106,.4);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);animation:rise .4s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rise{from{transform:translateY(24px) scale(.96);opacity:0}}
+.lock{display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:14px}
+.lock b{font-family:Cinzel,serif;font-size:20px;letter-spacing:7px;color:var(--gold);padding-left:7px}
+.lock span{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:4px;font-weight:900;color:var(--gold)}
+.lock span::before,.lock span::after{content:"";width:20px;height:1px;background:var(--gold)}
+.panel h1{margin:0;text-align:center;font-size:38px;line-height:1.05;font-weight:900}
+.panel h2{margin:0;text-align:center;font-size:28px;line-height:1.1;font-weight:900}
+.sub{margin:6px 0 0;text-align:center;color:#B9C2DA;font-weight:700;font-size:15px}
+.goal{margin:16px 0 0;padding:12px 14px;border-radius:16px;background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.5);font-weight:800;font-size:15px;text-align:center}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.legend div{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.05);font-size:13px;font-weight:700;color:#DCE2F0;line-height:1.25}
+.legend b{display:block;color:var(--ink);font-size:14px}
+.btn{display:block;width:100%;margin-top:18px;padding:16px;border-radius:18px;border:1.5px solid var(--gold);background:var(--gold);color:#0B1530;font-weight:900;font-size:17px;letter-spacing:.5px;box-shadow:0 0 26px rgba(233,196,106,.35)}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--gold);box-shadow:none;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px 12px;border-radius:20px;background:rgba(255,255,255,.05);border:1.5px solid rgba(233,196,106,.35);transition:transform .12s,border-color .12s}
+.card:hover,.card:active{transform:translateY(-3px);border-color:var(--gold)}
+.card b{font-size:17px;font-weight:900}
+.card span{font-size:13px;font-weight:700;color:#B9C2DA;line-height:1.35}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats div{padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(233,196,106,.2);text-align:center}
+.stats b{display:block;font-size:24px;font-weight:900}
+.stats small{font-size:12px;font-weight:800;color:var(--mute)}
+.lang{display:flex;justify-content:center;gap:6px;margin-bottom:12px}.lang button{padding:6px 14px;border-radius:999px;border:1px solid rgba(233,196,106,.4);background:transparent;color:var(--mute);font-weight:900;font-size:13px}.lang button[aria-pressed=true]{background:var(--gold);color:#0B1530;border-color:var(--gold)}
+.board{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.board li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(233,196,106,.15);font-weight:800;font-size:14px}
+.board li.me{background:rgba(233,196,106,.16);border-color:var(--gold)}
+.board .rk{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);font-size:13px;font-weight:900}
+.board li:nth-child(1) .rk{background:#E9C46A;color:#0B1530}.board li:nth-child(2) .rk{background:#C9D1E3;color:#0B1530}.board li:nth-child(3) .rk{background:#C98A5B;color:#0B1530}
+.board small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+.board b{font-size:17px;font-weight:900;color:#8FE0A8;text-align:right}
+.lesson{margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(107,196,137,.1);border:1px solid rgba(107,196,137,.5);color:#CFF3DA;font-weight:700;font-size:14px}
+</style>
+<div id="ov" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+const HOUR = 3.5;                 // real seconds per game hour (a day = 84 s)
+const TOP = 112, BOT = 96;        // map margins kept clear for the HUD
+const COL = {solar:'#F2C14E', wind:'#7FA6F5', gas:'#E08E6D', battery:'#6BC489', city:'#F4EFE3'};
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+let W = 0, H = 0, DPR = 1, S, drag = null, hover = null, last = 0, hudT = 0, dt0 = 0;
+let parts = [], floats = [], shake = 0, toastT = 0;
+const IDX = new Map();
+const stars = Array.from({length:80}, () => ({x:Math.random(), y:Math.random(), r:Math.random()*1.3+.3, a:Math.random()*.6+.2}));
+let tutDone = false; try { tutDone = localStorage.getItem('gk-tut') === '1'; } catch(e){}
+
+const rnd = (a,b) => a + Math.random()*(b-a);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const bump = (x,c,w) => Math.exp(-(((x-c)/w)**2));
+const lerp = (a,b,t) => a + (b-a)*t;
+const mix = (c1,c2,t) => '#' + [0,1,2].map(i => Math.round(lerp(parseInt(c1.substr(1+i*2,2),16), parseInt(c2.substr(1+i*2,2),16), t)).toString(16).padStart(2,'0')).join('');
+const backOut = t => { const s=1.7; t-=1; return t*t*((s+1)*t+s)+1; };
+
+
+/* ---------- language ---------- */
+let LANG = 'en'; try { LANG = localStorage.getItem('gk-lang') || (/^fr/i.test(navigator.language || '') ? 'fr' : 'en'); } catch(e){}
+const TX = {
+ en:{
+  needCable:'Needs a cable', short:n=>`short ${n} MW`, unused:n=>`${n} MW unused`, isNew:'NEW', blackLbl:'Blackout', tapOn:'Tap to switch on', full:'full',
+  cableBack:'+1 cable', cableDown:'Cable down!', blackFloat:'Blackout!',
+  cityCity:'Cities can’t power each other. Start from a power source.', linkSrc:'Link a power source to a city or a battery.',
+  already:'Already connected.', noCables:'No cables left. Tap a cable on the map to take it back.',
+  gasDone:'Gas saves the evening, but watch your CO₂. Batteries are the cleaner fix.', storm:'Storm front incoming. A cable will go down.',
+  blackLast:'Blackout! One life left.', blackCity:'Blackout! A city went dark.', gasOn:'Gas is on. Now drag it to a city.',
+  battPlaced:'Battery placed. Link a farm to it, then link it to a city.', placed:n=>`${n} placed. Connect it with a cable.`,
+  c0:'Drag a cable from the yellow solar farm to the nearest city.',
+  c1:'The green ring shows the city is fed. Now drag from the blue wind farm to the other city.',
+  c2:'The POWER bar at the top must stay full: supply has to meet demand. Cities will grow and new ones appear.',
+  c4:'The red box on the timeline is the evening peak, and solar stops at sunset. Tap the gas plant to switch it on, then drag it to a city.',
+  gotIt:'Got it',
+  iCity:d=>`City · needs ${d} MW`, iFull:'Fully powered', iGet:(g,s)=>`Getting ${g} MW · short ${s}`,
+  iSolar:(o,c)=>`Solar farm · ${o} of ${c} MW`, iSolarDay:'Follows the sun. Zero at night.', iSolarNight:'Night: no output until 06:00',
+  iWind:(o,c)=>`Wind farm · ${o} of ${c} MW`, iGust:'Gust coming soon', iLull:'Lull coming soon', iWindVar:'Output changes with the wind',
+  iBatt:(c,m)=>`Battery · ${c} of ${m} MWh`, iBatt2:'Link a farm to charge it, a city to use it',
+  iGas:(o,on)=>`Gas plant · ${o} MW · ${on ? 'ON' : 'OFF'}`, iGas2:'Tap to switch. Adds CO₂.', on:'ON', off:'OFF',
+  day:n=>`Day ${n}`, power:'POWER', cables:'cables', soundOn:'Sound on', soundOff:'Sound off', pause:'Pause', lives:n=>`${n} lives left`,
+  tagline:'Power the cities. Keep the air clean.', goal:'Goal: keep supply equal to demand, day and night, for as many days as you can.',
+  lCity:'City', lCityD:'Its ring fills green when fed', lSolar:'Solar', lSolarD:'Daytime only', lWind:'Wind', lWindD:'Comes and goes', lGas:'Gas', lGasD:'Tap on/off · CO₂',
+  howto:'Drag from a source to a city to lay a cable. Tap a cable to take it back. Tap anything to see what it does.',
+  startG:'Start with a guided day', start:'Start', back:'Back to the game', replay:'Replay the guided day',
+  morning:'A new morning', afternoon:'Afternoon briefing', choose:'Choose one upgrade. New power sources come with a free cable.',
+  upBattery:'Battery', upBatteryD:'Charge it from a farm by day, link it to a city for the evening.',
+  upWind:'Wind farm', upWindD:'Runs day and night, whenever the wind blows.',
+  upSolar:'Solar farm', upSolarD:'Strong at midday. Nothing after dark.',
+  upCables:'+3 cables', upCablesD:'More links, so every city can have a backup.',
+  upGas:'Gas plant', upGasD:'Reliable when switched on. Burns carbon.',
+  paused:'Paused', pausedSub:(d,n)=>`Day ${d}. ${n} cities on your grid.`, resume:'Resume', rules:'How to play', restart:'Restart',
+  down:'The grid went down', until:(d,t,b)=>`You kept it running until Day ${d}, ${t}${b ? ' · new best!' : ''}`,
+  sMWh:'MWh delivered', sClean:'clean power', sCO2:'CO₂ emitted', sCities:'cities powered',
+  lessBatt:m=>`Your batteries shifted ${m} MWh of daytime power into the evening. That is what storage is for.`,
+  lessGas:'Most of your power came from gas. Batteries and spread-out wind farms can carry the evening peak with far less carbon.',
+  lessClean:p=>`${p}% of your power was clean. Grids need flexibility as much as capacity: the evening peak is the real test.`,
+  again:'Play again',
+  replayBtn:'Replay', confirmT:'Start over?', confirmS:'This round will end and a new grid will start.', yes:'Start over', cancel:'Keep playing',
+  scores:'Score history', scoresSub:'Your best rounds, ranked by energy delivered.', none:'No rounds yet. Your scores will appear here.',
+  row:(c,d,dt)=>`${c}% clean · ${dt}`, rank:(r,n)=>`Ranked #${r} of ${n}`, allScores:'See all scores', close:'Back', clear:'Clear history'
+ },
+ fr:{
+  needCable:'Câble requis', short:n=>`manque ${n} MW`, unused:n=>`${n} MW inutilisés`, isNew:'NOUVEAU', blackLbl:'Panne', tapOn:'Touchez pour allumer', full:'chargée',
+  cableBack:'+1 câble', cableDown:'Câble coupé !', blackFloat:'Panne !',
+  cityCity:'Une ville ne peut pas en alimenter une autre. Partez d’une source d’énergie.', linkSrc:'Reliez une source à une ville ou à une batterie.',
+  already:'Déjà connecté.', noCables:'Plus de câbles. Touchez un câble sur la carte pour le récupérer.',
+  gasDone:'Le gaz sauve la soirée, mais surveillez votre CO₂. Les batteries sont la solution plus propre.', storm:'Tempête en approche. Un câble va tomber.',
+  blackLast:'Panne ! Plus qu’une vie.', blackCity:'Panne ! Une ville est dans le noir.', gasOn:'Le gaz est allumé. Reliez-le maintenant à une ville.',
+  battPlaced:'Batterie installée. Reliez-y un parc, puis reliez-la à une ville.', placed:n=>`Nouvelle source en place : ${n}. Reliez-la avec un câble.`,
+  c0:'Tirez un câble du parc solaire jaune jusqu’à la ville la plus proche.',
+  c1:'L’anneau vert indique que la ville est alimentée. Reliez maintenant le parc éolien bleu à l’autre ville.',
+  c2:'La barre ÉNERGIE en haut doit rester pleine : l’offre doit couvrir la demande. Les villes vont grandir et d’autres vont apparaître.',
+  c4:'Le cadre rouge sur la frise marque le pic du soir, et le solaire s’arrête au coucher du soleil. Touchez la centrale à gaz pour l’allumer, puis reliez-la à une ville.',
+  gotIt:'Compris',
+  iCity:d=>`Ville · besoin de ${d} MW`, iFull:'Entièrement alimentée', iGet:(g,s)=>`Reçoit ${g} MW · manque ${s}`,
+  iSolar:(o,c)=>`Parc solaire · ${o} sur ${c} MW`, iSolarDay:'Suit le soleil. Rien la nuit.', iSolarNight:'Nuit : aucune production avant 6 h',
+  iWind:(o,c)=>`Parc éolien · ${o} sur ${c} MW`, iGust:'Rafale imminente', iLull:'Accalmie imminente', iWindVar:'La production suit le vent',
+  iBatt:(c,m)=>`Batterie · ${c} sur ${m} MWh`, iBatt2:'Reliez un parc pour la charger, une ville pour l’utiliser',
+  iGas:(o,on)=>`Centrale à gaz · ${o} MW · ${on ? 'ON' : 'OFF'}`, iGas2:'Touchez pour basculer. Émet du CO₂.', on:'ON', off:'OFF',
+  day:n=>`Jour ${n}`, power:'ÉNERGIE', cables:'câbles', soundOn:'Son activé', soundOff:'Son coupé', pause:'Pause', lives:n=>`${n} vies restantes`,
+  tagline:'Alimentez les villes. Gardez l’air propre.', goal:'Objectif : que l’offre couvre la demande, de jour comme de nuit, le plus de jours possible.',
+  lCity:'Ville', lCityD:'Son anneau devient vert une fois alimentée', lSolar:'Solaire', lSolarD:'Le jour seulement', lWind:'Éolien', lWindD:'Va et vient', lGas:'Gaz', lGasD:'On/off au toucher · CO₂',
+  howto:'Tirez un câble d’une source vers une ville. Touchez un câble pour le récupérer. Touchez un élément pour voir ce qu’il fait.',
+  startG:'Commencer avec une journée guidée', start:'Commencer', back:'Retour au jeu', replay:'Refaire la journée guidée',
+  morning:'Un nouveau matin', afternoon:'Point de l’après-midi', choose:'Choisissez une amélioration. Chaque nouvelle source arrive avec un câble offert.',
+  upBattery:'Batterie', upBatteryD:'Chargez-la le jour depuis un parc, reliez-la à une ville pour le soir.',
+  upWind:'Parc éolien', upWindD:'Produit jour et nuit, tant que le vent souffle.',
+  upSolar:'Parc solaire', upSolarD:'Puissant à midi. Rien après la tombée de la nuit.',
+  upCables:'+3 câbles', upCablesD:'Plus de liaisons, pour donner un secours à chaque ville.',
+  upGas:'Centrale à gaz', upGasD:'Fiable une fois allumée. Émet du carbone.',
+  paused:'Pause', pausedSub:(d,n)=>`Jour ${d}. ${n} villes sur votre réseau.`, resume:'Reprendre', rules:'Comment jouer', restart:'Recommencer',
+  down:'Le réseau est tombé', until:(d,t,b)=>`Vous l’avez tenu jusqu’au jour ${d}, ${t}${b ? ' · nouveau record !' : ''}`,
+  sMWh:'MWh livrés', sClean:'énergie propre', sCO2:'CO₂ émis', sCities:'villes alimentées',
+  lessBatt:m=>`Vos batteries ont reporté ${m} MWh d’énergie de la journée vers la soirée. C’est tout l’intérêt du stockage.`,
+  lessGas:'L’essentiel de votre énergie venait du gaz. Des batteries et des parcs éoliens bien répartis peuvent passer le pic du soir avec beaucoup moins de carbone.',
+  lessClean:p=>`${p} % de votre énergie était propre. Un réseau a autant besoin de flexibilité que de capacité : le pic du soir est la vraie épreuve.`,
+  again:'Rejouer',
+  replayBtn:'Rejouer', confirmT:'Recommencer ?', confirmS:'Cette partie va s’arrêter et un nouveau réseau va démarrer.', yes:'Recommencer', cancel:'Continuer à jouer',
+  scores:'Historique des scores', scoresSub:'Vos meilleures parties, classées par énergie livrée.', none:'Aucune partie pour l’instant. Vos scores apparaîtront ici.',
+  row:(c,d,dt)=>`${c} % propre · ${dt}`, rank:(r,n)=>`Classé n° ${r} sur ${n}`, allScores:'Voir tous les scores', close:'Retour', clear:'Effacer l’historique'
+ }
+};
+const t = (k, ...a) => { const v = TX[LANG][k] ?? TX.en[k]; return typeof v === 'function' ? v(...a) : v; };
+function applyLang(){
+  document.documentElement.lang = LANG;
+  $('powl').textContent = t('power'); $('cabl').textContent = t('cables'); $('coachb').textContent = t('gotIt');
+  $('pause').setAttribute('aria-label', t('pause')); $('replay').setAttribute('aria-label', t('replayBtn')); $('mute').setAttribute('aria-label', muted ? t('soundOff') : t('soundOn'));
+  $('coacht').textContent = ''; lastLives = -1;
+  if (S && S.phase === 'play') coach();
+}
+function setLang(l){ LANG = l; try { localStorage.setItem('gk-lang', l); } catch(e){} applyLang(); }
+const LANGSW = () => `<div class="lang" role="group" aria-label="Language"><button data-act="lang" data-l="en" aria-pressed="${LANG==='en'}">English</button><button data-act="lang" data-l="fr" aria-pressed="${LANG==='fr'}">Français</button></div>`;
+
+/* ---------- state ---------- */
+function fresh(){
+  return {phase:'start', t:0, total:0, day:1, lives:3, cables:7, delivered:0, clean:0, co2:0, battMWh:0,
+    nodes:[], lines:[], nid:1, nextCity:14, nextUp:6, upCount:0, stormAt:null, warned:false, gust:0,
+    tut: tutDone ? 99 : 0, sup:0, dem:0, info:null,
+    river:{y0:rnd(.25,.75), y1:rnd(.25,.75), c1:rnd(0,1), c2:rnd(0,1)}};
+}
+const hourNow = () => (7 + S.total) % 24;
+const sunF = h => (h > 6 && h < 18) ? Math.sin(Math.PI*(h-6)/12) : 0;
+const demandF = h => .62 + .16*bump(h,8,1.8) + .08*bump(h,13,2.5) + .5*bump(h,19.6,1.9) + .5*bump(h-24,19.6,1.9);
+const px = n => ({x: n.fx*W, y: TOP + n.fy*(H-TOP-BOT)});
+const byId = id => IDX.get(id);
+const reindex = () => { IDX.clear(); for (const n of S.nodes) IDX.set(n.id, n); };
+const frozen = () => S.tut === 0 || S.tut === 1 || S.tut === 2 || S.tut === 4;
+
+function freePos(maxFy = .96){
+  const minD = clamp(Math.min(W, H)*.17, 66, 130);
+  let best = null, bestD = -1;
+  for (let i=0; i<240; i++){
+    const c = {fx:rnd(.12,.88), fy:rnd(.05,maxFy)};
+    const p = px(c);
+    let d = 1e9;
+    for (const n of S.nodes){ const q = px(n); d = Math.min(d, Math.hypot(p.x-q.x, p.y-q.y)); }
+    if (d >= minD) return c;
+    if (d > bestD){ bestD = d; best = c; }
+  }
+  return best;
+}
+function addNode(kind, extra = {}, maxFy){
+  const pos = freePos(maxFy);
+  const n = {id:S.nid++, kind, ...pos, born:S.t, out:0, spare:0, ...extra};
+  if (kind === 'city') Object.assign(n, {base:extra.base ?? (13 + Math.random()*9 + S.day*1.6), stress:0, dark:0, sat:1, got:0, demand:0, need:0});
+  if (kind === 'solar') n.cap = 55;
+  if (kind === 'wind') Object.assign(n, {cap:42, w:.5, wT:.55, wF:rnd(.3,1), wNext:rnd(8,12), ang:Math.random()*6});
+  if (kind === 'gas') Object.assign(n, {cap:36, on:false});
+  if (kind === 'battery') Object.assign(n, {capMWh:60, rate:30, charge:30, chg:0, dis:0});
+  S.nodes.push(n); IDX.set(n.id, n);
+  return n;
+}
+function newGame(){
+  S = fresh(); IDX.clear();
+  addNode('city', {base:15}, .7); addNode('city', {base:17}, .7);
+  addNode('solar', {}, .7); addNode('wind', {}, .7); addNode('gas', {}, .7);
+  parts = []; floats = []; lastLives = -1;
+}
+
+/* ---------- sound ---------- */
+let AC = null, muted = false;
+function unlockAudio(){ if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } if (AC && AC.state === 'suspended') AC.resume().catch(()=>{}); }
+function tone(f, d = .12, type = 'sine', v = .08, f2){
+  if (!AC || muted) return;
+  try {
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t+d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t+.005); g.gain.exponentialRampToValueAtTime(.0001, t+d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t+d+.02);
+  } catch(e){}
+}
+const sfx = {
+  link(){ tone(520,.08,'sine',.07); setTimeout(()=>tone(780,.12,'sine',.06),50); },
+  cut(){ tone(300,.16,'triangle',.07,140); },
+  black(){ tone(160,.5,'sawtooth',.06,50); },
+  up(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.15,'sine',.06),i*70)); },
+  warn(){ tone(440,.2,'square',.035); setTimeout(()=>tone(440,.2,'square',.035),260); },
+  city(){ tone(880,.08,'sine',.04); setTimeout(()=>tone(1175,.1,'sine',.035),50); },
+  gas(on){ tone(on?200:260,.15,'triangle',.06,on?320:150); },
+  tap(){ tone(660,.05,'sine',.035); }
+};
+
+/* ---------- geometry ---------- */
+function route(p, q){
+  const dx = q.x-p.x, dy = q.y-p.y, a = Math.min(Math.abs(dx), Math.abs(dy));
+  return [p, {x:p.x+Math.sign(dx)*a, y:p.y+Math.sign(dy)*a}, q];
+}
+function pathLen(pts){ let L = 0; for (let i=1;i<pts.length;i++) L += Math.hypot(pts[i].x-pts[i-1].x, pts[i].y-pts[i-1].y); return L; }
+function pointAt(pts, d){
+  for (let i=1;i<pts.length;i++){
+    const s = Math.hypot(pts[i].x-pts[i-1].x, pts[i].y-pts[i-1].y);
+    if (d <= s || i === pts.length-1){ const t = s ? clamp(d/s,0,1) : 0; return {x:lerp(pts[i-1].x,pts[i].x,t), y:lerp(pts[i-1].y,pts[i].y,t)}; }
+    d -= s;
+  }
+  return pts[pts.length-1];
+}
+function segDist(p, a, b){
+  const dx = b.x-a.x, dy = b.y-a.y, L = dx*dx+dy*dy;
+  const t = L ? clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/L, 0, 1) : 0;
+  return Math.hypot(p.x-(a.x+t*dx), p.y-(a.y+t*dy));
+}
+const linePts = l => route(px(byId(l.a)), px(byId(l.b)));
+function nodeAt(p){
+  let best = null, bd = 38;
+  for (const n of S.nodes){ const q = px(n), d = Math.hypot(p.x-q.x, p.y-q.y); if (d < bd){ bd = d; best = n; } }
+  return best;
+}
+function lineAt(p){
+  for (const l of S.lines){ const pts = linePts(l); for (let i=1;i<pts.length;i++) if (segDist(p, pts[i-1], pts[i]) < 16) return l; }
+  return null;
+}
+
+/* ---------- cached glow sprites and background ---------- */
+const SPR = {};
+function halo(col, x, y, r, a){
+  if (a <= .02) return;
+  let s = SPR[col];
+  if (!s){
+    s = document.createElement('canvas'); s.width = s.height = 128;
+    const g = s.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, col); gr.addColorStop(.35, col + '88'); gr.addColorStop(1, col + '00');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128); SPR[col] = s;
+  }
+  ctx.globalAlpha = a; ctx.drawImage(s, x - r, y - r, r*2, r*2); ctx.globalAlpha = 1;
+}
+const BG = document.createElement('canvas'), bgx = BG.getContext('2d');
+let bgKey = '';
+function drawBg(h){
+  const sun = sunF(h), d = Math.round(clamp(sun*1.6, 0, 1)*20)/20;
+  const dusk = Math.round(Math.max(bump(h,18.2,1.1), bump(h,6.2,.9)*.7)*20)/20;
+  const key = `${W}x${H}:${d}:${dusk}`;
+  if (key !== bgKey){
+    bgKey = key; BG.width = Math.round(W*DPR); BG.height = Math.round(H*DPR);
+    const c = bgx; c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, mix('#060D24', '#14275A', d)); g.addColorStop(1, mix('#0A1330', '#1B3166', d));
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    if (dusk > .02){
+      const r = c.createRadialGradient(W*.5, H*1.05, 0, W*.5, H*1.05, H*.9);
+      r.addColorStop(0, `rgba(239,125,99,${.32*dusk})`); r.addColorStop(1, 'rgba(239,125,99,0)');
+      c.fillStyle = r; c.fillRect(0, 0, W, H);
+    }
+    if (d < .95){ c.fillStyle = '#F4EFE3'; for (const s of stars){ c.globalAlpha = (1-d)*s.a; c.beginPath(); c.arc(s.x*W, s.y*H, s.r, 0, 7); c.fill(); } c.globalAlpha = 1; }
+    const R = S.river, y0 = TOP + R.y0*(H-TOP-BOT), y1 = TOP + R.y1*(H-TOP-BOT);
+    c.beginPath(); c.moveTo(-30, y0);
+    c.bezierCurveTo(W*.33, TOP + R.c1*(H-TOP-BOT), W*.66, TOP + R.c2*(H-TOP-BOT), W+30, y1);
+    c.lineCap = 'round';
+    c.strokeStyle = 'rgba(70,110,190,.10)'; c.lineWidth = 46; c.stroke();
+    c.strokeStyle = 'rgba(90,140,230,.12)'; c.lineWidth = 26; c.stroke();
+    c.fillStyle = 'rgba(244,239,227,.055)';
+    for (let x = 16; x < W; x += 32) for (let y = 16; y < H; y += 32) c.fillRect(x, y, 1.6, 1.6);
+  }
+  ctx.drawImage(BG, 0, 0, W, H);
+}
+
+/* ---------- FX ---------- */
+function burst(x, y, col, n = 14, sp = 120){
+  if (RM.matches) n = Math.min(n, 4);
+  for (let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, v = rnd(.3,1)*sp; parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:0, max:rnd(.4,.8), col, r:rnd(1.5,3.5)}); }
+  if (parts.length > 260) parts.splice(0, parts.length - 260);
+}
+function float(x, y, txt, col = '#F4EFE3'){ floats.push({x, y, txt, col, life:0}); }
+function toast(msg, warn = false, dur = 3.2){
+  const t = $('toast'); t.textContent = msg; t.className = 'on' + (warn ? ' warn' : ''); toastT = dur;
+}
+
+/* ---------- guided first day ---------- */
+const COACH = {0:'c0', 1:'c1', 2:'c2', 4:'c4'};
+function coach(){
+  const c = $('coach'), txt = COACH[S.tut] ? t(COACH[S.tut]) : null;
+  if (S.phase !== 'play' || !txt){ c.classList.remove('on'); return; }
+  if ($('coacht').textContent !== txt){
+    $('coacht').textContent = txt;
+    $('coachn').textContent = {0:1,1:2,2:3,4:4}[S.tut];
+    $('coachb').style.display = S.tut === 2 ? '' : 'none';
+    c.classList.remove('on'); void c.offsetWidth;
+  }
+  c.classList.add('on');
+}
+function tutNext(n){ S.tut = n; if (n >= 99){ try { localStorage.setItem('gk-tut', '1'); } catch(e){} tutDone = true; } coach(); }
+$('coachb').addEventListener('click', () => { unlockAudio(); if (S.tut === 2) tutNext(3); });
+
+/* ---------- connecting ---------- */
+function pairOK(a, b){
+  if (!a || !b || a === b) return null;
+  const src = k => k === 'solar' || k === 'wind' || k === 'gas';
+  if (src(a.kind) && b.kind === 'city') return [a, b];
+  if (src(b.kind) && a.kind === 'city') return [b, a];
+  if (src(a.kind) && b.kind === 'battery') return [a, b];
+  if (src(b.kind) && a.kind === 'battery') return [b, a];
+  if (a.kind === 'battery' && b.kind === 'city') return [a, b];
+  if (b.kind === 'battery' && a.kind === 'city') return [b, a];
+  return null;
+}
+function connect(a, b){
+  const pr = pairOK(a, b);
+  if (!pr){
+    if (a && b && a !== b) toast(a.kind === 'city' && b.kind === 'city' ? t('cityCity') : t('linkSrc'), true, 2.4);
+    return;
+  }
+  const [s, d] = pr;
+  if (S.lines.some(l => l.a === s.id && l.b === d.id)){ toast(t('already'), false, 1.6); return; }
+  if (S.cables <= 0){ toast(t('noCables'), true, 2.6); const c = $('cab'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); tone(180,.15,'square',.04); return; }
+  S.lines.push({id:S.nid++, a:s.id, b:d.id, flow:0, ph:0, born:S.t});
+  S.cables--;
+  const q = px(d); burst(q.x, q.y, COL[s.kind], 12, 90); sfx.link();
+  // tutorial progress
+  if (S.tut === 0 && s.kind === 'solar' && d.kind === 'city') tutNext(1);
+  else if (S.tut === 1 && s.kind === 'wind' && d.kind === 'city') tutNext(2);
+  else if (S.tut === 4 && s.kind === 'gas' && d.kind === 'city' && s.on){ tutNext(99); toast(t('gasDone'), false, 4); }
+}
+function removeLine(l, storm = false){
+  const pts = linePts(l), L = pathLen(pts);
+  for (let d=0; d<L; d+=18){ const p = pointAt(pts, d); burst(p.x, p.y, storm ? '#FFD27A' : COL[byId(l.a).kind], 2, 50); }
+  S.lines = S.lines.filter(x => x !== l); S.cables++;
+  const m = pointAt(pts, L/2); float(m.x, m.y-10, storm ? t('cableDown') : t('cableBack'), storm ? '#FFB4A2' : '#E9C46A');
+  sfx.cut();
+}
+
+/* ---------- simulation ---------- */
+function step(dt){
+  const hrs = dt/HOUR;
+  const h0 = hourNow();
+  const hold = frozen();
+  if (!hold){ S.t += dt; S.total += hrs; } else S.t += dt;
+  S.day = 1 + Math.floor((7 + S.total)/24);
+  const h = hourNow(), sun = sunF(h), grow = 1 + .055*(S.day-1), dmd = demandF(h);
+  const cities = S.nodes.filter(n => n.kind === 'city');
+  const live = hold ? 0 : 1;   // during a coach step the clock and stress stand still
+
+  if (live){
+    S.nextCity -= dt;
+    if (S.nextCity <= 0 && cities.length < 15){
+      const c = addNode('city'); const q = px(c); burst(q.x, q.y, '#F4EFE3', 18, 110); sfx.city();
+      S.nextCity = Math.max(11, 26 - S.day*3) * rnd(.85, 1.15);
+    }
+    if (S.total >= S.nextUp){ S.nextUp += 12; openUpgrade(); }
+    if (S.day >= 2 && S.stormAt === null){ S.stormAt = S.total + rnd(6, 16); S.warned = false; }
+    if (S.stormAt !== null){
+      if (!S.warned && S.total >= S.stormAt - 1.6){ S.warned = true; toast(t('storm'), true, 3.5); sfx.warn(); }
+      if (S.total >= S.stormAt){
+        if (S.lines.length){ removeLine(S.lines[Math.floor(Math.random()*S.lines.length)], true); shake = Math.max(shake, 8); }
+        S.gust = 2; S.stormAt = null;
+      }
+    }
+    if (S.gust > 0) S.gust -= hrs;
+    if (S.tut === 3 && S.day === 1 && h >= 15.3){ tutNext(4); const g = S.nodes.find(n => n.kind === 'gas'); if (g && g.on && S.lines.some(l => l.a === g.id)) tutNext(99); }
+  }
+
+  for (const n of cities){ n.demand = n.base*dmd*grow; n.need = n.dark > 0 ? 0 : n.demand; n.got = 0; }
+  for (const l of S.lines) l.flow = 0;
+
+  const give = (src, amt) => {
+    let tot = 0;
+    for (const l of S.lines) if (l.a === src.id){ const c = byId(l.b); if (c.kind === 'city') tot += c.need; }
+    if (tot < .01 || amt < .01) return 0;
+    const g = Math.min(amt, tot);
+    for (const l of S.lines) if (l.a === src.id){ const c = byId(l.b); if (c.kind !== 'city') continue; const x = g*c.need/tot; c.need -= x; c.got += x; l.flow += x; }
+    return g;
+  };
+
+  let renewUsed = 0, battUsed = 0, waste = 0;
+  for (const b of S.nodes) if (b.kind === 'battery'){ b.chg = 0; b.dis = 0; }
+  for (const n of S.nodes){
+    if (n.kind === 'solar') n.out = n.cap * sun;
+    else if (n.kind === 'wind'){
+      if (live){
+        n.wNext -= dt;
+        if (n.wNext <= 0){ n.wT = n.wF; n.wF = Math.random() < .3 ? rnd(.05,.25) : rnd(.3,1); n.wNext = rnd(8,13); }
+      }
+      const tgt = S.gust > 0 ? 1 : n.wT;
+      n.w = clamp(n.w + (tgt - n.w)*Math.min(1, dt*.8), .02, 1);
+      n.ang += dt*(.6 + n.w*9);
+      n.out = n.cap * n.w;
+    } else continue;
+    const used = give(n, n.out); renewUsed += used;
+    let left = n.out - used;
+    const bl = S.lines.filter(l => l.a === n.id && byId(l.b).kind === 'battery');
+    for (const l of bl){
+      const b = byId(l.b), room = Math.max(0, Math.min(b.rate - b.chg, (b.capMWh - b.charge)/Math.max(hrs, 1e-6)));
+      const x = Math.min(room, left/Math.max(1, bl.length));
+      b.chg += x; l.flow += x; left -= x;
+    }
+    n.spare = Math.max(0, left); waste += n.spare;
+  }
+  for (const b of S.nodes) if (b.kind === 'battery'){
+    b.charge = Math.min(b.capMWh, b.charge + b.chg*hrs*live*.9);
+    const avail = Math.min(b.rate, live ? b.charge/Math.max(hrs, 1e-6) : b.rate);
+    const used = give(b, b.charge > .05 ? avail : 0); b.dis = used; battUsed += used;
+    b.charge = Math.max(0, b.charge - used*hrs*live);
+    b.out = used || b.chg;
+  }
+  for (const g of S.nodes) if (g.kind === 'gas'){
+    let tgt = 0;
+    for (const l of S.lines) if (l.a === g.id){ const c = byId(l.b); if (c.kind === 'city') tgt += c.need; }
+    if (g.on) g.out = Math.min(g.cap, g.out + clamp(tgt - g.out, -30*dt, 24*dt));
+    else g.out = Math.max(0, g.out - 30*dt);
+    const used = give(g, g.out); g.spare = Math.max(0, g.out - used);
+    S.co2 += g.out*hrs*live*.45;
+  }
+  let dSum = 0, gSum = 0;
+  for (const c of cities){
+    const q = px(c);
+    if (c.dark > 0){ c.dark -= dt*live; if (c.dark <= 0){ c.stress = 0; c.sat = 1; burst(q.x, q.y, '#F4EFE3', 10, 70); } continue; }
+    dSum += c.demand; gSum += c.got;
+    const sat = c.demand > 0 ? c.got/c.demand : 1;
+    c.sat += (sat - c.sat)*Math.min(1, dt*12);
+    if (!live) continue;
+    const grace = S.t - c.born < 7;
+    if (sat < .97 && !grace) c.stress += dt*(.025 + (1-sat)*.13);
+    else c.stress -= dt*.15;
+    c.stress = clamp(c.stress, 0, 1);
+    if (c.stress >= 1){
+      c.dark = 4; c.stress = 0; S.lives--;
+      burst(q.x, q.y, '#EF7D63', 28, 170); shake = 12; sfx.black();
+      float(q.x, q.y-30, t('blackFloat'), '#FFB4A2');
+      if (S.lives <= 0){ gameOver(); return; }
+      toast(S.lives === 1 ? t('blackLast') : t('blackCity'), true, 2.6);
+    }
+  }
+  S.sup = gSum; S.dem = dSum;
+  if (live){ S.delivered += gSum*hrs; S.clean += (renewUsed + battUsed)*hrs; S.battMWh += battUsed*hrs; }
+  if (S.info){ S.info.t -= dt; if (S.info.t <= 0) S.info = null; }
+}
+
+/* ---------- drawing ---------- */
+function strokePath(pts){ ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); for (let i=1;i<pts.length;i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); }
+function partial(pts, d){
+  const out = [pts[0]]; let acc = 0;
+  for (let i=1;i<pts.length;i++){ const s = Math.hypot(pts[i].x-pts[i-1].x, pts[i].y-pts[i-1].y); if (acc + s >= d){ out.push(pointAt(pts, d)); return out; } out.push(pts[i]); acc += s; }
+  return out;
+}
+function drawLines(dt){
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const l of S.lines){
+    const a = byId(l.a), pts = linePts(l), L = pathLen(pts);
+    const col = COL[a.kind];
+    const age = clamp((S.t - l.born)/.14, 0, 1);
+    const shown = age < 1 ? partial(pts, L*age) : pts;
+    const on = clamp(l.flow/12, 0, 1);
+    ctx.strokeStyle = col;
+    ctx.globalAlpha = .14 + .16*on; ctx.lineWidth = 14; strokePath(shown);
+    ctx.globalAlpha = .5 + .5*on; ctx.lineWidth = 5; strokePath(shown);
+    ctx.globalAlpha = 1;
+    if (hover && hover.type === 'line' && hover.l === l){ ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 2; ctx.setLineDash([4,6]); strokePath(pts); ctx.setLineDash([]); }
+    if (l.flow > .3){
+      l.ph = (l.ph + dt*(40 + l.flow*2.2)) % 26;
+      ctx.fillStyle = '#FFFFFF';
+      const lim = L*age;
+      for (let d = l.ph; d < lim; d += 26){
+        const p = pointAt(pts, d), fade = Math.min(1, d/18, (L-d)/18);
+        ctx.globalAlpha = .9*fade*Math.min(1, .4 + l.flow/18);
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 + Math.min(1.6, l.flow/25), 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+}
+function label(txt, x, y, col = '#B9C2DA', size = 11, bg = 'rgba(8,16,40,.8)'){
+  ctx.font = `800 ${size}px Nunito, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const w = ctx.measureText(txt).width + 12, hh = size + 7;
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(x - w/2, y - hh/2, w, hh, hh/2); ctx.fill();
+  ctx.fillStyle = col; ctx.fillText(txt, x, y + .5);
+}
+function isFocus(n){
+  if (S.phase !== 'play') return false;
+  if (S.tut === 0) return n.kind === 'solar' || n === tutCity('solar');
+  if (S.tut === 1) return n.kind === 'wind' || n === tutCity('wind');
+  if (S.tut === 4) return n.kind === 'gas';
+  return false;
+}
+function tutCity(kind){
+  const s = S.nodes.find(n => n.kind === kind); if (!s) return null;
+  const a = px(s); let c = null, bd = 1e9;
+  for (const n of S.nodes) if (n.kind === 'city'){
+    if (kind === 'wind' && S.lines.some(l => l.b === n.id)) continue;
+    const q = px(n), d = Math.hypot(q.x-a.x, q.y-a.y); if (d < bd){ bd = d; c = n; }
+  }
+  return c;
+}
+function drawNode(n){
+  const p = px(n), age = S.t - n.born, sc = age < .45 ? backOut(clamp(age/.45, 0, 1)) : 1;
+  const hl = (drag && drag.node === n) || (hover && hover.type === 'node' && hover.n === n);
+  if (isFocus(n)){ const k = (S.t*1.2) % 1; ctx.strokeStyle = `rgba(233,196,106,${1-k})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x, p.y, 30 + k*26, 0, 7); ctx.stroke(); }
+  if (n.kind !== 'city' && age < 6 && n.born > 0.01 && S.upCount > 0){ const k = (S.t*1.4) % 1; ctx.strokeStyle = `rgba(233,196,106,${.8*(1-k)})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(p.x, p.y, 28 + k*22, 0, 7); ctx.stroke(); label(t('isNew'), p.x, p.y - 36, '#0B1530', 11, '#E9C46A'); }
+  ctx.save(); ctx.translate(p.x, p.y); ctx.scale(sc, sc);
+  if (n.kind === 'city'){
+    const r = 15 + n.base*.3;
+    if (n.dark > 0){
+      const fl = Math.random() < .15 ? .7 : .25;
+      ctx.fillStyle = `rgba(60,70,100,${fl+.4})`; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#EF7D63'; ctx.lineWidth = 2; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.arc(0, 0, r+7, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore(); label(t('blackLbl'), p.x, p.y + r + 20, '#FFB4A2'); return;
+    }
+    if (age < 1){ ctx.strokeStyle = `rgba(244,239,227,${1-age})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, r + age*40, 0, 7); ctx.stroke(); }
+    if (n.stress > .2){
+      const pul = (S.t*1.8) % 1;
+      ctx.strokeStyle = `rgba(239,125,99,${Math.min(1, n.stress*1.4)*(1-pul)})`; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, r + 9 + pul*22, 0, 7); ctx.stroke();
+      if (n.stress > .6 && !RM.matches) ctx.translate(Math.sin(S.t*40)*1.6*n.stress, 0);
+    }
+    const ok = n.sat >= .96, col = ok ? '#6BC489' : n.sat > .6 ? '#E9C46A' : '#EF7D63';
+    halo(ok ? '#6BC489' : '#EF7D63', 0, 0, r*2.6, ok ? .35 : .25 + n.stress*.5);
+    ctx.fillStyle = '#F4EFE3'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+    ctx.fillStyle = '#16244D';
+    const u = r*.16; ctx.fillRect(-2.6*u, -.2*u, 1.6*u, 2.6*u); ctx.fillRect(-.8*u, -2.2*u, 1.6*u, 4.6*u); ctx.fillRect(1*u, -1*u, 1.6*u, 3.4*u);
+    ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(244,239,227,.16)'; ctx.beginPath(); ctx.arc(0, 0, r+7, 0, 7); ctx.stroke();
+    ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(0, 0, r+7, -Math.PI/2, -Math.PI/2 + Math.PI*2*clamp(n.sat, .001, 1)); ctx.stroke();
+    if (hl){ ctx.strokeStyle = 'rgba(233,196,106,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, r+14, 0, 7); ctx.stroke(); }
+    ctx.restore();
+    const linked = S.lines.some(l => l.b === n.id);
+    const short = Math.round(n.demand - n.got);
+    if (!linked && S.t - n.born > 1) label(t('needCable'), p.x, p.y + r + 21, '#0B1530', 11, (S.t*2 % 1) < .5 ? '#E9C46A' : '#C9A24E');
+    else if (short >= 1) label(t('short', short), p.x, p.y + r + 21, '#FFCFA8');
+    else label(`${Math.round(n.demand)} MW ✓`, p.x, p.y + r + 21, '#A8E6BC');
+    return;
+  }
+  const col = COL[n.kind], body = '#18284F';
+  if (n.kind === 'solar'){
+    const k = clamp(n.out/n.cap, 0, 1);
+    halo(col, 0, 0, 44, .1 + k*.45);
+    ctx.fillStyle = body; ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(-18, -18, 36, 36, 8); ctx.fill(); ctx.stroke();
+    for (let i=0;i<2;i++) for (let j=0;j<2;j++){ ctx.fillStyle = `rgba(242,193,78,${.18 + .82*k})`; ctx.beginPath(); ctx.roundRect(-13 + i*14, -13 + j*14, 12, 12, 2.5); ctx.fill(); }
+  } else if (n.kind === 'wind'){
+    halo(col, 0, 0, 44, .1 + n.w*.4);
+    ctx.fillStyle = body; ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, 19, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(127,166,245,.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 2); ctx.lineTo(0, 14); ctx.stroke();
+    ctx.fillStyle = '#DCE7FF';
+    for (let i=0;i<3;i++){ ctx.save(); ctx.rotate(n.ang + i*Math.PI*2/3); ctx.beginPath(); ctx.ellipse(0, -7, 2.6, 8, 0, 0, 7); ctx.fill(); ctx.restore(); }
+    ctx.beginPath(); ctx.arc(0, 0, 2.6, 0, 7); ctx.fill();
+    if (n.wNext < 4.5 && Math.abs(n.wF - n.wT) > .2){
+      const upA = n.wF > n.wT, bob = Math.sin(S.t*6)*2;
+      ctx.save(); ctx.translate(27, -25 + bob); ctx.fillStyle = upA ? '#7FA6F5' : '#EF7D63';
+      ctx.beginPath(); ctx.arc(0, 0, 10, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#0B1530'; ctx.lineWidth = 2.4; ctx.beginPath();
+      if (upA){ ctx.moveTo(-4, 2); ctx.lineTo(0, -3); ctx.lineTo(4, 2); } else { ctx.moveTo(-4, -2); ctx.lineTo(0, 3); ctx.lineTo(4, -2); }
+      ctx.stroke(); ctx.restore();
+    }
+  } else if (n.kind === 'gas'){
+    const k = n.out/n.cap;
+    if (n.on) halo(col, 0, 0, 46, .2 + k*.4);
+    ctx.fillStyle = body; ctx.strokeStyle = n.on ? col : '#5A6483'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); for (let i=0;i<6;i++){ const a = Math.PI/6 + i*Math.PI/3; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a)*21, Math.sin(a)*21); } ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.font = '900 10px Nunito, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = n.on ? '#FFD3BF' : '#8E98B5'; ctx.fillText(n.on ? t('on') : t('off'), 0, 1);
+    if (n.out > 2 && Math.random() < dt0*8*k){ parts.push({x:p.x + rnd(-5,5), y:p.y - 18, vx:rnd(-6,6), vy:-rnd(18,30), life:0, max:rnd(1.4,2.2), col:'smoke', r:rnd(4,7)}); }
+  } else if (n.kind === 'battery'){
+    const k = n.charge/n.capMWh;
+    if (n.dis > .5) halo(col, 0, 0, 44, .45); else if (n.chg > .5) halo('#E9C46A', 0, 0, 44, .35);
+    ctx.fillStyle = body; ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(-15, -19, 30, 38, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col; ctx.fillRect(-6, -23, 12, 4);
+    ctx.fillStyle = `rgba(107,196,137,${.5 + .5*k})`; const hh = 30*k; ctx.beginPath(); ctx.roundRect(-10, 14 - hh, 20, hh, 3); ctx.fill();
+    if (n.chg > .5){ ctx.fillStyle = '#FFF3C4'; ctx.beginPath(); ctx.moveTo(2, -10); ctx.lineTo(-4, 1); ctx.lineTo(0, 1); ctx.lineTo(-2, 10); ctx.lineTo(4, -1); ctx.lineTo(0, -1); ctx.closePath(); ctx.fill(); }
+  }
+  if (hl){ ctx.strokeStyle = 'rgba(233,196,106,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.stroke(); }
+  ctx.restore();
+  let txt = n.kind === 'battery' ? Math.round(n.charge/n.capMWh*100) + '% ' + t('full') : Math.round(n.out) + ' MW';
+  label(txt, p.x, p.y + 34, n.kind === 'gas' && n.on ? '#FFCFB8' : '#DCE2F0');
+  if (n.spare > 2 && n.kind !== 'battery') label(t('unused', Math.round(n.spare)), p.x, p.y + 52, '#E9C46A', 10);
+}
+function drawDrag(){
+  if (!drag || !drag.node || !drag.moved) return;
+  const a = px(drag.node), t = nodeAt(drag.cur), ok = t && pairOK(drag.node, t);
+  const end = ok ? px(t) : drag.cur, pts = route(a, end);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const col = ok ? '#6BC489' : (t && t !== drag.node) ? '#EF7D63' : '#E9C46A';
+  ctx.strokeStyle = col; ctx.globalAlpha = .22; ctx.lineWidth = 14; strokePath(pts);
+  ctx.globalAlpha = .95; ctx.lineWidth = 4; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -S.t*40; strokePath(pts); ctx.setLineDash([]); ctx.globalAlpha = 1;
+  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(end.x, end.y, ok ? 9 : 6, 0, 7); ctx.fill();
+}
+function drawHint(){
+  if (S.phase !== 'play' || drag) return;
+  const kind = S.tut === 0 ? 'solar' : S.tut === 1 ? 'wind' : S.tut === 4 ? 'gas' : null;
+  if (!kind) return;
+  const s = S.nodes.find(n => n.kind === kind), c = tutCity(kind);
+  if (!s || !c) return;
+  if (kind === 'gas' && !s.on){ label(t('tapOn'), px(s).x, px(s).y - 38, '#0B1530', 12, '#E9C46A'); return; }
+  const a = px(s), pts = route(a, px(c)), L = pathLen(pts), k = (S.t*.55) % 1, p = pointAt(pts, L*Math.min(1, k*1.25));
+  ctx.strokeStyle = 'rgba(233,196,106,.6)'; ctx.lineWidth = 3; ctx.setLineDash([6, 8]); ctx.lineDashOffset = -S.t*30; strokePath(pts); ctx.setLineDash([]);
+  ctx.globalAlpha = k < .85 ? 1 : (1 - k)/.15;
+  ctx.fillStyle = '#F4EFE3'; ctx.beginPath(); ctx.arc(p.x, p.y, 12, 0, 7); ctx.fill();
+  ctx.fillStyle = '#E9C46A'; ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+}
+function drawInfo(){
+  if (!S.info) return;
+  const n = byId(S.info.id); if (!n) return;
+  const p = px(n); let lines;
+  const R = Math.round;
+  if (n.kind === 'city') lines = [t('iCity', R(n.demand)), n.got >= n.demand - .5 ? t('iFull') : t('iGet', R(n.got), R(n.demand - n.got))];
+  else if (n.kind === 'solar') lines = [t('iSolar', R(n.out), n.cap), sunF(hourNow()) > 0 ? t('iSolarDay') : t('iSolarNight')];
+  else if (n.kind === 'wind') lines = [t('iWind', R(n.out), n.cap), n.wNext < 4.5 && Math.abs(n.wF - n.wT) > .2 ? (n.wF > n.wT ? t('iGust') : t('iLull')) : t('iWindVar')];
+  else if (n.kind === 'battery') lines = [t('iBatt', R(n.charge), n.capMWh), t('iBatt2')];
+  else lines = [t('iGas', R(n.out), n.on), t('iGas2')];
+  ctx.font = '800 13px Nunito, system-ui, sans-serif';
+  const w = Math.max(...lines.map(t => ctx.measureText(t).width)) + 24, hh = 46;
+  const x = clamp(p.x - w/2, 8, W - w - 8), y = clamp(p.y - 56 - hh, TOP - 10, H);
+  ctx.globalAlpha = Math.min(1, S.info.t*4);
+  ctx.fillStyle = 'rgba(14,26,58,.97)'; ctx.strokeStyle = '#E9C46A'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(x, y, w, hh, 12); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#F4EFE3'; ctx.fillText(lines[0], x + 12, y + 15);
+  ctx.font = '700 12px Nunito, system-ui, sans-serif'; ctx.fillStyle = '#B9C2DA'; ctx.fillText(lines[1], x + 12, y + 32);
+  ctx.globalAlpha = 1;
+}
+function drawFx(dt){
+  for (const p of parts){
+    p.life += dt; p.x += p.vx*dt; p.y += p.vy*dt;
+    if (p.col === 'smoke'){ p.r += dt*4; ctx.fillStyle = `rgba(160,150,150,${.22*(1 - p.life/p.max)})`; }
+    else { p.vx *= .94; p.vy *= .94; ctx.fillStyle = p.col; ctx.globalAlpha = 1 - p.life/p.max; }
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+  }
+  parts = parts.filter(p => p.life < p.max);
+  for (const f of floats){
+    f.life += dt; ctx.globalAlpha = clamp(1.6 - f.life, 0, 1);
+    ctx.font = '900 15px Nunito, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = f.col;
+    ctx.fillText(f.txt, f.x, f.y - f.life*26); ctx.globalAlpha = 1;
+  }
+  floats = floats.filter(f => f.life < 1.6);
+}
+
+/* ---------- HUD ---------- */
+const BOLT = on => `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="opacity:${on?1:.3}"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="${on?'#E9C46A':'none'}" stroke="#E9C46A" stroke-width="${on?0:1.8}"/></svg>`;
+let lastLives = -1, lastSunUp = null;
+function hud(){
+  const h = hourNow(), hh = Math.floor(h), mm = Math.floor((h - hh)*6)*10;
+  $('time').textContent = String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0');
+  $('dayl').textContent = t('day', S.day);
+  $('tlhead').style.left = (h/24*100) + '%';
+  const up = sunF(h) > 0;
+  if (up !== lastSunUp){ lastSunUp = up; $('sunico').innerHTML = up ? '<circle cx="12" cy="12" r="5" fill="#F2C14E"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="#F2C14E" stroke-width="2" stroke-linecap="round"/>' : '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="#C9D8FA"/>'; }
+  const r = S.dem > 0 ? S.sup/S.dem : 1;
+  const f = $('balfill'); f.style.width = Math.round(clamp(r, 0, 1)*100) + '%';
+  f.style.backgroundColor = r >= .97 ? '#6BC489' : r > .8 ? '#E9C46A' : '#EF7D63';
+  $('baltxt').textContent = `${Math.round(S.sup)} / ${Math.round(S.dem)} MW`;
+  $('baltxt').style.color = r >= .97 ? '#A8E6BC' : r > .8 ? '#F2D27A' : '#FFB4A2';
+  if (S.lives !== lastLives){ lastLives = S.lives; $('lives').innerHTML = [0,1,2].map(i => BOLT(i < S.lives)).join(''); $('lives').setAttribute('aria-label', t('lives', S.lives)); }
+  $('mwh').textContent = Math.round(S.delivered);
+  $('co2').textContent = Math.round(S.co2) + ' t';
+  $('cabn').textContent = S.cables;
+}
+
+/* ---------- overlays ---------- */
+const ov = $('ov'), panel = $('panel');
+const ICON = {
+  solar:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg>',
+  wind:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7FA6F5" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 12V4.5M12 12l6.5 3.8M12 12l-6.5 3.8"/></svg>',
+  battery:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6BC489" stroke-width="2"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M10 2.5h4"/><rect x="9" y="12" width="6" height="6" fill="#6BC489"/></svg>',
+  gas:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E08E6D" stroke-width="2"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/></svg>',
+  cables:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.2" stroke-linecap="round"><path d="M4 18c4 0 4-12 8-12s4 12 8 12"/></svg>',
+  city:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><circle cx="12" cy="12" r="5" fill="#F4EFE3"/><circle cx="12" cy="12" r="9" stroke="rgba(244,239,227,.2)"/><path d="M12 3a9 9 0 019 9" stroke="#6BC489"/></svg>'
+};
+const UPS = k => ({n:t('up' + k[0].toUpperCase() + k.slice(1)), d:t('up' + k[0].toUpperCase() + k.slice(1) + 'D')});
+function show(html){ panel.innerHTML = html; ov.classList.add('on'); $('coach').classList.remove('on'); }
+function hide(){ ov.classList.remove('on'); coach(); }
+const LOCK = '<div class="lock"><b>ANKAA</b><span>ACADEMY</span></div>';
+function startScreen(resume = false){
+  show(`${LOCK}${LANGSW()}<h1>Grid Keeper</h1><p class="sub">${t('tagline')}</p>
+  <div class="goal">${t('goal')}</div>
+  <div class="legend">
+    <div>${ICON.city}<span><b>${t('lCity')}</b>${t('lCityD')}</span></div>
+    <div>${ICON.solar}<span><b>${t('lSolar')}</b>${t('lSolarD')}</span></div>
+    <div>${ICON.wind}<span><b>${t('lWind')}</b>${t('lWindD')}</span></div>
+    <div>${ICON.gas}<span><b>${t('lGas')}</b>${t('lGasD')}</span></div>
+  </div>
+  <p class="sub" style="margin-top:14px">${t('howto')}</p>
+  <button class="btn" data-act="${resume ? 'resume' : 'go'}">${resume ? t('back') : (tutDone ? t('start') : t('startG'))}</button>
+  ${!resume && tutDone ? `<button class="btn ghost" data-act="guided">${t('replay')}</button>` : ''}
+  <button class="btn ghost" data-act="scores">${t('scores')}</button>`);
+  screen = () => startScreen(resume);
+}
+function openUpgrade(){
+  S.upCount++;
+  let pool = S.upCount === 1 ? ['battery','wind'] : ['solar','wind','battery','cables'].concat(S.day >= 2 ? ['gas'] : []);
+  pool = pool.sort(() => Math.random() - .5).slice(0, 2);
+  if (!pool.includes('cables') && S.cables === 0 && S.upCount > 1) pool[1] = 'cables';
+  S.offer = pool; S.phase = 'upgrade'; sfx.up();
+  const when = hourNow() < 12 ? t('morning') : t('afternoon');
+  show(`<h2>${when}</h2><p class="sub">${t('choose')}</p>
+  <div class="cards">${pool.map(k => `<button class="card" data-act="pick" data-k="${k}"><i style="width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06)">${ICON[k]}</i><b>${UPS(k).n}</b><span>${UPS(k).d}</span></button>`).join('')}</div>`);
+}
+function pick(k){
+  if (k === 'cables') S.cables += 3;
+  else { const n = addNode(k); n.born = S.t; S.cables++; const q = px(n); burst(q.x, q.y, COL[k], 20, 120); toast(k === 'battery' ? t('battPlaced') : t('placed', UPS(k).n), false, 3.2); }
+  S.offer = null; S.phase = 'play'; hide();
+}
+function pauseScreen(){
+  if (S.phase !== 'play') return;
+  S.phase = 'pause';
+  pauseView();
+}
+function pauseView(){
+  show(`${LANGSW()}<h2>${t('paused')}</h2><p class="sub">${t('pausedSub', S.day, S.nodes.filter(n=>n.kind==='city').length)}</p>
+  <button class="btn" data-act="resume">${t('resume')}</button><button class="btn ghost" data-act="rules">${t('rules')}</button><button class="btn ghost" data-act="restart">${t('restart')}</button><button class="btn ghost" data-act="scores">${t('scores')}</button>`);
+  screen = pauseView;
+}
+let screen = null;
+let best = 0; try { best = +localStorage.getItem('gk-best-mwh') || 0; } catch(e){}
+const SK = 'gk-scores';
+function loadScores(){ try { const a = JSON.parse(localStorage.getItem(SK) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function saveScores(a){ try { localStorage.setItem(SK, JSON.stringify(a.slice(0, 50))); } catch(e){} }
+const rankSort = a => a.sort((x, y) => y.mwh - x.mwh || y.at - x.at);
+function fmtDate(ms){ try { return new Date(ms).toLocaleDateString(LANG === 'fr' ? 'fr-FR' : 'en-GB', {day:'numeric', month:'short'}); } catch(e){ return ''; } }
+function boardHTML(list, meAt, limit){
+  if (!list.length) return `<p class="sub" style="margin-top:16px">${t('none')}</p>`;
+  return '<ol class="board">' + list.slice(0, limit).map((r, i) => `<li class="${r.at === meAt ? 'me' : ''}"><span class="rk">${i+1}</span><span>${t('day', Number(r.day)|0)}<small>${t('row', Number(r.clean)|0, Number(r.day)|0, fmtDate(r.at))}</small></span><b>${Number(r.mwh)|0} MWh</b></li>`).join('') + '</ol>';
+}
+function scoresView(back){
+  const list = rankSort(loadScores());
+  show(`${LANGSW()}<h2>${t('scores')}</h2><p class="sub">${t('scoresSub')}</p>${boardHTML(list, S && S.lastAt, 50)}
+  <button class="btn" data-act="back">${t('close')}</button>${list.length ? `<button class="btn ghost" data-act="clear">${t('clear')}</button>` : ''}`);
+  screen = () => scoresView(back); scoresBack = back;
+}
+let scoresBack = null;
+function confirmReplay(){
+  if (S.phase !== 'play') return;
+  S.phase = 'pause';
+  const v = () => { show(`<h2>${t('confirmT')}</h2><p class="sub">${t('confirmS')}</p><button class="btn" data-act="restart">${t('yes')}</button><button class="btn ghost" data-act="resume">${t('cancel')}</button>`); screen = v; };
+  v();
+}
+function gameOver(){
+  S.phase = 'over'; sfx.black();
+  const mwh = Math.round(S.delivered), cleanPct = S.delivered > 0 ? Math.round(S.clean/S.delivered*100) : 0;
+  const at = Date.now(), list = rankSort(loadScores().concat([{mwh, clean:cleanPct, day:S.day, at}]));
+  const isBest = mwh > best; if (isBest){ best = mwh; try { localStorage.setItem('gk-best-mwh', best); } catch(e){} }
+  const h = hourNow(), hh = Math.floor(h), mm = Math.floor((h-hh)*6)*10;
+  const time = String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0');
+  saveScores(list); S.lastAt = at; const myRank = list.findIndex(r => r.at === at) + 1;
+  const cities = S.nodes.filter(n => n.kind === 'city').length, batt = Math.round(S.battMWh);
+  const view = () => {
+    const lesson = batt > 25 ? t('lessBatt', batt) : cleanPct < 55 ? t('lessGas') : t('lessClean', cleanPct);
+    show(`${LOCK}<h2>${t('down')}</h2><p class="sub">${t('until', S.day, time, isBest)}</p>
+    <div class="stats"><div><b style="color:#8FE0A8">${mwh}</b><small>${t('sMWh')}</small></div><div><b>${cleanPct}%</b><small>${t('sClean')}</small></div><div><b>${cities}</b><small>${t('sCities')}</small></div><div><b style="color:#FFB4A2">${Math.round(S.co2)} t</b><small>${t('sCO2')}</small></div></div>
+    <div class="lesson">${lesson}</div>
+    <p class="sub" style="margin-top:16px;color:#E9C46A;font-weight:900">${t('rank', myRank, list.length)}</p>${boardHTML(list, at, 5)}
+    <button class="btn" data-act="restart">${t('again')}</button><button class="btn ghost" data-act="scores">${t('allScores')}</button>`);
+    screen = view;
+  };
+  setTimeout(view, 900);
+}
+panel.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  unlockAudio();
+  const a = b.dataset.act;
+  if (a === 'go'){ newGame(); S.phase = 'play'; hide(); }
+  if (a === 'guided'){ tutDone = false; newGame(); S.phase = 'play'; hide(); }
+  if (a === 'pick') pick(b.dataset.k);
+  if (a === 'resume'){ S.phase = 'play'; hide(); }
+  if (a === 'restart'){ newGame(); S.phase = 'play'; hide(); }
+  if (a === 'scores'){ const prev = screen; scoresView(prev); }
+  if (a === 'back'){ if (scoresBack) scoresBack(); else startScreen(); }
+  if (a === 'clear'){ saveScores([]); best = 0; try { localStorage.removeItem('gk-best-mwh'); } catch(e){} scoresView(scoresBack); }
+  if (a === 'rules') startScreen(true);
+  if (a === 'lang'){ setLang(b.dataset.l); if (screen) screen(); }
+});
+
+/* ---------- input ---------- */
+const pt = e => { const r = cv.getBoundingClientRect(); return {x:e.clientX - r.left, y:e.clientY - r.top}; };
+cv.addEventListener('pointerdown', e => {
+  unlockAudio();
+  if (S.phase !== 'play') return;
+  e.preventDefault();
+  const p = pt(e); drag = {start:p, cur:p, node:nodeAt(p), moved:false};
+  try { cv.setPointerCapture(e.pointerId); } catch(_){}
+});
+cv.addEventListener('pointermove', e => {
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  const p = pt(evs.length ? evs[evs.length-1] : e);
+  if (drag){ drag.cur = p; if (Math.hypot(p.x-drag.start.x, p.y-drag.start.y) > 7) drag.moved = true; return; }
+  if (S.phase !== 'play' || e.pointerType !== 'mouse') return;
+  const n = nodeAt(p); const l = n ? null : lineAt(p);
+  hover = n ? {type:'node', n} : l ? {type:'line', l} : null;
+  cv.style.cursor = n ? 'grab' : l ? 'pointer' : 'default';
+});
+const endDrag = e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (S.phase !== 'play') return;
+  const p = pt(e);
+  if (!d.moved){
+    if (d.node && d.node.kind === 'gas'){
+      d.node.on = !d.node.on; sfx.gas(d.node.on); const q = px(d.node); burst(q.x, q.y, d.node.on ? '#E08E6D' : '#8E98B5', 10, 80);
+      S.info = {id:d.node.id, t:2.2};
+      if (d.node.on && !S.lines.some(l => l.a === d.node.id)) toast(t('gasOn'), false, 2.4);
+      if (S.tut === 4 && d.node.on && S.lines.some(l => l.a === d.node.id)) tutNext(99);
+    } else if (d.node){ S.info = {id:d.node.id, t:2.6}; sfx.tap(); }
+    else { const l = lineAt(p); if (l) removeLine(l); else S.info = null; }
+    return;
+  }
+  if (d.node) connect(d.node, nodeAt(p));
+};
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', () => { drag = null; });
+cv.addEventListener('pointerleave', () => { hover = null; });
+$('pause').addEventListener('click', () => { unlockAudio(); pauseScreen(); });
+$('replay').addEventListener('click', () => { unlockAudio(); confirmReplay(); });
+$('mute').addEventListener('click', () => { unlockAudio(); muted = !muted; $('wave').style.display = muted ? 'none' : ''; $('mute').setAttribute('aria-label', muted ? t('soundOff') : t('soundOn')); });
+addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'p'){ if (S.phase === 'play') pauseScreen(); else if (S.phase === 'pause'){ S.phase = 'play'; hide(); } } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseScreen(); });
+
+/* ---------- loop ---------- */
+function resize(){
+  DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR); bgKey = '';
+}
+addEventListener('resize', resize);
+function frame(ts){
+  const dt = Math.min(.04, (ts - last)/1000 || 0); last = ts; dt0 = dt;
+  if (S.phase === 'play') step(dt); else S.t += dt*.25;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  shake *= Math.pow(.02, dt);
+  if (shake > .3 && !RM.matches) ctx.translate(rnd(-shake, shake), rnd(-shake, shake));
+  drawBg(hourNow()); drawLines(dt); drawHint(); drawDrag();
+  for (const n of S.nodes) if (n.kind !== 'city') drawNode(n);
+  for (const n of S.nodes) if (n.kind === 'city') drawNode(n);
+  drawFx(dt); drawInfo();
+  hudT -= dt; if (hudT <= 0){ hudT = .08; hud(); }
+  if (toastT > 0){ toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
+  requestAnimationFrame(frame);
+}
+function start(data){
+  resize(); applyLang();
+  if (data && data.nodes && data.phase && data.phase !== 'over' && data.phase !== 'start'){
+    S = data; reindex(); S.offer = null; S.phase = 'play'; pauseScreen();
+  } else { newGame(); startScreen(); }
+  requestAnimationFrame(frame);
+}
+start({});
+}
+</script>
+</body>
+</html>

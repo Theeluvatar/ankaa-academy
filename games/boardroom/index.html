@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Boardroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#F4EFE3;--mute:#9FA9C4;--gold:#E9C46A;--green:#6BC489;--coral:#EF7D63;--blue:#7FA6F5;--violet:#B896EE}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0B1634;color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 70% at 50% 0%,#1C2D5E 0%,#0B1634 60%,#081028 100%)}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 12px)}
+#top{width:100%;max-width:460px;display:flex;align-items:center;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(10,19,44,.88);border:1px solid rgba(233,196,106,.28);font-weight:900;font-size:15px;white-space:nowrap}
+.chip small{font-size:12px;color:var(--mute);font-weight:800}
+.sp{flex:1}
+.rb{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,19,44,.88);border:1.5px solid rgba(233,196,106,.5);padding:0}
+.rb:focus-visible,.btn:focus-visible,.ch:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+<div id="app">
+  <div id="top">
+    <div class="chip"><span id="when">Year 1 · Q1</span></div>
+    <div class="sp"></div>
+    <button class="rb" id="replay" aria-label="Replay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
+    <button class="rb" id="pause" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 24 24" fill="#E9C46A" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></button>
+  </div>
+
+<style>
+#gauges{width:100%;max-width:460px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.g{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#B9C2DA}
+.dotw{height:14px;display:flex;align-items:center}
+.dot{width:0;height:0;border-radius:50%;background:var(--ink);transition:width .15s,height .15s}
+.dot.s{width:7px;height:7px}.dot.b{width:13px;height:13px}
+.tank{position:relative;width:62px;height:62px;border-radius:18px;background:rgba(255,255,255,.06);border:1.5px solid rgba(233,196,106,.3);overflow:hidden;display:flex;align-items:center;justify-content:center;transition:border-color .3s}
+.tank .lv{position:absolute;left:0;right:0;bottom:0;height:50%;transition:height .7s cubic-bezier(.3,1.4,.5,1)}
+.tank .lv::before{content:"";position:absolute;left:-10%;right:-10%;top:-4px;height:8px;border-radius:50%;background:inherit;filter:brightness(1.25)}
+.tank svg{position:relative}
+.tank.low{border-color:var(--coral);animation:low 1s infinite}
+@keyframes low{50%{box-shadow:0 0 0 4px rgba(239,125,99,.35)}}
+.tank.up{animation:up .6s}.tank.down{animation:down .6s}
+@keyframes up{30%{box-shadow:0 0 0 5px rgba(107,196,137,.6);transform:scale(1.08)}}
+@keyframes down{30%{box-shadow:0 0 0 5px rgba(239,125,99,.6);transform:scale(.92)}}
+#q{width:100%;max-width:460px;margin:16px 0 0;min-height:92px;padding:14px 16px;border-radius:20px;background:rgba(10,19,44,.7);border:1px solid rgba(233,196,106,.22);font-size:18px;font-weight:800;line-height:1.35;text-align:center;display:flex;flex-direction:column;justify-content:center}
+#q small{display:block;font-size:12px;letter-spacing:.3px;color:var(--gold);font-weight:900;margin-bottom:4px}
+#q.in{animation:qin .35s ease-out}
+@keyframes qin{from{opacity:0;transform:translateY(6px)}}
+</style>
+  <div id="gauges">
+    <div class="g"><div class="dotw"><div class="dot" id="d-c"></div></div><div class="tank" id="t-c"><div class="lv" style="background:#C9A043"></div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F4EFE3" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2-1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg></div><span id="n-c">Cash</span></div>
+    <div class="g"><div class="dotw"><div class="dot" id="d-t"></div></div><div class="tank" id="t-t"><div class="lv" style="background:#4D72C4"></div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F4EFE3" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.5-3 3-5 6-5s5.5 2 6 5M15 14c3 0 5 1.8 5.5 4.5"/></svg></div><span id="n-t">Team</span></div>
+    <div class="g"><div class="dotw"><div class="dot" id="d-p"></div></div><div class="tank" id="t-p"><div class="lv" style="background:#3E9460"></div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F4EFE3" stroke-width="2" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15zM5 19l8-8"/></svg></div><span id="n-p">Impact</span></div>
+    <div class="g"><div class="dotw"><div class="dot" id="d-i"></div></div><div class="tank" id="t-i"><div class="lv" style="background:#7E5FC0"></div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F4EFE3" stroke-width="2" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg></div><span id="n-i">Investors</span></div>
+  </div>
+  <p id="q"><small id="who"></small><span id="qt"></span></p>
+
+<style>
+#stage{position:relative;flex:1;width:100%;max-width:460px;display:flex;align-items:center;justify-content:center;min-height:0;perspective:900px}
+.card{position:absolute;height:min(calc(100% - 20px),380px);aspect-ratio:5/6;max-width:84vw;border-radius:26px;background:#F4EFE3;color:#1A2547;box-shadow:0 22px 40px rgba(0,0,0,.45);overflow:hidden;touch-action:none;will-change:transform}
+#back{background:#14244F;border:2px solid rgba(233,196,106,.5);transform:scale(.94) translateY(12px);display:flex;align-items:center;justify-content:center}
+#back::after{content:"";width:46%;aspect-ratio:1;background:radial-gradient(circle,rgba(233,196,106,.25),transparent 70%)}
+#back svg{position:absolute}
+#card{cursor:grab;display:flex;flex-direction:column}
+#card.fly{transition:transform .38s cubic-bezier(.4,0,.8,.4),opacity .38s}
+#card.spring{transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+#card.enter{animation:enter .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes enter{from{transform:rotateY(80deg) scale(.94) translateY(12px)}}
+.portrait{flex:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;min-height:0}
+.portrait svg{width:86%;height:auto;display:block}
+.nm{padding:10px 14px 14px;text-align:center;background:#E9E1CF}
+.nm b{display:block;font-size:18px;font-weight:900}
+.nm span{font-size:13px;font-weight:800;color:#5B6584}
+.lbl{position:absolute;top:14px;max-width:62%;padding:8px 12px;border-radius:12px;background:#0B1530;color:var(--gold);font-weight:900;font-size:15px;line-height:1.2;opacity:0;pointer-events:none;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+#lblL{left:12px;transform:rotate(-4deg)}#lblR{right:12px;text-align:right;transform:rotate(4deg)}
+#choices{width:100%;max-width:460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.ch{min-height:48px;padding:10px 12px;border-radius:16px;border:1.5px solid rgba(233,196,106,.45);background:rgba(10,19,44,.8);color:var(--ink);font-weight:900;font-size:14px;line-height:1.2}
+.ch:active{transform:scale(.97)}
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);width:max-content;max-width:min(88vw,380px);padding:12px 18px;border-radius:18px;background:rgba(10,19,44,.96);border:1.5px solid var(--gold);font-weight:900;font-size:16px;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:3}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#coach{position:fixed;left:14px;right:14px;top:50%;margin:0 auto;max-width:440px;padding:12px 14px;border-radius:18px;background:rgba(14,26,58,.97);border:1.5px solid var(--gold);display:none;gap:12px;align-items:center;pointer-events:none;z-index:2;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#coach.on{display:flex;animation:qin .35s}
+#coach .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0B1530;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+#coach p{margin:0;font-weight:800;font-size:15px;line-height:1.35}
+</style>
+  <div id="stage">
+    <div class="card" id="back" aria-hidden="true"><svg width="70" height="70" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.7 4.6L18.2 22 12 17.8 5.8 22l1.9-7.9L2 9.5l7.4-.6z" fill="#E9C46A" opacity=".85"/></svg></div>
+    <div class="card" id="card" role="group" aria-roledescription="decision card">
+      <div class="lbl" id="lblL"></div><div class="lbl" id="lblR"></div>
+      <div class="portrait" id="portrait"></div>
+      <div class="nm"><b id="cname"></b><span id="crole"></span></div>
+    </div>
+  </div>
+  <div id="choices"><button class="ch" id="chL"></button><button class="ch" id="chR"></button></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="coach" role="status" aria-live="polite"><div class="n" id="coachn">1</div><p id="coacht"></p></div>
+
+<style>
+#ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,12,32,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:5}
+#ov.on{display:flex;animation:fade .3s ease-out}
+@keyframes fade{from{opacity:0}}
+.panel{width:min(100%,400px);max-height:100%;overflow:auto;padding:24px 22px 22px;border-radius:28px;background:linear-gradient(180deg,#16244D,#0D1838);border:1px solid rgba(233,196,106,.4);box-shadow:0 30px 60px rgba(0,0,0,.5);animation:rise .4s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rise{from{transform:translateY(24px) scale(.96);opacity:0}}
+.lock{display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:12px}
+.lock b{font-family:Cinzel,serif;font-size:20px;letter-spacing:7px;color:var(--gold);padding-left:7px}
+.lock span{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:4px;font-weight:900;color:var(--gold)}
+.lock span::before,.lock span::after{content:"";width:20px;height:1px;background:var(--gold)}
+.panel h1{margin:0;text-align:center;font-size:38px;line-height:1.05;font-weight:900}
+.panel h2{margin:0;text-align:center;font-size:28px;line-height:1.1;font-weight:900}
+.sub{margin:6px 0 0;text-align:center;color:#B9C2DA;font-weight:700;font-size:15px}
+.goal{margin:16px 0 0;padding:12px 14px;border-radius:16px;background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.5);font-weight:800;font-size:15px;text-align:center}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.legend div{padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.05);font-size:13px;font-weight:700;color:#DCE2F0;line-height:1.3}
+.legend b{display:block;font-size:14px}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border-radius:18px;border:1.5px solid var(--gold);background:var(--gold);color:#0B1530;font-weight:900;font-size:17px;box-shadow:0 0 26px rgba(233,196,106,.35)}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--gold);box-shadow:none;margin-top:10px}
+.lang{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+.lang button{padding:6px 14px;border-radius:999px;border:1px solid rgba(233,196,106,.4);background:transparent;color:var(--mute);font-weight:900;font-size:13px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#0B1530;border-color:var(--gold)}
+.end{margin:14px auto 0;width:84px;height:84px;border-radius:24px;display:flex;align-items:center;justify-content:center;background:rgba(239,125,99,.15);border:2px solid var(--coral)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(233,196,106,.2);text-align:center}
+.stats b{display:block;font-size:22px;font-weight:900}
+.stats small{font-size:12px;font-weight:800;color:var(--mute)}
+.lesson{margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(107,196,137,.1);border:1px solid rgba(107,196,137,.5);color:#CFF3DA;font-weight:700;font-size:14px}
+.board{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.board li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(233,196,106,.15);font-weight:800;font-size:14px}
+.board li.me{background:rgba(233,196,106,.16);border-color:var(--gold)}
+.board .rk{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);font-size:13px;font-weight:900}
+.board li:nth-child(1) .rk{background:#E9C46A;color:#0B1530}.board li:nth-child(2) .rk{background:#C9D1E3;color:#0B1530}.board li:nth-child(3) .rk{background:#C98A5B;color:#0B1530}
+.board small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+.board b{font-size:15px;font-weight:900;color:var(--gold);text-align:right}
+</style>
+<div id="ov" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const rnd = (a,b) => a + Math.random()*(b-a), ri = (a,b) => Math.round(rnd(a,b));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const G = ['c','t','p','i'];
+
+/* ---------- language ---------- */
+let LANG = 'en'; try { LANG = localStorage.getItem('br-lang') || (/^fr/i.test(navigator.language || '') ? 'fr' : 'en'); } catch(e){}
+const TX = {
+ en:{
+  when:(y,q)=>`Year ${y} · Q${q}`, c:'Cash', t:'Team', p:'Impact', i:'Investors', pause:'Pause', replay:'Replay',
+  co0:'Swipe the card left or right to decide. You can also tap the buttons below.', co1:'Dots show which gauges a choice will move. A bigger dot means a bigger change.', co2:'If any gauge falls to zero, you are out. Keep all four alive.',
+  tagline:'Run the company. Keep everything in balance.', goal:'Every card is a decision. Swipe left or right, and keep all four gauges above zero for as long as you can.',
+  lc:'Money in the bank', lt:'Morale, safety and talent', lp:'Effect on people and nature', li:'Trust of shareholders and lenders',
+  start:'Start', back:'Back to the game', paused:'Paused', pausedSub:(y,q)=>`Year ${y}, quarter ${q}.`, resume:'Resume', rules:'How to play', restart:'Restart',
+  confirmT:'Start over?', confirmS:'This term will end and a new one will start.', yes:'Start over', cancel:'Keep playing',
+  endT:{c:'Bankrupt', t:'Walkout', p:'Licence revoked', i:'Fired by the board'},
+  endS:{c:'The company ran out of cash.', t:'Your people had had enough and left.', p:'The damage to people and nature became impossible to ignore. Authorities shut you down.', i:'Investors lost faith and the board replaced you.'},
+  lesson:{c:'Sustainability needs a business that survives. The best choices protect people and the planet and still pay back.', t:'People are the first asset. Neglecting safety, fair pay and their voice costs more than it saves.', p:'Ignored impacts come back as fines, scandals and lost licences. They are business risks, not side issues.', i:'Investors increasingly price ESG risk. Honest reporting and credible targets build the trust you need.'},
+  survived:(y,q)=>`You lasted ${y} year${y===1?'':'s'} and ${q} quarter${q===1?'':'s'}`, best:' · new best!',
+  sQ:'quarters in charge', sDec:'decisions made', sKind:'responsible choices', sScandal:'consequences faced',
+  again:'Play again', scores:'Score history', scoresSub:'Your longest terms, ranked by quarters survived.', none:'No terms yet. Your scores will appear here.',
+  row:(r,d)=>`${r} · ${d}`, rank:(r,n)=>`Ranked #${r} of ${n}`, allScores:'See all scores', close:'Back', clear:'Clear history', qs:n=>`${n} qtr`
+ },
+ fr:{
+  when:(y,q)=>`Année ${y} · T${q}`, c:'Trésorerie', t:'Équipe', p:'Impact', i:'Investisseurs', pause:'Pause', replay:'Rejouer',
+  co0:'Faites glisser la carte à gauche ou à droite pour décider. Vous pouvez aussi toucher les boutons en dessous.', co1:'Les points montrent quelles jauges un choix va bouger. Plus le point est gros, plus l’effet est fort.', co2:'Si une jauge tombe à zéro, la partie est finie. Gardez les quatre en vie.',
+  tagline:'Dirigez l’entreprise. Gardez l’équilibre.', goal:'Chaque carte est une décision. Glissez à gauche ou à droite, et gardez les quatre jauges au-dessus de zéro le plus longtemps possible.',
+  lc:'L’argent en banque', lt:'Moral, sécurité et talents', lp:'Effet sur les personnes et la nature', li:'Confiance des actionnaires et prêteurs',
+  start:'Commencer', back:'Retour au jeu', paused:'Pause', pausedSub:(y,q)=>`Année ${y}, trimestre ${q}.`, resume:'Reprendre', rules:'Comment jouer', restart:'Recommencer',
+  confirmT:'Recommencer ?', confirmS:'Ce mandat va s’arrêter et un nouveau va commencer.', yes:'Recommencer', cancel:'Continuer à jouer',
+  endT:{c:'Faillite', t:'Départ massif', p:'Licence retirée', i:'Remercié par le conseil'},
+  endS:{c:'L’entreprise n’a plus de trésorerie.', t:'Vos équipes n’en pouvaient plus et sont parties.', p:'Les dégâts sur les personnes et la nature sont devenus impossibles à ignorer. Les autorités vous ont fermé.', i:'Les investisseurs ont perdu confiance et le conseil vous a remplacé.'},
+  lesson:{c:'La durabilité a besoin d’une entreprise qui tient. Les meilleurs choix protègent les personnes et la planète tout en restant rentables.', t:'Les personnes sont le premier actif. Négliger la sécurité, l’équité salariale et leur voix coûte plus que ça ne rapporte.', p:'Les impacts ignorés reviennent sous forme d’amendes, de scandales et de licences perdues. Ce sont des risques d’affaires, pas des sujets secondaires.', i:'Les investisseurs intègrent de plus en plus les risques ESG. Un reporting honnête et des objectifs crédibles créent la confiance dont vous avez besoin.'},
+  survived:(y,q)=>`Vous avez tenu ${y} an${y>1?'s':''} et ${q} trimestre${q>1?'s':''}`, best:' · nouveau record !',
+  sQ:'trimestres à la tête', sDec:'décisions prises', sKind:'choix responsables', sScandal:'conséquences subies',
+  again:'Rejouer', scores:'Historique des scores', scoresSub:'Vos plus longs mandats, classés par trimestres tenus.', none:'Aucun mandat pour l’instant. Vos scores apparaîtront ici.',
+  row:(r,d)=>`${r} · ${d}`, rank:(r,n)=>`Classé n° ${r} sur ${n}`, allScores:'Voir tous les scores', close:'Retour', clear:'Effacer l’historique', qs:n=>`${n} trim.`
+ }
+};
+const t = (k, ...a) => { const v = TX[LANG][k] ?? TX.en[k]; return typeof v === 'function' ? v(...a) : v; };
+const L2 = o => o[LANG] ?? o.en;
+const LANGSW = () => `<div class="lang" role="group" aria-label="Language"><button data-act="lang" data-l="en" aria-pressed="${LANG==='en'}">English</button><button data-act="lang" data-l="fr" aria-pressed="${LANG==='fr'}">Français</button></div>`;
+
+/* ---------- people ---------- */
+const PEOPLE = {
+  cfo:  {n:'Laura',   r:{en:'Chief Financial Officer', fr:'Directrice financière'}, skin:'#F1C7A5', hair:'#6B4226', hs:1, shirt:'#2E4A7D', bg:'#D7E3F7', acc:['glasses']},
+  hr:   {n:'Karim',   r:{en:'Head of People', fr:'DRH'}, skin:'#C68E64', hair:'#1F1510', hs:0, shirt:'#6BC489', bg:'#DDF2E4', acc:[]},
+  sus:  {n:'Amina',   r:{en:'Sustainability Lead', fr:'Responsable RSE'}, skin:'#8D5A3B', hair:'#16100C', hs:2, shirt:'#3E9460', bg:'#E3F1D9', acc:['glasses']},
+  proc: {n:'Samira',  r:{en:'Head of Procurement', fr:'Directrice des achats'}, skin:'#D9A47E', hair:'#2B1B14', hs:1, shirt:'#1F3A6E', bg:'#D7E3F7', acc:[]},
+  ir:   {n:'Daniel',  r:{en:'Investor Relations', fr:'Relations investisseurs'}, skin:'#F3D2B5', hair:'#C79A55', hs:0, shirt:'#3B3F5C', bg:'#E8E0F5', acc:['tie']},
+  union:{n:'Marco',   r:{en:'Union Representative', fr:'Délégué syndical'}, skin:'#E2B48E', hair:'#3A2A20', hs:0, shirt:'#C0392B', bg:'#F7DDD7', acc:['beard']},
+  press:{n:'Chen Li', r:{en:'Business Journalist', fr:'Journaliste économique'}, skin:'#F0CDA8', hair:'#111', hs:3, shirt:'#5A6483', bg:'#E5E7EE', acc:['mic']},
+  reg:  {n:'Inspector Novak', r:{en:'Environmental Regulator', fr:'Inspecteur de l’environnement'}, skin:'#EBC2A0', hair:'#8A8A8A', hs:0, shirt:'#22304F', bg:'#DCE2EE', acc:['badge','glasses']},
+  comm: {n:'Mayor Diallo', r:{en:'Local Mayor', fr:'Maire de la commune'}, skin:'#6E4630', hair:'#141010', hs:4, shirt:'#1D5E8C', bg:'#D6EAF5', acc:['sash']},
+  mkt:  {n:'Sofia',   r:{en:'Marketing Director', fr:'Directrice marketing'}, skin:'#F2C8A8', hair:'#8B3A1E', hs:1, shirt:'#D9577A', bg:'#F7DCE5', acc:[]},
+  ngo:  {n:'Priya',   r:{en:'NGO Campaigner', fr:'Militante d’ONG'}, skin:'#B07752', hair:'#1A1210', hs:2, shirt:'#E08E6D', bg:'#F8E2D6', acc:['scarf']},
+  board:{n:'Mr. Okafor', r:{en:'Chair of the Board', fr:'Président du conseil'}, skin:'#5C3A26', hair:'#D9D9D9', hs:4, shirt:'#1A1F33', bg:'#E5E1D6', acc:['tie']},
+  eng:  {n:'Yuki',    r:{en:'Chief Engineer', fr:'Ingénieure en chef'}, skin:'#F3D7BA', hair:'#151515', hs:1, shirt:'#3D6FA8', bg:'#DCEAF7', acc:['hat']},
+  ops:  {n:'Tomás',   r:{en:'Plant Manager', fr:'Directeur d’usine'}, skin:'#D8A47F', hair:'#2A1C14', hs:0, shirt:'#E2A33B', bg:'#F7EBD2', acc:['hat','beard']},
+  legal:{n:'Hannah',  r:{en:'General Counsel', fr:'Directrice juridique'}, skin:'#F5D6BE', hair:'#E3B66B', hs:2, shirt:'#3B3F5C', bg:'#E8E0F5', acc:['glasses']}
+};
+function avatar(k){
+  const P = PEOPLE[k], a = P.acc, s = P.skin, h = P.hair;
+  let back = '', top = '';
+  if (P.hs === 1) back = `<path d="M58 92c0-34 18-54 42-54s42 20 42 54v62H58z" fill="${h}"/>`;
+  if (P.hs === 0) top = `<path d="M66 86c0-24 14-38 34-38s34 14 34 38c-8-10-20-15-34-15s-26 5-34 15z" fill="${h}"/>`;
+  if (P.hs === 1) top = `<path d="M64 90c0-26 15-42 36-42s36 16 36 42c-10-14-22-20-36-20s-26 6-36 20z" fill="${h}"/>`;
+  if (P.hs === 2) top = `<circle cx="100" cy="42" r="14" fill="${h}"/><path d="M65 88c0-25 14-40 35-40s35 15 35 40c-9-12-21-17-35-17s-26 5-35 17z" fill="${h}"/>`;
+  if (P.hs === 3) top = `<path d="M64 92c0-28 15-44 36-44s36 16 36 44l-6-4c-4-14-14-22-30-22-12 0-22 4-28 14z" fill="${h}"/><path d="M70 74c10-10 26-14 44-8" stroke="${h}" stroke-width="10" fill="none"/>`;
+  if (P.hs === 4) top = `<path d="M68 80c4-18 16-28 32-28s28 10 32 28c-10-6-20-8-32-8s-22 2-32 8z" fill="${h}"/>`;
+  let acc = '';
+  const beard = a.includes('beard') ? `<path d="M67 100c0 26 14 40 33 40s33-14 33-40c-3 8-7 13-13 15-6-5-13-7-20-7s-14 2-20 7c-6-2-10-7-13-15z" fill="${h}"/>` : '';
+  if (a.includes('glasses')) acc += `<g fill="none" stroke="#1A2547" stroke-width="3"><circle cx="86" cy="98" r="9"/><circle cx="114" cy="98" r="9"/><path d="M95 98h10"/></g>`;
+  if (a.includes('hat')) acc += `<path d="M62 78c0-24 17-38 38-38s38 14 38 38z" fill="#F2C14E"/><rect x="54" y="74" width="92" height="9" rx="4" fill="#D9A62E"/><rect x="96" y="44" width="8" height="32" rx="3" fill="#D9A62E"/>`;
+  if (a.includes('tie')) acc += `<path d="M100 150l-7 8 7 42 7-42z" fill="#C0392B"/><path d="M86 146l14 8 14-8" stroke="#F4EFE3" stroke-width="4" fill="none"/>`;
+  if (a.includes('scarf')) acc += `<path d="M76 142c8 8 40 8 48 0l4 12c-12 10-44 10-56 0z" fill="#E9C46A"/>`;
+  if (a.includes('sash')) acc += `<path d="M64 160l70 40h14L76 150z" fill="#E9C46A" opacity=".9"/>`;
+  if (a.includes('badge')) acc += `<rect x="116" y="170" width="18" height="12" rx="2" fill="#E9C46A"/>`;
+  if (a.includes('mic')) acc += `<rect x="136" y="150" width="10" height="34" rx="5" fill="#2B2F45"/><circle cx="141" cy="148" r="9" fill="#5A6483"/>`;
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="110" r="96" fill="${P.bg}"/>${back}
+  <path d="M36 200c4-34 30-56 64-56s60 22 64 56z" fill="${P.shirt}"/><rect x="90" y="122" width="20" height="26" rx="8" fill="${s}"/>
+  <ellipse cx="100" cy="98" rx="34" ry="40" fill="${s}"/><circle cx="66" cy="102" r="6" fill="${s}"/><circle cx="134" cy="102" r="6" fill="${s}"/>
+  ${top}${beard}<circle cx="87" cy="98" r="3.6" fill="#1A2547"/><circle cx="113" cy="98" r="3.6" fill="#1A2547"/>
+  <path d="M90 118c6 5 14 5 20 0" stroke="${beard ? '#F4D9C4' : '#7A3B2E'}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M80 86c4-3 9-3 13 0M107 86c4-3 9-3 13 0" stroke="${h === '#D9D9D9' ? '#888' : h}" stroke-width="3" fill="none" stroke-linecap="round"/>${acc}</svg>`;
+}
+
+/* ---------- the deck ---------- */
+/* e: [cash, team, impact, investors]; good marks the more responsible side; f: follow-up card queued after that side */
+const DECK = [
+ {id:'cotton', who:'proc', n:[12,25], q:{en:n=>`A new supplier offers cotton ${n}% cheaper, but can’t show where it was grown.`, fr:n=>`Un nouveau fournisseur propose du coton ${n} % moins cher, sans pouvoir dire où il a été cultivé.`},
+  L:{en:'Ask for traceability', fr:'Exiger la traçabilité', e:[-5,0,8,-4], good:1}, R:{en:'Sign the deal', fr:'Signer', e:[12,0,-10,4], f:'forced'}},
+ {id:'forced', who:'press', follow:1, q:{en:()=>`I traced your cheap cotton to a region facing forced-labour allegations. Any comment before we publish?`, fr:()=>`J’ai remonté votre coton bon marché jusqu’à une région visée par des accusations de travail forcé. Un commentaire avant publication ?`},
+  L:{en:'No comment', fr:'Pas de commentaire', e:[0,-6,-14,-10]}, R:{en:'Suspend the supplier and audit', fr:'Suspendre et auditer', e:[-12,4,6,-4], good:1}},
+ {id:'remote', who:'hr', n:[1,3], q:{en:n=>`Staff are asking for ${n} remote day${n>1?'s':''} a week.`, fr:n=>`Les équipes demandent ${n} jour${n>1?'s':''} de télétravail par semaine.`},
+  L:{en:'No, back to the office', fr:'Non, retour au bureau', e:[0,-12,-2,3]}, R:{en:'Agree', fr:'Accepter', e:[3,12,4,-2], good:1}},
+ {id:'solar', who:'sus', n:[5,8], q:{en:n=>`We could cover the factory roof with solar panels. They pay for themselves in about ${n} years.`, fr:n=>`On pourrait couvrir le toit de l’usine de panneaux solaires. Ils seraient rentabilisés en ${n} ans environ.`},
+  L:{en:'Not now', fr:'Pas maintenant', e:[0,0,-6,-2]}, R:{en:'Install them', fr:'Les installer', e:[-14,3,12,4], good:1}},
+ {id:'sbti', who:'ir', q:{en:()=>`One of our largest investors wants a climate target validated by the Science Based Targets initiative.`, fr:()=>`Un de nos plus gros investisseurs veut un objectif climat validé par la Science Based Targets initiative.`},
+  L:{en:'Too risky to commit', fr:'Trop risqué', e:[0,0,-5,-10]}, R:{en:'Commit to it', fr:'S’engager', e:[-6,2,10,8], good:1, f:'progress'}},
+ {id:'progress', who:'ir', follow:1, q:{en:()=>`The investor wants proof of progress on our climate target. Our emissions barely moved.`, fr:()=>`L’investisseur veut des preuves de progrès sur notre objectif climat. Nos émissions ont à peine bougé.`},
+  L:{en:'Show the real numbers', fr:'Montrer les vrais chiffres', e:[-4,0,6,4], good:1}, R:{en:'Polish the report', fr:'Enjoliver le rapport', e:[0,-4,-8,4], f:'greenwash'}},
+ {id:'greenwash', who:'ngo', follow:1, q:{en:()=>`We’re accusing you of greenwashing. Your claims don’t match your own data.`, fr:()=>`Nous vous accusons d’écoblanchiment. Vos annonces ne correspondent pas à vos propres données.`},
+  L:{en:'Fight it in court', fr:'Aller au tribunal', e:[-14,-4,-6,-6]}, R:{en:'Publish the full data', fr:'Publier toutes les données', e:[-4,2,8,-3], good:1}},
+ {id:'nightshift', who:'union', q:{en:()=>`The night shift is exhausted. Mistakes are piling up.`, fr:()=>`L’équipe de nuit est épuisée. Les erreurs s’accumulent.`},
+  L:{en:'Ignore it', fr:'Ignorer', e:[4,-14,0,2], f:'accident'}, R:{en:'Hire more staff', fr:'Embaucher', e:[-12,14,0,-3], good:1}},
+ {id:'ecoclaim', who:'mkt', q:{en:()=>`Let’s call the new product “100% eco-friendly”. Sales will jump.`, fr:()=>`Appelons le nouveau produit « 100 % écologique ». Les ventes vont s’envoler.`},
+  L:{en:'Not without proof', fr:'Pas sans preuve', e:[-3,2,5,-2], good:1}, R:{en:'Go for it', fr:'Allons-y', e:[10,0,-4,4], f:'adban'}},
+ {id:'adban', who:'reg', follow:1, q:{en:()=>`Your “100% eco-friendly” claim can’t be backed up. Withdraw it or face a formal case.`, fr:()=>`Votre allégation « 100 % écologique » n’est pas justifiable. Retirez-la ou une procédure sera ouverte.`},
+  L:{en:'Withdraw the ads', fr:'Retirer les pubs', e:[-8,0,3,-4], good:1}, R:{en:'Defend the claim', fr:'Défendre l’allégation', e:[-10,-3,-6,-6]}},
+ {id:'trucks', who:'comm', q:{en:()=>`Your trucks pass the school at rush hour. Parents are scared. Can you reroute them?`, fr:()=>`Vos camions passent devant l’école aux heures de pointe. Les parents ont peur. Pouvez-vous les dévier ?`},
+  L:{en:'Reroute the trucks', fr:'Dévier les camions', e:[-6,3,6,0], good:1}, R:{en:'Refuse', fr:'Refuser', e:[3,-3,-8,0], f:'blockade'}},
+ {id:'blockade', who:'comm', follow:1, q:{en:()=>`After a near-accident, parents are blocking your factory gate.`, fr:()=>`Après un accident évité de justesse, des parents bloquent l’entrée de l’usine.`},
+  L:{en:'Call the police', fr:'Appeler la police', e:[0,-8,-10,-6]}, R:{en:'Meet them and reroute', fr:'Les rencontrer et dévier', e:[-8,4,8,-2], good:1}},
+ {id:'latepay', who:'cfo', n:[45,90], q:{en:n=>`Cash is tight. We could pay our small suppliers ${n} days late.`, fr:n=>`La trésorerie est tendue. On pourrait payer nos petits fournisseurs avec ${n} jours de retard.`},
+  L:{en:'Pay on time', fr:'Payer à temps', e:[-8,2,4,0], good:1}, R:{en:'Delay payments', fr:'Retarder', e:[12,-2,-4,2], f:'bust'}},
+ {id:'bust', who:'proc', follow:1, q:{en:()=>`A small supplier went bust waiting for our payment. The line stops for a week.`, fr:()=>`Un petit fournisseur a fait faillite en attendant notre paiement. La ligne s’arrête une semaine.`},
+  L:{en:'Find a new one fast', fr:'En trouver un autre vite', e:[-10,-4,0,-6]}, R:{en:'Rescue them with a loan', fr:'Les sauver avec un prêt', e:[-14,2,6,-2], good:1}},
+ {id:'heat', who:'eng', n:[10,25], q:{en:n=>`A heat-recovery system would cut our energy use by ${n}%.`, fr:n=>`Un système de récupération de chaleur réduirait notre consommation d’énergie de ${n} %.`},
+  L:{en:'Too expensive', fr:'Trop cher', e:[0,-3,-5,0]}, R:{en:'Build it', fr:'Le construire', e:[-12,4,10,3], good:1}},
+ {id:'water', who:'reg', q:{en:()=>`Your wastewater is above the legal limit.`, fr:()=>`Vos rejets d’eau dépassent la limite légale.`},
+  L:{en:'Fix it properly', fr:'Corriger à la source', e:[-14,0,10,2], good:1}, R:{en:'Pay the fine and move on', fr:'Payer l’amende et passer', e:[-6,0,-12,-4], f:'water2'}},
+ {id:'water2', who:'reg', follow:1, q:{en:()=>`Second violation. Fish are dying downstream. This time it is serious.`, fr:()=>`Deuxième infraction. Des poissons meurent en aval. Cette fois, c’est grave.`},
+  L:{en:'Shut down and fix it', fr:'Arrêter et corriger', e:[-16,-4,8,-6], good:1}, R:{en:'Appeal the decision', fr:'Faire appel', e:[-10,-4,-14,-8]}},
+ {id:'buyback', who:'board', q:{en:()=>`The board prefers a share buyback over new, cleaner equipment.`, fr:()=>`Le conseil préfère racheter des actions plutôt qu’acheter des équipements neufs et plus propres.`},
+  L:{en:'Invest in the plant', fr:'Investir dans l’usine', e:[-6,4,4,-8], good:1}, R:{en:'Buy back shares', fr:'Racheter des actions', e:[-10,-2,0,14]}},
+ {id:'paygap', who:'hr', n:[8,18], q:{en:n=>`Our survey shows women here earn ${n}% less than men in similar roles.`, fr:n=>`Notre enquête montre que les femmes gagnent ${n} % de moins que les hommes à poste comparable.`},
+  L:{en:'Close the gap', fr:'Combler l’écart', e:[-10,12,0,3], good:1}, R:{en:'Keep it quiet', fr:'Ne rien dire', e:[2,-8,0,0], f:'leak'}},
+ {id:'leak', who:'press', follow:1, q:{en:()=>`Your internal pay-gap survey has leaked to us.`, fr:()=>`Votre enquête interne sur l’écart salarial nous est parvenue.`},
+  L:{en:'Apologise and fix it', fr:'S’excuser et corriger', e:[-14,6,0,-4], good:1}, R:{en:'Deny it', fr:'Démentir', e:[0,-12,-2,-8]}},
+ {id:'heatwave', who:'ops', n:[38,44], q:{en:n=>`A heatwave is coming: ${n}°C forecast. Shut the hottest workshop in the afternoons?`, fr:n=>`Canicule annoncée : ${n} °C. Fermer l’atelier le plus chaud l’après-midi ?`},
+  L:{en:'Keep it running', fr:'Continuer', e:[4,-10,0,2], f:'accident'}, R:{en:'Shut afternoons', fr:'Fermer l’après-midi', e:[-6,8,0,-2], good:1}},
+ {id:'evvans', who:'sus', q:{en:()=>`Switch our delivery vans to electric over the next two years?`, fr:()=>`Passer nos camionnettes de livraison à l’électrique d’ici deux ans ?`},
+  L:{en:'Stay on diesel', fr:'Rester au diesel', e:[3,0,-8,0]}, R:{en:'Go electric', fr:'Passer à l’électrique', e:[-12,2,12,4], good:1}},
+ {id:'bribe', who:'legal', q:{en:()=>`A whistleblower says bribes were paid to win a contract abroad.`, fr:()=>`Un lanceur d’alerte affirme que des pots-de-vin ont été versés pour un contrat à l’étranger.`},
+  L:{en:'Investigate openly', fr:'Enquêter ouvertement', e:[-8,6,2,-6], good:1}, R:{en:'Handle it quietly', fr:'Régler discrètement', e:[0,-8,0,2], f:'bribe2'}},
+ {id:'bribe2', who:'reg', follow:1, q:{en:()=>`Prosecutors have opened a bribery case against the company.`, fr:()=>`Le parquet a ouvert une enquête pour corruption contre l’entreprise.`},
+  L:{en:'Cooperate fully', fr:'Coopérer pleinement', e:[-16,2,0,-6], good:1}, R:{en:'Hire top lawyers', fr:'Prendre les meilleurs avocats', e:[-18,-4,0,-8]}},
+ {id:'double', who:'ir', q:{en:()=>`A fund offers growth capital if we double output within a year.`, fr:()=>`Un fonds propose des capitaux si nous doublons la production en un an.`},
+  L:{en:'Grow steadily', fr:'Croître à notre rythme', e:[0,4,3,-8], good:1}, R:{en:'Double output', fr:'Doubler la production', e:[14,-8,-8,10]}},
+ {id:'packaging', who:'proc', n:[6,15], q:{en:n=>`Recycled packaging would cost ${n}% more.`, fr:n=>`Un emballage recyclé coûterait ${n} % de plus.`},
+  L:{en:'Keep virgin plastic', fr:'Garder le plastique neuf', e:[3,0,-8,0]}, R:{en:'Switch', fr:'Changer', e:[-8,2,10,2], good:1}},
+ {id:'tour', who:'press', q:{en:()=>`I’d like a tour of your factory for a feature story.`, fr:()=>`J’aimerais visiter votre usine pour un reportage.`},
+  L:{en:'Decline', fr:'Refuser', e:[0,0,-2,-4]}, R:{en:'Open the doors', fr:'Ouvrir les portes', e:[0,4,4,3], good:1}},
+ {id:'river', who:'eng', q:{en:()=>`A cheap cooling fix would draw river water during summer.`, fr:()=>`Une solution de refroidissement bon marché pomperait l’eau de la rivière en été.`},
+  L:{en:'Find another way', fr:'Trouver autre chose', e:[-8,0,6,0], good:1}, R:{en:'Use the river', fr:'Utiliser la rivière', e:[6,0,-12,2]}},
+ {id:'bully', who:'hr', q:{en:()=>`Three employees accuse a top-performing manager of bullying.`, fr:()=>`Trois salariés accusent un manager très performant de harcèlement.`},
+  L:{en:'Protect the manager', fr:'Protéger le manager', e:[2,-14,0,3]}, R:{en:'Open an inquiry', fr:'Ouvrir une enquête', e:[-4,10,0,-3], good:1}},
+ {id:'sll', who:'cfo', n:[0.3,0.6], q:{en:n=>`A bank offers a loan ${n.toFixed(1)} points cheaper if we hit our emissions targets.`, fr:n=>`Une banque propose un prêt ${n.toFixed(1).replace('.', ',')} point moins cher si nous atteignons nos objectifs d’émissions.`},
+  L:{en:'Take a normal loan', fr:'Prêt classique', e:[-3,0,0,0]}, R:{en:'Take the green-linked loan', fr:'Prêt indexé sur le climat', e:[6,0,6,4], good:1}},
+ {id:'hrdd', who:'ngo', q:{en:()=>`We can help you map human-rights risks across your supply chain.`, fr:()=>`Nous pouvons vous aider à cartographier les risques humains dans votre chaîne d’approvisionnement.`},
+  L:{en:'No thanks', fr:'Non merci', e:[0,0,-5,0]}, R:{en:'Work with them', fr:'Travailler ensemble', e:[-5,2,8,4], good:1}},
+ {id:'takeback', who:'mkt', q:{en:()=>`What about a take-back program for old products?`, fr:()=>`Et si on lançait un programme de reprise des anciens produits ?`},
+  L:{en:'Not our job', fr:'Pas notre rôle', e:[2,0,-6,0]}, R:{en:'Launch it', fr:'Le lancer', e:[-8,4,10,3], good:1}},
+ {id:'gear', who:'union', q:{en:()=>`After a minor injury, workers want better protective gear.`, fr:()=>`Après une blessure légère, les ouvriers demandent de meilleurs équipements de protection.`},
+  L:{en:'Too costly', fr:'Trop coûteux', e:[3,-12,0,0], f:'accident'}, R:{en:'Buy the gear', fr:'Acheter les équipements', e:[-6,10,0,1], good:1}},
+ {id:'accident', who:'union', follow:1, q:{en:()=>`A serious accident on the line. Inspectors are on site.`, fr:()=>`Accident grave sur la ligne. Les inspecteurs sont sur place.`},
+  L:{en:'Stop the line and review', fr:'Arrêter et analyser', e:[-14,4,0,-6], good:1}, R:{en:'Keep producing', fr:'Continuer la production', e:[3,-16,-2,-8]}},
+ {id:'bonus', who:'board', q:{en:()=>`Should executive bonuses depend on safety and climate targets?`, fr:()=>`Les primes des dirigeants doivent-elles dépendre de la sécurité et du climat ?`},
+  L:{en:'Profit only', fr:'Profit seulement', e:[0,-4,-4,4]}, R:{en:'Link them', fr:'Les lier', e:[0,6,6,-3], good:1}},
+ {id:'drought', who:'comm', n:[15,30], q:{en:n=>`Drought: the region asks big users to cut water use by ${n}%.`, fr:n=>`Sécheresse : la région demande aux gros consommateurs de réduire leur eau de ${n} %.`},
+  L:{en:'Ignore the request', fr:'Ignorer', e:[4,0,-10,-2]}, R:{en:'Cut water use', fr:'Réduire', e:[-8,2,10,2], good:1}},
+ {id:'credits', who:'sus', q:{en:()=>`Buy carbon credits so we can call ourselves “carbon neutral” this year?`, fr:()=>`Acheter des crédits carbone pour nous dire « neutres en carbone » cette année ?`},
+  L:{en:'Cut our own emissions first', fr:'Réduire nos émissions d’abord', e:[-6,2,8,2], good:1}, R:{en:'Buy and claim it', fr:'Acheter et l’annoncer', e:[-4,0,-4,5], f:'greenwash'}},
+ {id:'ai', who:'hr', q:{en:()=>`Should we train everyone to use AI tools well?`, fr:()=>`Former tout le monde à bien utiliser les outils d’IA ?`},
+  L:{en:'Not a priority', fr:'Pas prioritaire', e:[3,-6,0,-3]}, R:{en:'Fund the training', fr:'Financer la formation', e:[-8,10,0,4], good:1}},
+ {id:'clinic', who:'comm', q:{en:()=>`The town needs a clinic near your plant. Will you help fund it?`, fr:()=>`La commune a besoin d’un centre de santé près de l’usine. Pouvez-vous aider à le financer ?`},
+  L:{en:'Decline', fr:'Refuser', e:[2,-2,-6,0]}, R:{en:'Fund it', fr:'Le financer', e:[-10,4,8,0], good:1}},
+ {id:'offshore', who:'cfo', n:[15,30], q:{en:n=>`Moving production to a country with weaker labour laws would cut costs ${n}%.`, fr:n=>`Délocaliser dans un pays au droit du travail plus faible réduirait les coûts de ${n} %.`},
+  L:{en:'Stay here', fr:'Rester ici', e:[-6,6,2,-4], good:1}, R:{en:'Move', fr:'Délocaliser', e:[14,-16,-8,6], f:'forced'}},
+ {id:'defect', who:'eng', q:{en:()=>`We found a defect that could cause fires in rare cases.`, fr:()=>`Nous avons trouvé un défaut qui peut provoquer des incendies dans de rares cas.`},
+  L:{en:'Recall everything', fr:'Tout rappeler', e:[-16,3,4,-6], good:1}, R:{en:'Fix new units only', fr:'Corriger les nouveaux seulement', e:[0,-3,-6,2], f:'fire'}},
+ {id:'fire', who:'press', follow:1, q:{en:()=>`A customer’s home caught fire. The defect is now public.`, fr:()=>`La maison d’un client a pris feu. Le défaut est désormais public.`},
+  L:{en:'Full recall and apology', fr:'Rappel complet et excuses', e:[-18,0,-4,-10], good:1}, R:{en:'Blame misuse', fr:'Accuser une mauvaise utilisation', e:[-6,-8,-10,-12]}},
+ {id:'report', who:'board', q:{en:()=>`Should we publish a full sustainability report this year?`, fr:()=>`Publier un rapport de durabilité complet cette année ?`},
+  L:{en:'Wait a year', fr:'Attendre un an', e:[3,0,-4,-6]}, R:{en:'Publish it', fr:'Le publier', e:[-6,2,6,6], good:1}},
+ {id:'client', who:'proc', n:[8,15], q:{en:n=>`Our biggest client demands a ${n}% price cut or they leave.`, fr:n=>`Notre plus gros client exige une baisse de prix de ${n} %, sinon il part.`},
+  L:{en:'Accept the cut', fr:'Accepter', e:[-12,0,0,2]}, R:{en:'Refuse', fr:'Refuser', e:[2,0,0,-12]}},
+ {id:'volunteer', who:'hr', q:{en:()=>`Staff propose a paid volunteer day to clean up the river.`, fr:()=>`Les équipes proposent une journée de bénévolat payée pour nettoyer la rivière.`},
+  L:{en:'Not on company time', fr:'Pas sur le temps de travail', e:[2,-4,-2,0]}, R:{en:'Give the day', fr:'Accorder la journée', e:[-3,6,6,0], good:1}},
+ {id:'scope3', who:'reg', q:{en:()=>`New rules will require reporting your suppliers’ emissions within two years.`, fr:()=>`De nouvelles règles imposeront de déclarer les émissions de vos fournisseurs d’ici deux ans.`},
+  L:{en:'Start collecting data now', fr:'Collecter les données dès maintenant', e:[-6,0,6,4], good:1}, R:{en:'Deal with it later', fr:'On verra plus tard', e:[2,0,-4,-2], f:'scope3b'}},
+ {id:'scope3b', who:'reg', follow:1, q:{en:()=>`The supplier-emissions deadline is here and your data is missing.`, fr:()=>`L’échéance sur les émissions des fournisseurs est arrivée et vos données manquent.`},
+  L:{en:'Hire consultants fast', fr:'Embaucher des consultants', e:[-14,-3,2,0]}, R:{en:'Send rough estimates', fr:'Envoyer des estimations', e:[0,0,-6,-8]}},
+ {id:'flood', who:'ops', q:{en:()=>`A flood has shut a key supplier’s plant.`, fr:()=>`Une inondation a fermé l’usine d’un fournisseur clé.`},
+  L:{en:'Wait it out', fr:'Attendre', e:[-8,-4,0,-4]}, R:{en:'Pay for air freight', fr:'Payer le fret aérien', e:[-10,0,-8,2]}},
+ {id:'trees', who:'sus', q:{en:()=>`Should we plant trees to offset emissions, or spend the money cutting them?`, fr:()=>`Planter des arbres pour compenser, ou dépenser cet argent à réduire nos émissions ?`},
+  L:{en:'Plant trees (cheaper)', fr:'Planter (moins cher)', e:[-4,2,2,2]}, R:{en:'Cut emissions', fr:'Réduire les émissions', e:[-10,0,10,2], good:1}},
+ {id:'influencer', who:'mkt', q:{en:()=>`An influencer will praise our “green” range in a paid post. No disclosure needed, she says.`, fr:()=>`Une influenceuse vantera notre gamme « verte » dans un post payé. Pas besoin de le mentionner, dit-elle.`},
+  L:{en:'Only with disclosure', fr:'Seulement si c’est indiqué', e:[-2,0,2,0], good:1}, R:{en:'Pay for it', fr:'Payer', e:[-5,0,-2,4], f:'adban'}},
+ {id:'automation', who:'union', q:{en:()=>`Workers want a say in the new automation plan.`, fr:()=>`Les salariés veulent avoir leur mot à dire sur le plan d’automatisation.`},
+  L:{en:'Management decides', fr:'La direction décide', e:[4,-10,0,3]}, R:{en:'Set up a joint committee', fr:'Créer un comité mixte', e:[-3,10,0,-2], good:1}},
+ {id:'dividend', who:'board', q:{en:()=>`Investors expect a bigger dividend this year.`, fr:()=>`Les investisseurs attendent un dividende plus élevé cette année.`},
+  L:{en:'Keep cash for the business', fr:'Garder la trésorerie', e:[4,2,0,-10]}, R:{en:'Raise the dividend', fr:'Augmenter le dividende', e:[-14,0,0,12]}},
+ {id:'raise', who:'union', n:[3,7], q:{en:n=>`Prices are rising. Workers ask for a ${n}% pay rise.`, fr:n=>`Les prix augmentent. Les salariés demandent ${n} % d’augmentation.`},
+  L:{en:'Say no', fr:'Refuser', e:[4,-12,0,2]}, R:{en:'Agree', fr:'Accepter', e:[-12,12,0,-2], good:1}},
+ {id:'contract', who:'cfo', q:{en:()=>`A large government contract is up for tender. Bidding costs a lot.`, fr:()=>`Un gros marché public est ouvert. Répondre à l’appel d’offres coûte cher.`},
+  L:{en:'Skip it', fr:'Passer', e:[0,0,0,-4]}, R:{en:'Bid for it', fr:'Répondre', e:[16,-4,0,6]}}
+];
+const BY = Object.fromEntries(DECK.map(c => [c.id, c]));
+
+/* ---------- state ---------- */
+let S, cur = null, busy = false;
+let tutDone = false; try { tutDone = localStorage.getItem('br-tut') === '1'; } catch(e){}
+function fresh(){ return {phase:'start', turn:0, g:{c:50, t:50, p:50, i:50}, recent:[], queue:[], good:0, follow:0, decisions:0, tut: tutDone ? 99 : 0, dead:null}; }
+function draw(){
+  const due = S.queue.findIndex(q => q.at <= S.turn);
+  let base;
+  if (due >= 0){ base = BY[S.queue[due].id]; S.queue.splice(due, 1); }
+  else {
+    const pool = DECK.filter(c => !c.follow && !S.recent.includes(c.id));
+    base = pool[Math.floor(Math.random()*pool.length)];
+  }
+  S.recent.push(base.id); if (S.recent.length > 18) S.recent.shift();
+  const n = base.n ? (Number.isInteger(base.n[0]) ? ri(base.n[0], base.n[1]) : rnd(base.n[0], base.n[1])) : 0;
+  const k = 1 + .05*Math.floor(S.turn/4);
+  const roll = e => e.map(v => v ? Math.round(v*k*rnd(.75, 1.25)) || Math.sign(v) : 0);
+  return {id:base.id, who:base.who, n, follow:!!base.follow, L:{...base.L, e:roll(base.L.e)}, R:{...base.R, e:roll(base.R.e)}};
+}
+
+/* ---------- sound ---------- */
+let AC = null, muted = false;
+function unlockAudio(){ if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } if (AC && AC.state === 'suspended') AC.resume().catch(()=>{}); }
+function tone(f, d = .1, type = 'sine', v = .06, f2){
+  if (!AC || muted) return;
+  try { const o = AC.createOscillator(), gg = AC.createGain(), tt = AC.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, tt); if (f2) o.frequency.exponentialRampToValueAtTime(f2, tt+d);
+    gg.gain.setValueAtTime(0, tt); gg.gain.linearRampToValueAtTime(v, tt+.005); gg.gain.exponentialRampToValueAtTime(.0001, tt+d);
+    o.connect(gg).connect(AC.destination); o.start(tt); o.stop(tt+d+.02); } catch(e){}
+}
+
+/* ---------- rendering ---------- */
+const card = $('card'), lblL = $('lblL'), lblR = $('lblR');
+function renderGauges(changed){
+  for (const k of G){
+    const v = S.g[k], tank = $('t-' + k);
+    tank.querySelector('.lv').style.height = clamp(v, 0, 100) + '%';
+    tank.classList.toggle('low', v > 0 && v < 20);
+    if (changed && changed[k]){ tank.classList.remove('up','down'); void tank.offsetWidth; tank.classList.add(changed[k] > 0 ? 'up' : 'down'); }
+  }
+  $('when').textContent = t('when', 1 + Math.floor(S.turn/4), 1 + S.turn%4);
+}
+function showCard(){
+  cur = draw();
+  const P = PEOPLE[cur.who], base = BY[cur.id];
+  $('portrait').innerHTML = avatar(cur.who);
+  $('cname').textContent = P.n; $('crole').textContent = L2(P.r);
+  $('who').textContent = P.n + ' · ' + L2(P.r);
+  $('qt').textContent = L2(base.q)(cur.n);
+  const q = $('q'); q.classList.remove('in'); void q.offsetWidth; q.classList.add('in');
+  lblL.textContent = L2(cur.L); lblR.textContent = L2(cur.R);
+  $('chL').textContent = '← ' + L2(cur.L); $('chR').textContent = L2(cur.R) + ' →';
+  card.className = 'card'; card.style.transform = ''; card.style.opacity = ''; lblL.style.opacity = 0; lblR.style.opacity = 0;
+  void card.offsetWidth; card.classList.add('enter');
+  setDots(0); busy = false;
+}
+function relabel(){
+  if (!cur) return;
+  const P = PEOPLE[cur.who], base = BY[cur.id];
+  $('crole').textContent = L2(P.r); $('who').textContent = P.n + ' · ' + L2(P.r); $('qt').textContent = L2(base.q)(cur.n);
+  lblL.textContent = L2(cur.L); lblR.textContent = L2(cur.R);
+  $('chL').textContent = '← ' + L2(cur.L); $('chR').textContent = L2(cur.R) + ' →';
+}
+function setDots(side){
+  const e = side < 0 ? cur.L.e : side > 0 ? cur.R.e : [0,0,0,0];
+  G.forEach((k, i) => { const d = $('d-' + k), v = Math.abs(e[i]); d.className = 'dot' + (v === 0 ? '' : v >= 10 ? ' b' : ' s'); });
+}
+
+/* ---------- swipe ---------- */
+let dx = 0, sx = 0, dragging = false, raf = 0, vx = 0, lastX = 0, lastT = 0;
+const TH = () => Math.min(110, innerWidth*.22);
+function paint(){
+  raf = 0;
+  const r = dx/16, k = clamp(Math.abs(dx)/TH(), 0, 1);
+  card.style.transform = `translateX(${dx}px) translateY(${Math.abs(dx)*.05}px) rotate(${r}deg)`;
+  lblL.style.opacity = dx < 0 ? k : 0; lblR.style.opacity = dx > 0 ? k : 0;
+  setDots(Math.abs(dx) > 24 ? Math.sign(dx) : 0);
+}
+card.addEventListener('pointerdown', e => {
+  unlockAudio();
+  if (busy || S.phase !== 'play') return;
+  dragging = true; sx = e.clientX; dx = 0; vx = 0; lastX = e.clientX; lastT = performance.now();
+  card.className = 'card'; card.style.cursor = 'grabbing';
+  try { card.setPointerCapture(e.pointerId); } catch(_){}
+});
+card.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  dx = e.clientX - sx;
+  const now = performance.now(); vx = (e.clientX - lastX)/Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+  if (!raf) raf = requestAnimationFrame(paint);
+  if (S.tut === 0 && Math.abs(dx) > 30) tutNext(1);
+});
+function release(){
+  if (!dragging) return;
+  dragging = false; card.style.cursor = '';
+  if (Math.abs(dx) > TH() || Math.abs(vx) > .7 && Math.abs(dx) > 30) decide(Math.sign(dx));
+  else { card.classList.add('spring'); dx = 0; paint(); }
+}
+card.addEventListener('pointerup', release);
+card.addEventListener('pointercancel', release);
+$('chL').addEventListener('click', () => { unlockAudio(); if (!busy && S.phase === 'play') decide(-1); });
+$('chR').addEventListener('click', () => { unlockAudio(); if (!busy && S.phase === 'play') decide(1); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' || e.key === 'p'){ if (S.phase === 'play') pauseScreen(); else if (S.phase === 'pause'){ S.phase = 'play'; hide(); } return; }
+  if (S.phase !== 'play' || busy) return;
+  if (e.key === 'ArrowLeft') decide(-1); if (e.key === 'ArrowRight') decide(1);
+});
+
+function decide(side){
+  busy = true;
+  const ch = side < 0 ? cur.L : cur.R;
+  card.classList.remove('spring'); card.classList.add('fly');
+  const out = side*(innerWidth*.9 + 200);
+  card.style.transform = `translateX(${out}px) translateY(60px) rotate(${side*30}deg)`; card.style.opacity = '0';
+  (side < 0 ? lblL : lblR).style.opacity = 1;
+  tone(side < 0 ? 420 : 520, .09, 'sine', .06, side < 0 ? 300 : 700);
+  setDots(0);
+  const changed = {};
+  G.forEach((k, i) => { if (ch.e[i]){ S.g[k] = clamp(S.g[k] + ch.e[i], 0, 100); changed[k] = ch.e[i]; } });
+  S.decisions++; if (ch.good) S.good++; if (cur.follow) S.follow++;
+  if (ch.f && !S.queue.some(q => q.id === ch.f)) S.queue.push({id:ch.f, at:S.turn + ri(2, 5)});
+  S.turn++;
+  setTimeout(() => {
+    renderGauges(changed);
+    const down = Object.values(changed).some(v => v < 0), up = Object.values(changed).some(v => v > 0);
+    if (up) setTimeout(() => tone(660,.12,'sine',.05,880), 120);
+    if (down) setTimeout(() => tone(260,.14,'triangle',.05,200), 240);
+    const dead = G.find(k => S.g[k] <= 0);
+    if (dead){ S.dead = dead; setTimeout(gameOver, 700); return; }
+    if (S.tut === 1) tutNext(2); else if (S.tut === 2 && S.decisions >= 3) tutNext(99);
+    if (S.turn % 4 === 0) toast(t('when', 1 + S.turn/4, 1));
+    setTimeout(showCard, 140);
+  }, 260);
+}
+
+/* ---------- coach, toast ---------- */
+function coach(){
+  const c = $('coach'), k = {0:'co0', 1:'co1', 2:'co2'}[S && S.tut];
+  if (!S || S.phase !== 'play' || !k){ c.classList.remove('on'); return; }
+  $('coacht').textContent = t(k); $('coachn').textContent = S.tut + 1; c.style.top = Math.round($('stage').getBoundingClientRect().top + 4) + 'px'; c.classList.add('on');
+}
+function tutNext(n){ S.tut = n; if (n >= 99){ tutDone = true; try { localStorage.setItem('br-tut', '1'); } catch(e){} } coach(); }
+let toastTm = 0;
+function toast(msg){ const el = $('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTm); toastTm = setTimeout(() => el.classList.remove('on'), 1300); }
+
+/* ---------- overlays ---------- */
+const ov = $('ov'), panel = $('panel'); let screen = null;
+function show(html){ panel.innerHTML = html; ov.classList.add('on'); $('coach').classList.remove('on'); }
+function hide(){ ov.classList.remove('on'); coach(); }
+const LOCK = '<div class="lock"><b>ANKAA</b><span>ACADEMY</span></div>';
+function applyLang(){
+  document.documentElement.lang = LANG;
+  for (const k of G) $('n-' + k).textContent = t(k);
+  $('pause').setAttribute('aria-label', t('pause')); $('replay').setAttribute('aria-label', t('replay'));
+  if (S) renderGauges(); relabel(); if (S && S.phase === 'play') coach();
+}
+function setLang(l){ LANG = l; try { localStorage.setItem('br-lang', l); } catch(e){} applyLang(); }
+function startScreen(resume = false){
+  show(`${LOCK}${LANGSW()}<h1>Boardroom</h1><p class="sub">${t('tagline')}</p><div class="goal">${t('goal')}</div>
+  <div class="legend"><div><b style="color:#E9C46A">${t('c')}</b>${t('lc')}</div><div><b style="color:#7FA6F5">${t('t')}</b>${t('lt')}</div><div><b style="color:#6BC489">${t('p')}</b>${t('lp')}</div><div><b style="color:#B896EE">${t('i')}</b>${t('li')}</div></div>
+  <button class="btn" data-act="${resume ? 'resume' : 'go'}">${resume ? t('back') : t('start')}</button>
+  ${resume ? '' : `<button class="btn ghost" data-act="scores">${t('scores')}</button>`}`);
+  screen = () => startScreen(resume);
+}
+function pauseScreen(){ if (!S || S.phase !== 'play') return; S.phase = 'pause'; pauseView(); }
+function pauseView(){
+  show(`${LANGSW()}<h2>${t('paused')}</h2><p class="sub">${t('pausedSub', 1 + Math.floor(S.turn/4), 1 + S.turn%4)}</p>
+  <button class="btn" data-act="resume">${t('resume')}</button><button class="btn ghost" data-act="rules">${t('rules')}</button><button class="btn ghost" data-act="restart">${t('restart')}</button><button class="btn ghost" data-act="scores">${t('scores')}</button>`);
+  screen = pauseView;
+}
+function confirmReplay(){
+  if (!S || S.phase !== 'play') return; S.phase = 'pause';
+  const v = () => { show(`<h2>${t('confirmT')}</h2><p class="sub">${t('confirmS')}</p><button class="btn" data-act="restart">${t('yes')}</button><button class="btn ghost" data-act="resume">${t('cancel')}</button>`); screen = v; };
+  v();
+}
+const SK = 'br-scores';
+function loadScores(){ try { const a = JSON.parse(localStorage.getItem(SK) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function saveScores(a){ try { localStorage.setItem(SK, JSON.stringify(a.slice(0, 50))); } catch(e){} }
+const rankSort = a => a.sort((x, y) => y.q - x.q || y.at - x.at);
+function fmtDate(ms){ try { return new Date(ms).toLocaleDateString(LANG === 'fr' ? 'fr-FR' : 'en-GB', {day:'numeric', month:'short'}); } catch(e){ return ''; } }
+function boardHTML(list, meAt, limit){
+  if (!list.length) return `<p class="sub" style="margin-top:16px">${t('none')}</p>`;
+  return '<ol class="board">' + list.slice(0, limit).map((r, i) => { const q = Number(r.q)|0, d = ['c','t','p','i'].includes(r.d) ? r.d : 'c';
+    return `<li class="${r.at === meAt ? 'me' : ''}"><span class="rk">${i+1}</span><span>${t('when', 1 + Math.floor(q/4), 1 + q%4)}<small>${t('row', TX[LANG].endT[d], fmtDate(r.at))}</small></span><b>${t('qs', q)}</b></li>`; }).join('') + '</ol>';
+}
+let scoresBack = null;
+function scoresView(back){
+  const list = rankSort(loadScores());
+  show(`${LANGSW()}<h2>${t('scores')}</h2><p class="sub">${t('scoresSub')}</p>${boardHTML(list, S && S.lastAt, 50)}
+  <button class="btn" data-act="back">${t('close')}</button>${list.length ? `<button class="btn ghost" data-act="clear">${t('clear')}</button>` : ''}`);
+  screen = () => scoresView(back); scoresBack = back;
+}
+const END_ICON = {
+  c:'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#EF7D63" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M8 8l8 8"/></svg>',
+  t:'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#EF7D63" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 19c.5-3 3-5 6-5s5.5 2 6 5M16 9l5 5M21 9l-5 5"/></svg>',
+  p:'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#EF7D63" stroke-width="2"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15zM5 19l8-8"/><path d="M3 3l18 18"/></svg>',
+  i:'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#EF7D63" stroke-width="2"><path d="M4 6l5 6 4-3 7 9M15 18h5v-5"/></svg>'
+};
+function gameOver(){
+  S.phase = 'over'; tone(180,.6,'sawtooth',.05,60);
+  const at = Date.now(), d = S.dead || 'c', q = S.turn;
+  const list = rankSort(loadScores().concat([{q, d, at}])); saveScores(list); S.lastAt = at;
+  const isBest = list[0].at === at && list.length > 1, rank = list.findIndex(r => r.at === at) + 1;
+  const view = () => {
+    show(`${LOCK}<div class="end">${END_ICON[d]}</div><h2 style="margin-top:12px">${TX[LANG].endT[d]}</h2><p class="sub">${TX[LANG].endS[d]}</p>
+    <p class="sub" style="color:#E9C46A;font-weight:900">${t('survived', Math.floor(q/4), q%4)}${isBest ? t('best') : ''}</p>
+    <div class="stats"><div><b style="color:#F2D27A">${q}</b><small>${t('sQ')}</small></div><div><b>${S.decisions}</b><small>${t('sDec')}</small></div><div><b style="color:#8FE0A8">${S.good}</b><small>${t('sKind')}</small></div><div><b style="color:#FFB4A2">${S.follow}</b><small>${t('sScandal')}</small></div></div>
+    <div class="lesson">${TX[LANG].lesson[d]}</div>
+    <p class="sub" style="margin-top:14px;color:#E9C46A;font-weight:900">${t('rank', rank, list.length)}</p>${boardHTML(list, at, 5)}
+    <button class="btn" data-act="restart">${t('again')}</button><button class="btn ghost" data-act="scores">${t('allScores')}</button>`);
+    screen = view;
+  };
+  view();
+}
+function newGame(){ S = fresh(); S.phase = 'play'; renderGauges(); showCard(); hide(); }
+panel.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  unlockAudio(); const a = b.dataset.act;
+  if (a === 'go' || a === 'restart') newGame();
+  if (a === 'resume'){ S.phase = 'play'; hide(); }
+  if (a === 'rules') startScreen(true);
+  if (a === 'lang'){ setLang(b.dataset.l); if (screen) screen(); }
+  if (a === 'scores') scoresView(screen);
+  if (a === 'back'){ if (scoresBack) scoresBack(); else startScreen(); }
+  if (a === 'clear'){ saveScores([]); scoresView(scoresBack); }
+});
+$('pause').addEventListener('click', () => { unlockAudio(); pauseScreen(); });
+$('replay').addEventListener('click', () => { unlockAudio(); confirmReplay(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseScreen(); });
+
+function start(data){
+  if (data && data.g && (data.phase === 'play' || data.phase === 'pause')){ S = data; S.phase = 'play'; applyLang(); renderGauges(); showCard(); pauseScreen(); }
+  else { S = fresh(); applyLang(); renderGauges(); showCard(); startScreen(); }
+}
+start({});
+}
+</script>
+</body>
+</html>

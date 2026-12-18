@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Pick &amp; Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#F4EFE3;--mute:#9FA9C4;--gold:#E9C46A;--green:#6BC489;--coral:#EF7D63;--blue:#7FA6F5;--panel:rgba(10,19,44,.86)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;color:var(--ink);font:16px/1.35 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#0B1634 radial-gradient(120% 60% at 50% 0%,#1C2D5E 0%,#0B1634 65%)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{position:fixed;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 10px)}
+#app>*{width:100%;max-width:520px}
+#top{display:flex;align-items:center;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--panel);border:1px solid rgba(233,196,106,.28);font-weight:900;font-size:15px;white-space:nowrap}
+.chip small{font-size:12px;color:var(--mute);font-weight:800}
+.sp{flex:1}
+.rb{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1.5px solid rgba(233,196,106,.5);padding:0}
+#orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:128px}
+.tk{position:relative;display:flex;flex-direction:column;gap:5px;padding:8px 8px 12px;border-radius:16px;background:#F4EFE3;color:#1A2547;border:3px solid transparent;text-align:left;overflow:hidden;animation:tkin .4s cubic-bezier(.2,1.3,.4,1);transition:transform .15s,border-color .15s,box-shadow .15s}
+@keyframes tkin{from{transform:translateX(60px) rotate(6deg);opacity:0}}
+.tk.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,196,106,.3),0 10px 20px rgba(0,0,0,.35);transform:translateY(-3px)}
+.tk.out{animation:tkout .5s forwards}
+@keyframes tkout{to{transform:translateY(-60px) scale(.8);opacity:0}}
+.tk.bad{animation:shk .4s}
+.tk .z{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:900;color:#3B4566}
+.tk .ex{display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:999px;background:#EF7D63;color:#fff;font-size:10px;font-weight:900}
+.tk .its{display:flex;flex-wrap:wrap;gap:3px}
+.tk .it{display:flex;align-items:center;gap:1px;padding:2px 4px 2px 2px;border-radius:8px;background:#E4DCC8;font-size:11px;font-weight:900}
+.tk .it.done{background:#BDE8CB}
+.tk .it svg{width:20px;height:20px}
+.tk .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:#D8CFB9}
+.tk .bar i{display:block;height:100%;width:100%;transform-origin:left;background:#6BC489}
+.empty{display:flex;align-items:center;justify-content:center;border-radius:16px;border:2px dashed rgba(233,196,106,.2);color:#5D6A8A;font-size:12px;font-weight:800;text-align:center;padding:6px}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+</style>
+<div id="app">
+  <div id="top">
+    <div class="chip"><span id="score">0</span><small id="ptsl">pts</small></div>
+    <div class="chip" id="lives"></div>
+    <div class="sp"></div>
+    <button class="rb" id="replay" aria-label="Replay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
+    <button class="rb" id="pause" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 24 24" fill="#E9C46A" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></button>
+  </div>
+  <div id="orders"></div>
+
+<style>
+#shelf{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px;padding:10px;border-radius:20px;background:linear-gradient(#2A3B66,#22325A);border:2px solid #3A4E7A;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
+.sh{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;background:#16244D;border:none;border-bottom:4px solid #C9A043;padding:4px;transition:transform .08s,background .15s}
+.sh:active{transform:scale(.93)}
+.sh svg{width:min(42px,70%);height:auto;flex:1;min-height:0}
+.sh span{font-size:11px;font-weight:800;color:#C9D0E2;line-height:1.1;text-align:center}
+.sh.need{background:#1F3A2C;box-shadow:0 0 0 2px rgba(107,196,137,.5)}
+.sh.new{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.1)}}
+.fly{position:fixed;z-index:4;pointer-events:none;width:44px;height:44px}
+</style>
+  <div id="shelf"></div>
+
+<style>
+#pack{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:20px;background:var(--panel);border:1px solid rgba(233,196,106,.3)}
+#pack h3{margin:0;font-size:12px;font-weight:900;letter-spacing:.3px;color:var(--gold);display:flex;justify-content:space-between}
+#tote{display:flex;align-items:center;gap:6px;min-height:46px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px dashed rgba(233,196,106,.3);overflow-x:auto}
+#tote .pk{flex:none;display:flex;align-items:center;gap:2px;padding:3px 7px 3px 3px;border-radius:10px;background:#F4EFE3;color:#1A2547;border:none;font-weight:900;font-size:13px;animation:pop .3s}
+#tote .pk svg{width:28px;height:28px}
+#tote .hint{color:#6F7A99;font-size:13px;font-weight:700;padding:0 6px}
+.row{display:grid;gap:6px}
+#boxes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#modes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.op{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:12px;background:rgba(255,255,255,.06);border:1.5px solid rgba(233,196,106,.3);font-weight:900;font-size:12px;min-height:52px;justify-content:center;transition:transform .08s,background .15s,border-color .15s}
+.op:active{transform:scale(.94)}
+.op small{font-size:10px;font-weight:800;color:var(--mute)}
+.op.sel{background:rgba(233,196,106,.2);border-color:var(--gold)}
+.op.no{opacity:.4}
+.op svg{width:26px;height:26px}
+.co2z{font-size:9px;font-weight:900;color:#8FE0A8;line-height:1}.co2{display:flex;gap:2px;margin-top:1px}.co2 i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18)}.co2 i.f{background:#EF7D63}.co2.z i{background:#6BC489}
+#pack.shake{animation:shk .4s}
+#pack.go{animation:go .45s}
+@keyframes go{40%{transform:translateX(30px);opacity:.4}41%{transform:translateX(-30px)}}
+#toast{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.9);width:max-content;max-width:min(90vw,400px);padding:12px 16px;border-radius:18px;background:rgba(10,19,44,.96);border:1.5px solid var(--gold);font-weight:800;font-size:15px;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:6}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast.warn{border-color:var(--coral);background:rgba(58,30,34,.97)}
+#toast.good{border-color:var(--green);background:rgba(20,52,38,.97)}
+#toast b{display:block;font-size:17px;font-weight:900;margin-bottom:2px}
+#coach{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 196px);margin:0 auto;max-width:440px;padding:12px 14px;border-radius:18px;background:rgba(14,26,58,.97);border:1.5px solid var(--gold);display:none;gap:12px;align-items:center;pointer-events:none;z-index:3;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#coach.on{display:flex}
+#coach .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0B1530;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+#coach p{margin:0;font-weight:800;font-size:15px;line-height:1.35}
+</style>
+  <div id="pack">
+    <h3><span id="packl">PACKING</span><span id="packo"></span></h3>
+    <div id="tote"></div>
+    <div class="row" id="boxes"></div>
+    <div class="row" id="modes"></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="coach" role="status" aria-live="polite"><div class="n" id="coachn">1</div><p id="coacht"></p></div>
+
+<style>
+#ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,12,32,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:8}
+#ov.on{display:flex;animation:fade .3s ease-out}
+@keyframes fade{from{opacity:0}}
+.panel{width:min(100%,420px);max-height:100%;overflow:auto;padding:24px 20px 20px;border-radius:28px;background:linear-gradient(180deg,#16244D,#0D1838);border:1px solid rgba(233,196,106,.4);box-shadow:0 30px 60px rgba(0,0,0,.5);animation:rise .4s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rise{from{transform:translateY(24px) scale(.96);opacity:0}}
+.lock{display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:12px}
+.lock b{font-family:Cinzel,serif;font-size:20px;letter-spacing:7px;color:var(--gold);padding-left:7px}
+.lock span{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:4px;font-weight:900;color:var(--gold)}
+.lock span::before,.lock span::after{content:"";width:20px;height:1px;background:var(--gold)}
+.panel h1{margin:0;text-align:center;font-size:38px;line-height:1.05;font-weight:900}
+.panel h2{margin:0;text-align:center;font-size:28px;line-height:1.1;font-weight:900}
+.sub{margin:6px 0 0;text-align:center;color:#B9C2DA;font-weight:700;font-size:15px}
+.goal{margin:16px 0 0;padding:12px 14px;border-radius:16px;background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.5);font-weight:800;font-size:15px;text-align:center}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.05);font-size:14px;font-weight:700;color:#DCE2F0}
+.steps i{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(233,196,106,.18);color:var(--gold);font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px}
+.guide{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.guide li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.05);font-size:13px;font-weight:700;color:#DCE2F0}
+.guide b{display:block;font-size:14px;color:var(--ink)}
+.guide svg{width:30px;height:30px}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border-radius:18px;border:1.5px solid var(--gold);background:var(--gold);color:#0B1530;font-weight:900;font-size:17px;box-shadow:0 0 26px rgba(233,196,106,.35)}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--gold);box-shadow:none;margin-top:10px}
+.lang{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+.lang button{padding:6px 14px;border-radius:999px;border:1px solid rgba(233,196,106,.4);background:transparent;color:var(--mute);font-weight:900;font-size:13px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#0B1530;border-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(233,196,106,.2);text-align:center}
+.stats b{display:block;font-size:22px;font-weight:900}
+.stats small{font-size:12px;font-weight:800;color:var(--mute)}
+.lesson{margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(107,196,137,.1);border:1px solid rgba(107,196,137,.5);color:#CFF3DA;font-weight:700;font-size:14px}
+.rh{margin:18px 0 0;font-size:18px;font-weight:900;text-align:center}
+.board{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.board li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(233,196,106,.15);font-weight:800;font-size:14px}
+.board li.me{background:rgba(233,196,106,.16);border-color:var(--gold)}
+.board .rk{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);font-size:13px;font-weight:900}
+.board li:nth-child(1) .rk{background:#E9C46A;color:#0B1530}.board li:nth-child(2) .rk{background:#C9D1E3;color:#0B1530}.board li:nth-child(3) .rk{background:#C98A5B;color:#0B1530}
+.board small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+.board b{font-size:15px;font-weight:900;color:var(--gold);text-align:right}
+</style>
+<div id="ov" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const rnd = (a,b) => a + Math.random()*(b-a), ri = (a,b) => Math.floor(rnd(a, b+1));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- language ---------- */
+let LANG = 'en'; try { LANG = localStorage.getItem('pp-lang') || (/^fr/i.test(navigator.language || '') ? 'fr' : 'en'); } catch(e){}
+const TX = {
+ en:{
+  pts:'pts', pause:'Pause', replay:'Replay', packing:'PACKING', order:n=>`Order #${n}`, tote:'Tap shelf items to pick them here', empty:'Next order coming…',
+  zone:{local:'Same city', region:'Region', country:'Country', overseas:'Overseas'}, express:'Express',
+  box:{S:'Small', M:'Medium', L:'Large'}, cap:n=>`up to ${n}`,
+  mode:{bike:'Cargo bike', van:'E-van', truck:'Truck', ship:'Ship', plane:'Plane'},
+  co0:'Tap the products this order needs. Tap one in the packing tray to put it back.', co1:'Now pick the smallest box they fit in.', co2:'Last step: choose the greenest transport that reaches this customer in time.',
+  noBox:'Pick a box first.', tooSmall:'Too small: these items need a bigger box.', nothing:'Pick the items first.',
+  wrongT:'Wrong order shipped', wrongS:'The parcel didn’t match the ticket. The customer is unhappy.',
+  lateT:'Order cancelled', lateS:'It waited too long. The customer gave up.',
+  perfectT:'Perfect!', perfectS:'Right items, right box, greenest ride.',
+  shippedT:'Shipped', bigBox:'A smaller box would do: big boxes need more card and void fill, and fewer fit per truck.',
+  greener:m=>`It arrived, but ${m} was the greener choice.`,
+  inv:{bike:'A cargo bike only covers the same city.', van:'Electric vans cover the city and the region, not further.', truck:'Trucks don’t cross oceans. Overseas needs a ship or a plane.', ship:'Ships only serve overseas customers.', plane:'Planes don’t do short trips: use a bike, van or truck.', truckEx:'A truck across the country is too slow for an express order.', shipEx:'A ship takes weeks: far too slow for an express order.'},
+  missT:'Late delivery', newLv:n=>`Level ${n}: more orders, less time`, reorg:'The warehouse was reorganised!',
+  tagline:'Pick it right. Pack it tight. Ship it green.', goal:'Orders arrive with deadlines. Pick the products, choose the smallest box, then the greenest transport that still arrives in time.',
+  s1:'Tap a ticket to work on that order', s2:'Tap products on the shelves to pick them', s3:'Choose the smallest box they fit in', s4:'Choose the lowest-carbon transport that can reach the customer in time',
+  guideT:'Shipping guide', g:{bike:'Same city. Zero emissions.', van:'City and region. Low emissions.', truck:'Region and country. Not for express across the country.', ship:'Overseas only. Slow, so never express.', plane:'Country and overseas. Fastest, by far the most CO₂.'},
+  start:'Start', back:'Back to the game', paused:'Paused', pausedSub:(s,n)=>`${s} points. ${n} orders shipped.`, resume:'Resume', rules:'How to play', restart:'Restart',
+  confirmT:'Start over?', confirmS:'This shift will end and a new one will start.', yes:'Start over', cancel:'Keep playing',
+  over:'Shift over', overSub:b=>`The customers have had enough${b ? ' · new best!' : ''}`,
+  sScore:'points', sShipped:'orders shipped', sPerfect:'perfect orders', sGreen:'greenest transport',
+  lessons:{plane:'You flew parcels that could have gone by truck or ship. Air freight emits many times more CO₂ per parcel: keep it for real emergencies.', box:'Your boxes were often too big. Right-sizing packaging saves card, void fill and truck space.', wrong:'Accuracy first: a wrong parcel means a return trip, double the transport and an unhappy customer.', late:'Orders timed out. Juggling several tickets at once is the real skill in a warehouse.', good:'Great shift: right-sized boxes and low-carbon transport are how logistics cut emissions without slowing down.'},
+  again:'Play again', scores:'Score history', scoresSub:'Your best shifts, ranked by points.', none:'No shifts yet. Your scores will appear here.',
+  row:(n,p,d)=>`${n} shipped · ${p}% green · ${d}`, rank:(r,n)=>`Ranked #${r} of ${n}`, allScores:'See all scores', close:'Back', clear:'Clear history', lives:n=>`${n} lives left`
+ },
+ fr:{
+  pts:'pts', pause:'Pause', replay:'Rejouer', packing:'EMBALLAGE', order:n=>`Commande n° ${n}`, tote:'Touchez les articles des rayons pour les ajouter ici', empty:'Commande suivante…',
+  zone:{local:'Même ville', region:'Région', country:'National', overseas:'Outre-mer'}, express:'Express',
+  box:{S:'Petit', M:'Moyen', L:'Grand'}, cap:n=>`jusqu’à ${n}`,
+  mode:{bike:'Vélo cargo', van:'Utilitaire élec.', truck:'Camion', ship:'Bateau', plane:'Avion'},
+  co0:'Touchez les produits dont la commande a besoin. Touchez-en un dans le bac pour le reposer.', co1:'Choisissez maintenant le plus petit carton qui les contient.', co2:'Dernière étape : choisissez le transport le plus propre qui arrive à temps chez ce client.',
+  noBox:'Choisissez d’abord un carton.', tooSmall:'Trop petit : ces articles demandent un carton plus grand.', nothing:'Prenez d’abord les articles.',
+  wrongT:'Mauvaise commande expédiée', wrongS:'Le colis ne correspond pas au bon. Le client est mécontent.',
+  lateT:'Commande annulée', lateS:'Elle a trop attendu. Le client a abandonné.',
+  perfectT:'Parfait !', perfectS:'Bons articles, bon carton, transport le plus propre.',
+  shippedT:'Expédié', bigBox:'Un carton plus petit suffisait : les grands cartons demandent plus de carton et de calage, et moins tiennent dans un camion.',
+  greener:m=>`Livré, mais ${m} était plus propre.`,
+  inv:{bike:'Le vélo cargo ne dessert que la même ville.', van:'L’utilitaire électrique couvre la ville et la région, pas plus loin.', truck:'Les camions ne traversent pas les océans. L’outre-mer demande un bateau ou un avion.', ship:'Le bateau ne sert que l’outre-mer.', plane:'L’avion ne fait pas de courts trajets : prenez un vélo, un utilitaire ou un camion.', truckEx:'Un camion à travers le pays est trop lent pour une commande express.', shipEx:'Le bateau met des semaines : bien trop lent pour de l’express.'},
+  missT:'Livraison en retard', newLv:n=>`Niveau ${n} : plus de commandes, moins de temps`, reorg:'L’entrepôt a été réorganisé !',
+  tagline:'Bien préparer. Bien emballer. Expédier propre.', goal:'Les commandes arrivent avec un délai. Prenez les produits, choisissez le plus petit carton, puis le transport le plus propre qui arrive à temps.',
+  s1:'Touchez un bon pour traiter cette commande', s2:'Touchez les produits dans les rayons pour les prendre', s3:'Choisissez le plus petit carton qui les contient', s4:'Choisissez le transport le moins carboné qui peut livrer à temps',
+  guideT:'Guide des transports', g:{bike:'Même ville. Zéro émission.', van:'Ville et région. Faibles émissions.', truck:'Région et national. Pas pour l’express national.', ship:'Outre-mer seulement. Lent, donc jamais express.', plane:'National et outre-mer. Le plus rapide, de loin le plus de CO₂.'},
+  start:'Commencer', back:'Retour au jeu', paused:'Pause', pausedSub:(s,n)=>`${s} points. ${n} commandes expédiées.`, resume:'Reprendre', rules:'Comment jouer', restart:'Recommencer',
+  confirmT:'Recommencer ?', confirmS:'Ce poste va s’arrêter et un nouveau va commencer.', yes:'Recommencer', cancel:'Continuer à jouer',
+  over:'Fin de poste', overSub:b=>`Les clients ont perdu patience${b ? ' · nouveau record !' : ''}`,
+  sScore:'points', sShipped:'commandes expédiées', sPerfect:'commandes parfaites', sGreen:'transport le plus propre',
+  lessons:{plane:'Vous avez envoyé par avion des colis qui pouvaient partir en camion ou en bateau. Le fret aérien émet bien plus de CO₂ par colis : gardez-le pour les vraies urgences.', box:'Vos cartons étaient souvent trop grands. Ajuster l’emballage économise du carton, du calage et de la place dans les camions.', wrong:'La précision d’abord : un mauvais colis, c’est un retour, deux fois plus de transport et un client mécontent.', late:'Des commandes ont expiré. Jongler entre plusieurs bons à la fois, c’est le vrai métier en entrepôt.', good:'Excellent poste : des cartons ajustés et un transport bas carbone, c’est ainsi que la logistique réduit ses émissions sans ralentir.'},
+  again:'Rejouer', scores:'Historique des scores', scoresSub:'Vos meilleurs postes, classés par points.', none:'Aucun poste pour l’instant. Vos scores apparaîtront ici.',
+  row:(n,p,d)=>`${n} expédiées · ${p} % propres · ${d}`, rank:(r,n)=>`Classé n° ${r} sur ${n}`, allScores:'Voir tous les scores', close:'Retour', clear:'Effacer l’historique', lives:n=>`${n} vies restantes`
+ }
+};
+const t = (k, ...a) => { const v = TX[LANG][k] ?? TX.en[k]; return typeof v === 'function' ? v(...a) : v; };
+const T2 = (k, s) => TX[LANG][k][s];
+const LANGSW = () => `<div class="lang" role="group" aria-label="Language"><button data-act="lang" data-l="en" aria-pressed="${LANG==='en'}">English</button><button data-act="lang" data-l="fr" aria-pressed="${LANG==='fr'}">Français</button></div>`;
+
+/* ---------- products ---------- */
+const sv = (body, col) => `<svg viewBox="0 0 48 48" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const PROD = {
+  tshirt:{s:1, n:{en:'T-shirt', fr:'T-shirt'}, i:sv('<path d="M16 8l-9 6 4 7 4-2v21h18V19l4 2 4-7-9-6c-1 4-4 6-8 6s-7-2-8-6z" fill="#5B8DEF" stroke="#2F58B0"/>')},
+  book:{s:1, n:{en:'Book', fr:'Livre'}, i:sv('<rect x="11" y="7" width="26" height="34" rx="3" fill="#D9577A" stroke="#9E2F53"/><path d="M16 7v34M20 15h12M20 20h9" stroke="#F7DCE5"/>')},
+  mug:{s:1, n:{en:'Mug', fr:'Mug'}, i:sv('<path d="M10 14h22v20a6 6 0 01-6 6H16a6 6 0 01-6-6z" fill="#F4EFE3" stroke="#9AA6BF"/><path d="M32 18h4a5 5 0 010 10h-4" stroke="#9AA6BF"/><path d="M15 9c0-2 3-2 3-4M22 9c0-2 3-2 3-4" stroke="#C9D1DE"/>')},
+  phones:{s:1, n:{en:'Headphones', fr:'Casque audio'}, i:sv('<path d="M9 30v-6a15 15 0 0130 0v6" stroke="#E9C46A"/><rect x="7" y="27" width="9" height="13" rx="3" fill="#20263A" stroke="#E9C46A"/><rect x="32" y="27" width="9" height="13" rx="3" fill="#20263A" stroke="#E9C46A"/>')},
+  bottle:{s:1, n:{en:'Water bottle', fr:'Gourde'}, i:sv('<rect x="17" y="12" width="14" height="30" rx="5" fill="#6BC489" stroke="#2E7D4F"/><rect x="19" y="6" width="10" height="7" rx="2" fill="#2E7D4F" stroke="#2E7D4F"/><path d="M17 24h14" stroke="#CFF3DA"/>')},
+  robot:{s:1, n:{en:'Toy robot', fr:'Robot jouet'}, i:sv('<rect x="12" y="14" width="24" height="18" rx="4" fill="#B896EE" stroke="#6E4CB0"/><circle cx="19" cy="23" r="3" fill="#fff"/><circle cx="29" cy="23" r="3" fill="#fff"/><path d="M24 14V8M17 32v8M31 32v8" stroke="#6E4CB0"/><circle cx="24" cy="7" r="2" fill="#E9C46A" stroke="#E9C46A"/>')},
+  coffee:{s:1, n:{en:'Coffee beans', fr:'Café en grains'}, i:sv('<path d="M13 10h22l-2 30H15z" fill="#8A5A3C" stroke="#5A3A1E"/><ellipse cx="24" cy="25" rx="5" ry="7" fill="#C8955A" stroke="#5A3A1E"/><path d="M24 19c-2 4 2 8 0 12" stroke="#5A3A1E"/>')},
+  shoes:{s:2, n:{en:'Shoes', fr:'Chaussures'}, i:sv('<path d="M6 30c0-6 2-12 4-12 3 0 4 4 8 5l14 4c6 1 10 3 10 7v3H6z" fill="#EF7D63" stroke="#A8442F"/><path d="M6 33h36" stroke="#F4EFE3"/>')},
+  plant:{s:2, n:{en:'House plant', fr:'Plante'}, i:sv('<path d="M15 30h18l-3 12H18z" fill="#C8955A" stroke="#8A5A3C"/><path d="M24 30V16M24 22c-6 0-10-4-10-10 6 0 10 4 10 10zM24 18c0-6 4-10 10-10 0 6-4 10-10 10z" fill="#6BC489" stroke="#2E7D4F"/>')},
+  lamp:{s:2, n:{en:'Desk lamp', fr:'Lampe'}, i:sv('<path d="M14 42h20M24 42V26l-8-8" stroke="#C9D1DE"/><path d="M10 14l10-6 6 10-10 6z" fill="#E9C46A" stroke="#B8902E"/>')},
+  bag:{s:2, n:{en:'Backpack', fr:'Sac à dos'}, i:sv('<rect x="11" y="12" width="26" height="30" rx="8" fill="#3E9460" stroke="#215C3A"/><path d="M18 12a6 6 0 0112 0M15 28h18v8H15z" stroke="#215C3A"/>')},
+  jacket:{s:2, n:{en:'Jacket', fr:'Veste'}, i:sv('<path d="M17 7l-9 7v26h12V18l4 6 4-6v22h12V14l-9-7-7 6z" fill="#3B3F5C" stroke="#1A1F33"/><path d="M24 24v16" stroke="#E9C46A"/>')}
+};
+const PK = Object.keys(PROD);
+const BOX = {S:3, M:6, L:10};
+const MODES = {
+  bike:{range:['local'], co2:0, i:sv('<circle cx="11" cy="34" r="7"/><circle cx="37" cy="34" r="7"/><path d="M11 34l8-14h12l6 14M19 20l6 14h12M27 14h6"/><rect x="5" y="16" width="12" height="9" rx="2" fill="#6BC489" stroke="#6BC489"/>', '#F4EFE3')},
+  van:{range:['local','region'], co2:1, i:sv('<path d="M5 14h24v18H5zM29 20h8l6 6v6H29z" fill="#2E5FB0" stroke="#7FA6F5"/><circle cx="13" cy="35" r="4" fill="#0B1530"/><circle cx="35" cy="35" r="4" fill="#0B1530"/><path d="M15 20l-3 5h4l-3 5" stroke="#E9C46A"/>', '#7FA6F5')},
+  truck:{range:['local','region','country'], co2:2, i:sv('<path d="M3 12h28v20H3zM31 18h8l6 7v7H31z" fill="#5A6483" stroke="#C9D1DE"/><circle cx="11" cy="35" r="4" fill="#0B1530"/><circle cx="37" cy="35" r="4" fill="#0B1530"/>', '#C9D1DE')},
+  ship:{range:['overseas'], co2:2, slow:1, i:sv('<path d="M5 30h38l-5 9H10z" fill="#2E5FB0" stroke="#7FA6F5"/><path d="M12 30V20h10v10M24 30V16h10v14" fill="#E9C46A" stroke="#B8902E"/><path d="M4 43c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2" stroke="#7FA6F5"/>', '#7FA6F5')},
+  plane:{range:['country','overseas'], co2:4, i:sv('<path d="M44 20c0-2-2-3-4-3H30L20 5h-5l5 12H11l-4-5H3l3 9-3 9h4l4-5h9l-5 12h5l10-12h10c2 0 4-1 4-3z" fill="#F4EFE3" stroke="#C9D1DE"/>', '#F4EFE3')}
+};
+const MK = Object.keys(MODES);
+function valid(m, o){
+  if (!MODES[m].range.includes(o.zone)) return false;
+  if (o.express && (m === 'ship' || (m === 'truck' && o.zone === 'country'))) return false;
+  return true;
+}
+function bestMode(o){ return MK.filter(m => valid(m, o)).sort((a, b) => MODES[a].co2 - MODES[b].co2)[0]; }
+function invalidWhy(m, o){
+  if (MODES[m].range.includes(o.zone) && o.express) return m === 'ship' ? T2('inv','shipEx') : T2('inv','truckEx');
+  return T2('inv', m);
+}
+
+/* ---------- state ---------- */
+let S, AC = null, muted = false;
+let tutDone = false; try { tutDone = localStorage.getItem('pp-tut') === '1'; } catch(e){}
+function fresh(){ return {phase:'start', t:0, score:0, lives:3, level:1, shipped:0, perfect:0, green:0, combo:0, orders:[], active:null, shelf:shuffle(PK.slice(0, 6)), nextT:.3, num:100, errs:{plane:0, box:0, wrong:0, late:0}, tut: tutDone ? 99 : 0}; }
+const units = items => Object.entries(items).reduce((s, [k, q]) => s + PROD[k].s*q, 0);
+const smallestBox = u => Object.keys(BOX).find(b => BOX[b] >= u);
+function makeOrder(){
+  const avail = S.shelf, nTypes = Math.min(avail.length, ri(1, Math.min(3, 1 + Math.floor(S.level/2)))), items = {};
+  for (const k of shuffle(avail.slice()).slice(0, nTypes)) items[k] = Math.random() < .25 + S.level*.04 ? 2 : 1;
+  while (units(items) > 10){ const k = Object.keys(items)[0]; if (items[k] > 1) items[k]--; else delete items[k]; }
+  const zones = ['local','region','country','overseas'];
+  const zone = S.tut < 99 && S.orders.length === 0 && S.shipped === 0 ? 'local' : zones[ri(0, 3)];
+  const express = S.tut >= 99 && Math.random() < Math.min(.45, .12 + S.level*.05);
+  const max = Math.max(13, 30 - S.level*1.7) + units(items)*2.2;
+  return {id:++S.num, zone, express, items, picked:{}, box:null, left:max, max};
+}
+
+/* ---------- sound ---------- */
+function unlockAudio(){ if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } if (AC && AC.state === 'suspended') AC.resume().catch(()=>{}); }
+function tone(f, d = .1, type = 'sine', v = .06, f2){
+  if (!AC || muted) return;
+  try { const o = AC.createOscillator(), g = AC.createGain(), tt = AC.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, tt); if (f2) o.frequency.exponentialRampToValueAtTime(f2, tt+d);
+    g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime(v, tt+.005); g.gain.exponentialRampToValueAtTime(.0001, tt+d);
+    o.connect(g).connect(AC.destination); o.start(tt); o.stop(tt+d+.02); } catch(e){}
+}
+
+/* ---------- toast & coach ---------- */
+let toastTm = 0;
+function toast(title, text = '', kind = '', ms = 2200){
+  const el = $('toast'); el.innerHTML = (title ? `<b></b>` : '') + `<span></span>`; if (title) el.querySelector('b').textContent = title; el.querySelector('span').textContent = text;
+  el.className = 'on ' + kind; clearTimeout(toastTm); toastTm = setTimeout(() => el.className = '', ms);
+}
+function coach(){
+  const c = $('coach'), k = {0:'co0', 1:'co1', 2:'co2'}[S && S.tut];
+  if (!S || S.phase !== 'play' || !k){ c.classList.remove('on'); return; }
+  $('coacht').textContent = t(k); $('coachn').textContent = S.tut + 1;
+  c.classList.add('on');
+  const place = () => { const sh = $('shelf').getBoundingClientRect(), pk = $('pack').getBoundingClientRect();
+    c.style.top = (S.tut === 0 ? Math.max(8, pk.top - c.offsetHeight - 6) : sh.top + 8) + 'px'; };
+  place(); requestAnimationFrame(place);
+}
+function tutNext(n){ if (S.tut >= n) return; S.tut = n; if (n >= 99){ tutDone = true; try { localStorage.setItem('pp-tut', '1'); } catch(e){} } coach(); }
+
+/* ---------- rendering ---------- */
+const act = () => S.orders.find(o => o.id === S.active);
+const ZI = {local:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B4566" stroke-width="2.4"><path d="M4 20V10l8-6 8 6v10z"/></svg>',
+  region:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B4566" stroke-width="2.4"><circle cx="12" cy="10" r="4"/><path d="M12 22s-7-7-7-12a7 7 0 0114 0c0 5-7 12-7 12z"/></svg>',
+  country:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B4566" stroke-width="2.4"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/></svg>',
+  overseas:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B4566" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'};
+function renderOrders(){
+  const box = $('orders'), have = new Set(S.orders.map(o => String(o.id)));
+  [...box.children].forEach(el => { if (!el.dataset.id || (!have.has(el.dataset.id) && !el.classList.contains('out'))) el.remove(); });
+  for (const o of S.orders){
+    let el = box.querySelector(`[data-id="${o.id}"]`);
+    if (!el){ el = document.createElement('button'); el.className = 'tk'; el.dataset.id = o.id; el.addEventListener('click', () => { unlockAudio(); if (S.phase === 'play'){ S.active = o.id; tone(600,.05); render(); } }); box.appendChild(el); }
+    el.classList.toggle('on', o.id === S.active);
+    el.innerHTML = `<div class="z">${ZI[o.zone]}${T2('zone', o.zone)}${o.express ? `<span class="ex"><svg width="9" height="9" viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>${t('express')}</span>` : ''}</div>
+      <div class="its">${Object.entries(o.items).map(([k, q]) => `<span class="it ${(o.picked[k]||0) === q ? 'done' : ''}">${PROD[k].i}${(o.picked[k]||0)}/${q}</span>`).join('')}</div>
+      <div class="bar"><i style="transform:scaleX(${clamp(o.left/o.max, 0, 1)});background:${o.left/o.max < .3 ? '#EF7D63' : o.left/o.max < .6 ? '#E9C46A' : '#6BC489'}"></i></div>`;
+    el.setAttribute('aria-label', `${t('order', o.id)}, ${T2('zone', o.zone)}${o.express ? ', ' + t('express') : ''}`);
+  }
+  const slots = Math.max(0, 3 - S.orders.length);
+  box.querySelectorAll('.empty').forEach(e => e.remove());
+  for (let i = 0; i < slots; i++){ const e = document.createElement('div'); e.className = 'empty'; e.textContent = i === 0 ? t('empty') : ''; box.appendChild(e); }
+}
+function renderShelf(fresh){
+  const o = act(), el = $('shelf');
+  el.innerHTML = S.shelf.map(k => `<button class="sh ${o && o.items[k] && (o.picked[k]||0) < o.items[k] && S.tut < 99 ? 'need' : ''} ${fresh ? 'new' : ''}" data-k="${k}" aria-label="${PROD[k].n[LANG] ?? PROD[k].n.en}">${PROD[k].i}<span>${PROD[k].n[LANG] ?? PROD[k].n.en}</span></button>`).join('');
+}
+function renderPack(){
+  const o = act();
+  $('packl').textContent = t('packing'); $('packo').textContent = o ? t('order', o.id) : '';
+  const tote = $('tote');
+  const picked = o ? Object.entries(o.picked).filter(([, q]) => q > 0) : [];
+  tote.innerHTML = picked.length ? picked.map(([k, q]) => `<button class="pk" data-k="${k}" aria-label="${PROD[k].n[LANG] ?? PROD[k].n.en}">${PROD[k].i}×${q}</button>`).join('') : `<span class="hint">${t('tote')}</span>`;
+  const u = o ? units(o.picked) : 0;
+  $('boxes').innerHTML = Object.keys(BOX).map(b => `<button class="op ${o && o.box === b ? 'sel' : ''} ${u > BOX[b] ? 'no' : ''}" data-b="${b}"><svg viewBox="0 0 24 24" fill="#C8955A" stroke="#7A4F26" stroke-width="1.5" style="width:${14 + Object.keys(BOX).indexOf(b)*6}px;height:${14 + Object.keys(BOX).indexOf(b)*6}px"><path d="M3 8l9-4 9 4v10l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v10"/></svg>${T2('box', b)}<small>${t('cap', BOX[b])}</small></button>`).join('');
+  $('modes').innerHTML = MK.map(m => `<button class="op" data-m="${m}">${MODES[m].i}<span style="font-size:11px;line-height:1.1;text-align:center">${T2('mode', m)}</span>${MODES[m].co2 === 0 ? '<span class="co2z">0 CO₂</span>' : `<span class="co2">${[0,1,2,3].map(i => `<i class="${i < MODES[m].co2 ? 'f' : ''}"></i>`).join('')}</span>`}</button>`).join('');
+}
+function render(){ renderOrders(); renderShelf(); renderPack(); hud(); }
+const HEART = on => `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="opacity:${on?1:.35}"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z" fill="${on?'#EF7D63':'none'}" stroke="#EF7D63" stroke-width="${on?0:1.8}"/></svg>`;
+function hud(){
+  $('score').textContent = S.score.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-US');
+  $('lives').innerHTML = [0,1,2].map(i => HEART(i < S.lives)).join(''); $('lives').setAttribute('aria-label', t('lives', Math.max(0, S.lives)));
+}
+
+/* ---------- actions ---------- */
+function flyFrom(btn, k){
+  if (RM.matches) return;
+  const a = btn.getBoundingClientRect(), b = $('tote').getBoundingClientRect();
+  const f = document.createElement('div'); f.className = 'fly'; f.innerHTML = PROD[k].i; document.body.appendChild(f);
+  const x0 = a.left + a.width/2 - 22, y0 = a.top + a.height/2 - 22, x1 = b.left + 30 + Math.random()*Math.max(0, b.width - 80), y1 = b.top + b.height/2 - 22;
+  const an = f.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`}, {transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1) - 60}px) scale(1.25)`}, {transform:`translate(${x1}px,${y1}px) scale(.6)`, opacity:.6}], {duration:340, easing:'cubic-bezier(.4,0,.2,1)'});
+  an.onfinish = () => f.remove();
+}
+$('shelf').addEventListener('click', e => {
+  const b = e.target.closest('.sh'); if (!b || S.phase !== 'play') return; unlockAudio();
+  const o = act(); if (!o){ return; }
+  const k = b.dataset.k;
+  o.picked[k] = (o.picked[k] || 0) + 1;
+  flyFrom(b, k); tone(o.items[k] && o.picked[k] <= o.items[k] ? 760 : 420, .06, 'sine', .05, 900);
+  o.box = null;
+  const complete = Object.keys(o.items).every(k2 => (o.picked[k2]||0) === o.items[k2]) && Object.keys(o.picked).every(k2 => !o.picked[k2] || o.items[k2]);
+  if (complete && S.tut === 0) tutNext(1);
+  render();
+});
+$('tote').addEventListener('click', e => {
+  const b = e.target.closest('.pk'); if (!b || S.phase !== 'play') return;
+  const o = act(); if (!o) return; const k = b.dataset.k;
+  o.picked[k] = Math.max(0, (o.picked[k] || 0) - 1); o.box = null; tone(330, .06, 'triangle', .05); render();
+});
+$('boxes').addEventListener('click', e => {
+  const b = e.target.closest('[data-b]'); if (!b || S.phase !== 'play') return; unlockAudio();
+  const o = act(); if (!o) return;
+  const u = units(o.picked);
+  if (!u){ toast('', t('nothing'), 'warn', 1400); return; }
+  if (u > BOX[b.dataset.b]){ toast('', t('tooSmall'), 'warn', 1600); shake(); tone(180,.12,'square',.03); return; }
+  o.box = b.dataset.b; tone(520,.07,'triangle',.06,700);
+  if (S.tut === 1) tutNext(2);
+  render();
+});
+$('modes').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b || S.phase !== 'play') return; unlockAudio();
+  const o = act(); if (!o) return;
+  if (!units(o.picked)){ toast('', t('nothing'), 'warn', 1400); return; }
+  if (!o.box){ toast('', t('noBox'), 'warn', 1400); shake(); return; }
+  ship(o, b.dataset.m);
+});
+function shake(){ const p = $('pack'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); }
+function loseLife(){ S.lives--; S.combo = 0; hud(); if (S.lives <= 0) setTimeout(gameOver, 900); }
+function ship(o, m){
+  const match = Object.keys(o.items).every(k => (o.picked[k]||0) === o.items[k]) && Object.keys(o.picked).every(k => !o.picked[k] || o.items[k]);
+  const el = document.querySelector(`.tk[data-id="${o.id}"]`);
+  const p = $('pack'); p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
+  removeOrder(o);
+  const fail = () => { tone(170,.4,'sawtooth',.05,80); if (el){ el.classList.add('out'); setTimeout(() => el.remove(), 500); } render(); loseLife(); };
+  if (!match){ S.errs.wrong++; toast(t('wrongT'), t('wrongS'), 'warn', 2600); fail(); return; }
+  if (!valid(m, o)){ S.errs.late++; toast(t('missT'), invalidWhy(m, o), 'warn', 3200); fail(); return; }
+  const best = bestMode(o), rightBox = o.box === smallestBox(units(o.items));
+  let pts = 40 + units(o.items)*10 + Math.round(o.left*2);
+  if (!rightBox){ pts -= 25; S.errs.box++; }
+  if (m !== best){ pts -= 25; if (m === 'plane') S.errs.plane++; } else S.green++;
+  S.shipped++;
+  if (rightBox && m === best){ S.combo++; S.perfect++; pts += 15*Math.min(5, S.combo); toast(t('perfectT') + (S.combo > 1 ? ` ×${S.combo}` : ''), t('perfectS'), 'good', 1500); [660,880,1100].forEach((f,i) => setTimeout(() => tone(f,.12,'sine',.06), i*70)); }
+  else { S.combo = 0; toast(t('shippedT') + ` +${Math.max(10, pts)}`, !rightBox ? t('bigBox') : t('greener', T2('mode', best)), '', 3000); tone(520,.12,'triangle',.06); }
+  S.score += Math.max(10, pts);
+  if (el){ el.classList.add('out'); setTimeout(() => el.remove(), 500); }
+  if (S.tut === 2) tutNext(99);
+  const lv = 1 + Math.floor(S.shipped/5);
+  if (lv > S.level){
+    S.level = lv;
+    const extra = PK.filter(k => !S.shelf.includes(k)).slice(0, 2);
+    S.shelf = shuffle(S.shelf.concat(extra));
+    setTimeout(() => { toast(t('newLv', lv), extra.length ? t('reorg') : '', '', 1800); renderShelf(true); }, 900);
+  }
+  render();
+}
+function removeOrder(o){
+  S.orders = S.orders.filter(x => x !== o);
+  if (S.active === o.id) S.active = S.orders[0] ? S.orders[0].id : null;
+}
+
+/* ---------- loop ---------- */
+let last = 0, barT = 0;
+function frame(ts){
+  const dt = Math.min(.05, (ts - last)/1000 || 0); last = ts;
+  if (S.phase === 'play'){
+    S.t += dt;
+    const cap = S.tut < 99 ? 1 : Math.min(3, 1 + Math.floor((S.level + 1)/2));
+    S.nextT -= dt;
+    if (S.orders.length < cap && S.nextT <= 0){
+      const o = makeOrder(); S.orders.push(o); if (!S.active) S.active = o.id;
+      S.nextT = Math.max(2.5, 7 - S.level*.5); tone(880,.06,'sine',.04); setTimeout(() => tone(1175,.08,'sine',.04), 70); render();
+    }
+    if (S.tut >= 99){
+      for (const o of S.orders.slice()){
+        o.left -= dt;
+        if (o.left <= 0){ S.errs.late++; removeOrder(o); toast(t('lateT'), t('lateS'), 'warn', 2400); tone(170,.4,'sawtooth',.05,80); loseLife(); render(); if (S.phase !== 'play') break; }
+      }
+    }
+    barT -= dt;
+    if (barT <= 0){ barT = .1; document.querySelectorAll('.tk').forEach(el => { const o = S.orders.find(x => String(x.id) === el.dataset.id); if (!o) return; const i = el.querySelector('.bar i'), r = clamp(o.left/o.max, 0, 1); if (i){ i.style.transform = `scaleX(${r})`; i.style.background = r < .3 ? '#EF7D63' : r < .6 ? '#E9C46A' : '#6BC489'; } }); }
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- overlays ---------- */
+const ov = $('ov'), panel = $('panel'); let screen = null;
+function show(html){ panel.innerHTML = html; ov.classList.add('on'); $('coach').classList.remove('on'); }
+function hide(){ ov.classList.remove('on'); coach(); }
+const LOCK = '<div class="lock"><b>ANKAA</b><span>ACADEMY</span></div>';
+function guideHTML(){ return `<h3 class="rh">${t('guideT')}</h3><ul class="guide">${MK.map(m => `<li>${MODES[m].i}<span><b>${T2('mode', m)}</b>${T2('g', m)}</span>${MODES[m].co2 === 0 ? '<span class="co2z">0 CO₂</span>' : `<span class="co2">${[0,1,2,3].map(i => `<i class="${i < MODES[m].co2 ? 'f' : ''}"></i>`).join('')}</span>`}</li>`).join('')}</ul>`; }
+function startScreen(resume = false){
+  show(`${LOCK}${LANGSW()}<h1>Pick &amp; Pack</h1><p class="sub">${t('tagline')}</p><div class="goal">${t('goal')}</div>
+  <ol class="steps"><li><i>1</i>${t('s1')}</li><li><i>2</i>${t('s2')}</li><li><i>3</i>${t('s3')}</li><li><i>4</i>${t('s4')}</li></ol>
+  ${guideHTML()}
+  <button class="btn" data-act="${resume ? 'resume' : 'go'}">${resume ? t('back') : t('start')}</button>
+  ${resume ? '' : `<button class="btn ghost" data-act="scores">${t('scores')}</button>`}`);
+  screen = () => startScreen(resume);
+}
+function pauseScreen(){ if (!S || S.phase !== 'play') return; S.phase = 'pause'; pauseView(); }
+function pauseView(){
+  show(`${LANGSW()}<h2>${t('paused')}</h2><p class="sub">${t('pausedSub', S.score, S.shipped)}</p>
+  <button class="btn" data-act="resume">${t('resume')}</button><button class="btn ghost" data-act="rules">${t('rules')}</button><button class="btn ghost" data-act="restart">${t('restart')}</button><button class="btn ghost" data-act="scores">${t('scores')}</button>`);
+  screen = pauseView;
+}
+function confirmReplay(){
+  if (!S || S.phase !== 'play') return; S.phase = 'pause';
+  const v = () => { show(`<h2>${t('confirmT')}</h2><p class="sub">${t('confirmS')}</p><button class="btn" data-act="restart">${t('yes')}</button><button class="btn ghost" data-act="resume">${t('cancel')}</button>`); screen = v; };
+  v();
+}
+const SK = 'pp-scores';
+function loadScores(){ try { const a = JSON.parse(localStorage.getItem(SK) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function saveScores(a){ try { localStorage.setItem(SK, JSON.stringify(a.slice(0, 50))); } catch(e){} }
+const rankSort = a => a.sort((x, y) => y.score - x.score || y.at - x.at);
+function fmtDate(ms){ try { return new Date(ms).toLocaleDateString(LANG === 'fr' ? 'fr-FR' : 'en-GB', {day:'numeric', month:'short'}); } catch(e){ return ''; } }
+function boardHTML(list, meAt, limit){
+  if (!list.length) return `<p class="sub" style="margin-top:16px">${t('none')}</p>`;
+  const nf = LANG === 'fr' ? 'fr-FR' : 'en-US';
+  return '<ol class="board">' + list.slice(0, limit).map((r, i) => `<li class="${r.at === meAt ? 'me' : ''}"><span class="rk">${i+1}</span><span>${(Number(r.score)|0).toLocaleString(nf)} ${t('pts')}<small>${t('row', Number(r.shipped)|0, Number(r.green)|0, fmtDate(r.at))}</small></span><b>${Number(r.shipped)|0}</b></li>`).join('') + '</ol>';
+}
+let scoresBack = null;
+function scoresView(back){
+  const list = rankSort(loadScores());
+  show(`${LANGSW()}<h2>${t('scores')}</h2><p class="sub">${t('scoresSub')}</p>${boardHTML(list, S && S.lastAt, 50)}
+  <button class="btn" data-act="back">${t('close')}</button>${list.length ? `<button class="btn ghost" data-act="clear">${t('clear')}</button>` : ''}`);
+  screen = () => scoresView(back); scoresBack = back;
+}
+function gameOver(){
+  if (S.phase === 'over') return;
+  S.phase = 'over'; tone(150,.6,'sawtooth',.05,50);
+  const green = S.shipped ? Math.round(S.green/S.shipped*100) : 0, perf = S.shipped ? Math.round(S.perfect/S.shipped*100) : 0, at = Date.now();
+  const list = rankSort(loadScores().concat([{score:S.score, shipped:S.shipped, green, at}])); saveScores(list); S.lastAt = at;
+  const isBest = list[0].at === at && list.length > 1, rank = list.findIndex(r => r.at === at) + 1;
+  const worst = Object.entries(S.errs).sort((a, b) => b[1] - a[1])[0];
+  const view = () => {
+    const nf = LANG === 'fr' ? 'fr-FR' : 'en-US', L = TX[LANG].lessons;
+    const lesson = worst && worst[1] > 0 ? L[worst[0]] : L.good;
+    show(`${LOCK}<h2>${t('over')}</h2><p class="sub">${t('overSub', isBest)}</p>
+    <div class="stats"><div><b style="color:#F2D27A">${S.score.toLocaleString(nf)}</b><small>${t('sScore')}</small></div><div><b>${S.shipped}</b><small>${t('sShipped')}</small></div><div><b style="color:#8FE0A8">${perf}%</b><small>${t('sPerfect')}</small></div><div><b>${green}%</b><small>${t('sGreen')}</small></div></div>
+    <div class="lesson">${lesson}</div>
+    ${guideHTML()}
+    <p class="sub" style="margin-top:18px;color:#E9C46A;font-weight:900">${t('rank', rank, list.length)}</p>${boardHTML(list, at, 5)}
+    <button class="btn" data-act="restart">${t('again')}</button><button class="btn ghost" data-act="scores">${t('allScores')}</button>`);
+    screen = view;
+  };
+  view();
+}
+function applyLang(){
+  document.documentElement.lang = LANG; $('ptsl').textContent = t('pts');
+  $('pause').setAttribute('aria-label', t('pause')); $('replay').setAttribute('aria-label', t('replay'));
+  if (S){ render(); coach(); }
+}
+function setLang(l){ LANG = l; try { localStorage.setItem('pp-lang', l); } catch(e){} applyLang(); }
+function newGame(){ S = fresh(); S.phase = 'play'; $('orders').innerHTML = ''; render(); hide(); }
+panel.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  unlockAudio(); const a = b.dataset.act;
+  if (a === 'go' || a === 'restart') newGame();
+  if (a === 'resume'){ S.phase = 'play'; hide(); }
+  if (a === 'rules') startScreen(true);
+  if (a === 'lang'){ setLang(b.dataset.l); if (screen) screen(); }
+  if (a === 'scores') scoresView(screen);
+  if (a === 'back'){ if (scoresBack) scoresBack(); else startScreen(); }
+  if (a === 'clear'){ saveScores([]); scoresView(scoresBack); }
+});
+$('pause').addEventListener('click', () => { unlockAudio(); pauseScreen(); });
+$('replay').addEventListener('click', () => { unlockAudio(); confirmReplay(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'p'){ if (S.phase === 'play') pauseScreen(); else if (S.phase === 'pause'){ S.phase = 'play'; hide(); } } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseScreen(); });
+addEventListener('resize', () => { if (S && S.phase === 'play') coach(); });
+
+function start(data){
+  if (data && data.orders && (data.phase === 'play' || data.phase === 'pause')){ S = data; S.phase = 'play'; applyLang(); render(); pauseScreen(); }
+  else { S = fresh(); applyLang(); render(); startScreen(); }
+  requestAnimationFrame(frame);
+}
+start({});
+}
+</script>
+</body>
+</html>
