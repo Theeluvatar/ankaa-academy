@@ -18,6 +18,25 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Responsible Supply Chains (sc): 4 engravings and 2 key-figure screens
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sc.js` with 4 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sc`, plus 2 key-figure screens. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sc lesson text (Merova case). The course is mostly text cards: drawings can only go into its three slide decks (sc11, sc21, sc51), so it has 4 drawings and 2 key-figure screens rather than 6 to 8.
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sc, slide number in the deck):
+- sc11 slide 3: tiers upstream: Merova, tier 1 factories (60), tier 2 mills, cotton; risk widens, visibility narrows
+- sc11 slide 4: key figure 60 garment factories Merova knows well
+- sc21 slide 3: CSDDD scope above 5,000 staff: EU retailers inside, Merova (3,200) outside, still asked
+- sc21 slide 4: key figure 2029, companies apply the CSDDD from 26 July
+- sc51 slide 3: dormitory bunks and a locked drawer of passports kept “for safety”
+- sc51 slide 4: a recruitment fee turned into a chain: debt bondage
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sc`: 0 problem(s). `check-fit sc`: 0 problems in EN and FR (3 decks). `test-lessons sc`: OK (15 lessons, 48 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The 11 ILO indicators were left as text: in the hero font, 11 reads like the Roman numeral II. Drawings are placed after the case card in each deck.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
