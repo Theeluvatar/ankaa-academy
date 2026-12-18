@@ -226,3 +226,10 @@ html.ui2 body.u2lp .sl li,html.ui2 body.u2lp .sl .pst span,html.ui2 body.u2lp .s
 html.ui2 .wrap:has(> .gscene) > .herotop{padding-top:76px}
 html.ui2 .wrap:has(> .gscene) > .herotop .alt{display:none}
 html.ui2 .wrap:has(> .gscene) > .scene.gscene{margin-top:-164px}
+
+/* "All courses A to Z" tile closing the Explore grid (Brahim, option C, 18 Dec 2026) */
+html.ui2 .u2dom.u2az{background:transparent;border:1.5px solid rgba(232,193,106,.55);color:var(--ink)}
+html.ui2 .u2dom.u2az small{opacity:.75}
+html.ui2 .u2azgo{position:absolute;right:16px;bottom:10px;font-size:30px;line-height:1;color:#E8C16A}
+html.ui2[data-theme=day] .u2dom.u2az{border-color:rgba(168,121,28,.6)}
+html.ui2[data-theme=day] .u2azgo{color:#A8791C}

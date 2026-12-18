@@ -143,8 +143,11 @@ viewExplore=function(){
     let body;
     if(f==="all"){
       const next=all.filter(c=>!nDone(c)&&c.id!==cur().id).sort((a,b)=>(domOf(b)===domOf(cur()))-(domOf(a)===domOf(cur()))).slice(0,3);
-      body=`<div class="u2doms">${keys.map((k,i)=>`<button class="u2dom" data-exf="${k}" style="background:${DOMS[k]}"><b>${xt(k)}</b><small>${all.filter(c=>domOf(c)===k).length} ${w("courses","cours")}</small>${motif(k)}</button>`).join("")}</div>
+      body=`<div class="u2doms">${keys.map((k,i)=>`<button class="u2dom" data-exf="${k}" style="background:${DOMS[k]}"><b>${xt(k)}</b><small>${all.filter(c=>domOf(c)===k).length} ${w("courses","cours")}</small>${motif(k)}</button>`).join("")}<button class="u2dom u2az" data-exf="az"><b>${w("All courses","Tous les cours")}</b><small>${all.length} ${w("courses, A to Z","cours, de A à Z")}</small><span class="u2azgo" aria-hidden="true">›</span></button></div>
         <h2 class="u2h">${w("Good next step for you","Une bonne suite pour vous")}</h2>${next.map(row).join("")}`;
+    } else if(f==="az"){
+      const az=all.slice().sort((a,b)=>tx(a.t).localeCompare(tx(b.t),L()==="fr"?"fr":"en",{sensitivity:"base"}));
+      body=`<button class="u2pillbtn" data-exf="all">‹ ${w("All themes","Tous les thèmes")}</button><h2 class="u2h">${w("All courses, A to Z","Tous les cours, de A à Z")}</h2>${az.map(row).join("")}`;
     } else {
       body=`<button class="u2pillbtn" data-exf="all">‹ ${w("All themes","Tous les thèmes")}</button><h2 class="u2h" style="color:${DOMS[f]}">${xt(f)}</h2>${all.filter(c=>domOf(c)===f).map(row).join("")||`<p class="muted">${t("soon")}</p>`}`;
     }

@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Explore: new "Reporting standards" section and "All courses A to Z" tile
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: Sustainability split in two. New domain `std` "Reporting standards" / "Normes de reporting" (burgundy tile, layers drawing) with 12 courses: c2, c8, g1 to g5, issb, sasb, cdp, aa1000, ghg; Sustainability keeps 13. The Explore grid ends with an "All courses, A to Z" tile listing all 57 courses alphabetically in the reader's language (option C of three mockups). Domain colours, garden species, collection-card sets (std counts as Sustainability) and the classic-look filters updated (`index.html`, `ui2.js` v=19, `ui2.css` v=23).
+**Why**: Brahim, 18 Dec: split sustainability into sustainability and standards; chose option C.
+**Where to look**: Explore tab, new look; classic look filter row.
+**Tested**: 411 x 760 EN and FR: 8 tiles, counts 13 and 12, A to Z lists 57 courses sorted per language; check-content 0; test-lessons g1, c2, issb OK.
+**Uncertain / limits**: none.
+**Status**: on staging; not live until the next release.
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
