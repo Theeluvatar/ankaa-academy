@@ -18,6 +18,27 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Inventory and Operations Planning (si): 8 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-si.js` with 8 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.si`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the si lesson text (Atlas Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course si, slide number in the deck):
+- sim1l1 slide 4: three forms of stock: raw materials, work in progress, finished goods
+- sim1l3 slide 4: ABC cumulative curve of ten raw materials: A 65 %, B to 91 %, C
+- sim2l1 slide 4: EOQ: holding, ordering and total cost curves, lowest at 600 rolls
+- sim2l2 slide 5: sawtooth stock: reorder point 549, safety stock 99, lead time 9 days
+- sim3l1 slide 5: decoupling point: bulk couscous, packed for Morocco, France or Spain on order
+- sim3l2 slide 6: kanban loop between oven and packing: 5 cards, 25 trays per container
+- sim4l2 slide 4: bill of materials: gift box, 2 trays, 3 packs per tray
+- sim5l3 slide 4: drum (oven), buffer, rope back to material release
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content si`: 0 problem(s). `check-fit si`: 0 problems in EN and FR (15 decks). `test-lessons si`: OK (14 lessons, 65 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The sawtooth teeth and the ABC curve shape follow the lesson figures; the peak stock level in the sawtooth is not given in the lesson and carries no number.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
