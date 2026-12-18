@@ -38,7 +38,7 @@ function view(){
   const dg=daily(), ds_=scores(dg);
   const u2=document.documentElement.classList.contains("ui2"), sub=T("Two-minute games to practise what you learn.","Des jeux de deux minutes pour pratiquer ce que vous apprenez.");
   /* new look: same header, subtitle and section headings as Explore (u2page, u2sub, u2h) */
-  return `${u2?`<div class="u2page gm-wrap"><h1>${T("Games","Jeux")}</h1><p class="u2sub">${sub}</p>`:`<div class="wrap gm-wrap"><div class="herotop"><div><h1>${T("Games","Jeux")}</h1><p class="muted" style="margin:8px 0 0">${sub}</p></div></div>`}
+  return `${u2?`<div class="u2page u2wide gm-wrap"><h1>${T("Games","Jeux")}</h1><p class="u2sub">${sub}</p>`:`<div class="wrap gm-wrap"><div class="herotop"><div><h1>${T("Games","Jeux")}</h1><p class="muted" style="margin:8px 0 0">${sub}</p></div></div>`}
   <button class="gm-day" data-game="${dg.k}" aria-label="${T("Game of the day","Jeu du jour")}: ${esc(nm(dg))}">
     ${icon(dg,"big")}
     <span class="gm-dt"><span class="gm-k">${T("Game of the day","Jeu du jour")}</span><b>${esc(nm(dg))}</b><span>${esc(ds(dg))}</span>${ds_.length?`<span class="gm-best">${T("Your best","Votre record")}: ${dg.best(ds_)}</span>`:""}</span>

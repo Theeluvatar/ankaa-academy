@@ -18,6 +18,20 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Profile and Games on desktop, AI course objectives, case-study title slide removed
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**:
+- `ui2.js` (v=21), `ui2.css` (v=25), `games.js` (v=4): from 900 px, Profile uses the wide page (stats, badges, collection 4 per row); its sub-pages (badges, certificates, specialisations, plans, settings) use a 760 px page, badges 5 per row; Games uses the wide page with 6 games per row.
+- `courses/ai.js`: 3 learning objectives (EN and FR) added to each of the 16 lessons of AI for ESG Teams; they show on the lesson start screen and feed the course skills list.
+- `index.html` (`applyVis2`): a deck holding only the case-study card no longer gets a title slide saying "Course case study" in front of the card that already says it. 37 such decks across the app go from 2 slides to 1.
+**Why**: Brahim, 18 Dec, with laptop photos: Games and Profile not desktop; AI for ESG Teams has no objectives; "Study case" then the case description is redundant.
+**Where to look**: Profile and Games on a laptop; AI for ESG Teams, any lesson start screen; ai13 "Keeping data confidential", the case slide.
+**Tested**: 1440 x 900 and 411 x 760, no sideways scroll; objectives on screen EN and FR; 0 case-only decks with a title slide; check-content 0; test-lessons ai, c1, g1 OK; check-case-order 0; check-fit ai 0 EN and FR.
+**Uncertain / limits**: 7 other courses still lack objectives (listed in `docs/PENDING.md`).
+**Status**: on staging; release request #17.
+
 ## 2026-12-18 · Explore and My courses laid out for desktop
 
 **Author**: Brahim's session

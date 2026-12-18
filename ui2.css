@@ -249,3 +249,15 @@ html.ui2[data-theme=day] .u2azgo{color:#A8791C}
  html.ui2 .u2wide .u2pillbtn{margin-top:18px}
 }
 @media (min-width:1300px){html.ui2 .u2wide .u2rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* desktop: Profile and Games also use the screen width (Brahim, 18 Dec 2026); Profile sub-pages use a medium width */
+@media (min-width:900px){
+ html.ui2 .u2page.u2mid{max-width:760px;padding:20px 32px 120px}
+ html.ui2 .u2mid .u2medals{grid-template-columns:repeat(5,minmax(0,1fr))}
+ html.ui2 .u2prof .u2stats{gap:16px}
+ html.ui2 .u2prof .u2stats div{padding:16px 6px}
+ html.ui2 .u2prof .u2two{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ html.ui2 .u2prof .u2four{padding:18px 12px}
+ html.ui2 .u2wide.gm-wrap .gm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px}
+ html.ui2 .u2wide.gm-wrap .gm-day{max-width:none}
+}
