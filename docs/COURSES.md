@@ -27,7 +27,7 @@ Generated 2026-12-17 by `node tools/course-status.js` from the app itself. Do no
 | ISO management systems | `i50` | ISO 50001 Energy Management | 4 | 14 | 45 | 30 | 0 |
 | ISO management systems | `i53` | ISO/UNDP 53001 SDG Management Systems | 3 | 13 | 38 | 30 | 7 |
 | ISO management systems | `i9` | ISO 9001:2026 Quality Management | 6 | 20 | 75 | 30 | 9 |
-| ISO management systems | `ic` | Carbon Standards: ISO 14064, 14067 and 14068 | 5 | 16 | 57 | 30 | 0 |
+| ISO management systems | `ic` | Carbon Standards: ISO 14064, 14067 and 14068 | 5 | 16 | 57 | 30 | 8 |
 | Operational excellence | `lg` | Lean Six Sigma Green Belt | 6 | 16 | 51 | 20 | 0 |
 | Operational excellence | `lw` | Lean Six Sigma White Belt | 4 | 11 | 32 | 20 | 0 |
 | Operational excellence | `ly` | Lean Six Sigma Yellow Belt | 5 | 15 | 41 | 20 | 0 |
