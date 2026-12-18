@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · To-do list: all remaining course drawings handed to Sicypher (item 1b)
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `docs/PENDING.md` item 1b marks READY for Sicypher the drawings of the 29 courses that have none, in order (supply chain, Lean, climate and energy, reporting standards, sustainability, AI), with the label rules learned from the ISO audit (size 10 minimum, no collisions, French checked). Item 1 now says Brahim's sessions audit rather than draw.
+**Why**: Brahim, 18 Dec: a full list so the contributor can finish all the illustrations without asking what is next.
+**Where to look**: `docs/PENDING.md`, section 2, item 1b.
+**Tested**: documentation only; no app file changed.
+**Uncertain / limits**: none.
+**Status**: merged into staging (docs).
+
 ## 2026-12-18 · ISO track drawings: 8 courses merged (PRs #6 to #13), labels enlarged
 
 **Author**: Sicypher (drawings) and Brahim's session (audit, fixes, merge)
