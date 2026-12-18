@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Tester questionnaire first on the Profile page in the new look
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `ui2.js` (v=16) looked for a `data-tsurvey` marker the questionnaire card does not carry, so in the new look the card fell into "Settings and account". It now matches the card's real marker (`data-tsv="open"`) and sits right under the leaves / streak / lessons row, above Badges. The classic look already showed it first.
+**Why**: Brahim, 18 Dec: "make sure the tester survey is on the first page of the account section and not buried".
+**Where to look**: Profile tab, new look and classic.
+**Tested**: 411 x 760 screenshots of Profile in both looks (card first in both); tapping it opens the questionnaire (FR); test-lessons c1 OK; check-content 0.
+**Uncertain / limits**: none.
+**Status**: on staging, goes live with release PR #14.
+
 ## 2026-12-18 · Games tab: five mini-games in the app (bottom menu, between Explore and Profile)
 
 **Author**: Brahim's session

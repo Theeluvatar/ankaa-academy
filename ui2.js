@@ -200,7 +200,7 @@ function sections(){
   const names={[xt("stats")]:"stats",[xt("badges")]:"badges",[xt("certs")]:"certs","Collection":"coll",[w("Specialisations","Spécialisations")]:"tracks",[w("Appearance","Apparence")]:"look",[w("Sound","Son")]:"sound",[xt("lang")]:"lang",[xt("plans")]:"plans"};
   [...wrap.children].forEach(el=>{ if(el.classList.contains("herotop")) return;
     if(el.matches("h2.sec")){ k=names[el.textContent.trim()]||k; out[k]=out[k]||""; return; }
-    if(k==="top"&&window.ACAD_TESTER&&el.outerHTML.includes("data-tsurvey")) { out.tester=el.outerHTML; return; }
+    if(k==="top"&&window.ACAD_TESTER&&el.outerHTML.includes("data-tsv=\"open\"")) { out.tester=el.outerHTML; return; }
     out[k]+=el.outerHTML; });
   return out;
 }
