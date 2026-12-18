@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Games page aligned with Explore in the new look
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `games.js` (v=2): in the new look the Games page now uses the same page frame as Explore (`u2page`): same title size and position, same small bold subtitle, same side margins, and "All games" uses Explore's section heading (`u2h`). The classic look keeps its old header.
+**Why**: Brahim, 18 Dec, with phone screenshots of Explore and Games: "make sure the mini games section is fully aligned with the rest".
+**Where to look**: Games tab next to Explore tab.
+**Tested**: measured at 411 x 760: title, subtitle and section heading identical to Explore (x 18, same fonts and sizes); side-by-side screenshots night and day; check-content 0.
+**Uncertain / limits**: none.
+**Status**: on staging; release request opened.
+
 ## 2026-12-18 · Classic garden kept on the home screen inside the new look
 
 **Author**: Brahim's session

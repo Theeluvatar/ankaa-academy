@@ -36,12 +36,14 @@ function icon(g,cls){ return `<span class="gm-ic ${cls||""}">${IC[g.k]}</span>`;
 
 function view(){
   const dg=daily(), ds_=scores(dg);
-  return `<div class="wrap gm-wrap"><div class="herotop"><div><h1>${T("Games","Jeux")}</h1><p class="muted" style="margin:8px 0 0">${T("Two-minute games to practise what you learn.","Des jeux de deux minutes pour pratiquer ce que vous apprenez.")}</p></div></div>
+  const u2=document.documentElement.classList.contains("ui2"), sub=T("Two-minute games to practise what you learn.","Des jeux de deux minutes pour pratiquer ce que vous apprenez.");
+  /* new look: same header, subtitle and section headings as Explore (u2page, u2sub, u2h) */
+  return `${u2?`<div class="u2page gm-wrap"><h1>${T("Games","Jeux")}</h1><p class="u2sub">${sub}</p>`:`<div class="wrap gm-wrap"><div class="herotop"><div><h1>${T("Games","Jeux")}</h1><p class="muted" style="margin:8px 0 0">${sub}</p></div></div>`}
   <button class="gm-day" data-game="${dg.k}" aria-label="${T("Game of the day","Jeu du jour")}: ${esc(nm(dg))}">
     ${icon(dg,"big")}
     <span class="gm-dt"><span class="gm-k">${T("Game of the day","Jeu du jour")}</span><b>${esc(nm(dg))}</b><span>${esc(ds(dg))}</span>${ds_.length?`<span class="gm-best">${T("Your best","Votre record")}: ${dg.best(ds_)}</span>`:""}</span>
     <span class="gm-play">${T("Play","Jouer")}</span></button>
-  <h2 class="sec">${T("All games","Tous les jeux")}</h2>
+  <h2 class="${u2?"u2h":"sec"}">${T("All games","Tous les jeux")}</h2>
   <div class="gm-grid">${G.map(g=>`<button class="gm-tile" data-game="${g.k}">${icon(g)}<b>${esc(nm(g))}</b><span style="color:${tagCol(g)}">${esc(tg(g))}</span></button>`).join("")}
    <div class="gm-tile gm-soon" aria-hidden="true"><span class="gm-ic gm-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>${T("More soon","Bientôt")}</b><span>&nbsp;</span></div></div></div>`;
 }
