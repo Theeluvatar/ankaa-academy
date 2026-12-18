@@ -18,6 +18,27 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Logistics, Networks and Distribution (sl): 8 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sl.js` with 8 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sl`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sl lesson text (Atlas Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sl, slide number in the deck):
+- slm1l1 slide 4: plant, two warehouses, customers: inbound legs (gold) and outbound legs
+- slm1l2 slide 5: centre of gravity on a grid: Casablanca 500 t, Rabat 300 t, Marrakech and Fès 200 t
+- slm2l2 slide 4: biscuits cube out: 33 pallets fill the trailer at 8.25 t of 24 t
+- slm2l2 slide 7: Clarke–Wright: separate trips vs one route, distances 40, 30, 50, saving 60 km
+- slm3l1 slide 7: FEFO: the pallet that expires sooner ships first
+- slm4l1 slide 7: 20-foot (1 TEU, about 11 pallets) and 40-foot (2 TEU, about 23–24) containers
+- slm4l2 slide 5: customs value: FOB €50,000 + freight €3,000 + insurance €200 = €53,200; duty 8 % €4,256
+- slm5l2 slide 4: one-way carton €0.45 vs reusable crate, 40 trips, €0.23 a trip
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sl`: 0 problem(s). `check-fit sl`: 0 problems in EN and FR (12 decks). `test-lessons sl`: OK (12 lessons, 47 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The 8 % duty is the lesson’s illustrative rate and is called illustrative on the slide. Circle sizes in the centre-of-gravity grid follow the square root of the tonnes.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session

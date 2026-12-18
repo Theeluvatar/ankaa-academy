@@ -34,7 +34,7 @@ Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do no
 | Supply chain | `sc` | Responsible Supply Chains | 4 | 15 | 48 | 20 | 0 |
 | Supply chain | `sd` | Demand Planning and S&OP | 4 | 12 | 52 | 20 | 0 |
 | Supply chain | `si` | Inventory and Operations Planning | 5 | 14 | 65 | 20 | 0 |
-| Supply chain | `sl` | Logistics, Networks and Distribution | 5 | 12 | 47 | 20 | 0 |
+| Supply chain | `sl` | Logistics, Networks and Distribution | 5 | 12 | 47 | 20 | 8 |
 | Supply chain | `so` | Sourcing and Supplier Relationships | 5 | 13 | 49 | 20 | 0 |
 | Supply chain | `sp` | Sustainable Procurement for Buyers | 4 | 12 | 37 | 20 | 0 |
 | Supply chain | `sr` | Risk, Resilience and Sustainability | 5 | 12 | 42 | 20 | 0 |
