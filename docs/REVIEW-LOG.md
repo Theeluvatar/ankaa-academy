@@ -18,6 +18,27 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Lean Six Sigma Yellow Belt (ly): 7 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-ly.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.ly`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the ly lesson text (Harbourline Distribution case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course ly, slide number in the deck):
+- lym2l1 slide 3: swimlanes: replenishment, picker, packer; handoffs marked in gold
+- lym2l3 slide 3: five daily counts 34–45: mean 40, median 41, range 11
+- lym3l1 slide 4: Pareto of 760 wrong picks: two types make 70 %, cumulative 85, 95, 100 %
+- lym3l2 slide 4: fishbone with the 6M pointing to look-alike picks
+- lym4l1 slide 4: impact-effort: re-slot (quick win), item scanning (major project), posters (low impact)
+- lym4l2 slide 3: poka-yoke: the scanner will not confirm until the item barcode matches
+- lym5l2 slide 5: individuals chart with UCL, mean, LCL and one special-cause point
+- lym5l3 slide 3: key figure 0.3 % wrong-pick rate, down from 0.9 %
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ly`: 0 problem(s). `check-fit ly`: 0 problems in EN and FR (16 decks). `test-lessons ly`: OK (15 lessons, 41 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Points on the control chart are illustrative (no values shown); they are not Harbourline data.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
