@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Explore and My courses laid out for desktop
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `ui2.js` (v=20), `ui2.css` (v=24). From 900 px wide, Explore and My courses use a 1,120 px page instead of the 460 px phone column: theme tiles 4 per row (2 rows for the 8 tiles), course lists in 2 columns (3 from 1,300 px), course cards in My courses 3 per row, search box capped at 560 px. Course lists are wrapped in `.u2rows` / `.u2minegrid` so the grid applies; phones unchanged.
+**Why**: Brahim, 18 Dec: "fix the explore and my courses to be adapted to the desktop version as well".
+**Where to look**: Explore (main, a theme, A to Z) and My courses on a laptop.
+**Tested**: 1440 x 900 and 411 x 760 screenshots; no sideways scroll at either size; check-content 0.
+**Uncertain / limits**: Garden, Games, Profile, lessons and games keep the phone-width column on desktop (not asked).
+**Status**: on staging; release request #17.
+
 ## 2026-12-18 · Games on desktop: three tiles per row, games played in a phone-sized frame
 
 **Author**: Brahim's session

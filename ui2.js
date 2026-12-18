@@ -144,14 +144,14 @@ viewExplore=function(){
     if(f==="all"){
       const next=all.filter(c=>!nDone(c)&&c.id!==cur().id).sort((a,b)=>(domOf(b)===domOf(cur()))-(domOf(a)===domOf(cur()))).slice(0,3);
       body=`<div class="u2doms">${keys.map((k,i)=>`<button class="u2dom" data-exf="${k}" style="background:${DOMS[k]}"><b>${xt(k)}</b><small>${all.filter(c=>domOf(c)===k).length} ${w("courses","cours")}</small>${motif(k)}</button>`).join("")}<button class="u2dom u2az" data-exf="az"><b>${w("All courses","Tous les cours")}</b><small>${all.length} ${w("courses, A to Z","cours, de A à Z")}</small><span class="u2azgo" aria-hidden="true">›</span></button></div>
-        <h2 class="u2h">${w("Good next step for you","Une bonne suite pour vous")}</h2>${next.map(row).join("")}`;
+        <h2 class="u2h">${w("Good next step for you","Une bonne suite pour vous")}</h2><div class="u2rows">${next.map(row).join("")}</div>`;
     } else if(f==="az"){
       const az=all.slice().sort((a,b)=>tx(a.t).localeCompare(tx(b.t),L()==="fr"?"fr":"en",{sensitivity:"base"}));
-      body=`<button class="u2pillbtn" data-exf="all">‹ ${w("All themes","Tous les thèmes")}</button><h2 class="u2h">${w("All courses, A to Z","Tous les cours, de A à Z")}</h2>${az.map(row).join("")}`;
+      body=`<button class="u2pillbtn" data-exf="all">‹ ${w("All themes","Tous les thèmes")}</button><h2 class="u2h">${w("All courses, A to Z","Tous les cours, de A à Z")}</h2><div class="u2rows">${az.map(row).join("")}</div>`;
     } else {
-      body=`<button class="u2pillbtn" data-exf="all">‹ ${w("All themes","Tous les thèmes")}</button><h2 class="u2h" style="color:${DOMS[f]}">${xt(f)}</h2>${all.filter(c=>domOf(c)===f).map(row).join("")||`<p class="muted">${t("soon")}</p>`}`;
+      body=`<button class="u2pillbtn" data-exf="all">‹ ${w("All themes","Tous les thèmes")}</button><h2 class="u2h" style="color:${DOMS[f]}">${xt(f)}</h2><div class="u2rows">${all.filter(c=>domOf(c)===f).map(row).join("")||`<p class="muted">${t("soon")}</p>`}</div>`;
     }
-    return `<div class="u2page"><h1>${xt("explore_h")}</h1><p class="u2sub">${all.length} ${w("courses. Each one plants a new seed.","cours. Chacun plante une nouvelle graine.")}</p>${search}<div id="u2body">${body}</div></div>`;
+    return `<div class="u2page u2wide u2ex"><h1>${xt("explore_h")}</h1><p class="u2sub">${all.length} ${w("courses. Each one plants a new seed.","cours. Chacun plante une nouvelle graine.")}</p>${search}<div id="u2body">${body}</div></div>`;
   }catch(e){ console.error("ui2 explore",e); return classicExplore(); }
 };
 const fold=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
@@ -366,9 +366,9 @@ viewMyCourses=function(){
     const mine=liveCourses().filter(x=>(nDone(x)>0||x.id===S.course)&&!(S.hid||{})[x.id]);
     const prog=mine.filter(x=>pct(x)<100).sort((a,b)=>(b.id===S.course)-(a.id===S.course)), done=mine.filter(x=>pct(x)>=100);
     const big=x=>{const nl=nextLesson(x); return `<button class="u2g u2mine" data-open="${x.id}"><span class="u2cover">${coverSVG(x.id,domOf(x))}</span><span class="u2tx"><b>${esc(tx(x.t))}</b><span class="u2bar"><i style="width:${pct(x)}%"></i></span><small>${nDone(x)}/${lessonsOf(x).length} ${xt("lessons")} · ${pct(x)}%</small><small class="u2nl">${w("Next","Ensuite")}: ${nl?esc(tx(nl.l.t)):w("final exam","examen final")}</small></span></button>`;};
-    return `<div class="u2page"><h1>${xt("my_h")}</h1><p class="u2sub">${prog.length} ${w("in progress","en cours")} · ${done.length} ${w("completed",done.length>1?"terminés":"terminé")}</p>
-      ${prog.length?prog.map(big).join(""):`<p class="muted">${xt("nostart")}</p>`}
-      ${done.length?`<h2 class="u2h">${xt("completed")}</h2>${done.map(row).join("")}`:""}
+    return `<div class="u2page u2wide u2my"><h1>${xt("my_h")}</h1><p class="u2sub">${prog.length} ${w("in progress","en cours")} · ${done.length} ${w("completed",done.length>1?"terminés":"terminé")}</p>
+      ${prog.length?`<div class="u2minegrid">${prog.map(big).join("")}</div>`:`<p class="muted">${xt("nostart")}</p>`}
+      ${done.length?`<h2 class="u2h">${xt("completed")}</h2><div class="u2rows">${done.map(row).join("")}</div>`:""}
       <button class="u2pillbtn" data-go="explore">${xt("explore_h")} →</button></div>`;
   }catch(e){ console.error("ui2 mine",e); return classicMine(); }
 };
