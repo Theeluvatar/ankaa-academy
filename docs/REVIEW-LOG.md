@@ -18,6 +18,26 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · ISO 50001 (i50): 6 engravings and 2 key-figure screens
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i50.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i50`, plus 2 key-figure screens. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i50 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i50, slide number in the deck):
+- i50m1l1 slide 4: energy streams from the site meters: ovens 41 %, air 22 %, motors 18 %, lighting 12 %
+- i50m1l3 slide 4: Pareto of energy uses with the cumulative line crossing 80 %
+- i50m1l4 slide 4: regression of cooling kWh on degree days, this month below the baseline model
+- i50m4l2 slide 5: weekend air leak noticed by the security guard
+- i50m2l2 slide 4: key figure 46,000 saved over ten years by the variable-speed compressor
+- i50m3l1 slide 5: M&V: adjusted baseline vs actual, the gap is the verified saving
+- i50m3l1b slide 4: correction (oven idling, put on standby) vs corrective action (automatic standby)
+- i50m3l1c slide 4: key figure −10 % plant EnPI, 3.20 to 2.88 kWh per normalized part
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i50`: 0 problem(s). `check-fit i50`: 0 problems in EN and FR (15 decks). `test-lessons i50`: OK (14 lessons, 45 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i50 course. My arithmetic: compressor ten-year totals 262,000 vs 216,000 (variable-speed energy 160,000 kWh × 0.11 × 10 = 176,000) and EnPI 2.88 / 3.20 = −10 %. The 7 % "other" energy use is not drawn in the flow picture.
+**Status**: waiting for audit
+
+---
 ## 2026-12-17 · ISO 45001 (i45): 6 engravings and 1 key-figure screen
 
 **Author**: Sicypher (contributor, Claude session)
