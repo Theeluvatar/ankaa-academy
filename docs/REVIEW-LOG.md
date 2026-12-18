@@ -18,6 +18,332 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Tester questionnaire first on the Profile page in the new look
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `ui2.js` (v=16) looked for a `data-tsurvey` marker the questionnaire card does not carry, so in the new look the card fell into "Settings and account". It now matches the card's real marker (`data-tsv="open"`) and sits right under the leaves / streak / lessons row, above Badges. The classic look already showed it first.
+**Why**: Brahim, 18 Dec: "make sure the tester survey is on the first page of the account section and not buried".
+**Where to look**: Profile tab, new look and classic.
+**Tested**: 411 x 760 screenshots of Profile in both looks (card first in both); tapping it opens the questionnaire (FR); test-lessons c1 OK; check-content 0.
+**Uncertain / limits**: none.
+**Status**: on staging, goes live with release PR #14.
+
+## 2026-12-18 · Games tab: five mini-games in the app (bottom menu, between Explore and Profile)
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: a new Games tab (game-controller icon) sits between Explore and Profile, in the bottom menu on phones and in the top menu on desktop. It opens a hub: a "Game of the day" card (changes daily) and a grid of the five games with their icons, names and topic tags (Grid Keeper, Cargo Rush, Boardroom, Sort It / Tri Express, Pick & Pack), plus a locked "More soon" tile. Tapping a game opens a sheet from the bottom: what it practises, the player's best score, rounds played and recent rounds, Play and Back. Play opens the game full screen with a "← Games" bar on top (the phone's back button also returns). The games open in the app's language (EN/FR). New files: `games.js` (the tab, sheet and player) and `games/<name>/index.html` (the five games). `index.html`: menu buttons, `nav_games` strings, the `games` route and one click rule; shared file, small edits only.
+**Why**: Brahim, 18 Dec: mini-games section in the bottom menu between Explore and Profile; chose icon A (game controller) and the grid layout from the mockups; no "Game of the day" card on the garden.
+**Where to look**: test version, bottom menu → Games. Tap any icon, then Play. Try FR and day/night in Profile.
+**Tested**: headless Chrome 411 x 760, EN night and FR day: hub fits the screen without scrolling, sheet and player open with no script errors; desktop 1280 x 800. Each of the five games loaded from `games/` and started with no errors. `check-contrast`: 26 screens, 0 problems (it does not cover the new tab; tag colours were chosen dark on day, light on night).
+**Uncertain / limits**: scores stay on the device (the games save them in the browser, not in the Supabase account), so they don't follow a learner to another phone; games earn no leaves, as decided. The games use their own Nunito font from Google Fonts. Not tested on a real iPhone/Android.
+**Status**: waiting for review
+
+## 2026-12-18 · To-do list: all remaining course drawings handed to Sicypher (item 1b)
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `docs/PENDING.md` item 1b marks READY for Sicypher the drawings of the 29 courses that have none, in order (supply chain, Lean, climate and energy, reporting standards, sustainability, AI), with the label rules learned from the ISO audit (size 10 minimum, no collisions, French checked). Item 1 now says Brahim's sessions audit rather than draw.
+**Why**: Brahim, 18 Dec: a full list so the contributor can finish all the illustrations without asking what is next.
+**Where to look**: `docs/PENDING.md`, section 2, item 1b.
+**Tested**: documentation only; no app file changed.
+**Uncertain / limits**: none.
+**Status**: merged into staging (docs).
+
+## 2026-12-18 · ISO track drawings: 8 courses merged (PRs #6 to #13), labels enlarged
+
+**Author**: Sicypher (drawings) and Brahim's session (audit, fixes, merge)
+**Commit(s)**: the merges of `work/sicypher-i26`, `-i28`, `-i31`, `-i37`, `-i45`, `-i50`, `-i53`, `-ic`, plus the commit that adds this entry
+**What changed**: the 8 remaining ISO-track courses get their engraved drawings and key-figure screens (i26 6+2, i28 7+1, i31 7+1, i37 6+1, i45 6+1, i50 6+2, i53 6+1, ic 6+2). Labels inside the drawings raised from 7 to 8.5 to 10 (about 10 px on a phone). Six drawings adjusted so the larger labels no longer collide: i31 register boxes wider; i37 top boxes wider, "direct access" moved off the dashed line; i45 curtain label stacked, "hand in die" moved clear of the hand; i50 "verified saving" moved inside the frame; i53 steps taller, "local incomes" on two lines; ic valve label moved off the stem, "factory gate" kept inside the frame, top block wider. All 8 script lines kept in `index.html` (the branches conflicted there and in this log).
+**Why**: Brahim, 18 Dec: "Adjust and correct what should be then and once done you merge".
+**Where to look**: any ISO course from i26 to ic; the drawings are on the slides of the first lesson of each module.
+**Tested**: check-content 57 courses 0 problems; test-lessons all 8 OK; check-case-order 0; check-fit 0 problems EN and FR at 411 x 760; every drawing looked at on screen, EN day and FR night.
+**Uncertain / limits**: i0 and i14 (merged earlier) still use the smaller labels; not changed here.
+**Status**: merged into staging; not live until the next release.
+
+## 2026-12-17 · Carbon standards (ISO 14064, 14067, 14068) (ic): 6 engravings and 2 key-figure screens
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-ic.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.ic`, plus 2 key-figure screens. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the ic course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course ic, slide number in the deck):
+- icm1l1 slide 5: inventory categories: direct (chimney), imported electricity (pylon), transport (truck)
+- icm1l1c slide 3: inventory total of 43,300 t kept apart from carbon credits: never netted
+- icm1l1d slide 5: key figure 72 %: category 4 (purchased products) is 31,000 of 43,300 tCO2e
+- icm4l1 slide 4: materiality: a 5 % slice of the GHG statement under a magnifying glass
+- icm2l1 slide 6: one 4-inch gate valve, cradle to gate: steel, valve, factory gate
+- icm2l3 slide 4: one gas meter, two products: allocation by mass, valves 60 % and brackets 40 %
+- icm2l4 slide 4: key figure 46 kg CO2e per valve, cradle to gate, 82 % from steel
+- icm3l1 slide 6: ISO 14068-1 order: reduce, remove, then offset what remains
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ic`: 0 problem(s). `check-fit ic`: 0 problems in EN and FR (16 decks). `test-lessons ic`: OK (16 lessons, 57 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the ic course. 72 % is my arithmetic (31,000 / 43,300 from the course's category chart). The 60 / 40 % allocation split follows the course's tonnages (1,800 / 1,200); the lesson's own exercise remains the reference.
+**Status**: waiting for audit
+
+---
+## 2026-12-17 · ISO/UNDP 53001 (i53): 6 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i53.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i53`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i53 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i53, slide number in the deck):
+- i53m1l1 slide 5: a wall of eleven goal tiles beside an empty evidence folder (case: logos without evidence)
+- i53m1l2 slide 4: value chain: steel and paint, Cordova, truck makers, end of life
+- i53m1l4 slide 4: trade-off: air-dry washer saves water, uses 30 % more electricity
+- i53m2l2 slide 3: input, output, outcome, impact as four steps (120,000 spent, 40 trained, 31 hired)
+- i53m2l4 slide 4: data quality: water per part measured vs steel emissions estimated
+- i53m2l5 slide 3: key figure −18 % water per part at Monterrey since 2024
+- i53m3l2 slide 3: 53001 manages, GRI or ESRS disclose, assurance checks
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i53`: 0 problem(s). `check-fit i53`: 0 problems in EN and FR (13 decks). `test-lessons i53`: OK (13 lessons, 38 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i53 course. The goal tiles are plain squares on purpose: no UN SDG icons are reproduced.
+**Status**: waiting for audit
+
+---
+## 2026-12-17 · ISO 50001 (i50): 6 engravings and 2 key-figure screens
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i50.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i50`, plus 2 key-figure screens. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i50 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i50, slide number in the deck):
+- i50m1l1 slide 4: energy streams from the site meters: ovens 41 %, air 22 %, motors 18 %, lighting 12 %
+- i50m1l3 slide 4: Pareto of energy uses with the cumulative line crossing 80 %
+- i50m1l4 slide 4: regression of cooling kWh on degree days, this month below the baseline model
+- i50m4l2 slide 5: weekend air leak noticed by the security guard
+- i50m2l2 slide 4: key figure 46,000 saved over ten years by the variable-speed compressor
+- i50m3l1 slide 5: M&V: adjusted baseline vs actual, the gap is the verified saving
+- i50m3l1b slide 4: correction (oven idling, put on standby) vs corrective action (automatic standby)
+- i50m3l1c slide 4: key figure −10 % plant EnPI, 3.20 to 2.88 kWh per normalized part
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i50`: 0 problem(s). `check-fit i50`: 0 problems in EN and FR (15 decks). `test-lessons i50`: OK (14 lessons, 45 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i50 course. My arithmetic: compressor ten-year totals 262,000 vs 216,000 (variable-speed energy 160,000 kWh × 0.11 × 10 = 176,000) and EnPI 2.88 / 3.20 = −10 %. The 7 % "other" energy use is not drawn in the flow picture.
+**Status**: waiting for audit
+
+---
+## 2026-12-17 · ISO 45001 (i45): 6 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i45.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i45`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i45 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i45, slide number in the deck):
+- i45m4l1 slide 3: zero-injury board and bonus, while an injury is kept quiet under the bench
+- i45m4l1 slide 5: key figure 80 % near-miss actions closed within 30 days (112 of 140, target 90 %)
+- i45m2l1 slide 5: contractor control: permit to work and lockout padlock
+- i45m2l2 slide 3: lagging (footprints, after harm) vs leading (lantern, before harm) indicators
+- i45m2l4 slide 3: three rings: bought on price, guard removed, crushed finger
+- i45m3l1 slide 4: press 4 with the light curtain taped over, a hand in the die area
+- i45m5l3 slide 3: heat controls: insulated furnace, extraction, shaded dock with WBGT
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i45`: 0 problem(s). `check-fit i45`: 0 problems in EN and FR (21 decks). `test-lessons i45`: OK (21 lessons, 68 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i45 course. 80 % is 112 / 140 from the course's indicator chart; the 14-action gap to the 90 % target is my arithmetic (126 − 112).
+**Status**: waiting for audit
+
+---
+## 2026-12-17 · ISO 37001 and ISO 37301 (i37): 6 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i37.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i37`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i37 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i37, slide number in the deck):
+- i37m1l1 slide 5: border customs booth: facilitation fee offered through the window, refused
+- i37m1l3 slide 4: organization chart: compliance function with direct access to the board
+- i37m2l1 slide 6: gift with value limit and the gifts register
+- i37m2l2 slide 4: unsigned report and a shield: reporter protected
+- i37m2l3 slide 4: separation of duties: order, approve, pay at three desks
+- i37m2l4 slide 5: key figure 39 / 46 high-risk business associates with due diligence completed
+- i37m3l1c slide 3: sealed scrap-tender bids, one tied to the buyer: undeclared conflict of interest
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i37`: 0 problem(s). `check-fit i37`: 0 problems in EN and FR (14 decks). `test-lessons i37`: OK (14 lessons, 45 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i37 course. The scrap-tender drawing shows an undeclared tie without naming its nature, which the course leaves to the lesson.
+**Status**: waiting for audit
+
+---
+## 2026-12-17 · ISO 31000 (i31): 7 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i31.js` with 7 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i31`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i31 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i31, slide number in the deck):
+- i31m1l1 slide 3: risk as the effect of uncertainty on an objective: arrow pushed off target, upside or downside
+- i31m1l4 slide 4: risk appetite per objective: worker safety dial near zero, new markets higher
+- i31m2l1 slide 5: bow-tie for the mill outage: causes, preventive and recovery barriers, consequences
+- i31m2l3 slide 5: workshop bias: loudest voice vs scores written alone first
+- i31m2l4 slide 3: key figure 66 k expected loss per year from steel supply (30 + 36)
+- i31m3l1 slide 3: physical climate risks: heat over 42 °C, water rationing, flooded highway
+- i31m3l1b slide 4: three registers (quality, environment, safety) merged into one against objectives
+- i31m3l1c slide 5: three lines model under the governing body
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i31`: 0 problem(s). `check-fit i31`: 0 problems in EN and FR (14 decks). `test-lessons i31`: OK (13 lessons, 41 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i31 course. The 66 k key figure adds the two scenario expected losses shown on the course's own bar chart (30 + 36).
+**Status**: waiting for audit
+
+---
+## 2026-12-17 · ISO 28000 (i28): 7 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i28.js` with 7 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i28`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i28 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i28, slide number in the deck):
+- i28m1l1 slide 3: safety (unintended harm) vs security (intended harm)
+- i28m1l3 slide 3: the chain from steel mill through plant and highway to Laredo
+- i28m2l1 slide 6: trailer roof drilled and riveted back over a hidden package, seal intact
+- i28m2l3 slide 3: bolt seal on the doors, VVTT: view, verify, tug, twist and turn
+- i28m2l5 slide 3: shipment schedule (when, what, where) kept need-to-know
+- i28m3l1 slide 4: geofence corridor on a map, truck off route at 2 a.m.
+- i28m3l1b slide 4: key figure 55 min to inform the customer against a 30-minute target
+- i28m3l2 slide 4: night audit: one loader alone, camera monitor off
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i28`: 0 problem(s). `check-fit i28`: 0 problems in EN and FR (14 decks). `test-lessons i28`: OK (14 lessons, 43 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i28 course (seal case, exercise times, VVTT). The seal number shown in the drawing (448 217) is illustrative. Not re-checked against outside sources.
+**Status**: waiting for audit
+
+---
+## 2026-12-17 · Brahim (Claude session) · tab bar still under phone toolbar: page no longer scrolls (test only)
+- What: the 100svh fix did not work on Brahim's phone. Now the page itself never scrolls in the new look; the app area scrolls inside it (same condition as the Garden, where the bar was already correct). Removed the earlier lift code.
+- Where: test version, new look, My courses / Explore / Profile / course path, scroll up and down, change screens.
+- Tested: desktop browser 411x700: page height equals screen height on every tab, content scrolls inside, bar bottom 12px from edge; contrast, lessons and fit checks pass. Phone toolbar still not reproducible here: needs Brahim's check.
+- Status: waiting for review.
+
+## 2026-12-17 · Brahim (Claude session) · tab bar hidden under phone toolbar (test only)
+- What: on Brahim's phone (Chrome with a bottom toolbar) the tab bar slid under the toolbar on every page except the Garden, because those pages scroll. Bars are now anchored to the small viewport (100svh) instead of the bottom edge.
+- Where: test version, new look, any screen reached from the Garden, on a phone.
+- Tested: desktop browser at 411x700: bars end 12px and 98px above the bottom, as before. The phone fault cannot be reproduced here: untested on the real device.
+- Status: waiting for review.
+
+## 2026-12-17 · Brahim (Claude session) · tab bar pushed off screen on phone (test only)
+- What: on Brahim's phone the bottom tab bar sat below the visible screen on My courses. Added a correction that lifts the tab bar and the next-lesson card by the hidden height.
+- Where: test version, new look, My courses on a phone.
+- Tested: desktop browser at 411x650 (no change, lift is 0). The phone fault could not be reproduced here, so this is untested on the real device.
+- Status: waiting for review.
+
+## 2026-12-17 · Brahim (Claude session) · preview features brought into the app (test only)
+- What: garden fits one screen (scene shrinks to fit, orchard from 2 finished courses), glass "next lesson" card, zoom from garden into a course, shake + buzz on locked stones, sticky glass course header with progress, plant on the path grows with progress, glass/glow lesson answers with shake on wrong, fade when switching day/night.
+- Where: test version, new look: Garden, tap a plant, tap a locked stone, open a lesson.
+- Tested: 411x650, 411x760, 360x640, day/night, EN/FR, no page errors, contrast 0 problems, c1 lessons and c1/gw fit OK, leaf flight still works. Not tried on a real phone.
+- Uncertain: with an orchard plus several in-progress courses on a very short phone the garden still scrolls a little.
+- Status: waiting for review.
+
+## 2026-12-17 · Brahim (Claude session) · garden orchard for finished courses (test only)
+- What: with 3 or more finished courses, they gather into one "Your orchard" (a small fruit tree each, up to 15); tap opens My courses. In-progress courses stay as plants.
+- Where: test version, new look, Garden (needs 3+ completed courses).
+- Tested: simulated 14 completed at 411x760 day EN and 360x640 night FR, no errors, tap opens My courses, garden height 2522 to 1020. Contrast 0 problems. Not tried on a real phone.
+- Status: waiting for review.
+
+## 2026-12-17 · Brahim (Claude session) · forest path, leaf flight, My courses, garden fix (test only)
+- What: new-look course path is now a walk through the woods (as in the approved preview); leaves fly to the counter after a lesson; My courses in the new style; "Plant a course" no longer floats in the sky (one free plot, always on grass).
+- Where: test version, new look: a course, then finish a lesson; My courses; Garden.
+- Tested: browser at 411x760 day EN and 360x640 night FR, no page errors; leaf counter climbs 200 to 220; contrast 0 problems; c1 lessons and c1/gw fit OK. Not tried on a real phone.
+- Open: the garden gets very long with many finished courses (about four screens with 15). Options to be shown to Brahim.
+- Status: waiting for review.
+
+## 2026-12-17: Path garden, lesson names on the course path, course drawings back
+
+- Author: Claude (Brahim's session)
+- What: in the switchable layer only. Garden is now one meadow growing upward along a path, with the daily card on a pole (mockup A). Each stone on the course path has its lesson name beside it. Explore shows each course's own drawing instead of the same pot; the course drawing is back on top of the course page.
+- Why: Brahim chose A, asked for lesson names, and found the Explore icons repetitive.
+- Where to look: test version, Garden, any course, Explore.
+- How tested: phone size 411x760 and 360x640, day and night, EN and FR; lesson test c1, contrast, fit, case order. Not tried on a real phone.
+- Uncertain: long course names are shortened with "…" under garden plants.
+- Status: waiting for review
+
+## 2026-12-17: New look for Explore, Profile and Badges (test version)
+
+- Author: Claude (Brahim's session)
+- What: in the switchable layer only. Explore shows six theme tiles, a suggestion list and search. Profile shows name, stats, badges, collection and a "Settings and account" page. Badges go from 4 to 8, all worked out from saved progress (nothing new stored).
+- Why: Brahim chose Explore A, Profile A and Badges A from mockups.
+- Where to look: test version, Explore and Profile tabs.
+- How tested: phone size 411x760 and 360x640, day and night, EN and FR; lesson tests c1 and gw, contrast, fit, case order; classic look still switches back. Account deletion screens opened with a fake signed-in email, not a real account. Not tried on a real phone.
+- Uncertain: the "coming soon" curriculum list is not shown in the new Explore. The new garden with the card pole is still a mockup awaiting Brahim's choice.
+- Status: waiting for review
+
+## 2026-12-17: New app look (switchable layer), first version
+
+Author: Brahim (Claude session)
+Commit(s): 1c3ab0b
+What changed: New shell in `ui2.js` + `ui2.css`: flat full-screen garden home, lesson path climbing bottom to top, floating tab bar, gold glass buttons, new logo lockup, streak and leaf chips, screen transitions. On by default on the test version and local files, OFF by default on live, so publishing it changes nothing for learners until they switch or the default is changed. Profile > Design switches New / Classic. `tools/test-lessons.js` now runs on the classic course page.
+Why: Brahim asked for a more app-like, high-end look, approved from mockups on 17 Dec, with a full way back.
+Where to look: Garden; tap a plant; tap a stone; "Course details"; Profile > Design and Language.
+Tested: test-lessons c1 gw OK; check-contrast 0 problems on 26 screens; check-fit c1 gw 0; check-case-order 0; screenshots at 411x760 and 360x640, night and day, EN and FR; tap-through of garden, path, sheet, lesson start, plots, card of the day; classic screen looked at with the switch.
+Uncertain / limits: not tried on a real phone (blur may stutter on old Android). test-lessons does not exercise the new path. Lesson, quiz, Explore, My courses and Profile screens only got the new buttons, header and tab bar. New badges not built. Restore points: branches `backup/live-2026-12-17` and `backup/test-2026-12-17`.
+Status: waiting for review
+
+---
+
+## 2026-12-17 · i0 merged; one branch and pull request per course for contributors
+
+**Author**: Brahim (Claude session)
+**What changed**: PR #5 (Sicypher, i0 drawings) audited and merged into staging on Brahim's word ("Merge", 17 Dec): checks rerun (check-content 0 on 57 courses, test-lessons i0 OK, case order 0, check-fit 0 EN and FR on 13 decks), all 8 slides looked at in EN day and FR night. Note for later: in the "one trunk, two crowns" drawing the ISO labels cross the crown outlines. Docs: contributors now use one branch per course or task (`work/<first-name>-<task>`) with its own pull request, start each from staging, and push the day they finish. `CLAUDE.md`, `WORKFLOW.md`, `ONBOARDING.md`, `AUDIT.md`, `PENDING.md` (1a) updated.
+**Why**: with a single branch, Sicypher could not send the next 8 finished courses without mixing them into the open i0 request; they were kept only on his computer.
+**Tested**: nothing to test for the docs; i0 checks as above.
+
+---
+
+## 2026-12-17 · ISO 26000 and ISO 20400 (i26): 6 engravings and 2 key-figure screens
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i26.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i26`, plus 2 key-figure screens. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i26 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i26, slide number in the deck):
+- i26m1l1 slide 4: an "ISO 26000 certificate" struck through, with a price tag (guidance, not certifiable)
+- i26m1l2 slide 4: sphere of influence: rings around the plant, suppliers and wider society
+- i26m1l4 slide 3: meaningful engagement (workers heard off site) vs cosmetic (email to managers)
+- i26m2l1 slide 4: 820 suppliers through a risk × spend funnel, a few priorities
+- i26m2l2 slide 5: key figure 5.20 vs 5.15 per kg, total cost of solvent vs powder paint
+- i26m2l4 slide 3: tender weights 50 / 30 / 20 on a balance, set before bids
+- i26m3l1 slide 4: key figure 90 × 3,500 pesos recruitment fees repaid
+- i26m3l2 slide 4: four tools: ISO 26000 find, ISO 20400 buy, systems manage, GRI/ESRS report
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i26`: 0 problem(s). `check-fit i26`: 0 problems in EN and FR (14 decks). `test-lessons i26`: OK (14 lessons, 43 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Figures are from the i26 course (paint costs, 90 workers × about 3,500 pesos; the 315,000 total is my multiplication, written as "some"). Not re-checked against outside sources.
+**Status**: waiting for audit
+
+---
+
+## 2026-12-16 · Management Systems Foundations (i0): 7 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i0.js` with 7 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i0`, plus 1 key-figure screen. One line added to `index.html` to load it, after `art-i14.js` (shared file: that line only). `docs/PENDING.md` item 1a status updated; `docs/COURSES.md` regenerated (i0 shows 8). No lesson text, exercise or exam changed. Figures come from the i0 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a, second course after i14. Applies the note from the audit of PR #4: labels inside the drawings are three words at most and 8.5 px or more.
+**Where to look** (course i0, slide number in the deck):
+- i0m1l1 slide 5: three gears (policy, processes, people) turning toward the objectives
+- i0m1l3 slide 2: ISO, accreditation body, certification body, Cordova
+- i0m2l1 slide 4: the Harmonized Structure as seven columns, clauses 4 to 10, with 9001, 14001, 45001 flags
+- i0m2l2 slide 2: documents kept current (maintain) vs records kept unchanged (retain)
+- i0m2l3 slide 3: key figure 120 → 60 PPM, Cordova's measurable objective
+- i0m3l1 slide 2: evidence: pump part, caliper, signed record
+- i0m3l2 slide 2: three seals for major, minor, opportunity for improvement
+- i0m4l1 slide 4: one tree, two crowns: ISO 9001 and ISO 14001 on one shared core
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i0`: 0 problems. `check-fit i0`: 0 problems in EN and FR (13 decks). `test-lessons i0`: OK (12 lessons, 41 steps). `check-case-order`: 0 problems. `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: the slide texts state ISO's role and accreditation in the course's own words; I did not re-check them against outside sources. "One missed calibration is minor; no calibration process at all is major" is an example consistent with the grading slide, not a quote from a certification body's rules.
+**Status**: waiting for audit
+
+---
+
+## 2026-12-16 · ISO 14001 (i14): 8 engravings and 2 key-figure screens
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: ee4f51f (drawings), and the commit that adds this entry
+**What changed**: new file `courses/art-i14.js` with 8 engraved drawings in the ISO 9001 style (`art-i9.js`), placed with `ACAD_ART_PLACE.i14`, plus 2 key-figure screens. One line added to `index.html` to load it, right after `art-i9.js` (shared file: that line only). `docs/PENDING.md`: item 1a set to IN PROGRESS (Sicypher), i14 first. No lesson text, exercise or exam changed. All figures and facts on the new slides come from the i14 course itself (Cordova Components case); no new outside facts.
+**Why**: `docs/PENDING.md` item 1a, READY for Sicypher on 16 Dec 2026 (Brahim in chat: "ISO track first, style approved, match it"). i14 first, its pull request alone, audited before the other nine.
+**Where to look** (course i14, slide shown when you swipe the deck):
+- i14m1l2 slide 5: site plan with the scope boundary around every building, paint line included
+- i14m2l1 slide 2: aspect (solvent use) and impact (smog over the city)
+- i14m2l3 slide 4: city water tank running low, washing line, risk 16 / 25
+- i14m2l4 slide 5: key figure 80 L of water per part (2025 baseline)
+- i14m3l1 slide 2: hierarchy of controls as four stone blocks
+- i14m3l2 slide 5: waste drums, licensed carrier, final site unchecked
+- i14m3l3 slide 5: 1,000-litre container in its bund, storm drain beside it
+- i14m4l1 slide 2: key figure −34 % solvent purchased, year one
+- i14m6l1 slide 4: treatment tank, pH probe, discharge stopped (correction vs corrective action)
+- i14m7l2 slide 4: certification cycle, five standing stones, certificate valid 3 years
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night, looked at each screenshot. `check-content i14`: 0 problems. `check-fit i14`: 0 problems in EN and FR (21 decks). `test-lessons i14`: OK (20 lessons, 84 steps). `check-case-order`: 0 problems. `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: the course uses "ISO 14001:2026, published 15 April 2026"; I did not re-check that date, only reused the course's own facts. Drawing quality is matched to `art-i9.js`; Brahim to judge whether the control blocks and the standing stones read at first glance.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-16 · To-do list: ISO-track drawings assigned to Sicypher
 
 **Author**: Brahim (Claude session)
@@ -495,3 +821,10 @@ Where to look: repository files only.
 Tested: `node tools/check-case-order.js` 0 problems; `node tools/test-lessons.js c1` OK; `node tools/check-fit.js` on all 50 courses: page never scrolls; 72 dense slides still overflow inside their card (listed as debt in `docs/PENDING.md`).
 Uncertain / limits: `tools/check-content.js` reports 939 answer-length problems in older courses, listed in `docs/PENDING.md` (existing debt, not new).
 Status: published with the handoff (documentation only)
+
+## 2026-12-18 — Lesson screens in the prototype style (pilot, course c1 only) — Brahim's Claude session
+- What: in the new look, lessons of ESG Fundamentals (c1) now use the artifact's open-page style: no card, serif titles, larger body text, glass answer buttons, gold pill button, slide-in step animation, day and night. Scoped by body class `u2lp` (ui2.js) and a LESSON PILOT block in ui2.css; the classic look is untouched.
+- Why: Brahim said the earlier options were not the artifact's look.
+- Where to look: Garden → "Plant the first leaf" in ESG Fundamentals; open slides, a practice question, a wrong answer.
+- Tested: check-contrast 0 problems; test-lessons c1 OK; check-fit c1 gw 0 problems (bar slide tightened); phone-size (411x760) screenshots night and day.
+- Uncertain: not yet tried on the real phone; other courses not extended (pilot first).

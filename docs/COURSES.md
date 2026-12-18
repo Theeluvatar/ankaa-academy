@@ -1,8 +1,8 @@
 # Course catalogue status
 
-Generated 2026-12-14 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
+Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
 
-57 courses, 815 lessons. "Engravings" counts the drawings placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
+57 courses, 815 lessons. "Engravings" counts the drawings and key-figure screens placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
 
 | Domain | Id | Course | Modules | Lessons | Steps | Final exam (questions) | Engravings |
 |---|---|---|---|---|---|---|---|
@@ -17,17 +17,17 @@ Generated 2026-12-14 by `node tools/course-status.js` from the app itself. Do no
 | Climate and energy | `e3` | Storage, Grids and Hydrogen | 6 | 18 | 82 | 30 | 0 |
 | Climate and energy | `e4` | Fuels and Low-Carbon Industry | 6 | 18 | 83 | 30 | 0 |
 | Climate and energy | `e5` | Carbon Capture, Storage and Removal | 6 | 18 | 79 | 30 | 0 |
-| ISO management systems | `i0` | Management Systems Foundations | 4 | 12 | 41 | 30 | 0 |
-| ISO management systems | `i14` | ISO 14001:2026 Environmental Management | 7 | 20 | 84 | 30 | 0 |
-| ISO management systems | `i26` | ISO 26000 Social Responsibility and ISO 20400 Sustainable Procurement | 3 | 14 | 44 | 30 | 0 |
-| ISO management systems | `i28` | ISO 28000 Supply Chain Security | 3 | 14 | 43 | 30 | 0 |
-| ISO management systems | `i31` | ISO 31000 Risk Management | 3 | 13 | 41 | 30 | 0 |
-| ISO management systems | `i37` | ISO 37001 Anti-Bribery and ISO 37301 Compliance | 3 | 14 | 46 | 30 | 0 |
-| ISO management systems | `i45` | ISO 45001 Occupational Health and Safety | 5 | 21 | 68 | 36 | 0 |
-| ISO management systems | `i50` | ISO 50001 Energy Management | 4 | 14 | 45 | 30 | 0 |
-| ISO management systems | `i53` | ISO/UNDP 53001 SDG Management Systems | 3 | 13 | 38 | 30 | 0 |
+| ISO management systems | `i0` | Management Systems Foundations | 4 | 12 | 41 | 30 | 8 |
+| ISO management systems | `i14` | ISO 14001:2026 Environmental Management | 7 | 20 | 84 | 30 | 10 |
+| ISO management systems | `i26` | ISO 26000 Social Responsibility and ISO 20400 Sustainable Procurement | 3 | 14 | 43 | 30 | 8 |
+| ISO management systems | `i28` | ISO 28000 Supply Chain Security | 3 | 14 | 43 | 30 | 8 |
+| ISO management systems | `i31` | ISO 31000 Risk Management | 3 | 13 | 41 | 30 | 8 |
+| ISO management systems | `i37` | ISO 37001 Anti-Bribery and ISO 37301 Compliance | 3 | 14 | 45 | 30 | 7 |
+| ISO management systems | `i45` | ISO 45001 Occupational Health and Safety | 5 | 21 | 68 | 36 | 7 |
+| ISO management systems | `i50` | ISO 50001 Energy Management | 4 | 14 | 45 | 30 | 8 |
+| ISO management systems | `i53` | ISO/UNDP 53001 SDG Management Systems | 3 | 13 | 38 | 30 | 7 |
 | ISO management systems | `i9` | ISO 9001:2026 Quality Management | 6 | 20 | 75 | 30 | 9 |
-| ISO management systems | `ic` | Carbon Standards: ISO 14064, 14067 and 14068 | 5 | 16 | 57 | 30 | 0 |
+| ISO management systems | `ic` | Carbon Standards: ISO 14064, 14067 and 14068 | 5 | 16 | 57 | 30 | 8 |
 | Operational excellence | `lg` | Lean Six Sigma Green Belt | 6 | 16 | 51 | 20 | 0 |
 | Operational excellence | `lw` | Lean Six Sigma White Belt | 4 | 11 | 32 | 20 | 0 |
 | Operational excellence | `ly` | Lean Six Sigma Yellow Belt | 5 | 15 | 41 | 20 | 0 |

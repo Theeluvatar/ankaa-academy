@@ -1,6 +1,6 @@
 # Pending work
 
-Updated 14 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for.
+Updated 18 December 2026. Keep this file current: move items, mark them done, add what Brahim asks for.
 
 **Every item carries one status. Only these words count:**
 
@@ -46,8 +46,24 @@ Everything below went live with the 14 December release (pull request 1). Publis
 
 ## 2. Priorities chosen by Brahim (in this order)
 
-1. **IN PROGRESS (Brahim's sessions), except the ISO track (item 1a). Extend the visual upgrade to every course** (engraved drawing style approved by Brahim on 16 Dec 2026; match the courses already drawn, no new mockups needed): cover slides, one idea per slide, engravings for the key notions of each course (6–8 per course, B1 style), A3 key-figure screens, end-of-module and end-of-course screens. One course at a time, screenshots to Brahim.
-1a. **READY for Sicypher (16 Dec 2026, Brahim in chat: ISO track first, style approved, match it). Drawings for the 10 ISO-track courses with none yet**: i0, i14, i26, i28, i31, i37, i45, i50, i53, ic. Match the engraved navy-and-gold style of the ISO 9001 course (`courses/art-i9.js`, placements in `ACAD_ART_PLACE.i9`): 6–8 drawings per course on its key notions, plus key-figure screens where a number carries the lesson; English and French labels; checked at 411 x 760 in day and night. **Do i14 first and open its pull request alone**: Brahim's session audits it before the other nine start. Brahim's sessions do not touch these 10 courses' drawings meanwhile.
+1. **Handed to Sicypher on 18 Dec 2026: the drawings for every course left are item 1b. Brahim's sessions no longer draw courses; they audit. Extend the visual upgrade to every course** (engraved drawing style approved by Brahim on 16 Dec 2026; match the courses already drawn, no new mockups needed): cover slides, one idea per slide, engravings for the key notions of each course (6–8 per course, B1 style), A3 key-figure screens, end-of-module and end-of-course screens. One course at a time, screenshots to Brahim.
+1a. **DONE (Sicypher): all 10 merged into staging: i14 16 Dec (PR #4), i0 17 Dec (PR #5), i26, i28, i31, i37, i45, i50, i53, ic 18 Dec (PRs #6 to #13, labels enlarged and collisions fixed by Brahim's session); goes live with the next release; READY for Sicypher (16 Dec 2026, Brahim in chat: ISO track first, style approved, match it). Drawings for the 10 ISO-track courses with none yet**: i0, i14, i26, i28, i31, i37, i45, i50, i53, ic. Match the engraved navy-and-gold style of the ISO 9001 course (`courses/art-i9.js`, placements in `ACAD_ART_PLACE.i9`): 6–8 drawings per course on its key notions, plus key-figure screens where a number carries the lesson; English and French labels; checked at 411 x 760 in day and night. **Do i14 first and open its pull request alone**: Brahim's session audits it before the other nine start. Brahim's sessions do not touch these 10 courses' drawings meanwhile.
+1b. **READY for Sicypher (18 Dec 2026, Brahim in chat: "add the full list of courses that he needs to do… in a way that he finishes all the illustrations"). Drawings for all 29 courses that have none yet.** Work down the list in this order without waiting for an answer between courses: finish one course, open its pull request, start the next. Brahim's session audits the pull requests in batches. Same style and rules as item 1a (match `courses/art-i9.js` and the 11 ISO courses).
+   - Supply chain: `sc` Responsible Supply Chains, `so` Sourcing and Supplier Relationships, `sp` Sustainable Procurement for Buyers, `sd` Demand Planning and S&OP, `si` Inventory and Operations Planning, `sl` Logistics, Networks and Distribution, `sr` Risk, Resilience and Sustainability.
+   - Lean: `lw` White Belt, `ly` Yellow Belt, `lg` Green Belt.
+   - Climate and energy: `e2` Renewable Power, `e1` Climate Science and Scenarios, `e3` Storage, Grids and Hydrogen, `e4` Fuels and Low-Carbon Industry, `e5` Carbon Capture, Storage and Removal.
+   - Reporting standards: `issb` IFRS S1 and S2, `sasb` SASB, `cdp` CDP, `aa1000` AA1000, `sa8000` SA8000.
+   - Sustainability: `co` Becoming an ESG Consultant, `wa` Water Stewardship, `jt` Just Transition and Social Impact.
+   - AI: `ai` AI for ESG Teams, `ai1` Working Professionally with LLMs, `ai2` RAG and MCP, `ai3` Automation and AI Agents, `ai4` AI-Assisted Development, `ai5` AI Visual Content.
+
+   How:
+   - One branch and one pull request per course: `work/sicypher-<course id>`, always branched from the latest `staging`. Push the same day.
+   - 6–8 drawings per course on its key notions, plus key-figure screens where a real number from the lesson carries the point. Courses made mostly of text cards (`sp`, `wa`, `jt`) may have fewer (3–5); say so in the pull request.
+   - Labels inside drawings: font size 10 at least (on the 300-wide canvas), short words, never crossing a line or another shape, never running past the frame. Check the French version especially: it is longer. Split a long label on two lines rather than shrinking it.
+   - Every figure in a drawing comes from the lesson text; no invented numbers.
+   - Before each push: `check-content`, `test-lessons <id>`, `check-case-order`, `check-fit <id>` in EN and FR, all at 0 problems; look at every drawing at 411 x 760, English day and French night.
+   - Each pull request adds only `courses/art-<id>.js`, one script line in `index.html`, its review-log entry and the regenerated `docs/COURSES.md`.
+   - When the whole list is done, add one line under this item: "1b finished <date>, waiting for audit". Nothing else to ask.
 
 2. **DONE (14 Dec). New reporting-standards courses**: ISSB (IFRS S1/S2), SASB, SA8000, CDP, AA1000 (principles, stakeholder engagement, assurance). Same standard as the GRI and ISO tracks (serious simulation, exam). Plan agreed (Dec 2026): five standalone courses in the order ISSB, SASB, CDP, AA1000, SA8000; ISSB deep (16 lessons), the others about 11; one shared case company, Alvorada Foods. **ISSB done (14 Dec, `issb`). SASB done (14 Dec, `sasb`). CDP done (14 Dec, `cdp`). AA1000 done (14 Dec, `aa1000`). SA8000 done (14 Dec, `sa8000`).** All five built; engravings still to do for them.
 3. **DONE (14 Dec). Bring the four climate and energy courses (e1, e3, e4, e5, 6 lessons each) up to the level of the renewables course (e2, 21 lessons)**: depth, hand calculations, worked examples, exam. Done 14 Dec 2026: e1, e3, e4, e5 each at 18 lessons, 6 modules, exam 30 (`e1-b.js`, `e3-b.js`, `e4-b.js`, `e5-b.js`). Engravings for the new lessons still to do.

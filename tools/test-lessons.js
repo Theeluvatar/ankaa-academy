@@ -1,7 +1,7 @@
 /* Plays every lesson, module quiz and final exam of the given courses through the real tap UI (jsdom), solving each exercise.
    Usage from the repo root: node tools/test-lessons.js c1 g1 ...   Prints "<id> lessons N steps M {...} OK" per course, or the failures. */
 const {JSDOM}=require('jsdom');const fs=require('fs');
-const dom=new JSDOM(fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8'),{runScripts:'dangerously',resources:'usable',url:'file://'+require('path').join(__dirname,'..','index.html')+'#home'});
+const dom=new JSDOM(fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8'),{runScripts:'dangerously',resources:'usable',beforeParse:w=>{w.ACAD_UI='classic';},url:'file://'+require('path').join(__dirname,'..','index.html')+'#home'});
 const w=dom.window,d=w.document;w.scrollTo=()=>{};
 const c=s=>{const e=d.querySelector(s);if(!e)throw new Error('missing '+s);e.click()};const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ids=process.argv.slice(2);
