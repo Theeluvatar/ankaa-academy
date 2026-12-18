@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Classic garden kept on the home screen inside the new look
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `ui2.js` (v=18): new flag `OLD_GARDEN=true` makes the home screen use the classic engraved garden (mountains, lake, card of the day) instead of the path garden; every other screen keeps the new look. `ui2.css` (v=22): the classic garden title moved below the new fixed top bar, and its duplicate leaves/plants counter hidden (the top bar already shows them).
+**Why**: Brahim, 18 Dec: "keep the old garden look for the moment; for the rest of the app it is good as is now".
+**Where to look**: Garden tab, live and test.
+**Tested**: 411 x 760 screenshots EN and FR: classic garden drawn, title clear of the top bar, no sideways scroll; check-content 0; test-lessons c1 OK.
+**Uncertain / limits**: the path garden is kept in the code; set `OLD_GARDEN=false` in `ui2.js` to bring it back.
+**Status**: on staging; release request opened.
+
 ## 2026-12-18 · New look switched on for everyone (live too)
 
 **Author**: Brahim's session
