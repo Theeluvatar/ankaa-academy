@@ -110,7 +110,10 @@ function scene(all){
   return `<svg class="u2scene" viewBox="${VX} 0 ${VW} ${H}" role="group" aria-label="${w("Your garden","Votre jardin")}">${o}</svg>`;
 }
 const classicHome=viewHome;
+/* Brahim, 18 Dec 2026: keep the classic garden for now; set OLD_GARDEN=false to bring the path garden back */
+const OLD_GARDEN=true;
 viewHome=function(){
+  if(OLD_GARDEN) return classicHome();
   try{
     const c=cur(), nl=nextLesson(c);
     const planted=Object.values(LIVE).filter(x=>x&&x.modules&&(x.id===c.id||(nDone(x)>0&&!(S.hid||{})[x.id]))).sort((a,b)=>(b.id===c.id)-(a.id===c.id));
