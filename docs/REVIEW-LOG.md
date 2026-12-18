@@ -18,6 +18,25 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · ISO 45001 (i45): 6 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i45.js` with 6 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i45`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i45 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i45, slide number in the deck):
+- i45m4l1 slide 3: zero-injury board and bonus, while an injury is kept quiet under the bench
+- i45m4l1 slide 5: key figure 80 % near-miss actions closed within 30 days (112 of 140, target 90 %)
+- i45m2l1 slide 5: contractor control: permit to work and lockout padlock
+- i45m2l2 slide 3: lagging (footprints, after harm) vs leading (lantern, before harm) indicators
+- i45m2l4 slide 3: three rings: bought on price, guard removed, crushed finger
+- i45m3l1 slide 4: press 4 with the light curtain taped over, a hand in the die area
+- i45m5l3 slide 3: heat controls: insulated furnace, extraction, shaded dock with WBGT
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i45`: 0 problem(s). `check-fit i45`: 0 problems in EN and FR (21 decks). `test-lessons i45`: OK (21 lessons, 68 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i45 course. 80 % is 112 / 140 from the course's indicator chart; the 14-action gap to the 90 % target is my arithmetic (126 − 112).
+**Status**: waiting for audit
+
+---
 ## 2026-12-17 · ISO 37001 and ISO 37301 (i37): 6 engravings and 1 key-figure screen
 
 **Author**: Sicypher (contributor, Claude session)

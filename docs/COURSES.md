@@ -23,7 +23,7 @@ Generated 2026-12-17 by `node tools/course-status.js` from the app itself. Do no
 | ISO management systems | `i28` | ISO 28000 Supply Chain Security | 3 | 14 | 43 | 30 | 0 |
 | ISO management systems | `i31` | ISO 31000 Risk Management | 3 | 13 | 41 | 30 | 8 |
 | ISO management systems | `i37` | ISO 37001 Anti-Bribery and ISO 37301 Compliance | 3 | 14 | 46 | 30 | 0 |
-| ISO management systems | `i45` | ISO 45001 Occupational Health and Safety | 5 | 21 | 68 | 36 | 0 |
+| ISO management systems | `i45` | ISO 45001 Occupational Health and Safety | 5 | 21 | 68 | 36 | 7 |
 | ISO management systems | `i50` | ISO 50001 Energy Management | 4 | 14 | 45 | 30 | 0 |
 | ISO management systems | `i53` | ISO/UNDP 53001 SDG Management Systems | 3 | 13 | 38 | 30 | 0 |
 | ISO management systems | `i9` | ISO 9001:2026 Quality Management | 6 | 20 | 75 | 30 | 9 |
