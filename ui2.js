@@ -378,7 +378,7 @@ render=function(scroll){
     const sub=(S.sub?S.sub.type+":"+(S.sub.l||S.sub.m||""):"")+(r==="profile"?pv:"")+(r==="explore"?S.exf||"all":""), key=r+"|"+sub+(sub.startsWith("lesson")?"|"+(LS.started?1:0)+(LS.done?1:0):"");
     closeSheet(); chrome();
     const md=modeNow(); if(last.mode&&last.mode!==md&&!reduce()&&document.body.animate) document.body.animate([{opacity:.15},{opacity:1}],{duration:600,easing:"ease-out"}); last.mode=md;
-    const b=document.body; b.classList.toggle("u2-home",r==="home"&&!S.sub); b.classList.toggle("u2-path",r==="course"&&!S.sub);
+    const b=document.body; b.classList.toggle("u2-home",r==="home"&&!S.sub); b.classList.toggle("u2-path",r==="course"&&!S.sub); b.classList.toggle("u2lp",S.course==="c1");
     const app=document.getElementById("app"), d=S.sub?5:(DEPTH[r]??0)+(r==="profile"&&pv!=="home"?.5:0);
     if(key!==last.key){
       if(!reduce()&&last.key!==null&&app.animate){ const dir=d>=last.d?1:-1;

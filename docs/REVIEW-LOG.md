@@ -619,3 +619,10 @@ Where to look: repository files only.
 Tested: `node tools/check-case-order.js` 0 problems; `node tools/test-lessons.js c1` OK; `node tools/check-fit.js` on all 50 courses: page never scrolls; 72 dense slides still overflow inside their card (listed as debt in `docs/PENDING.md`).
 Uncertain / limits: `tools/check-content.js` reports 939 answer-length problems in older courses, listed in `docs/PENDING.md` (existing debt, not new).
 Status: published with the handoff (documentation only)
+
+## 2026-12-18 — Lesson screens in the prototype style (pilot, course c1 only) — Brahim's Claude session
+- What: in the new look, lessons of ESG Fundamentals (c1) now use the artifact's open-page style: no card, serif titles, larger body text, glass answer buttons, gold pill button, slide-in step animation, day and night. Scoped by body class `u2lp` (ui2.js) and a LESSON PILOT block in ui2.css; the classic look is untouched.
+- Why: Brahim said the earlier options were not the artifact's look.
+- Where to look: Garden → "Plant the first leaf" in ESG Fundamentals; open slides, a practice question, a wrong answer.
+- Tested: check-contrast 0 problems; test-lessons c1 OK; check-fit c1 gw 0 problems (bar slide tightened); phone-size (411x760) screenshots night and day.
+- Uncertain: not yet tried on the real phone; other courses not extended (pilot first).

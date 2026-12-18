@@ -196,3 +196,28 @@ html.ui2 .dots i.on{background:linear-gradient(90deg,#FFE7A8,#F2BE45);box-shadow
 /* the page itself never scrolls: the app body scrolls inside it, so phone browsers keep their toolbars fixed and the bars stay above them */
 html.ui2{height:100%;overflow:hidden}
 html.ui2 body{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* LESSON PILOT (course c1): the lesson screens as in the prototype - open page, big serif title, glass answers, gold pill */
+html.ui2 body.u2lp .lbg{display:none}
+html.ui2 body.u2lp .lwrap .stepcard{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;overflow:visible}
+html.ui2 body.u2lp .lwrap .stepcard.enter{animation:u2step .5s cubic-bezier(.25,1.1,.4,1) both}
+@keyframes u2step{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:none}}
+html.ui2 body.u2lp .lband{display:none}
+html.ui2 body.u2lp .learn,html.ui2 body.u2lp .deck,html.ui2 body.u2lp .sl{background:none;border:0;box-shadow:none}
+html.ui2 body.u2lp .slh,html.ui2 body.u2lp .v2h,html.ui2 body.u2lp .lwrap .stepcard h2,html.ui2 body.u2lp .lwrap .stepcard h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:25px;line-height:1.14;color:var(--ink);letter-spacing:0;margin:0 0 10px}
+html.ui2 body.u2lp .slh .pt{display:block;font:800 11px var(--u2f);letter-spacing:.16em;color:var(--muted,#9AA6C8);margin-top:8px}
+html.ui2 body.u2lp .sl p,html.ui2 body.u2lp .sl li,html.ui2 body.u2lp .v2sub,html.ui2 body.u2lp .artcap,html.ui2 body.u2lp .bnote{font:600 15.5px/1.5 var(--u2f);color:var(--ink)}
+html.ui2 body.u2lp .kick{font:800 11px var(--u2f);letter-spacing:.18em;text-transform:uppercase;color:#F2BE45}
+html.ui2 body.u2lp .v2big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--ink)}
+html.ui2 body.u2lp .v2big.xl{background:linear-gradient(180deg,#FFE7A8,#F2BE45);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.ui2 body.u2lp .blab{font:800 13px var(--u2f);color:var(--ink);opacity:.8}
+html.ui2 body.u2lp .btrack{height:9px;border-radius:9px;background:rgba(127,140,170,.28);margin:4px 0}
+html.ui2 body.u2lp .brow{margin:0;padding:3px 0}
+html.ui2 body.u2lp .btrack i{border-radius:10px;box-shadow:0 0 14px -2px currentColor}
+html.ui2 body.u2lp .bval{font:900 17px var(--u2f);color:var(--ink)}
+html.ui2 body.u2lp .artfig{border-radius:24px;overflow:hidden;background:var(--u2glass);border:1px solid var(--u2edge)}
+html.ui2 body.u2lp .lmeta{letter-spacing:.14em}
+html.ui2 body.u2lp .deckctl{margin-top:14px}
+html.ui2[data-theme=day] body.u2lp .v2big.xl{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#9A6A0C}
+html.ui2[data-theme=day] body.u2lp .kick{color:#8A5F0A}
+html.ui2 body.u2lp .sl li,html.ui2 body.u2lp .sl .pst span,html.ui2 body.u2lp .sl td{font-size:15px;line-height:1.45}
