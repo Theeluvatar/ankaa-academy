@@ -114,6 +114,14 @@ A full, browsable list of all specialisations, reachable from Account (a section
 
 One page in the onboarding presentation listing the domains the app covers (sustainability, reporting standards, ISO management systems, supply chain, operational excellence and Lean Six Sigma, climate and energy, AI), each with an engraved icon and the number of courses, read from the catalogue so it stays current.
 
+### Course recommendation questionnaire (parked 18 Dec 2026)
+
+Brahim, 18 Dec: "Let's park the questionnaire for later". Proposed approach when it comes back: about 2 minutes, 4 direct questions (role, goal, sector, time per week) plus 3 short scenario questions to judge level; result = a starting course and a path of 3 to 4 courses; reuse the answers already given in the intro. Mockups first.
+
+### People and human rights section (plan under review)
+
+Five new courses proposed on 18 Dec 2026 in the Claude doc "Ankaa Academy: People and human rights section, course plan". Do not build before Brahim approves the plan.
+
 ## 3. Content debt
 
 - ~~**Answer length rule**~~ Done 11 Dec 2026: `node tools/check-content.js` reports 0 problems on all 50 courses (about 490 questions rewritten, EN and FR). Keep it at zero: run check-content before every push.

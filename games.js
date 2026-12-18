@@ -101,7 +101,7 @@ const css=`
 .gm-tile>span:last-child{font-size:12px;font-weight:700;line-height:1.15;margin-top:-2px}
 .gm-soon{color:var(--muted)}.gm-soon b{color:var(--muted)}
 .gm-lock{border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;filter:none}.gm-lock svg{width:30px;height:30px}
-@media(min-width:760px){.gm-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.gm-day{max-width:640px}}
+@media(min-width:760px){html:not(.ui2) .gm-grid{grid-template-columns:repeat(6,minmax(0,1fr))}html:not(.ui2) .gm-day{max-width:640px}}
 .gm-sheet-ov{position:fixed;inset:0;z-index:120;background:rgba(4,8,22,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .28s}
 .gm-sheet-ov.on{opacity:1}
 .gm-sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:12px 20px calc(22px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;background:var(--sheetbg,#14234A);color:var(--ink);border-top:1.5px solid var(--gold);display:flex;flex-direction:column;gap:12px;transform:translateY(40px);transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
@@ -127,6 +127,8 @@ const css=`
 .gm-bar b{font-family:var(--serif);font-size:19px;color:#F3D58A}.gm-bar>span{width:88px}
 .gm-back{display:flex;align-items:center;gap:4px;min-height:44px;width:88px;padding:0 6px;border:0;background:none;color:#F3D58A;font-weight:800;font-size:14px}.gm-back svg{width:20px;height:20px}
 .gm-play-ov iframe{flex:1;width:100%;border:0;display:block;background:#0B1634}
+/* desktop: games are built for a phone, so they play in a phone-sized frame centred on a dimmed screen */
+@media(min-width:700px){.gm-play-ov{inset:auto;left:50%;top:50%;width:min(460px,100vw);height:min(900px,calc(100vh - 32px));border-radius:24px;overflow:hidden;border:1px solid rgba(232,193,106,.35);box-shadow:0 0 0 100vmax rgba(4,9,26,.86),0 24px 60px rgba(0,0,0,.5);transform:translate(-50%,-50%) scale(.98)}.gm-play-ov.on{transform:translate(-50%,-50%)}}
 body.gm-playing{overflow:hidden}body.gm-playing .tabs{display:none}
 @media (prefers-reduced-motion:reduce){.gm-sheet,.gm-sheet-ov,.gm-play-ov,.gm-day,.gm-tile{transition:none}}`;
 const st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);

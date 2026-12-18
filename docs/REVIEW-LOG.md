@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Games on desktop: three tiles per row, games played in a phone-sized frame
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `games.js` (v=3). In the new look the game grid stays at 3 per row on wide screens (the 6-per-row rule was meant for the classic full-width page and crushed the tiles into the narrow column). From 700 px wide, a game opens in a 460 x up-to-900 px frame centred on a dimmed screen, instead of stretching a phone game across the whole monitor. Phones unchanged. Also parked the recommendation questionnaire and noted the People plan in `docs/PENDING.md`.
+**Why**: Brahim, 18 Dec: "the games section is not adapted for desktops at all, address this".
+**Where to look**: Games tab on a laptop; open any game.
+**Tested**: 1440 x 900: hub, sheet, start screens of all 5 games, Cargo Rush and Sort It played; 411 x 760: frame fills the screen as before. check-content 0.
+**Uncertain / limits**: the games themselves keep their phone layout inside the frame; mouse dragging works as touch in the two games played, not checked in the other three beyond their start screen.
+**Status**: on staging; not live until the next release.
+
 ## 2026-12-18 · Explore: new "Reporting standards" section and "All courses A to Z" tile
 
 **Author**: Brahim's session
