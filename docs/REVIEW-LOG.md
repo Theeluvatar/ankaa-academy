@@ -18,6 +18,26 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Risk, Resilience and Sustainability (sr): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sr.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sr`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sr lesson text (Atlas Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sr, slide number in the deck):
+- srm1l1 slide 5: three cocoa traders, three grinders, one shared port: hidden single point of failure
+- srm1l2 slide 4: HHI as squares: 60² + 30² + 10² = 4,600
+- srm2l1 slide 4: 5 × 5 heat map: rare disaster and frequent nuisance both score 5
+- srm2l2 slide 4: time to survive 3 weeks vs time to recover 8 weeks; 5-week gap €750,000
+- srm3l1 slide 5: dual sourcing: 70 % / 30 % split, second printer €40,000 a year
+- srm3l2 slide 6: stress test: Tanger Med closed 10 days, reroute via Casablanca, 4 days to rebook
+- srm5l2 slide 4: chain of custody: book and claim, mass balance, segregated, identity preserved
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sr`: 0 problem(s). `check-fit sr`: 0 problems in EN and FR (12 decks). `test-lessons sr`: OK (12 lessons, 42 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The coastline in the stress-test drawing is schematic, not a map.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session

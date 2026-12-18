@@ -37,7 +37,7 @@ Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do no
 | Supply chain | `sl` | Logistics, Networks and Distribution | 5 | 12 | 47 | 20 | 0 |
 | Supply chain | `so` | Sourcing and Supplier Relationships | 5 | 13 | 49 | 20 | 0 |
 | Supply chain | `sp` | Sustainable Procurement for Buyers | 4 | 12 | 37 | 20 | 0 |
-| Supply chain | `sr` | Risk, Resilience and Sustainability | 5 | 12 | 42 | 20 | 0 |
+| Supply chain | `sr` | Risk, Resilience and Sustainability | 5 | 12 | 42 | 20 | 7 |
 | Sustainability | `aa1000` | AA1000 in Practice: Principles, Engagement, Assurance | 4 | 11 | 34 | 25 | 0 |
 | Sustainability | `c1` | ESG Fundamentals and Business Case | 4 | 16 | 60 | 20 | 11 |
 | Sustainability | `c2` | ESG Standards and Reporting Frameworks | 5 | 15 | 73 | 20 | 11 |
