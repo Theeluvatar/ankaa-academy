@@ -18,6 +18,26 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-17 · ISO 28000 (i28): 7 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-i28.js` with 7 engraved drawings in the ISO 9001 style, placed with `ACAD_ART_PLACE.i28`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Figures come from the i28 course itself (Cordova case).
+**Why**: `docs/PENDING.md` item 1a (ISO-track drawings, READY for Sicypher 16 Dec 2026; pilot i14 audited and merged 16 Dec). Labels inside drawings: three words at most, 8.5 px or more (audit note on PR #4).
+**Where to look** (course i28, slide number in the deck):
+- i28m1l1 slide 3: safety (unintended harm) vs security (intended harm)
+- i28m1l3 slide 3: the chain from steel mill through plant and highway to Laredo
+- i28m2l1 slide 6: trailer roof drilled and riveted back over a hidden package, seal intact
+- i28m2l3 slide 3: bolt seal on the doors, VVTT: view, verify, tug, twist and turn
+- i28m2l5 slide 3: shipment schedule (when, what, where) kept need-to-know
+- i28m3l1 slide 4: geofence corridor on a map, truck off route at 2 a.m.
+- i28m3l1b slide 4: key figure 55 min to inform the customer against a 30-minute target
+- i28m3l2 slide 4: night audit: one loader alone, camera monitor off
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content i28`: 0 problem(s). `check-fit i28`: 0 problems in EN and FR (14 decks). `test-lessons i28`: OK (14 lessons, 43 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Facts reused from the i28 course (seal case, exercise times, VVTT). The seal number shown in the drawing (448 217) is illustrative. Not re-checked against outside sources.
+**Status**: waiting for audit
+
+---
 ## 2026-12-17 · Brahim (Claude session) · tab bar still under phone toolbar: page no longer scrolls (test only)
 - What: the 100svh fix did not work on Brahim's phone. Now the page itself never scrolls in the new look; the app area scrolls inside it (same condition as the Garden, where the bar was already correct). Removed the earlier lift code.
 - Where: test version, new look, My courses / Explore / Profile / course path, scroll up and down, change screens.
