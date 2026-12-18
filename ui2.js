@@ -127,10 +127,10 @@ viewHome=function(){
 
 /* ---------- each course's own drawing, cropped to a thumbnail ---------- */
 const thumb=c=>coverSVG(c.id,domOf(c)).replace('viewBox="0 0 360 160"','viewBox="194 18 168 136"');
-const TILEART={sus:"c1",sc:"sl",ai:"ai1",iso:"i9",opex:"lg",ene:"jt"};
+const TILEART={sus:"c1",std:"c2",sc:"sl",ai:"ai1",iso:"i9",opex:"lg",ene:"jt"};
 const motif=k=>`<svg class="u2motif" viewBox="194 18 168 136" aria-hidden="true">${MOTIF[TILEART[k]]||""}</svg>`;
 
-const DOMS={sus:"#27795E",sc:"#A8651C",ai:"#4A59BE",iso:"#177389",opex:"#7A49AE",ene:"#B4532A"};
+const DOMS={sus:"#27795E",std:"#8E3A5C",sc:"#A8651C",ai:"#4A59BE",iso:"#177389",opex:"#7A49AE",ene:"#B4532A"};
 const domOf=c=>DOMAIN[c.id]||"sus";
 const row=(c)=>`<button class="u2g u2li" data-open="${c.id}"><span class="u2thumb">${thumb(c)}</span><span class="u2tx"><b>${esc(tx(c.t))}</b><small>${lessonsOf(c).length} ${t("lessonsW")}${nDone(c)?` · ${pct(c)}%`:""}</small></span><em>›</em></button>`;
 
