@@ -21,7 +21,7 @@ const fake=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g fill="none" stroke="${G}" stroke-width="2.2" stroke-linecap="round"><path d="M52 30 L226 170 M226 30 L52 170"/></g>
 <g ${sw}><path d="M232 96 l30 -10 l14 24 l-30 10 Z" ${P}/><circle cx="268" cy="96" r="3"/></g>
 <text x="254" y="110" text-anchor="middle" ${T} font-size="10" transform="rotate(-18 254 106)">$</text>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="139" y="186">${t.a}</text><text x="256" y="138">${t.b}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="139" y="186">${t.a}</text><text x="256" y="138">${t.b}</text></g></svg>`;
 
 /* Sphere of influence: rings around the plant */
 const sphere=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -31,8 +31,8 @@ const sphere=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><path d="M132 112 V96 l8 -6 v6 l8 -6 v6 l8 -6 V112 Z"/><rect x="160" y="84" width="5" height="28"/></g>
 <g fill="none" stroke="${G}" stroke-width="1.4" stroke-linecap="round"><path d="M184 104 H206"/><path d="M201 99 l6 5 l-6 5"/><path d="M150 70 V50"/><path d="M145 55 l5 -6 l5 6"/></g>
 ${[[214,104],[150,44],[96,72],[100,142],[196,148]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" ${P} stroke="currentColor" stroke-width="1.1"/>`).join("")}
-<g ${T} font-size="8.5" text-anchor="middle"><text x="150" y="128">Cordova</text><text x="234" y="66">${t.sup}</text><text x="150" y="20">${t.far}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="62" y="186">${t.inf}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="150" y="128">Cordova</text><text x="234" y="66">${t.sup}</text><text x="150" y="20">${t.far}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="62" y="186">${t.inf}</text></g></svg>`;
 
 /* Meaningful engagement: workers heard off site, not a survey sent to managers */
 const engage=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -45,8 +45,8 @@ const engage=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M188 130 l32 -24 M268 130 l-32 -24" ${thin}/>
 <path d="M196 138 h64 v8 h-64 Z" ${H} opacity=".6"/>
 <g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M254 52 L270 68 M270 52 L254 68"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="74" y="188">${t.a}</text><text x="228" y="188">${t.b}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="74" y="28">${t.ka}</text><text x="228" y="28">${t.kb}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="74" y="188">${t.a}</text><text x="228" y="188">${t.b}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="74" y="28">${t.ka}</text><text x="228" y="28">${t.kb}</text></g></svg>`;
 
 /* 820 suppliers sorted into a few that matter */
 const funnel=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -54,9 +54,9 @@ const funnel=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><path d="M24 50 H276 L182 128 V160 H118 V128 Z" ${P}/></g>
 <path d="M24 50 H276 L268 57 H32 Z" ${H}/><path d="M182 128 V160 H168 V130 Z" ${H}/>
 <g fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"><path d="M70 70 H230 M108 96 H192"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="150" y="68">${t.all}</text><text x="150" y="92">${t.score}</text></g>
+<g ${T} font-size="10" text-anchor="middle"><text x="150" y="68">${t.all}</text><text x="150" y="92">${t.score}</text></g>
 ${[136,150,164].map(x=>`<circle cx="${x}" cy="176" r="5" fill="${G}"/>`).join("")}
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="198">${t.top}</text></g></svg>`;
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="150" y="198">${t.top}</text></g></svg>`;
 
 /* Weighted tender: a balance carrying cost, sustainability and quality */
 const scale=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -68,8 +68,8 @@ const scale=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><path d="M40 110 v-40 h40 v40" ${P}/><path d="M216 110 v-30 h24 v30" ${P}/><path d="M242 110 v-22 h20 v22" ${P}/></g>
 <path d="M40 70 h40 v7 h-40 Z M216 80 h24 v6 h-24 Z M242 88 h20 v5 h-20 Z" ${H}/>
 <g ${TC} font-size="18" text-anchor="middle"><text x="60" y="102">50</text><text x="228" y="104">30</text><text x="252" y="106">20</text></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="60" y="142">${t.c}</text><text x="227" y="142">${t.s}</text><text x="252" y="156">${t.q}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="22">${t.top}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="60" y="142">${t.c}</text><text x="227" y="142">${t.s}</text><text x="252" y="156">${t.q}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="150" y="22">${t.top}</text></g></svg>`;
 
 /* Four tools that work together */
 const kit=t=>{const X=[45,115,185,255];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -82,8 +82,8 @@ const kit=t=>{const X=[45,115,185,255];return `<svg viewBox="0 0 300 210" role="
 ${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<path d="M${(178+15*Math.cos(a)).toFixed(1)} ${(110+15*Math.sin(a)).toFixed(1)} L${(178+20*Math.cos(a)).toFixed(1)} ${(110+20*Math.sin(a)).toFixed(1)}" stroke="currentColor" stroke-width="3"/>`}).join("")}
 <g ${sw}><path d="M236 76 h32 l8 8 v44 h-40 Z" ${P}/><path d="M268 76 v8 h8"/></g>
 <g ${thin}><path d="M242 94 H268 M242 104 H264 M242 114 H268"/></g>
-<g ${T} font-size="8.5" text-anchor="middle">${[t.a,t.b,t.c,t.d].map((l,i)=>`<text x="${X[i]}" y="176">${l}</text>`).join("")}</g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle">${[t.a2,t.b2,t.c2,t.d2].map((l,i)=>`<text x="${X[i]}" y="192">${l}</text>`).join("")}</g></svg>`;};
+<g ${T} font-size="10" text-anchor="middle">${[t.a,t.b,t.c,t.d].map((l,i)=>`<text x="${X[i]}" y="176">${l}</text>`).join("")}</g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle">${[t.a2,t.b2,t.c2,t.d2].map((l,i)=>`<text x="${X[i]}" y="192">${l}</text>`).join("")}</g></svg>`;};
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{
  i26fake:BI(fake,{alt:"An ISO 26000 certificate struck through, a price tag beside it",a:"no such certificate",b:"for sale"},{alt:"Un certificat ISO 26000 barré, une étiquette de prix à côté",a:"ce certificat n’existe pas",b:"à vendre"}),

@@ -24,8 +24,8 @@ ${press(70)}
 <g transform="rotate(10 162 116)"><rect x="150" y="110" width="26" height="12" fill="${G}" opacity=".9"/></g>
 <g transform="translate(136 120) rotate(-90)"><path d="M-12 40 V14 c0 -4 6 -4 6 0 V2 c0 -4 6 -4 6 0 V0 c0 -4 6 -4 6 0 V4 c0 -4 6 -4 6 0 V28 c0 8 -6 12 -12 12 Z" style="fill:var(--engpaper,#FBF6EE)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></g>
 <g ${sw}><path d="M176 108 h30 v24 h-30"/></g><path d="M176 108 h30 v24 h-30 Z" ${H} opacity=".6"/>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="118" y="194">${t.press}</text><text x="40" y="78">${t.cur}</text><text x="196" y="152">${t.hand}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="40" y="94">${t.tape}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="118" y="194">${t.press}</text>${t.cur.split(" ").map((w,i)=>`<text x="36" y="${62+i*12}">${w}</text>`).join("")}<text x="246" y="152">${t.hand}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="36" y="${62+t.cur.split(" ").length*12}">${t.tape}</text></g></svg>`;
 
 /* A purchasing decision that ends in an injury */
 const chain=t=>{const X=[50,150,250];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -33,13 +33,13 @@ const chain=t=>{const X=[50,150,250];return `<svg viewBox="0 0 300 210" role="im
 <g fill="none" stroke="${G}" stroke-width="1.4"><path d="M80 100 H116"/><path d="M110 95 l7 5 l-7 5"/><path d="M180 100 H216"/><path d="M210 95 l7 5 l-7 5"/></g>
 ${X.map(x=>`<circle cx="${x}" cy="100" r="34" ${P} stroke="currentColor" stroke-width="1.3"/><path d="M${x} 100 m-34 0 a34 34 0 0 0 68 0 Z" ${H} opacity=".35"/>`).join("")}
 <g ${sw}><path d="M32 96 l18 -12 l20 6 l-18 12 Z" ${P}/><circle cx="62" cy="90" r="2.5"/></g>
-<text x="50" y="98" text-anchor="middle" ${T} font-size="9" transform="rotate(-14 50 95)">$</text>
+<text x="50" y="98" text-anchor="middle" ${T} font-size="10" transform="rotate(-14 50 95)">$</text>
 <g ${sw}><rect x="128" y="80" width="30" height="40" rx="2" ${P} transform="rotate(-18 143 100)"/><path d="M160 112 l8 -6 M164 118 l8 -4" stroke-width="1"/></g>
 <g ${sw}><path d="M236 122 V96 c0 -4 6 -4 6 0 V84 c0 -4 6 -4 6 0 V82 c0 -4 6 -4 6 0 V86 c0 -4 6 -4 6 0 V110 c0 8 -6 12 -12 12 Z" ${P}/></g>
 <rect x="241" y="80" width="7" height="12" rx="2" fill="${G}"/>
 <g ${TC} font-size="15" text-anchor="middle">${X.map((x,i)=>`<text x="${x}" y="52">${i+1}</text>`).join("")}</g>
-<g ${T} font-size="8.5" text-anchor="middle">${[t.a,t.b,t.c].map((l,i)=>`<text x="${X[i]}" y="156">${l}</text>`).join("")}</g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="190">${t.line}</text></g></svg>`;};
+<g ${T} font-size="10" text-anchor="middle">${[t.a,t.b,t.c].map((l,i)=>`<text x="${X[i]}" y="156">${l}</text>`).join("")}</g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="150" y="190">${t.line}</text></g></svg>`;};
 
 /* Lagging and leading: footprints behind, a lantern ahead */
 const lantern=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -50,8 +50,8 @@ const lantern=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M190 80 c4 6 8 6 12 0 c0 10 -12 14 -12 0" fill="${G}" opacity=".9"/>
 <path d="M208 80 L290 52 V150 L208 106 Z" fill="${G}" opacity=".1"/>
 <g fill="none" stroke="${G}" stroke-width=".9" opacity=".7"><path d="M212 84 L286 60 M212 94 L288 100 M212 102 L286 140"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="64" y="186">${t.lag}</text><text x="246" y="186">${t.lead}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="64" y="130">${t.lag2}</text><text x="246" y="172">${t.lead2}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="64" y="186">${t.lag}</text><text x="246" y="186">${t.lead}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="64" y="130">${t.lag2}</text><text x="246" y="172">${t.lead2}</text></g></svg>`;
 
 /* The zero-injury board, and the hand hidden under the bench */
 const board=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -59,15 +59,15 @@ const board=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><rect x="40" y="26" width="140" height="74" ${P}/><path d="M60 100 V178 M160 100 V178"/></g>
 <path d="M40 26 h140 v10 h-140 Z" ${H}/>
 <text x="110" y="72" text-anchor="middle" ${TC} font-size="34">0</text>
-<text x="110" y="90" text-anchor="middle" ${T} font-size="8.5">${t.days}</text>
+<text x="110" y="90" text-anchor="middle" ${T} font-size="10">${t.days}</text>
 <g ${sw}><path d="M190 130 h90 M196 130 V178 M274 130 V178"/></g>
 <path d="M190 130 h90 v6 h-90 Z" ${H}/>
 <g ${sw}><path d="M218 156 c-6 0 -10 4 -10 8 h26 c0 -4 -4 -8 -10 -8 Z" ${P}/></g>
 <rect x="216" y="152" width="14" height="8" rx="2" fill="${G}"/>
 <g ${sw}><path d="M248 98 h28 l-4 30 h-20 Z" ${P}/><path d="M256 98 v-8 h12 v8"/></g>
-<text x="262" y="118" text-anchor="middle" ${T} font-size="9">$</text>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="110" y="196">${t.sign}</text><text x="236" y="196">${t.hid}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="262" y="86">${t.bonus}</text></g></svg>`;
+<text x="262" y="118" text-anchor="middle" ${T} font-size="10">$</text>
+<g ${T} font-size="10" text-anchor="middle"><text x="110" y="196">${t.sign}</text><text x="236" y="196">${t.hid}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="262" y="86">${t.bonus}</text></g></svg>`;
 
 /* Contractors: permit to work and the lockout padlock */
 const permit=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -83,7 +83,7 @@ ${[62,76,90,104].map(y=>`<path d="M104 ${y-4} l3 3 l6 -7" fill="none" stroke="${
 <rect x="204" y="112" width="32" height="26" rx="3" fill="${G}" opacity=".9"/>
 <circle cx="220" cy="124" r="3" fill="#FBF6EE"/>
 <g ${sw}><path d="M220 138 V152"/><rect x="206" y="152" width="28" height="16" rx="1" ${P}/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="86" y="180">${t.p}</text><text x="220" y="186">${t.l}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="86" y="180">${t.p}</text><text x="220" y="186">${t.l}</text></g></svg>`;
 
 /* Heat near the furnace: insulation, extraction, shade */
 const heat=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -97,9 +97,9 @@ const heat=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M178 110 h88 l-10 -16 h-68 Z" ${H}/>
 <path d="M196 110 L176 170 H286 L266 110 Z" fill="${G}" opacity=".08"/>
 <g ${sw}><rect x="214" y="132" width="20" height="30" rx="2" ${P}/><circle cx="224" cy="128" r="5" fill="currentColor" opacity=".35"/></g>
-<text x="224" y="152" text-anchor="middle" ${T} font-size="7" fill="${G}">°C</text>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="70" y="188">${t.ins}</text><text x="156" y="72">${t.ext}</text><text x="231" y="188">${t.shade}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="224" y="86">${t.wbgt}</text></g></svg>`;
+<text x="224" y="152" text-anchor="middle" ${T} font-size="10" fill="${G}">°C</text>
+<g ${T} font-size="10" text-anchor="middle"><text x="70" y="188">${t.ins}</text><text x="156" y="72">${t.ext}</text><text x="231" y="188">${t.shade}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="224" y="86">${t.wbgt}</text></g></svg>`;
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{
  i45curtain:BI(curtain,{alt:"A stamping press whose light curtain is taped over, a hand reaching into the die area",press:"press 4",cur:"light curtain",tape:"taped over",hand:"hand in die"},{alt:"Une presse dont le rideau lumineux est neutralisé au ruban, une main dans la zone de l’outil",press:"presse 4",cur:"rideau lumineux",tape:"scotché",hand:"main dans l’outil"}),

@@ -12,23 +12,23 @@ const BI=(f,en,fr)=>({en:f(en),fr:f(fr)});
 const thin='fill="none" stroke="currentColor" stroke-width=".8"';
 
 /* Where the energy goes: one supply splitting into four streams */
-const flows=t=>{const S=[[41,t.a],[22,t.b],[18,t.c],[12,t.d]];let sy=52,ey=30,o="";S.forEach(([v,l],i)=>{const w=v*1.05,s0=sy+w/2,e0=ey+w/2;o+=`<path d="M78 ${s0.toFixed(1)} C130 ${s0.toFixed(1)} 140 ${e0.toFixed(1)} 186 ${e0.toFixed(1)}" fill="none" stroke="currentColor" stroke-width="${w.toFixed(1)}" opacity="${i==0?.3:.17}"/><path d="M186 ${e0.toFixed(1)} H194" stroke="${G}" stroke-width="${w.toFixed(1)}"/><text x="202" y="${(e0-1).toFixed(1)}" ${TC} font-size="12">${v} %</text><text x="202" y="${(e0+10).toFixed(1)}" ${T} font-size="8.5">${l}</text>`;sy+=w;ey+=w+16;});
+const flows=t=>{const S=[[41,t.a],[22,t.b],[18,t.c],[12,t.d]];let sy=52,ey=30,o="";S.forEach(([v,l],i)=>{const w=v*1.05,s0=sy+w/2,e0=ey+w/2;o+=`<path d="M78 ${s0.toFixed(1)} C130 ${s0.toFixed(1)} 140 ${e0.toFixed(1)} 186 ${e0.toFixed(1)}" fill="none" stroke="currentColor" stroke-width="${w.toFixed(1)}" opacity="${i==0?.3:.17}"/><path d="M186 ${e0.toFixed(1)} H194" stroke="${G}" stroke-width="${w.toFixed(1)}"/><text x="202" y="${(e0-1).toFixed(1)}" ${TC} font-size="12">${v} %</text><text x="202" y="${(e0+10).toFixed(1)}" ${T} font-size="10">${l}</text>`;sy+=w;ey+=w+16;});
 return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <rect x="70" y="52" width="10" height="${(93*1.05).toFixed(1)}" ${H}/>
 <g ${sw}><rect x="18" y="80" width="44" height="44" rx="3" ${P}/><circle cx="40" cy="98" r="11"/><path d="M40 98 l6 -6"/><path d="M62 102 H70"/></g>
-<text x="40" y="140" text-anchor="middle" ${T} font-size="8.5">${t.meter}</text>
+<text x="40" y="140" text-anchor="middle" ${T} font-size="10">${t.meter}</text>
 ${o}</svg>`;};
 
 /* Pareto: a few uses make most of the total */
 const pareto=t=>{const V=[3600,2300,1900,1000,700],tot=V.reduce((a,b)=>a+b),L=[t.a,t.b,t.c,"",""];let cum=0,pts=[];
-const bars=V.map((v,i)=>{const h=v/3600*110,x=40+i*44;cum+=v;pts.push([x+16,160-cum/tot*130]);return `<rect x="${x}" y="${160-h}" width="32" height="${h}" ${P} stroke="currentColor" stroke-width="1.3"/><path d="M${x+24} ${160-h} h8 v${h} h-8 Z" ${H}/>${L[i]?`<text x="${x+16}" y="176" text-anchor="middle" ${T} font-size="8.5">${L[i]}</text>`:""}`}).join("");
+const bars=V.map((v,i)=>{const h=v/3600*110,x=40+i*44;cum+=v;pts.push([x+16,160-cum/tot*130]);return `<rect x="${x}" y="${160-h}" width="32" height="${h}" ${P} stroke="currentColor" stroke-width="1.3"/><path d="M${x+24} ${160-h} h8 v${h} h-8 Z" ${H}/>${L[i]?`<text x="${x+16}" y="176" text-anchor="middle" ${T} font-size="10">${L[i]}</text>`:""}`}).join("");
 return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M30 160 H270 M30 160 V26" ${sw}/>${bars}
 <path d="M30 ${(160-.8*130).toFixed(1)} H270" stroke="${G}" stroke-width="1" stroke-dasharray="4 3"/>
 <polyline points="${pts.map(p=>p.join(" ")).join(" ")}" fill="none" stroke="${G}" stroke-width="1.6"/>
 ${pts.map(([x,y])=>`<circle cx="${x}" cy="${y.toFixed(1)}" r="2.6" fill="${G}"/>`).join("")}
 <text x="268" y="${(160-.8*130-6).toFixed(1)}" text-anchor="end" ${TC} font-size="13">80 %</text>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="198">${t.line}</text></g></svg>`;};
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="150" y="198">${t.line}</text></g></svg>`;};
 
 /* Regression: energy against its relevant variable */
 const regress=t=>{const pts=[[60,140],[78,128],[92,132],[108,112],[124,116],[140,98],[156,102],[172,84],[188,88],[204,70],[222,74],[238,58]];
@@ -39,9 +39,9 @@ return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M48 148 L258 52 L258 66 L48 162 Z M48 148 L258 52 L258 38 L48 134 Z" fill="${G}" opacity=".08"/>
 ${pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" ${P} stroke="currentColor" stroke-width="1.2"/>`).join("")}
 <circle cx="214" cy="104" r="4" fill="currentColor"/><path d="M214 100 V75" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="155" y="184">${t.x}</text><text x="236" y="120">${t.now}</text></g>
-<g ${T} font-size="8.5" transform="rotate(-90 28 94)"><text x="28" y="94" text-anchor="middle">${t.y}</text></g>
-<g ${T} font-size="8.5" fill="${G}"><text x="92" y="48">${t.model}</text></g></svg>`;};
+<g ${T} font-size="10" text-anchor="middle"><text x="155" y="184">${t.x}</text><text x="236" y="120">${t.now}</text></g>
+<g ${T} font-size="10" transform="rotate(-90 28 94)"><text x="28" y="94" text-anchor="middle">${t.y}</text></g>
+<g ${T} font-size="10" fill="${G}"><text x="92" y="48">${t.model}</text></g></svg>`;};
 
 /* The weekend leak, heard by the guard */
 const leak=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -54,8 +54,8 @@ const leak=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M232 120 L120 60 L118 74 L230 128 Z" fill="${G}" opacity=".12"/>
 <g ${sw}><path d="M230 120 l14 -6 l6 12 l-14 6 Z" ${P}/></g>
 <g ${sw}><circle cx="258" cy="98" r="9"/><path d="M240 176 V138 a18 18 0 0 1 36 0 V176"/><path d="M248 126 l-6 0"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="104" y="104">${t.leak}</text><text x="258" y="194">${t.guard}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="96" y="160">${t.wk}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="104" y="104">${t.leak}</text><text x="258" y="194">${t.guard}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="96" y="160">${t.wk}</text></g></svg>`;
 
 /* Measurement and verification: adjusted baseline against actual */
 const mv=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -65,9 +65,9 @@ const mv=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g fill="none" stroke="currentColor" stroke-width=".7" opacity=".6">${[60,80,100,120,140].map(y=>`<path d="M70 ${y} H108"/>`).join("")}${[96,116,136].map(y=>`<path d="M182 ${y} H220"/>`).join("")}</g>
 <path d="M122 40 H246 M246 40 V76 M240 40 V76" fill="none" stroke="${G}" stroke-width="1.2" stroke-dasharray="4 3"/>
 <path d="M246 40 V76" stroke="${G}" stroke-width="3"/>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="94" y="186">${t.base}</text><text x="206" y="186">${t.act}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="270" y="56">${t.sav.split(" ")[0]}</text><text x="270" y="67">${t.sav.split(" ").slice(1).join(" ")}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="94" y="30">${t.same}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="94" y="186">${t.base}</text><text x="206" y="186">${t.act}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="262" y="92">${t.sav.split(" ")[0]}</text><text x="262" y="103">${t.sav.split(" ").slice(1).join(" ")}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="94" y="30">${t.same}</text></g></svg>`;
 
 /* Correction and corrective action: the idling oven and the automatic standby */
 const oven=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -81,8 +81,8 @@ const oven=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><rect x="196" y="36" width="56" height="26" rx="3" ${P}/><circle cx="214" cy="49" r="6"/></g>
 <path d="M214 49 V44 M214 49 h4" stroke="currentColor" stroke-width="1"/>
 <circle cx="238" cy="49" r="4" fill="${G}"/>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="76" y="186">${t.a}</text><text x="224" y="186">${t.b}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="76" y="30">${t.a2}</text><text x="224" y="30">${t.b2}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="76" y="186">${t.a}</text><text x="224" y="186">${t.b}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="76" y="30">${t.a2}</text><text x="224" y="30">${t.b2}</text></g></svg>`;
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{
  i50flows:BI(flows,{alt:"One energy supply splitting into four streams: ovens, compressed air, motors, lighting",meter:"site meters",a:"paint ovens",b:"compressed air",c:"presses, motors",d:"lighting, HVAC"},{alt:"Une alimentation qui se divise en quatre flux : fours, air comprimé, moteurs, éclairage",meter:"compteurs",a:"fours peinture",b:"air comprimé",c:"presses, moteurs",d:"éclairage, CVC"}),

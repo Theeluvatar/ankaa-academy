@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · ISO track drawings: 8 courses merged (PRs #6 to #13), labels enlarged
+
+**Author**: Sicypher (drawings) and Brahim's session (audit, fixes, merge)
+**Commit(s)**: the merges of `work/sicypher-i26`, `-i28`, `-i31`, `-i37`, `-i45`, `-i50`, `-i53`, `-ic`, plus the commit that adds this entry
+**What changed**: the 8 remaining ISO-track courses get their engraved drawings and key-figure screens (i26 6+2, i28 7+1, i31 7+1, i37 6+1, i45 6+1, i50 6+2, i53 6+1, ic 6+2). Labels inside the drawings raised from 7 to 8.5 to 10 (about 10 px on a phone). Six drawings adjusted so the larger labels no longer collide: i31 register boxes wider; i37 top boxes wider, "direct access" moved off the dashed line; i45 curtain label stacked, "hand in die" moved clear of the hand; i50 "verified saving" moved inside the frame; i53 steps taller, "local incomes" on two lines; ic valve label moved off the stem, "factory gate" kept inside the frame, top block wider. All 8 script lines kept in `index.html` (the branches conflicted there and in this log).
+**Why**: Brahim, 18 Dec: "Adjust and correct what should be then and once done you merge".
+**Where to look**: any ISO course from i26 to ic; the drawings are on the slides of the first lesson of each module.
+**Tested**: check-content 57 courses 0 problems; test-lessons all 8 OK; check-case-order 0; check-fit 0 problems EN and FR at 411 x 760; every drawing looked at on screen, EN day and FR night.
+**Uncertain / limits**: i0 and i14 (merged earlier) still use the smaller labels; not changed here.
+**Status**: merged into staging; not live until the next release.
+
 ## 2026-12-17 · Carbon standards (ISO 14064, 14067, 14068) (ic): 6 engravings and 2 key-figure screens
 
 **Author**: Sicypher (contributor, Claude session)

@@ -21,17 +21,17 @@ const target=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 ${arrow(120,100,176,100,"currentColor")}
 ${arrow(120,100,212,58,G)}${arrow(120,100,214,150,G)}
 <path d="M120 100 C126 92 132 92 136 100 C140 108 146 108 152 100" fill="none" stroke="currentColor" stroke-width=".9" opacity=".7"/>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="190" y="184">${t.obj}</text><text x="70" y="88">${t.unc}</text></g>
-<g ${T} font-size="8.5" fill="${G}"><text x="218" y="48">${t.up}</text><text x="220" y="164">${t.down}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="190" y="184">${t.obj}</text><text x="70" y="88">${t.unc}</text></g>
+<g ${T} font-size="10" fill="${G}"><text x="218" y="48">${t.up}</text><text x="220" y="164">${t.down}</text></g></svg>`;
 
 /* Appetite set per objective: two dials */
 const dials=t=>{const D=(cx,ang,lab,lab2)=>{const a=Math.PI*(1-ang),x=(cx+42*Math.cos(a)).toFixed(1),y=(118-42*Math.sin(a)).toFixed(1);return `<g ${sw}><path d="M${cx-54} 118 A54 54 0 0 1 ${cx+54} 118" ${P}/><path d="M${cx-54} 118 H${cx+54}"/></g>
 <path d="M${cx-54} 118 A54 54 0 0 1 ${cx-38.2} 79.8 L${cx} 118 Z" fill="${G}" opacity=".25"/>
 <g ${thin}>${Array.from({length:9},(_,i)=>{const b=Math.PI*(1-i/8);return `<path d="M${(cx+46*Math.cos(b)).toFixed(1)} ${(118-46*Math.sin(b)).toFixed(1)} L${(cx+54*Math.cos(b)).toFixed(1)} ${(118-54*Math.sin(b)).toFixed(1)}"/>`}).join("")}</g>
 <path d="M${cx} 118 L${x} ${y}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="${cx}" cy="118" r="4" fill="currentColor"/>
-<text x="${cx}" y="146" text-anchor="middle" ${T} font-size="8.5">${lab}</text><text x="${cx}" y="162" text-anchor="middle" ${T} font-size="8.5" fill="${G}">${lab2}</text>`;};
+<text x="${cx}" y="146" text-anchor="middle" ${T} font-size="10">${lab}</text><text x="${cx}" y="162" text-anchor="middle" ${T} font-size="10" fill="${G}">${lab2}</text>`;};
 return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">${D(80,.08,t.a,t.a2)}${D(220,.62,t.b,t.b2)}
-<g ${T} font-size="8.5" text-anchor="middle"><text x="150" y="194">${t.line}</text></g></svg>`;};
+<g ${T} font-size="10" text-anchor="middle"><text x="150" y="194">${t.line}</text></g></svg>`;};
 
 /* Bow-tie: causes, the event, consequences */
 const bowtie=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -41,8 +41,8 @@ const bowtie=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 ${[[70,76],[70,124],[230,76],[230,124]].map(([x,y])=>`<rect x="${x-4}" y="${y-14}" width="8" height="28" rx="1" fill="${G}"/>`).join("")}
 <circle cx="150" cy="100" r="22" ${P} stroke="currentColor" stroke-width="1.6"/>
 <g ${sw}><path d="M140 108 V96 l6 -5 v5 l6 -5 v5 l6 -5 V108 Z"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="44" y="30">${t.c}</text><text x="256" y="30">${t.q}</text><text x="150" y="140">${t.ev}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="70" y="186">${t.pr}</text><text x="230" y="186">${t.rec}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="44" y="30">${t.c}</text><text x="256" y="30">${t.q}</text><text x="150" y="140">${t.ev}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="70" y="186">${t.pr}</text><text x="230" y="186">${t.rec}</text></g></svg>`;
 
 /* Workshops: the loudest voice versus scores written first */
 const bias=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -54,7 +54,7 @@ const bias=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g fill="none" stroke="${G}" stroke-width="1.3" stroke-linecap="round"><path d="M110 50 q6 12 0 24 M118 44 q9 18 0 36"/></g>
 <g ${sw}>${[[176,64],[214,58],[252,66],[190,110],[232,108]].map(([x,y],i)=>`<g transform="rotate(${[-6,4,-3,5,-4][i]} ${x+14} ${y+18})"><path d="M${x} ${y} h28 v36 h-28 Z" ${P}/><path d="M${x+6} ${y+12} h16 M${x+6} ${y+20} h12" stroke-width=".8"/></g>`).join("")}</g>
 <g ${TC} font-size="13">${[[183,96,"3"],[221,90,"4"],[259,98,"3"],[197,142,"2"],[239,140,"4"]].map(([x,y,n])=>`<text x="${x}" y="${y}">${n}</text>`).join("")}</g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="76" y="182">${t.loud}</text><text x="226" y="182">${t.anon}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="76" y="182">${t.loud}</text><text x="226" y="182">${t.anon}</text></g></svg>`;
 
 /* Physical climate risks at Cordova: heat, drought, flood */
 const climate=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -68,25 +68,25 @@ const climate=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g fill="none" stroke="currentColor" stroke-width="1"><path d="M210 134 C230 128 250 140 288 132"/><path d="M210 146 C230 140 252 152 288 144"/></g>
 <path d="M210 134 C230 128 250 140 288 132 V160 H210 Z" ${H} opacity=".5"/>
 <g ${sw}><rect x="230" y="112" width="26" height="14" ${P}/><path d="M256 116 h8 l5 6 v4 h-13"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="56" y="184">${t.heat}</text><text x="151" y="184">${t.dry}</text><text x="249" y="184">${t.flood}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="56" y="184">${t.heat}</text><text x="151" y="184">${t.dry}</text><text x="249" y="184">${t.flood}</text></g></svg>`;
 
 /* Three registers become one */
 const registers=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
-${[[22,32,t.q],[22,82,t.e],[22,132,t.s]].map(([x,y,l])=>`<g ${sw}><rect x="${x}" y="${y}" width="76" height="40" rx="2" ${P}/><path d="M${x+8} ${y} V${y+40}" stroke-width=".9"/></g><path d="M${x} ${y} h8 v40 h-8 Z" ${H}/><text x="${x+43}" y="${y+24}" text-anchor="middle" ${T} font-size="8.5">${l}</text>`).join("")}
-<g fill="none" stroke="${G}" stroke-width="1.3"><path d="M100 52 C140 52 150 100 176 100 M100 102 H176 M100 152 C140 152 150 100 176 100"/></g>
+${[[22,32,t.q],[22,82,t.e],[22,132,t.s]].map(([x,y,l])=>`<g ${sw}><rect x="${x}" y="${y}" width="84" height="40" rx="2" ${P}/><path d="M${x+8} ${y} V${y+40}" stroke-width=".9"/></g><path d="M${x} ${y} h8 v40 h-8 Z" ${H}/><text x="${x+47}" y="${y+24}" text-anchor="middle" ${T} font-size="9">${l}</text>`).join("")}
+<g fill="none" stroke="${G}" stroke-width="1.3"><path d="M108 52 C144 52 150 100 176 100 M108 102 H176 M108 152 C144 152 150 100 176 100"/></g>
 ${arrow(168,100,184,100,G)}
 <g ${sw}><path d="M190 46 h88 v108 h-88 Z" ${P}/><path d="M198 46 V154"/></g>
 <path d="M190 46 h8 v108 h-8 Z" ${H}/>
 <g ${thin}>${[70,86,102,118,134].map(y=>`<path d="M206 ${y} H270"/>`).join("")}</g>
 <path d="M232 108 l7 -10 l7 10" fill="none" stroke="${G}" stroke-width="1.6" stroke-linecap="round"/>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="234" y="36">${t.one}</text><text x="234" y="176">${t.obj}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="234" y="36">${t.one}</text><text x="234" y="176">${t.obj}</text></g></svg>`;
 
 /* The three lines under the governing body */
 const lines=t=>{const W=[[38,t.l1],[118,t.l2],[198,t.l3]];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M10 170 H290" ${sw}/>
 <g ${sw}><path d="M60 50 H240 l-8 -14 H68 Z" ${P}/></g><path d="M60 50 H240 l-8 -14 H68 Z" ${H} opacity=".6"/>
-<text x="150" y="28" text-anchor="middle" ${T} font-size="8.5">${t.board}</text>
-${W.map(([x,l],i)=>`<g ${sw}><rect x="${x}" y="${78+i*10}" width="64" height="${92-i*10}" ${P}/></g><g ${thin} opacity=".7">${Array.from({length:Math.floor((92-i*10)/12)},(_,k)=>`<path d="M${x} ${90+i*10+k*12} H${x+64}"/>`).join("")}</g><path d="M${x+52} ${78+i*10} h12 v${92-i*10} h-12 Z" ${H}/><text x="${x+32}" y="${70+i*10}" text-anchor="middle" ${TC} font-size="15">${i+1}</text><text x="${x+32}" y="188" text-anchor="middle" ${T} font-size="8.5">${l}</text>`).join("")}
+<text x="150" y="28" text-anchor="middle" ${T} font-size="10">${t.board}</text>
+${W.map(([x,l],i)=>`<g ${sw}><rect x="${x}" y="${78+i*10}" width="64" height="${92-i*10}" ${P}/></g><g ${thin} opacity=".7">${Array.from({length:Math.floor((92-i*10)/12)},(_,k)=>`<path d="M${x} ${90+i*10+k*12} H${x+64}"/>`).join("")}</g><path d="M${x+52} ${78+i*10} h12 v${92-i*10} h-12 Z" ${H}/><text x="${x+32}" y="${70+i*10}" text-anchor="middle" ${TC} font-size="15">${i+1}</text><text x="${x+32}" y="188" text-anchor="middle" ${T} font-size="10">${l}</text>`).join("")}
 <g fill="none" stroke="${G}" stroke-width="1" stroke-dasharray="3 3"><path d="M70 56 V60 M150 56 V66 M230 56 V76"/></g></svg>`;};
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{

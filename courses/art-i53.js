@@ -21,7 +21,7 @@ ${N.map((n,i)=>{const x=26+(i%4)*44,y=30+(i/4|0)*42;return `<rect x="${x}" y="${
 <g ${sw}><path d="M222 112 h22 l6 6 h32 v58 h-60 Z" ${P}/></g>
 <path d="M222 124 h60" ${thin}/>
 <text x="252" y="156" text-anchor="middle" ${TC} font-size="18">∅</text>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="108" y="194">${t.tiles}</text><text x="252" y="194">${t.ev}</text></g></svg>`;};
+<g ${T} font-size="10" text-anchor="middle"><text x="108" y="194">${t.tiles}</text><text x="252" y="194">${t.ev}</text></g></svg>`;};
 
 /* The value chain, from mill to end of life */
 const chain=t=>{const X=[40,113,186,259],L=[t.a,t.b,t.c,t.d];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -32,8 +32,8 @@ ${X.map((x,i)=>`<circle cx="${x}" cy="100" r="28" ${P} stroke="currentColor" str
 <g ${sw}><path d="M100 112 V96 l8 -6 v6 l8 -6 v6 l8 -6 V112"/></g>
 <g ${sw}><rect x="172" y="92" width="20" height="14"/><path d="M192 96 h8 l4 5 v5 h-12"/><circle cx="178" cy="108" r="3"/><circle cx="198" cy="108" r="3"/></g>
 <g ${sw}><path d="M248 90 h22 l-2 22 h-18 Z"/><path d="M252 96 l6 6 l6 -6" stroke-width="1"/></g>
-<g ${T} font-size="8.5" text-anchor="middle">${L.map((l,i)=>`<text x="${X[i]}" y="150">${l}</text>`).join("")}</g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="186">${t.line}</text></g></svg>`;};
+<g ${T} font-size="10" text-anchor="middle">${L.map((l,i)=>`<text x="${X[i]}" y="150">${l}</text>`).join("")}</g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="150" y="186">${t.line}</text></g></svg>`;};
 
 /* Trade-off: saving water costs electricity */
 const seesaw=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -43,14 +43,14 @@ const seesaw=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><path d="M70 110 c0 -14 12 -26 14 -40 c2 14 14 26 14 40 a14 14 0 0 1 -28 0 Z" ${P}/></g>
 <path d="M76 110 a8 8 0 0 0 16 0" fill="none" stroke="currentColor" stroke-width=".9"/>
 <g ${sw}><path d="M220 140 L232 112 h-10 l14 -28 l-4 22 h10 L226 140 Z" fill="${G}" stroke="${G}"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="84" y="150">${t.w}</text><text x="232" y="186">${t.e}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="30">${t.line}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="84" y="150">${t.w}</text><text x="232" y="186">${t.e}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="150" y="30">${t.line}</text></g></svg>`;
 
 /* From money spent to change in people’s lives: four steps */
 const stairs=t=>{const S=[[14,t.i,t.i2],[84,t.o,t.o2],[154,t.c,t.c2],[224,t.m,t.m2]];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M10 172 H290" ${sw}/>
-${S.map(([x,l,l2],i)=>{const h=34+i*30;return `<g ${sw}><rect x="${x}" y="${172-h}" width="68" height="${h}" ${P}/></g><path d="M${x+60} ${172-h} h8 v${h} h-8 Z" ${H}/><text x="${x+30}" y="${172-h+18}" text-anchor="middle" ${T} font-size="8.5">${l}</text><text x="${x+30}" y="${172-h+32}" text-anchor="middle" ${T} font-size="8.5" fill="${G}">${l2}</text>`}).join("")}
-<g ${T} font-size="8.5" text-anchor="middle"><text x="150" y="192">${t.line}</text></g></svg>`;};
+${S.map(([x,l,l2],i)=>{const h=42+i*28;return `<g ${sw}><rect x="${x}" y="${172-h}" width="68" height="${h}" ${P}/></g><path d="M${x+60} ${172-h} h8 v${h} h-8 Z" ${H}/><text x="${x+30}" y="${172-h+16}" text-anchor="middle" ${T} font-size="10">${l}</text>${(l2.length>11&&l2.includes(" ")?[l2.slice(0,l2.indexOf(" ")),l2.slice(l2.indexOf(" ")+1)]:[l2]).map((w,j)=>`<text x="${x+30}" y="${172-h+30+j*11}" text-anchor="middle" ${T} font-size="10" fill="${G}">${w}</text>`).join("")}`}).join("")}
+<g ${T} font-size="10" text-anchor="middle"><text x="150" y="192">${t.line}</text></g></svg>`;};
 
 /* Data quality: a meter read versus an average estimated */
 const data=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -62,8 +62,8 @@ const data=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><path d="M186 140 h80 M226 140 V70 M194 76 h64"/><path d="M196 76 l-12 28 h24 Z M256 76 l-12 28 h24 Z"/></g>
 <path d="M184 104 h24 l-3 6 h-18 Z M244 104 h24 l-3 6 h-18 Z" ${H}/>
 <text x="226" y="60" text-anchor="middle" ${TC} font-size="18">≈</text>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="76" y="172">${t.m}</text><text x="226" y="172">${t.e}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="76" y="188">${t.m2}</text><text x="226" y="188">${t.e2}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="76" y="172">${t.m}</text><text x="226" y="172">${t.e}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="76" y="188">${t.m2}</text><text x="226" y="188">${t.e2}</text></g></svg>`;
 
 /* How the pieces fit: manage, disclose, assure */
 const fit=t=>{const X=[52,150,248];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -75,8 +75,8 @@ ${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<path d="M${(46+16*Math.
 <g ${thin}><path d="M136 92 H164 M136 102 H160 M136 112 H164 M136 122 H156"/></g>
 <g ${sw}><circle cx="242" cy="98" r="18" ${P}/><path d="M255 111 L272 132" stroke-width="3"/></g>
 <path d="M234 98 l6 6 l10 -12" fill="none" stroke="${G}" stroke-width="1.6"/>
-<g ${T} font-size="8.5" text-anchor="middle">${[t.a,t.b,t.c].map((l,i)=>`<text x="${X[i]}" y="172">${l}</text>`).join("")}</g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle">${[t.a2,t.b2,t.c2].map((l,i)=>`<text x="${X[i]}" y="188">${l}</text>`).join("")}</g></svg>`;};
+<g ${T} font-size="10" text-anchor="middle">${[t.a,t.b,t.c].map((l,i)=>`<text x="${X[i]}" y="172">${l}</text>`).join("")}</g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle">${[t.a2,t.b2,t.c2].map((l,i)=>`<text x="${X[i]}" y="188">${l}</text>`).join("")}</g></svg>`;};
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{
  i53wall:BI(wall,{alt:"A wall of eleven goal tiles beside an empty evidence folder",tiles:"eleven goals claimed",ev:"evidence"},{alt:"Un mur de onze carreaux d’objectifs à côté d’un dossier de preuves vide",tiles:"onze objectifs affichés",ev:"preuves"}),

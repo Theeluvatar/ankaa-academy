@@ -18,22 +18,22 @@ const booth=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><path d="M150 172 V54 H284 V172"/><path d="M142 54 H292 l-10 -18 H152 Z" ${P}/><rect x="176" y="76" width="82" height="52" ${P}/><path d="M168 128 H266 V138 H168 Z"/></g>
 <path d="M142 54 H292 l-10 -18 H152 Z" ${H}/><path d="M168 128 H266 V138 H168 Z" ${H}/>
 <g ${sw}><path d="M217 76 V128"/></g>
-<text x="217" y="50" text-anchor="middle" ${T} font-size="8.5">${t.cust}</text>
+<text x="217" y="50" text-anchor="middle" ${T} font-size="10">${t.cust}</text>
 <g ${sw}><path d="M20 120 h60 l14 -10 h30 l6 10 h12 v36 h-122 Z" ${P}/><circle cx="44" cy="158" r="10" ${P}/><circle cx="112" cy="158" r="10" ${P}/></g>
 <path d="M20 120 h60 v36 h-60 Z" ${H} opacity=".6"/>
 ${env(178,100,30,20,'transform="rotate(-10 193 110)"')}
 <path d="M208 104 C214 100 222 102 228 108" fill="none" stroke="currentColor" stroke-width="1.1"/>
 <g fill="none" stroke="${G}" stroke-width="2" stroke-linecap="round"><circle cx="193" cy="110" r="22"/><path d="M178 95 L208 125"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="193" y="160">${t.fee}</text><text x="70" y="190">${t.load}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="193" y="190">${t.no}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="193" y="160">${t.fee}</text><text x="70" y="190">${t.load}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="193" y="190">${t.no}</text></g></svg>`;
 
 /* Independence: the compliance function reports straight to the board */
 const chart=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
-${[[110,24,80,t.board],[110,82,80,t.ceo],[22,146,76,t.buy],[112,146,76,t.prod],[202,146,76,t.comp]].map(([x,y,w,l],i)=>`<g ${sw}><rect x="${x}" y="${y}" width="${w}" height="30" rx="2" ${P} ${i==4?`stroke="${G}" stroke-width="1.8"`:""}/></g><path d="M${x} ${y+24} h${w} v6 h-${w} Z" ${H} opacity=".6"/><text x="${x+w/2}" y="${y+18}" text-anchor="middle" ${T} font-size="8.5">${l}</text>`).join("")}
+${[[100,24,100,t.board],[100,82,100,t.ceo],[22,146,76,t.buy],[112,146,76,t.prod],[202,146,76,t.comp]].map(([x,y,w,l],i)=>`<g ${sw}><rect x="${x}" y="${y}" width="${w}" height="30" rx="2" ${P} ${i==4?`stroke="${G}" stroke-width="1.8"`:""}/></g><path d="M${x} ${y+24} h${w} v6 h-${w} Z" ${H} opacity=".6"/><text x="${x+w/2}" y="${y+18}" text-anchor="middle" ${T} font-size="10">${l}</text>`).join("")}
 <g ${sw}><path d="M150 54 V82 M150 112 V128 H60 V146 M150 128 V146 M150 128 H240 V146"/></g>
-<path d="M260 146 V40 H190" fill="none" stroke="${G}" stroke-width="1.8" stroke-dasharray="6 4"/>
-<path d="M196 35 l-7 5 l7 5" fill="none" stroke="${G}" stroke-width="1.8" stroke-linecap="round"/>
-<g ${T} font-size="8.5" fill="${G}"><text x="214" y="70">${t.direct}</text></g></svg>`;
+<path d="M260 146 V40 H200" fill="none" stroke="${G}" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path d="M206 35 l-7 5 l7 5" fill="none" stroke="${G}" stroke-width="1.8" stroke-linecap="round"/>
+<g ${T} font-size="10" fill="${G}"><text x="252" y="72" text-anchor="end">${t.direct}</text></g></svg>`;
 
 /* Gifts: a value limit and a register */
 const gifts=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -42,13 +42,13 @@ const gifts=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M28 80 h96 v6 h-96 Z M34 98 h84 v10 h-84 Z" ${H} opacity=".6"/>
 <g ${sw}><path d="M118 112 l22 -10 l14 12 l-22 10 Z" ${P}/><circle cx="146" cy="113" r="2.5"/></g>
 <path d="M118 112 C110 110 104 104 108 98" fill="none" stroke="currentColor" stroke-width=".9"/>
-<text x="134" y="118" text-anchor="middle" ${T} font-size="8.5" transform="rotate(-22 134 115)">$</text>
+<text x="134" y="118" text-anchor="middle" ${T} font-size="10" transform="rotate(-22 134 115)">$</text>
 <g ${sw}><path d="M180 70 h90 v98 h-90 Z" ${P}/><path d="M188 70 V168"/></g>
 <path d="M180 70 h8 v98 h-8 Z" ${H}/>
 <g ${thin}>${[90,104,118,132,146].map(y=>`<path d="M196 ${y} H262"/>`).join("")}</g>
 <path d="M240 102 l4 4 l8 -9 M240 130 l4 4 l8 -9" fill="none" stroke="${G}" stroke-width="1.5" stroke-linecap="round"/>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="76" y="188">${t.gift}</text><text x="225" y="188">${t.reg}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="140" y="44">${t.lim}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="76" y="188">${t.gift}</text><text x="225" y="188">${t.reg}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="140" y="44">${t.lim}</text></g></svg>`;
 
 /* Speaking up: an unsigned letter, protected */
 const speak=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -60,7 +60,7 @@ const speak=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><path d="M196 54 h68 v26 c0 38 -20 58 -34 66 c-14 -8 -34 -28 -34 -66 Z" ${P}/></g>
 <path d="M196 54 h34 v92 c-14 -8 -34 -28 -34 -66 Z" ${H} opacity=".6"/>
 <g ${sw}><rect x="218" y="88" width="24" height="18" rx="2"/><path d="M222 88 v-6 a8 8 0 0 1 16 0 v6"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="92" y="186">${t.rep}</text><text x="230" y="174">${t.prot}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="92" y="186">${t.rep}</text><text x="230" y="174">${t.prot}</text></g></svg>`;
 
 /* Separation of duties: order, approve, pay at three desks */
 const duties=t=>{const X=[52,150,248];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -72,8 +72,8 @@ ${X.map((x,i)=>`<g ${sw}><path d="M${x-34} 120 h68 M${x-30} 120 V158 M${x+30} 12
 <g ${sw}><rect x="226" y="94" width="44" height="26" rx="2" ${P}/><circle cx="248" cy="107" r="7"/></g>
 <path d="M226 94 h44 v6 h-44 Z" ${H} opacity=".6"/>
 <g ${TC} font-size="15" text-anchor="middle">${X.map((x,i)=>`<text x="${x}" y="70">${i+1}</text>`).join("")}</g>
-<g ${T} font-size="8.5" text-anchor="middle">${[t.o,t.a,t.p].map((l,i)=>`<text x="${X[i]}" y="178">${l}</text>`).join("")}</g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="198">${t.line}</text></g></svg>`;};
+<g ${T} font-size="10" text-anchor="middle">${[t.o,t.a,t.p].map((l,i)=>`<text x="${X[i]}" y="178">${l}</text>`).join("")}</g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="150" y="198">${t.line}</text></g></svg>`;};
 
 /* A sealed tender with one bid tied to the buyer’s desk */
 const tender=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -84,8 +84,8 @@ const tender=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 ${env(28,60,52,34)}${env(28,104,52,34)}${env(96,82,52,34,`stroke="${G}" stroke-width="1.8"`)}
 ${[54,54].map((x,i)=>`<circle cx="${x}" cy="${[84,128][i]}" r="4" fill="${G}" opacity=".85"/>`).join("")}<circle cx="122" cy="106" r="4" fill="${G}" opacity=".85"/>
 <path d="M148 100 C170 94 186 110 212 120" fill="none" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 3"/>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="80" y="160">${t.bids}</text><text x="230" y="190">${t.buyer}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="180" y="78">${t.tie}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="80" y="160">${t.bids}</text><text x="230" y="190">${t.buyer}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="180" y="78">${t.tie}</text></g></svg>`;
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{
  i37booth:BI(booth,{alt:"A customs booth at the border; an envelope offered through the window, struck through",cust:"customs",fee:"facilitation fee",load:"truck waiting",no:"refused"},{alt:"Une guérite de douane ; une enveloppe tendue par la fenêtre, barrée",cust:"douane",fee:"« facilitation »",load:"camion en attente",no:"refusé"}),

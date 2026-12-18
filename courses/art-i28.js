@@ -25,8 +25,8 @@ const twoharms=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M196 96 H266 V104 H196 Z" ${H}/>
 <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M176 70 L224 120"/><path d="M176 70 q-6 -8 2 -12"/></g>
 <g fill="none" stroke="${G}" stroke-width="1.2"><path d="M228 112 l10 -6 M230 120 l12 0 M228 128 l10 6"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="78" y="186">${t.a}</text><text x="231" y="186">${t.b}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="78" y="200">${t.a2}</text><text x="231" y="200">${t.b2}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="78" y="186">${t.a}</text><text x="231" y="186">${t.b}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="78" y="200">${t.a2}</text><text x="231" y="200">${t.b2}</text></g></svg>`;
 
 /* The chain from the mill to the border */
 const route=t=>{const S=[[40,t.mill],[112,t.plant],[194,t.road],[262,t.border]];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -37,8 +37,8 @@ const route=t=>{const S=[[40,t.mill],[112,t.plant],[194,t.road],[262,t.border]];
 ${trailer(172,70,44,20)}
 <g ${sw}><path d="M248 100 V64 h28 V100"/><path d="M244 64 h36 l-4 -8 h-28 Z" ${P}/><path d="M254 100 V80 h16 V100"/></g>
 <path d="M244 64 h36 l-4 -8 h-28 Z" ${H}/>
-<g ${T} font-size="8.5" text-anchor="middle">${S.map(([x,l])=>`<text x="${x}" y="152">${l}</text>`).join("")}</g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="186">${t.line}</text></g></svg>`;};
+<g ${T} font-size="10" text-anchor="middle">${S.map(([x,l])=>`<text x="${x}" y="152">${l}</text>`).join("")}</g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="150" y="186">${t.line}</text></g></svg>`;};
 
 /* The roof panel drilled and riveted back */
 const roof=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -52,8 +52,8 @@ ${trailer(30,78,236,74)}
 <g ${sw}><path d="M266 92 v44 M262 102 h8 M262 126 h8"/></g>
 <circle cx="270" cy="114" r="4" fill="${G}"/>
 <g fill="none" stroke="${G}" stroke-width="1.3" stroke-linecap="round"><path d="M148 40 V64"/><path d="M143 58 l5 7 l5 -7"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="148" y="32">${t.roof}</text><text x="270" y="72">${t.seal}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="148" y="198">${t.line}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="148" y="32">${t.roof}</text><text x="270" y="72">${t.seal}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="148" y="198">${t.line}</text></g></svg>`;
 
 /* VVTT: the seal checked four ways */
 const seal=t=>{const L=[[56,t.v1],[122,t.v2],[188,t.v3],[254,t.v4]];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -62,22 +62,22 @@ const seal=t=>{const L=[[56,t.v1],[122,t.v2],[188,t.v3],[254,t.v4]];return `<svg
 <g ${thin} opacity=".6">${[48,62,76,90,104,118,180,194,208,222,236,250].map(x=>`<path d="M${x} 24 V136"/>`).join("")}</g>
 <g ${sw}><path d="M120 40 V120 M180 40 V120"/><rect x="112" y="72" width="16" height="10" rx="2" ${P}/><rect x="172" y="72" width="16" height="10" rx="2" ${P}/><path d="M128 77 H172"/></g>
 <g stroke="${G}" stroke-width="1.6" fill="none"><path d="M140 70 V96"/><rect x="134" y="96" width="12" height="18" rx="2" fill="${G}" opacity=".9"/></g>
-<text x="150" y="128" text-anchor="middle" ${T} font-size="8.5">${t.num}</text>
+<text x="150" y="128" text-anchor="middle" ${T} font-size="10">${t.num}</text>
 <g fill="none" stroke="${G}" stroke-width="1" opacity=".8"><path d="M118 108 q-10 10 -4 22 M182 108 q10 10 4 22"/></g>
 <g ${TC} font-size="15" text-anchor="middle">${L.map(([x],i)=>`<text x="${x}" y="168">${i+1}</text>`).join("")}</g>
-<g ${T} font-size="8.5" text-anchor="middle">${L.map(([x,l])=>`<text x="${x}" y="186">${l}</text>`).join("")}</g></svg>`;};
+<g ${T} font-size="10" text-anchor="middle">${L.map(([x,l])=>`<text x="${x}" y="186">${l}</text>`).join("")}</g></svg>`;};
 
 /* Information: when, what, where, kept to those who need it */
 const info=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><path d="M40 40 h96 l12 12 v112 h-108 Z" ${P}/><path d="M136 40 v12 h12"/></g>
 <path d="M40 40 h96 l12 12 v112 h-108 Z" ${H} opacity=".25"/>
-<g ${T} font-size="8.5"><text x="52" y="72">${t.when}</text><text x="52" y="104">${t.what}</text><text x="52" y="136">${t.where}</text></g>
+<g ${T} font-size="10"><text x="52" y="72">${t.when}</text><text x="52" y="104">${t.what}</text><text x="52" y="136">${t.where}</text></g>
 <g ${thin}><path d="M90 70 H138 M90 102 H138 M90 134 H138"/></g>
 <g ${sw}><rect x="196" y="86" width="56" height="44" rx="4" ${P}/><path d="M206 86 v-14 a18 18 0 0 1 36 0 v14"/><circle cx="224" cy="104" r="5"/><path d="M224 109 v10"/></g>
 <path d="M196 112 h56 v18 h-56 Z" ${H} opacity=".5"/>
 <g fill="none" stroke="${G}" stroke-width="1.5" stroke-linecap="round"><path d="M158 106 H186"/><path d="M180 101 l7 5 l-7 5"/></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="224" y="150">${t.need}</text></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="94" y="186">${t.sched}</text></g></svg>`;
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="224" y="150">${t.need}</text></g>
+<g ${T} font-size="10" text-anchor="middle"><text x="94" y="186">${t.sched}</text></g></svg>`;
 
 /* 2 a.m.: the truck leaves the geofence */
 const fence=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -91,8 +91,8 @@ const fence=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <circle cx="162" cy="134" r="18" fill="none" stroke="${G}" stroke-width="1.6"/>
 <g ${sw}><circle cx="254" cy="74" r="28" ${P}/><circle cx="254" cy="74" r="2"/><path d="M254 74 V54 M254 74 L264 68"/></g>
 <g ${thin}>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<path d="M${(254+23*Math.cos(a)).toFixed(1)} ${(74+23*Math.sin(a)).toFixed(1)} L${(254+27*Math.cos(a)).toFixed(1)} ${(74+27*Math.sin(a)).toFixed(1)}"/>`}).join("")}</g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="254" y="122">2 a.m.</text><text x="184" y="164">${t.off}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="96" y="204">${t.fence}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="254" y="122">2 a.m.</text><text x="184" y="164">${t.off}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="96" y="204">${t.fence}</text></g></svg>`;
 
 /* Night audit: one loader, the camera monitor dark */
 const night=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -107,7 +107,7 @@ const night=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <rect x="214" y="102" width="52" height="32" ${H}/>
 <path d="M28 44 l20 -8 l4 8 l-20 8 Z" ${sw}/>
 <g fill="none" stroke="${G}" stroke-width="1.6"><path d="M216 104 L264 132 M264 104 L216 132"/></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="62" y="188">${t.one}</text><text x="128" y="188">${t.two}</text><text x="240" y="188">${t.cam}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="62" y="188">${t.one}</text><text x="128" y="188">${t.two}</text><text x="240" y="188">${t.cam}</text></g></svg>`;
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{
  i28twoharms:BI(twoharms,{alt:"A machine with a warning sign, and a padlock being forced with a crowbar",a:"safety",b:"security",a2:"unintended harm",b2:"intended harm"},{alt:"Une machine avec un panneau de danger, et un cadenas forcé au pied-de-biche",a:"sûreté au travail",b:"sécurité",a2:"dommage accidentel",b2:"dommage voulu"}),

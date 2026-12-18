@@ -23,7 +23,7 @@ ${cloud(152,62,1)}${cloud(166,46,1.2)}
 <g ${sw}><rect x="208" y="140" width="40" height="18" ${P}/><path d="M248 144 h12 l6 7 v7 h-18"/><circle cx="218" cy="160" r="5" ${P}/><circle cx="256" cy="160" r="5" ${P}/></g>
 <path d="M176 150 Q192 146 204 148" fill="none" stroke="${G}" stroke-width="1.4" stroke-dasharray="4 3"/>
 <g ${TC} font-size="15" text-anchor="middle"><text x="214" y="64">1</text><text x="44" y="70">2</text><text x="232" y="128">3</text></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="214" y="78">${t.a}</text><text x="44" y="190">${t.b}</text><text x="232" y="190">${t.c}</text><text x="124" y="190">Cordova</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="214" y="78">${t.a}</text><text x="44" y="190">${t.b}</text><text x="232" y="190">${t.c}</text><text x="124" y="190">Cordova</text></g></svg>`;
 
 /* Credits sit outside the inventory total */
 const ledger=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -34,8 +34,8 @@ const ledger=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M150 24 V176" stroke="currentColor" stroke-width="3"/><path d="M146 24 h8 v152 h-8 Z" ${H}/>
 <g ${sw}>${[[178,60],[192,90],[176,120]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="76" height="26" rx="2" ${P} transform="rotate(${[-4,3,-2][i]} ${x+38} ${y+13})"/>`).join("")}</g>
 <g fill="${G}" opacity=".85">${[[194,73],[208,103],[192,133]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join("")}</g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="78" y="186">${t.inv}</text><text x="216" y="186">${t.cred}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="150" y="16">${t.never}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="78" y="186">${t.inv}</text><text x="216" y="186">${t.cred}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="150" y="16">${t.never}</text></g></svg>`;
 
 /* Materiality: a 5 % slice */
 const material=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -45,8 +45,8 @@ const material=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><circle cx="216" cy="70" r="26" ${P}/><path d="M234 89 L262 120" stroke-width="3.2"/></g>
 <path d="M136 34 C160 30 176 40 192 56" fill="none" stroke="${G}" stroke-width="1.2" stroke-dasharray="4 3"/>
 <text x="216" y="76" text-anchor="middle" ${TC} font-size="15">5 %</text>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="110" y="186">${t.stmt}</text><text x="236" y="150">${t.thr}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="236" y="166">${t.thr2}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="110" y="186">${t.stmt}</text><text x="236" y="150">${t.thr}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="236" y="166">${t.thr2}</text></g></svg>`;
 
 /* The 4-inch gate valve, cradle to gate */
 const valve=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -58,8 +58,8 @@ const valve=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}><ellipse cx="164" cy="32" rx="30" ry="8" ${P}/><path d="M134 32 H194 M164 24 V40"/></g>
 <g ${sw}><path d="M254 176 V132 h32 V176"/><path d="M250 132 h40 l-6 -12 h-28 Z" ${P}/></g>
 <path d="M250 132 h40 l-6 -12 h-28 Z" ${H}/>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="45" y="194">${t.steel}</text><text x="164" y="194">${t.valve}</text><text x="270" y="194">${t.gate}</text></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="164" y="60">${t.unit}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="45" y="194">${t.steel}</text><text x="164" y="194">${t.valve}</text><text x="290" y="194" text-anchor="end">${t.gate}</text></g>
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="184" y="92" text-anchor="start">${t.unit}</text></g></svg>`;
 
 /* One gas meter, two products: allocation by mass */
 const alloc=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
@@ -69,15 +69,15 @@ const alloc=t=>`<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <g ${sw}>${[0,1,2].map(r=>[0,1,2,3,4].slice(0,5-r).map(c=>`<rect x="${34+c*15+r*7}" y="${160-r*16}" width="13" height="14" rx="2" ${P}/>`).join("")).join("")}</g>
 <g ${sw}>${[0,1].map(r=>[0,1,2,3].slice(0,4-r).map(c=>`<path d="M${200+c*16+r*8} ${174-r*16} v-12 h12 v4 h-6 v8 Z" ${P}/>`).join("")).join("")}</g>
 <g ${TC} font-size="15"><text x="78" y="108">60 %</text><text x="238" y="108">40 %</text></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="182" y="50" fill="${G}" text-anchor="start">${t.meter}</text><text x="70" y="194">${t.v}</text><text x="230" y="194">${t.b}</text></g></svg>`;
+<g ${T} font-size="10" text-anchor="middle"><text x="182" y="50" fill="${G}" text-anchor="start">${t.meter}</text><text x="70" y="194">${t.v}</text><text x="230" y="194">${t.b}</text></g></svg>`;
 
 /* Reduce first, remove next, offset what remains */
-const order=t=>{const B=[[30,200,t.r],[70,120,t.m],[100,60,t.o]];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
+const order=t=>{const B=[[30,200,t.r],[70,120,t.m],[80,100,t.o]];return `<svg viewBox="0 0 300 210" role="img" aria-label="${t.alt}">
 <path d="M10 176 H290" ${sw}/>
-${B.map(([x,w,l],i)=>`<g ${sw}><rect x="${x}" y="${140-i*44}" width="${w}" height="36" rx="2" ${P}/></g><path d="M${x+w-10} ${140-i*44} h10 v36 h-10 Z" ${H}/><text x="${x+(w-10)/2}" y="${162-i*44}" text-anchor="middle" ${T} font-size="9">${l}</text><text x="${x-10}" y="${164-i*44}" text-anchor="end" ${TC} font-size="15">${i+1}</text>`).join("")}
+${B.map(([x,w,l],i)=>`<g ${sw}><rect x="${x}" y="${140-i*44}" width="${w}" height="36" rx="2" ${P}/></g><path d="M${x+w-10} ${140-i*44} h10 v36 h-10 Z" ${H}/><text x="${x+(w-10)/2}" y="${162-i*44}" text-anchor="middle" ${T} font-size="10">${l}</text><text x="${x-10}" y="${164-i*44}" text-anchor="end" ${TC} font-size="15">${i+1}</text>`).join("")}
 <g fill="none" stroke="${G}" stroke-width="1.4" stroke-linecap="round"><path d="M260 60 V156"/><path d="M255 150 l5 8 l5 -8"/></g>
-<g ${T} font-size="8.5" fill="${G}" text-anchor="middle"><text x="262" y="50">${t.first}</text></g>
-<g ${T} font-size="8.5" text-anchor="middle"><text x="130" y="196">${t.line}</text></g></svg>`;};
+<g ${T} font-size="10" fill="${G}" text-anchor="middle"><text x="262" y="50">${t.first}</text></g>
+<g ${T} font-size="10" text-anchor="middle"><text x="130" y="196">${t.line}</text></g></svg>`;};
 
 window.ACAD_ART=Object.assign(window.ACAD_ART||{},{
  icinventory:BI(inventory,{alt:"The plant with a chimney, a power pylon and a truck: direct emissions, imported electricity, transport",a:"direct",b:"electricity",c:"transport"},{alt:"L’usine avec sa cheminée, un pylône et un camion : émissions directes, électricité importée, transport",a:"directes",b:"électricité",c:"transport"}),
