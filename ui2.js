@@ -7,7 +7,7 @@
 const KEY="ankaaAcad_ui";
 const pref=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
 const isTest=/\/staging\//.test(location.pathname)||location.protocol==="file:";
-const on=(window.ACAD_UI||pref()||(isTest?"new":"classic"))==="new";
+const on=(window.ACAD_UI||pref()||"new")==="new"; /* new look is the default everywhere since 18 Dec 2026; isTest kept for reference */
 const fr=()=>L()==="fr";
 const w=(en,f)=>fr()?f:en;
 function setUI(v){try{localStorage.setItem(KEY,v)}catch(e){} location.reload();}
@@ -18,7 +18,7 @@ function switchCard(){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ui]"); if(b){e.stopPropagation(); setUI(b.dataset.ui);}},true);
 
 const classicProfile=viewProfile;
-if(!on){ if(isTest){ viewProfile=function(){const h=classicProfile(), i=h.indexOf('<h2 class="sec">'); return i<0?h+switchCard():h.slice(0,i)+switchCard()+h.slice(i);}; render(false);} return; }
+if(!on){ { viewProfile=function(){const h=classicProfile(), i=h.indexOf('<h2 class="sec">'); return i<0?h+switchCard():h.slice(0,i)+switchCard()+h.slice(i);}; render(false);} return; }
 
 document.documentElement.classList.add("ui2");
 const reduce=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;

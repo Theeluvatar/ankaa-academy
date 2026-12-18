@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · New look switched on for everyone (live too)
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `ui2.js` (v=17): the new look (garden path, new Explore/Profile/Badges, c1 lesson-screen pilot) is now the default on every address, not only `/staging/`. The "New look / Classic look" switch now shows on both looks (new look: Profile → Settings and account; classic: Profile), so anyone can go back to classic and return.
+**Why**: Brahim, 18 Dec: "The new looks are only on the test version. Make them appear on online version as well".
+**Where to look**: the live app after release PR #14 is merged.
+**Tested**: served the app at a non-staging address: new look on by default; with "classic" chosen, the classic look loads and its Profile shows the switch. check-content 0.
+**Uncertain / limits**: the new look has not been tried on a real phone (its first log entry says blur may stutter on old Android).
+**Status**: on staging, goes live with release PR #14.
+
 ## 2026-12-18 · Tester questionnaire first on the Profile page in the new look
 
 **Author**: Brahim's session
