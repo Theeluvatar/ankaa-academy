@@ -18,6 +18,50 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-18 · Explore and My courses laid out for desktop
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `ui2.js` (v=20), `ui2.css` (v=24). From 900 px wide, Explore and My courses use a 1,120 px page instead of the 460 px phone column: theme tiles 4 per row (2 rows for the 8 tiles), course lists in 2 columns (3 from 1,300 px), course cards in My courses 3 per row, search box capped at 560 px. Course lists are wrapped in `.u2rows` / `.u2minegrid` so the grid applies; phones unchanged.
+**Why**: Brahim, 18 Dec: "fix the explore and my courses to be adapted to the desktop version as well".
+**Where to look**: Explore (main, a theme, A to Z) and My courses on a laptop.
+**Tested**: 1440 x 900 and 411 x 760 screenshots; no sideways scroll at either size; check-content 0.
+**Uncertain / limits**: Garden, Games, Profile, lessons and games keep the phone-width column on desktop (not asked).
+**Status**: on staging; release request #17.
+
+## 2026-12-18 · Games on desktop: three tiles per row, games played in a phone-sized frame
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `games.js` (v=3). In the new look the game grid stays at 3 per row on wide screens (the 6-per-row rule was meant for the classic full-width page and crushed the tiles into the narrow column). From 700 px wide, a game opens in a 460 x up-to-900 px frame centred on a dimmed screen, instead of stretching a phone game across the whole monitor. Phones unchanged. Also parked the recommendation questionnaire and noted the People plan in `docs/PENDING.md`.
+**Why**: Brahim, 18 Dec: "the games section is not adapted for desktops at all, address this".
+**Where to look**: Games tab on a laptop; open any game.
+**Tested**: 1440 x 900: hub, sheet, start screens of all 5 games, Cargo Rush and Sort It played; 411 x 760: frame fills the screen as before. check-content 0.
+**Uncertain / limits**: the games themselves keep their phone layout inside the frame; mouse dragging works as touch in the two games played, not checked in the other three beyond their start screen.
+**Status**: on staging; not live until the next release.
+
+## 2026-12-18 · Explore: new "Reporting standards" section and "All courses A to Z" tile
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: Sustainability split in two. New domain `std` "Reporting standards" / "Normes de reporting" (burgundy tile, layers drawing) with 12 courses: c2, c8, g1 to g5, issb, sasb, cdp, aa1000, ghg; Sustainability keeps 13. The Explore grid ends with an "All courses, A to Z" tile listing all 57 courses alphabetically in the reader's language (option C of three mockups). Domain colours, garden species, collection-card sets (std counts as Sustainability) and the classic-look filters updated (`index.html`, `ui2.js` v=19, `ui2.css` v=23).
+**Why**: Brahim, 18 Dec: split sustainability into sustainability and standards; chose option C.
+**Where to look**: Explore tab, new look; classic look filter row.
+**Tested**: 411 x 760 EN and FR: 8 tiles, counts 13 and 12, A to Z lists 57 courses sorted per language; check-content 0; test-lessons g1, c2, issb OK.
+**Uncertain / limits**: none.
+**Status**: on staging; not live until the next release.
+
+## 2026-12-18 · Games page aligned with Explore in the new look
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `games.js` (v=2): in the new look the Games page now uses the same page frame as Explore (`u2page`): same title size and position, same small bold subtitle, same side margins, and "All games" uses Explore's section heading (`u2h`). The classic look keeps its old header.
+**Why**: Brahim, 18 Dec, with phone screenshots of Explore and Games: "make sure the mini games section is fully aligned with the rest".
+**Where to look**: Games tab next to Explore tab.
+**Tested**: measured at 411 x 760: title, subtitle and section heading identical to Explore (x 18, same fonts and sizes); side-by-side screenshots night and day; check-content 0.
+**Uncertain / limits**: none.
+**Status**: on staging; release request opened.
+
 ## 2026-12-18 · Classic garden kept on the home screen inside the new look
 
 **Author**: Brahim's session

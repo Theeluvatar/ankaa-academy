@@ -36,12 +36,14 @@ function icon(g,cls){ return `<span class="gm-ic ${cls||""}">${IC[g.k]}</span>`;
 
 function view(){
   const dg=daily(), ds_=scores(dg);
-  return `<div class="wrap gm-wrap"><div class="herotop"><div><h1>${T("Games","Jeux")}</h1><p class="muted" style="margin:8px 0 0">${T("Two-minute games to practise what you learn.","Des jeux de deux minutes pour pratiquer ce que vous apprenez.")}</p></div></div>
+  const u2=document.documentElement.classList.contains("ui2"), sub=T("Two-minute games to practise what you learn.","Des jeux de deux minutes pour pratiquer ce que vous apprenez.");
+  /* new look: same header, subtitle and section headings as Explore (u2page, u2sub, u2h) */
+  return `${u2?`<div class="u2page gm-wrap"><h1>${T("Games","Jeux")}</h1><p class="u2sub">${sub}</p>`:`<div class="wrap gm-wrap"><div class="herotop"><div><h1>${T("Games","Jeux")}</h1><p class="muted" style="margin:8px 0 0">${sub}</p></div></div>`}
   <button class="gm-day" data-game="${dg.k}" aria-label="${T("Game of the day","Jeu du jour")}: ${esc(nm(dg))}">
     ${icon(dg,"big")}
     <span class="gm-dt"><span class="gm-k">${T("Game of the day","Jeu du jour")}</span><b>${esc(nm(dg))}</b><span>${esc(ds(dg))}</span>${ds_.length?`<span class="gm-best">${T("Your best","Votre record")}: ${dg.best(ds_)}</span>`:""}</span>
     <span class="gm-play">${T("Play","Jouer")}</span></button>
-  <h2 class="sec">${T("All games","Tous les jeux")}</h2>
+  <h2 class="${u2?"u2h":"sec"}">${T("All games","Tous les jeux")}</h2>
   <div class="gm-grid">${G.map(g=>`<button class="gm-tile" data-game="${g.k}">${icon(g)}<b>${esc(nm(g))}</b><span style="color:${tagCol(g)}">${esc(tg(g))}</span></button>`).join("")}
    <div class="gm-tile gm-soon" aria-hidden="true"><span class="gm-ic gm-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>${T("More soon","Bientôt")}</b><span>&nbsp;</span></div></div></div>`;
 }
@@ -99,7 +101,7 @@ const css=`
 .gm-tile>span:last-child{font-size:12px;font-weight:700;line-height:1.15;margin-top:-2px}
 .gm-soon{color:var(--muted)}.gm-soon b{color:var(--muted)}
 .gm-lock{border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;filter:none}.gm-lock svg{width:30px;height:30px}
-@media(min-width:760px){.gm-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.gm-day{max-width:640px}}
+@media(min-width:760px){html:not(.ui2) .gm-grid{grid-template-columns:repeat(6,minmax(0,1fr))}html:not(.ui2) .gm-day{max-width:640px}}
 .gm-sheet-ov{position:fixed;inset:0;z-index:120;background:rgba(4,8,22,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .28s}
 .gm-sheet-ov.on{opacity:1}
 .gm-sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:12px 20px calc(22px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;background:var(--sheetbg,#14234A);color:var(--ink);border-top:1.5px solid var(--gold);display:flex;flex-direction:column;gap:12px;transform:translateY(40px);transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
@@ -125,6 +127,8 @@ const css=`
 .gm-bar b{font-family:var(--serif);font-size:19px;color:#F3D58A}.gm-bar>span{width:88px}
 .gm-back{display:flex;align-items:center;gap:4px;min-height:44px;width:88px;padding:0 6px;border:0;background:none;color:#F3D58A;font-weight:800;font-size:14px}.gm-back svg{width:20px;height:20px}
 .gm-play-ov iframe{flex:1;width:100%;border:0;display:block;background:#0B1634}
+/* desktop: games are built for a phone, so they play in a phone-sized frame centred on a dimmed screen */
+@media(min-width:700px){.gm-play-ov{inset:auto;left:50%;top:50%;width:min(460px,100vw);height:min(900px,calc(100vh - 32px));border-radius:24px;overflow:hidden;border:1px solid rgba(232,193,106,.35);box-shadow:0 0 0 100vmax rgba(4,9,26,.86),0 24px 60px rgba(0,0,0,.5);transform:translate(-50%,-50%) scale(.98)}.gm-play-ov.on{transform:translate(-50%,-50%)}}
 body.gm-playing{overflow:hidden}body.gm-playing .tabs{display:none}
 @media (prefers-reduced-motion:reduce){.gm-sheet,.gm-sheet-ov,.gm-play-ov,.gm-day,.gm-tile{transition:none}}`;
 const st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
