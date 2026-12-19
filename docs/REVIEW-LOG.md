@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · AI Fundamentals approved and published; Working Professionally with LLMs retired
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `index.html`: `aif` added to `SPEC` for everyone (test-only gate removed); new `RETIRED=["ai1"]` and `browseCourses()`: a retired course is hidden from Explore (classic and new look) and search unless the learner has started it; `CERT_EQUIV={aif:"ai1"}` so an earned ai1 certificate still counts in the AI specialisation. `ui2.js` (v=22) uses `browseCourses()` in Explore and search. `courses/certs.js`: AI specialisation now `aif, ai2, ai3, ai4, ai5`, description updated. `docs/PENDING.md`: item 1c (8 drawings for `aif`, READY for Sicypher), AI rebuild status.
+**Why**: Brahim, 19 Dec: "Approved".
+**Where to look**: Explore, AI: "AI Fundamentals for Professionals" first, "Working Professionally with LLMs" gone for new learners; Profile, specialisations, Applied AI.
+**Tested**: at a live-style address (not /staging/): new learner sees aif and not ai1; a learner with ai1 progress still sees ai1; AI track lists aif first; check-content 0; test-lessons aif OK.
+**Uncertain / limits**: none.
+**Status**: on staging; release request opened.
+
 ## 2026-12-19 · AI Fundamentals for Professionals (aif): pilot of the rebuilt AI track
 
 **Author**: Brahim's session

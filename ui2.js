@@ -138,7 +138,7 @@ const row=(c)=>`<button class="u2g u2li" data-open="${c.id}"><span class="u2thum
 const classicExplore=viewExplore;
 viewExplore=function(){
   try{
-    const f=S.exf||"all", all=liveCourses(), keys=Object.keys(DOMS);
+    const f=S.exf||"all", all=browseCourses(), keys=Object.keys(DOMS);
     const search=`<input type="search" id="u2q" class="u2g u2search" placeholder="${xt("search")}" aria-label="${xt("search")}" autocomplete="off"><div id="u2res" hidden></div>`;
     let body;
     if(f==="all"){
@@ -161,7 +161,7 @@ document.addEventListener("input",e=>{
   res.hidden=!q; body.hidden=!!q; if(!q) return;
   // match from the start of a word, titles first
   const starts=x=>(" "+fold(x).replace(/[^a-z0-9]+/g," ")).includes(" "+q.replace(/[^a-z0-9]+/g," "));
-  const hit=[...liveCourses().filter(c=>starts(tx(c.t))),...liveCourses().filter(c=>!starts(tx(c.t))&&starts(tx(c.d)))];
+  const hit=[...browseCourses().filter(c=>starts(tx(c.t))),...browseCourses().filter(c=>!starts(tx(c.t))&&starts(tx(c.d)))];
   res.innerHTML=hit.length?hit.map(row).join(""):`<p class="muted">${xt("nores")}</p>`;
 });
 

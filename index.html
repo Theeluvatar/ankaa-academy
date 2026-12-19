@@ -1644,7 +1644,7 @@ VIS2.forEach(id=>applyVis2(LIVE[id]));
 /* Mock exams (GRI 5): defined by the course file, shown as separate mock buttons. */
 Object.keys(window.ACAD_MOCKS||{}).forEach(id=>{const c=LIVE[id],m=window.ACAD_MOCKS[id];if(c&&Array.isArray(m)&&m.length){c.mocks=m;if(!c.exam||!c.exam.length)c.exam=m[0];}});
 if(window.ACAD_EXAMS_READY&&window.ACAD_EXAMS_READY.c1) LIVE.c1.exam=window.ACAD_EXAMS_READY.c1;
-const SPEC = ["c2","c3","c4","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","issb","sasb","cdp","aa1000","sa8000","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"].filter(id=>LIVE[id]);
+const SPEC = ["c2","c3","c4","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","issb","sasb","cdp","aa1000","sa8000","ghg","ce","co","wa","jt","aif","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"].filter(id=>LIVE[id]);
 
 /* ---------- State ---------- */
 const store = {
@@ -1660,8 +1660,6 @@ if(!LIVE[S.course]) S.course="c1";
 function save(){store.set("themePref",S.theme);["lang","done","quiz","pts","name","team","course","last","exam","cardDay","cardLog","cardAns","deck","coll","snd","hap","tts2","rate","hid"].forEach(k=>store.set(k,S[k]))}
 const L = () => S.lang;
 const t = k => T[L()][k];
-/* AI Fundamentals pilot (aif): test version only until Brahim approves it (19 Dec 2026). */
-if(/\/staging\//.test(location.pathname)||location.protocol==="file:"||location.hostname==="localhost") SPEC.splice(SPEC.indexOf("ai"),0,"aif");
 const tx = o => o==null?"":(typeof o==="string"?o:o[L()]);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g,"$1");
@@ -1678,7 +1676,9 @@ const certified = c => hasExam(c) ? allPassed(c) && examPassed(c) : allPassed(c)
 const CERTS = () => window.ACAD_CERTS||{};
 const TRACKS = () => window.ACAD_TRACKS||[];
 const trackLive = tr => tr.courses.every(id=>LIVE[id]);
-const trackDone = tr => tr.courses.filter(id=>LIVE[id]&&certified(LIVE[id])).length;
+const CERT_EQUIV={aif:"ai1"}; /* a certificate of the retired course still counts in the track */
+const certOrEquiv = id => (LIVE[id]&&certified(LIVE[id]))||(!!CERT_EQUIV[id]&&!!LIVE[CERT_EQUIV[id]]&&certified(LIVE[CERT_EQUIV[id]]));
+const trackDone = tr => tr.courses.filter(certOrEquiv).length;
 const trackEarned = tr => trackLive(tr) && trackDone(tr)===tr.courses.length;
 const courseHours = c => Math.max(1,Math.round((lessonsOf(c).reduce((a,x)=>a+(x.l.min||10),0)+c.modules.length*10+(hasExam(c)?30:0))/60));
 function credId(key){const str=(S.name||"")+"|"+key;let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return "AP-"+key.replace(/^tr_/,"").toUpperCase()+"-"+(h>>>0).toString(36).toUpperCase().slice(0,6)}
@@ -1968,6 +1968,10 @@ function coverCard(x,meta){
    <div class="cov-info"><div class="num muted">${metaLine}${soon?` · ${t("soon")}`:""}</div><p class="crow-d">${desc}</p>${p?`<div class="prog"><i style="width:${p}%"></i></div><div class="crow-m"><span>${p}%</span><span class="crow-n">${nextLesson(x)?esc(tx(nextLesson(x).l.t)):t("all_done")}</span></div>`:""}</div></div>`;}
 
 const liveCourses=()=>["c1",...SPEC].map(id=>LIVE[id]).filter(Boolean);
+/* Retired courses stay available to learners who started them, but are no longer offered in Explore or search.
+   ai1 retired 19 Dec 2026, replaced by aif (Brahim: "Approved"). */
+const RETIRED=["ai1"];
+const browseCourses=()=>liveCourses().filter(x=>!RETIRED.includes(x.id)||nDone(x)>0||x.id===S.course);
 function courseRow(x){const g=growth(x),p=pct(x),nl=nextLesson(x);
   return `<div class="card crow" data-open="${x.id}"><div class="crow-p">${plantSVG(spOf(x),g,{tight:1,thirsty:isThirsty(x),label:stageName(g)})}</div>
    <div class="crow-b"><div class="num muted">${xt(DOMAIN[x.id]||"sus")} · ${stageName(g)}</div><h3>${esc(tx(x.t))}</h3>
@@ -1986,7 +1990,7 @@ function viewMyCourses(){
 function viewExplore(){
   const DIC={sus:`<svg class="fic" viewBox="0 0 16 16"><path d="M2 14C2 7 6 2 14 2c0 8-5 12-12 12z" fill="#2E8B6E"/></svg>`,sc:`<svg class="fic" viewBox="0 0 16 16"><rect x="1" y="5" width="8" height="6" rx="3" fill="none" stroke="#D08A33" stroke-width="2"/><rect x="7" y="5" width="8" height="6" rx="3" fill="none" stroke="#D08A33" stroke-width="2"/></svg>`,ai:`<svg class="fic" viewBox="0 0 16 16"><circle cx="4" cy="4" r="2.2" fill="#6F86F0"/><circle cx="12" cy="6" r="2.2" fill="#6F86F0"/><circle cx="7" cy="12" r="2.2" fill="#6F86F0"/><path d="M4 4l8 2-5 6z" stroke="#6F86F0" fill="none"/></svg>`,opex:`<svg class="fic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#A47CE6" stroke-width="2"/><circle cx="8" cy="8" r="2" fill="#A47CE6"/></svg>`,iso:`<svg class="fic" viewBox="0 0 16 16"><path d="M8 1.5l5.5 2.2v4.1c0 3.2-2.3 5.6-5.5 6.7-3.2-1.1-5.5-3.5-5.5-6.7V3.7z" fill="none" stroke="#3FA3C6" stroke-width="1.8"/><path d="M5.4 8.2l1.8 1.8 3.5-3.6" fill="none" stroke="#3FA3C6" stroke-width="1.8" stroke-linecap="round"/></svg>`,ene:`<svg class="fic" viewBox="0 0 16 16"><path d="M9 1L3.5 9H8l-1 6 5.5-8H8z" fill="#E08A3C"/></svg>`};
   const f=S.exf||"all", doms=[["all",xt("all")],["sus",xt("sus")],["std",xt("std")],["sc",xt("sc")],["ai",xt("ai")],["opex",xt("opex")],["iso",xt("iso")],["ene",xt("ene")]];
-  const list=liveCourses().filter(x=>f==="all"||(DOMAIN[x.id]||"sus")===f);
+  const list=browseCourses().filter(x=>f==="all"||(DOMAIN[x.id]||"sus")===f);
   return `<div class="wrap"><div class="herotop"><div><h1>${xt("explore_h")}</h1><p class="muted" style="margin:8px 0 0">${xt("ex_p")}</p></div></div>
    <input type="search" id="exq" class="exq-in" placeholder="${xt("search")}" aria-label="${xt("search")}">
    <div class="fchips">${doms.map(([k,l])=>`<button class="fchip ${f===k?"on":""}" data-exf="${k}">${DIC[k]||""}${l}</button>`).join("")}</div>
@@ -2744,7 +2748,7 @@ function viewCert(){
         <div class="ct-sub" style="font-size:18px;color:#2F4544">${esc(tx(tr.sub))}</div>
       </div><div class="ct-right">
         <div class="ct-lab">${fr?`${tr.courses.length} CERTIFICATS DE COURS`:`${tr.courses.length} COURSE CREDENTIALS`}</div>
-        ${tr.courses.map(cid=>{const lc=LIVE[cid],ce=CERTS()[cid],on=lc&&certified(lc);return `<div class="ct-c ${on?"on":""}"><span>${on?"✓":"○"}</span>${esc(tx(ce?ce.t:(lc?lc.t:{en:cid,fr:cid})))}</div>`;}).join("")}
+        ${tr.courses.map(cid=>{const lc=LIVE[cid],ce=CERTS()[cid],on=certOrEquiv(cid);return `<div class="ct-c ${on?"on":""}"><span>${on?"✓":"○"}</span>${esc(tx(ce?ce.t:(lc?lc.t:{en:cid,fr:cid})))}</div>`;}).join("")}
         <div class="ct-note">${fr?"Chacun validé par des quiz de module et un examen final avec calculs et cas (seuil 75 %).":"Each assessed by module quizzes and a final exam with calculations and cases (pass mark 75%)."}</div>
       </div></div>
       <div class="ct-foot"><div class="ct-sig"><div class="ct-script" style="color:#13302F">Ankaa Partners</div><div class="ct-line" style="border-color:#13302F">${fr?"Délivré par Ankaa Partners":"Issued by Ankaa Partners"}</div></div>
@@ -2959,7 +2963,7 @@ render();
 <script src="onboard.js?v=8"></script>
 <script src="tester.js?v=1"></script>
 <link rel="stylesheet" href="ui2.css?v=25">
-<script src="ui2.js?v=21"></script>
+<script src="ui2.js?v=22"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="currentColor" stroke-width=".45" opacity=".55"/></pattern></defs></svg>
 </body>
 </html>
