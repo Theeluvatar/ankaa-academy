@@ -1,6 +1,6 @@
 # Course catalogue status
 
-Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
+Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
 
 57 courses, 815 lessons. "Engravings" counts the drawings and key-figure screens placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
 
@@ -28,7 +28,7 @@ Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do no
 | ISO management systems | `i53` | ISO/UNDP 53001 SDG Management Systems | 3 | 13 | 38 | 30 | 7 |
 | ISO management systems | `i9` | ISO 9001:2026 Quality Management | 6 | 20 | 75 | 30 | 9 |
 | ISO management systems | `ic` | Carbon Standards: ISO 14064, 14067 and 14068 | 5 | 16 | 57 | 30 | 8 |
-| Operational excellence | `lg` | Lean Six Sigma Green Belt | 6 | 16 | 51 | 20 | 0 |
+| Operational excellence | `lg` | Lean Six Sigma Green Belt | 6 | 16 | 51 | 20 | 7 |
 | Operational excellence | `lw` | Lean Six Sigma White Belt | 4 | 11 | 32 | 20 | 0 |
 | Operational excellence | `ly` | Lean Six Sigma Yellow Belt | 5 | 15 | 41 | 20 | 0 |
 | Supply chain | `sc` | Responsible Supply Chains | 4 | 15 | 48 | 20 | 0 |
