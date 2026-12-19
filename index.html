@@ -1259,7 +1259,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/sr-a.js"></script>
 <script src="courses/sr-b.js"></script>
 <script src="courses/sr.js"></script>
-<script src="courses/certs.js"></script>
+<script src="courses/certs.js?v=2"></script>
 <script src="courses/ai.js"></script>
 <script src="courses/gw.js"></script>
 <script src="courses/gw-visuals.js"></script>
@@ -1980,6 +1980,9 @@ const liveCourses=()=>["c1",...SPEC].map(id=>LIVE[id]).filter(Boolean);
 /* Retired courses stay available to learners who started them, but are no longer offered in Explore or search.
    ai1 retired 19 Dec 2026, replaced by aif (Brahim: "Approved"). */
 const RETIRED=["ai1"];
+/* Test version only: the rebuilt AI courses replace the old ones, so hide the old ones and keep their certificates counting. */
+const AI_REPLACES={aie:"ai",aic:"ai2",aia:"ai3",aid:"ai4",aiv:"ai5"};
+if(/\/staging\//.test(location.pathname)||location.protocol==="file:"||location.hostname==="localhost"){RETIRED.push(...Object.values(AI_REPLACES));Object.assign(CERT_EQUIV,AI_REPLACES);}
 const browseCourses=()=>liveCourses().filter(x=>!RETIRED.includes(x.id)||nDone(x)>0||x.id===S.course);
 function courseRow(x){const g=growth(x),p=pct(x),nl=nextLesson(x);
   return `<div class="card crow" data-open="${x.id}"><div class="crow-p">${plantSVG(spOf(x),g,{tight:1,thirsty:isThirsty(x),label:stageName(g)})}</div>

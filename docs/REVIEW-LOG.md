@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19: Test version shows only the rebuilt AI courses
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: On the test version only, the old AI courses `ai`, `ai2`, `ai3`, `ai4`, `ai5` are hidden (added to `RETIRED`), their certificates count for the new ones (`CERT_EQUIV`), and the Applied AI track lists `aif`, `aic`, `aia`, `aid`, `aiv`. The AI section now shows 7 courses instead of 12. The live app is unchanged. `certs.js` loaded with `?v=2`.
+Why: Brahim, 19 Dec: "Why is there 12 courses? I thought we were modifying the old ones."
+Where to look: test version, Explore, AI: 7 courses.
+How tested: local copy, `browseCourses()` AI list = aif, aie, aig, aic, aia, aid, aiv; track = aif, aic, aia, aid, aiv.
+Uncertain: an old course you already started still appears for you (by design, so progress is not lost).
+
+---
+
 ## 2026-12-19: AI Visual Content (`aiv`), test version only
 Author: Brahim (Claude session)
 Commit(s): see git log
