@@ -18,6 +18,25 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · Working Professionally with LLMs (ai1): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-ai1.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.ai1`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the ai1 lesson text (Brightwater Advisory case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course ai1, slide number in the deck):
+- ai1m1l1 slide 6: personal accounts (no control) vs a company plan (contract and control)
+- ai1m1l2 slide 4: four things that change the answer: cutoff, context window, tools, size and mode
+- ai1m2l1 slide 4: a brief in six parts: goal, context, constraints, format, examples, check
+- ai1m2l2 slide 4: outline, sections, revisions, final, instead of 20 pages in one go
+- ai1m3l1 slide 5: a memo citing 63 % from a study that does not exist
+- ai1m3l2 slide 4: five steps: classify, brief, draft in steps, verify, own it
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ai1`: 0 problem(s). `check-fit ai1`: 0 problems in EN and FR (7 decks). `test-lessons ai1`: OK (6 lessons, 19 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: None.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
