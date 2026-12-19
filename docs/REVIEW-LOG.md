@@ -18,6 +18,23 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · AI for ESG Teams (ai): 4 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-ai.js` with 4 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.ai`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the ai lesson text (Nordline case). The course is mostly text cards: drawings go into its four slide decks (ai11, ai13, ai32, ai51), one each.
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course ai, slide number in the deck):
+- ai11 slide 3: a chatbot’s precise number with no source
+- ai13 slide 3: a full supplier contract pasted into an unapproved tool, crossed out
+- ai32 slide 3: the tool flags rows, a person decides
+- ai51 slide 3: 70 files through a tested script into one table
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ai`: 0 problem(s). `check-fit ai`: 0 problems in EN and FR (4 decks). `test-lessons ai`: OK (16 lessons, 52 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Text-card course: one drawing in each of its four slide decks.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
