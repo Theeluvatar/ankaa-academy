@@ -96,6 +96,8 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | Sustainability | `gw` | Spotting and Avoiding Greenwashing | 5 | 16 | 66 | 20 | 7 |
 | Sustainability | `issb` | IFRS S1 and S2 in Practice (ISSB) | 6 | 16 | 50 | 30 | 7 |
 | Sustainability | `jt` | Just Transition and Social Impact | 3 | 11 | 34 | 20 | 0 |
+| Sustainability | `issb` | IFRS S1 and S2 in Practice (ISSB) | 6 | 16 | 50 | 30 | 0 |
+| Sustainability | `jt` | Just Transition and Social Impact | 3 | 11 | 34 | 20 | 3 |
 | Sustainability | `sa8000` | SA8000:2026 in Practice | 4 | 11 | 34 | 25 | 0 |
 | Sustainability | `sasb` | SASB Standards in Practice | 4 | 11 | 33 | 25 | 6 |
 | Sustainability | `sa8000` | SA8000:2026 in Practice | 4 | 11 | 34 | 25 | 6 |
