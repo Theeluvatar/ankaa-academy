@@ -138,7 +138,8 @@ Brahim, 19 Dec, after the review in the Claude doc "Ankaa Academy: AI courses re
 - **DONE (19 Dec 2026, Brahim: "Approved"):** AI Fundamentals for Professionals (`aif`) live: 5 modules, 17 lessons, 30-question exam, case company Orvella Foods. `ai1` retired (hidden from Explore and search, still open to learners who started it); `aif` replaces `ai1` in the AI specialisation, and an `ai1` certificate still counts (`CERT_EQUIV` in `index.html`). Drawings: item 1c.
 - **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026, Brahim: "Approved! Do all remaining courses"):** course 2, AI for ESG and Sustainability Work (`aie`): 5 modules, 18 lessons, 30-question exam, case company Norvia Building Materials. Shown only on /staging/ (`TEST_ONLY` in `index.html`). Waiting for Brahim's phone review. On approval: remove it from `TEST_ONLY`, retire `ai` (add to `RETIRED` and `CERT_EQUIV`), drawings item for Sicypher.
 - **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 3, AI Governance, Risk and Regulation (`aig`, new): 5 modules, 19 lessons, 30-question exam, case company Talmar Logistics. Outline: `docs/outline-aig.md`. Waiting for Brahim's phone review; on approval remove it from `TEST_ONLY`.
-- **NEXT (Brahim's session):** courses 4 to 7 (Connected AI, Automation and AI Agents, AI-Assisted Development, AI Visual Content), each built on the test version only, one at a time.
+- **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026, Brahim: "Build them"):** course 4, Connected AI (`aic`): 4 modules, 15 lessons, 30-question exam, case Veltis Packaging. Outline: `docs/outline-aic.md`. On approval: remove from `TEST_ONLY`, retire `ai2`.
+- **NEXT (Brahim's session):** courses 5 to 7 (Automation and AI Agents, AI-Assisted Development, AI Visual Content), test version only.
 
 ## 3. Content debt
 

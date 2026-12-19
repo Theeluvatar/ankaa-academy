@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19: Connected AI (`aic`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 4 of the AI track (replaces `ai2` once approved): 4 modules (why connect AI, answers from your documents, connecting tools with MCP, testing and running it), 15 lessons, 77 slides, 30 exercises, 19 quiz questions, 30-question exam, about 4,100 EN / 4,500 FR words. Case company Veltis Packaging (Agadir, Lille, Montreal). Test version only (`TEST_ONLY`). Outline: `docs/outline-aic.md`.
+Why: Brahim, 19 Dec: "Build them".
+Where to look: test version, Explore, AI, "Connected AI". Good slides: 3.1 MCP timeline, 3.4 the risky combination, 4.2 error simulator.
+How tested: check-content 0; test-lessons 15 lessons 45 steps OK; check-case-order 0; check-fit EN and FR 0 at 411x760; slide screenshots.
+Uncertain: MCP facts as of the 2026-07-28 specification, checked 19 Dec 2026. Pilot figures are illustrative and labelled. No drawings yet.
+
+---
+
 ## 2026-12-19: AI Governance, Risk and Regulation (`aig`), test version only
 Author: Brahim (Claude session)
 Commit(s): see git log
