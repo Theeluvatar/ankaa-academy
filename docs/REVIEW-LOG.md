@@ -517,6 +517,18 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - co64 slide 3: a short report: one-page summary on top, roadmap at 0–3, 3–6, 6–12 months
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content co`: 0 problem(s). `check-fit co`: 0 problems in EN and FR (6 decks). `test-lessons co`: OK (19 lessons, 59 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: Text-card course: the six drawings sit in the six slide decks, one each.
+## 2026-12-19 · Water Stewardship (wa): 3 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-wa.js` with 3 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.wa`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the wa lesson text (Sabra Foods case). The course is text cards with a single slide deck (wa11), so its 3 drawings all sit in that deck (the 3 to 5 allowed for text-card courses).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course wa, slide number in the deck):
+- wa11 slide 3: carbon is global, water is local: the basin decides
+- wa11 slide 4: Agadir (less water, more stress) vs Meknès (more water, less stress)
+- wa11 slide 5: polluted discharge lost to users downstream
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content wa`: 0 problem(s). `check-fit wa`: 0 problems in EN and FR (1 decks). `test-lessons wa`: OK (13 lessons, 40 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: All three drawings are in lesson wa11, the only slide deck. Basin levels are illustrative: the lesson gives no volumes.
 **Status**: waiting for audit
 
 ---
