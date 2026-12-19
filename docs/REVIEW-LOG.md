@@ -18,6 +18,26 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · Storage, Grids and Hydrogen (e3): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-e3.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.e3`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the e3 lesson text (Ondra Engineering (island utility) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course e3, slide number in the deck):
+- e3m1l1 slide 5: frequency after a 30 MW trip: inertia 0–2 s, primary 2–30 s, secondary in minutes, back to 50 Hz
+- e3m1l1 slide 7: duck curve: net load 210, 120, 70, 170, 290 MW; evening ramp in gold
+- e3m1l2 slide 3: same power at V and 2V: half the current, a quarter of the losses
+- e3m2l2 slide 3: pumped hydro: 1 million m³ lifted 300 m, 817 MWh stored, 736 MWh back
+- e3m3l1 slide 5: power to hydrogen to power: 30–40 % comes back
+- e3m4l2 slide 3: arbitrage: buy 113.6 MWh at €30, sell 100 MWh at €120, 12 % lost
+- e3m5l1 slide 3: firm vs installed at 7 p.m.: engines 240/240, battery 100/100, wind 12/80, solar 0/200
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e3`: 0 problem(s). `check-fit e3`: 0 problems in EN and FR (18 decks). `test-lessons e3`: OK (18 lessons, 82 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The narrowing band in the hydrogen chain is drawn to scale only at its two ends (100 in, 30–40 out); the middle widths are approximate. The frequency curve is a shape, not a simulation.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
