@@ -18,6 +18,25 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · SASB Standards in Practice (sasb): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sasb.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sasb`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sasb lesson text (Alvorada Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sasb, slide number in the deck):
+- sasbm1l1 slide 5: SICS: 11 sectors, 77 industry standards; Food & Beverage branch in gold
+- sasbm1l2 slide 5: the metric code FB-PF-140a.1 read part by part
+- sasbm2l1 slide 4: water withdrawn by site: Campinas 820 and Recife 510 (high stress), 7 other sites 700, Portugal 170
+- sasbm2l2 slide 4: recall: undeclared hazelnut, 410 t withdrawn, R$ 18 m direct cost
+- sasbm3l2 slide 5: water per tonne: Alvorada 2.75, peer A 4.0, peer B 2.2 m³/t
+- sasbm3l3 slide 4: a SASB index: code, value or page, omissions explained
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sasb`: 0 problem(s). `check-fit sasb`: 0 problems in EN and FR (11 decks). `test-lessons sasb`: OK (11 lessons, 33 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The index drawing uses three SASB codes that appear in the course; its cells describe what goes in each column, not Alvorada’s actual figures. 1,330 thousand m³ is 820 + 510, both from the lesson.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
