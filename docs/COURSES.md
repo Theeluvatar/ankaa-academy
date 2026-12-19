@@ -1,6 +1,6 @@
 # Course catalogue status
 
-Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
+Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
 
 57 courses, 815 lessons. "Engravings" counts the drawings and key-figure screens placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
 
@@ -38,7 +38,7 @@ Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do no
 | Supply chain | `so` | Sourcing and Supplier Relationships | 5 | 13 | 49 | 20 | 0 |
 | Supply chain | `sp` | Sustainable Procurement for Buyers | 4 | 12 | 37 | 20 | 0 |
 | Supply chain | `sr` | Risk, Resilience and Sustainability | 5 | 12 | 42 | 20 | 0 |
-| Sustainability | `aa1000` | AA1000 in Practice: Principles, Engagement, Assurance | 4 | 11 | 34 | 25 | 0 |
+| Sustainability | `aa1000` | AA1000 in Practice: Principles, Engagement, Assurance | 4 | 11 | 34 | 25 | 6 |
 | Sustainability | `c1` | ESG Fundamentals and Business Case | 4 | 16 | 60 | 20 | 11 |
 | Sustainability | `c2` | ESG Standards and Reporting Frameworks | 5 | 15 | 73 | 20 | 11 |
 | Sustainability | `c3` | Carbon Accounting and Climate Strategy | 5 | 15 | 50 | 20 | 7 |
