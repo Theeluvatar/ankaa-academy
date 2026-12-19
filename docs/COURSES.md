@@ -1,6 +1,6 @@
 # Course catalogue status
 
-Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
+Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
 
 57 courses, 815 lessons. "Engravings" counts the drawings and key-figure screens placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
 
@@ -12,7 +12,7 @@ Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do no
 | AI | `ai3` | Automation and AI Agents | 3 | 6 | 18 | 20 | 0 |
 | AI | `ai4` | AI-Assisted Development | 3 | 6 | 20 | 20 | 0 |
 | AI | `ai5` | AI Visual Content | 3 | 6 | 19 | 20 | 0 |
-| Climate and energy | `e1` | Climate Science and Scenarios | 6 | 18 | 79 | 30 | 0 |
+| Climate and energy | `e1` | Climate Science and Scenarios | 6 | 18 | 79 | 30 | 7 |
 | Climate and energy | `e2` | Renewable Power | 6 | 21 | 112 | 30 | 0 |
 | Climate and energy | `e3` | Storage, Grids and Hydrogen | 6 | 18 | 82 | 30 | 0 |
 | Climate and energy | `e4` | Fuels and Low-Carbon Industry | 6 | 18 | 83 | 30 | 0 |
