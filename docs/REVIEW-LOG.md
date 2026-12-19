@@ -487,6 +487,21 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - aam3l1 slide 4: assurance types and levels; Alvorada’s Type 2 moderate in gold
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content aa1000`: 0 problem(s). `check-fit aa1000`: 0 problems in EN and FR (12 decks). `test-lessons aa1000`: OK (11 lessons, 34 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: The stakeholder rings are schematic; the number of farmer figures carries no meaning.
+## 2026-12-19 · SA8000:2026 in Practice (sa8000): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sa8000.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sa8000`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sa8000 lesson text (Alvorada Foods (Campinas) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sa8000, slide number in the deck):
+- sam1l1 slide 5: disclosure standards are read; SA8000 is checked on site with worker interviews
+- sam1l2 slide 6: seven decent work criteria D1–D7 on the management system M1–M10
+- sam2l1 slide 5: Campinas findings: 17-year-old apprentices on nights; R$ 350 recruitment fee
+- sam2l2 slide 5: peak season calendar: 6 days × 10 hours for 3 months
+- sam3l1 slide 4: worker representatives chosen by workers, not picked by HR
+- sam3l2 slide 4: cause or contribute (own planning, agency rates) vs directly linked (supplier)
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sa8000`: 0 problem(s). `check-fit sa8000`: 0 problems in EN and FR (12 decks). `test-lessons sa8000`: OK (11 lessons, 34 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The calendar shows 12 weeks for “three months”; the lesson gives months, not weeks.
 **Status**: waiting for audit
 
 ---

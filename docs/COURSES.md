@@ -91,4 +91,6 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | Sustainability | `jt` | Just Transition and Social Impact | 3 | 11 | 34 | 20 | 0 |
 | Sustainability | `sa8000` | SA8000:2026 in Practice | 4 | 11 | 34 | 25 | 0 |
 | Sustainability | `sasb` | SASB Standards in Practice | 4 | 11 | 33 | 25 | 6 |
+| Sustainability | `sa8000` | SA8000:2026 in Practice | 4 | 11 | 34 | 25 | 6 |
+| Sustainability | `sasb` | SASB Standards in Practice | 4 | 11 | 34 | 25 | 0 |
 | Sustainability | `wa` | Water Stewardship | 5 | 13 | 40 | 20 | 0 |
