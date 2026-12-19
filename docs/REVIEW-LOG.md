@@ -457,6 +457,21 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - sasbm3l3 slide 4: a SASB index: code, value or page, omissions explained
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sasb`: 0 problem(s). `check-fit sasb`: 0 problems in EN and FR (11 decks). `test-lessons sasb`: OK (11 lessons, 33 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: The index drawing uses three SASB codes that appear in the course; its cells describe what goes in each column, not Alvorada’s actual figures. 1,330 thousand m³ is 820 + 510, both from the lesson.
+## 2026-12-19 · CDP Disclosure in Practice (cdp): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-cdp.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.cdp`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the cdp lesson text (Alvorada Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course cdp, slide number in the deck):
+- cdpm1l1 slide 5: no answer to a CDP request leads to an F
+- cdpm1l3 slide 4: one boundary: ISSB 180,000 t vs CDP draft 172,000 t without the Portugal plant
+- cdpm2l1 slide 3: four levels D to A: disclosure, awareness, management, leadership
+- cdpm2l2 slide 3: essential criteria locking A: verified emissions, credible target, transition plan
+- cdpm3l2 slide 5: cocoa 60,000 t: 42,000 traceable, 27,000 verified, 15,000 unverified, 18,000 unknown
+- cdpm3l3 slide 4: Campinas: 37 % of group water, 11 days of rationing, recycling −30 %
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content cdp`: 0 problem(s). `check-fit cdp`: 0 problems in EN and FR (11 decks). `test-lessons cdp`: OK (11 lessons, 32 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: 15,000 t is stated in the lesson note (traced but not verified). The three essential criteria are the lesson’s typical climate examples, not CDP’s full list.
 **Status**: waiting for audit
 
 ---

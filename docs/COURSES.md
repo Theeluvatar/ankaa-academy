@@ -82,6 +82,7 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | Sustainability | `c6` | Materiality and ESG Strategy | 5 | 19 | 60 | 20 | 11 |
 | Sustainability | `c7` | ESG Data Collection, KPIs and Performance Measurement | 5 | 15 | 48 | 20 | 10 |
 | Sustainability | `c9` | Sustainable Finance and ESG Investing | 5 | 15 | 44 | 20 | 9 |
+| Sustainability | `cdp` | CDP Disclosure in Practice | 4 | 11 | 32 | 25 | 6 |
 | Sustainability | `ce` | Circular Economy in Practice | 4 | 16 | 52 | 20 | 3 |
 | Sustainability | `co` | Becoming an ESG Consultant | 6 | 19 | 59 | 20 | 0 |
 | Sustainability | `gw` | Spotting and Avoiding Greenwashing | 5 | 16 | 66 | 20 | 7 |
