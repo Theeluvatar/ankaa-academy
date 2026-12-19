@@ -86,6 +86,13 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | Sustainability | `cdp` | CDP Disclosure in Practice | 4 | 11 | 32 | 25 | 6 |
 | Sustainability | `ce` | Circular Economy in Practice | 4 | 16 | 52 | 20 | 3 |
 | Sustainability | `co` | Becoming an ESG Consultant | 6 | 19 | 59 | 20 | 0 |
+| Sustainability | `co` | Becoming an ESG Consultant | 6 | 19 | 59 | 20 | 6 |
+| Sustainability | `g1` | Sustainability Reporting with the GRI Standards | 10 | 26 | 116 | 30 | 9 |
+| Sustainability | `g2` | Reporting on Human Rights with the GRI Standards | 5 | 15 | 54 | 30 | 8 |
+| Sustainability | `g3` | Reporting with the GRI Sector Standards | 4 | 14 | 49 | 30 | 8 |
+| Sustainability | `g4` | GRI in the Reporting Landscape | 5 | 16 | 51 | 36 | 6 |
+| Sustainability | `g5` | GRI Certification Exam Readiness | 2 | 3 | 8 | 3 mocks | 4 |
+| Sustainability | `ghg` | Carbon Accounting with the GHG Protocol | 6 | 23 | 114 | 30 | 7 |
 | Sustainability | `gw` | Spotting and Avoiding Greenwashing | 5 | 16 | 66 | 20 | 7 |
 | Sustainability | `issb` | IFRS S1 and S2 in Practice (ISSB) | 6 | 16 | 50 | 30 | 7 |
 | Sustainability | `jt` | Just Transition and Social Impact | 3 | 11 | 34 | 20 | 0 |

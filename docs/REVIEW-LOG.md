@@ -502,6 +502,21 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - sam3l2 slide 4: cause or contribute (own planning, agency rates) vs directly linked (supplier)
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sa8000`: 0 problem(s). `check-fit sa8000`: 0 problems in EN and FR (12 decks). `test-lessons sa8000`: OK (11 lessons, 34 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: The calendar shows 12 weeks for “three months”; the lesson gives months, not weeks.
+## 2026-12-19 · Becoming an ESG Consultant (co): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-co.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.co`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the co lesson text (Yasmine and her first client, Dar Zitoun case). The course is mostly text cards: drawings go into its six slide decks (co11, co51, co61–co64).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course co, slide number in the deck):
+- co11 slide 3: four kinds of ESG work: diagnose, build, report, train
+- co51 slide 3: foundations: legal form, registration and tax ID, separate bank account, bookkeeping
+- co61 slide 6: pricing: 8 days × €650 = €5,200, +15 % contingency → €5,980 fixed fee
+- co62 slide 3: strong evidence (records, invoices, observation) vs weak (“we have always done it this way”)
+- co63 slide 4: Dar Zitoun: olive mill wastewater in an unlined pond, no records, vs the customer code
+- co64 slide 3: a short report: one-page summary on top, roadmap at 0–3, 3–6, 6–12 months
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content co`: 0 problem(s). `check-fit co`: 0 problems in EN and FR (6 decks). `test-lessons co`: OK (19 lessons, 59 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Text-card course: the six drawings sit in the six slide decks, one each.
 **Status**: waiting for audit
 
 ---
