@@ -344,6 +344,24 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - lgm6l2 slide 3: Meridian Lab stages: 18 min waiting on the ward, 9 min analyser run
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content lg`: 0 problem(s). `check-fit lg`: 0 problems in EN and FR (16 decks). `test-lessons lg`: OK (16 lessons, 51 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: Points in the regression and control-chart drawings are illustrative shapes, not the course data set. A key figure for Meridian’s 1 % was left out: in the hero font, 1 reads like the letter I.
+## 2026-12-19 · Renewable Power (e2): 8 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-e2.js` with 8 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.e2`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the e2 lesson text (Ondra Engineering case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course e2, slide number in the deck):
+- e2m1l1 slide 6: noon sun at 31° N: 82.45° (AM 1.01) on 21 June, 35.55° (AM 1.72) on 21 December
+- e2m1l2 slide 3: GHI = direct beam (DNI) at θz + diffuse sky light (DHI)
+- e2m2l1 slide 6: I–V curve: Isc 14.0 A, Voc 49.6 V, MPP 41.5 V × 13.25 A = 550 W
+- e2m2l2 slide 4: key figure ≈ 470 W from a 550 W module at 66.3 °C cell temperature
+- e2m3l2 slide 3: molten salt: cold tank 290 °C, hot tank 565 °C, ΔT 275 K
+- e2m4l1 slide 5: Betz limit 16/27 ≈ 59.3 %; best rotors about 45–50 %
+- e2m4l2 slide 3: wind shear: 6.0 m/s at 10 m, 8.5 m/s at a 120 m hub
+- e2m4l3 slide 3: power curve: cut-in 3, rated 11–12, cut-out 25 m/s
+- e2m5l1 slide 3: hydro: gross head 120 m, net 114 m, 25 m³/s, 24.6 MW
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e2`: 0 problem(s). `check-fit e2`: 0 problems in EN and FR (21 decks). `test-lessons e2`: OK (21 lessons, 112 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The shapes of the I–V and power curves are drawn to pass through the lesson’s values; points between them are smoothed, not data.
 **Status**: waiting for audit
 
 ---
