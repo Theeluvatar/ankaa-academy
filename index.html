@@ -1983,7 +1983,23 @@ const RETIRED=["ai1"];
 /* Test version only: the rebuilt AI courses replace the old ones, so hide the old ones and keep their certificates counting. */
 const AI_REPLACES={aie:"ai",aic:"ai2",aia:"ai3",aid:"ai4",aiv:"ai5"};
 if(/\/staging\//.test(location.pathname)||location.protocol==="file:"||location.hostname==="localhost"){RETIRED.push(...Object.values(AI_REPLACES));Object.assign(CERT_EQUIV,AI_REPLACES);}
-const browseCourses=()=>liveCourses().filter(x=>!RETIRED.includes(x.id)||nDone(x)>0||x.id===S.course);
+/* Progress carry-over (Brahim, 19 Dec 2026: "same percentage"). When a rebuilt course replaces an old one, the share of
+   lessons done in the old course is credited as the same share of the new course's lessons, in order. Runs on every load and
+   is idempotent, so it also works after account sync on another device. No extra points (they were earned already); module
+   quizzes and the exam still apply. A certificate of the old course still counts through CERT_EQUIV. An unfinished old course
+   is then hidden from My courses; a certified one stays so its certificate remains reachable. */
+const MIGRATE=Object.assign({aif:"ai1"},(/\/staging\//.test(location.pathname)||location.protocol==="file:"||location.hostname==="localhost")?AI_REPLACES:{});
+const REPLACED=new Set(Object.values(MIGRATE));
+(function migrateProgress(){let ch=false;
+  Object.entries(MIGRATE).forEach(([nw,old])=>{const N=LIVE[nw],O=LIVE[old];if(!N||!O)return;
+    const ol=lessonsOf(O),nl=lessonsOf(N);if(!ol.length||!nl.length)return;
+    const got=ol.filter(x=>S.done[x.l.id]).length;if(!got)return;
+    const target=Math.round(got/ol.length*nl.length);let have=nl.filter(x=>S.done[x.l.id]).length;
+    for(const x of nl){if(have>=target)break;if(!S.done[x.l.id]){S.done[x.l.id]=true;have++;ch=true;}}
+    if(!certified(O)&&!(S.hid||{})[old]){S.hid=S.hid||{};S.hid[old]=true;ch=true;}
+    if(S.course===old){S.course=nw;ch=true;}});
+  if(ch)save();})();
+const browseCourses=()=>liveCourses().filter(x=>!RETIRED.includes(x.id)||((nDone(x)>0||x.id===S.course)&&!REPLACED.has(x.id)));
 function courseRow(x){const g=growth(x),p=pct(x),nl=nextLesson(x);
   return `<div class="card crow" data-open="${x.id}"><div class="crow-p">${plantSVG(spOf(x),g,{tight:1,thirsty:isThirsty(x),label:stageName(g)})}</div>
    <div class="crow-b"><div class="num muted">${xt(DOMAIN[x.id]||"sus")} · ${stageName(g)}</div><h3>${esc(tx(x.t))}</h3>

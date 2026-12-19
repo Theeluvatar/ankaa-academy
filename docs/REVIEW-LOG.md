@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19: Progress carry-over from old AI courses to their replacements
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: `index.html` now credits learners who started an old course with the same share of the replacement course (Brahim's choice: "same percentage"). Pairs: ai1→aif (everywhere, once released) and, on the test version only for now, ai→aie, ai2→aic, ai3→aia, ai4→aid, ai5→aiv. No extra points; module quizzes and the exam still apply; certificates of old courses keep counting. Unfinished old courses are hidden from My courses; certified ones stay visible so the certificate is reachable. The current course switches to the new one. New course names kept (Brahim's choice).
+Why: Brahim, 19 Dec: preserve the advancement of users who started the equivalent course.
+Where to look: test version, a learner who started an old AI course.
+How tested: local copy with a fake learner: ai2 3/6 lessons gave aic 8/15; ai3 1/6 gave aia 2/13; points unchanged at 120; second load changed nothing; AI section shows the 7 new courses; no page errors.
+Uncertain: credit is by share, so learners may get lessons marked done that they never opened (accepted by Brahim). The live app gets this only with the next release.
+
+---
+
 ## 2026-12-19: Test version shows only the rebuilt AI courses
 Author: Brahim (Claude session)
 Commit(s): see git log
