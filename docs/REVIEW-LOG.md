@@ -362,6 +362,22 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - e2m5l1 slide 3: hydro: gross head 120 m, net 114 m, 25 m³/s, 24.6 MW
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e2`: 0 problem(s). `check-fit e2`: 0 problems in EN and FR (21 decks). `test-lessons e2`: OK (21 lessons, 112 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: The shapes of the I–V and power curves are drawn to pass through the lesson’s values; points between them are smoothed, not data.
+## 2026-12-19 · Climate Science and Scenarios (e1): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-e1.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.e1`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the e1 lesson text (Ondra Engineering case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course e1, slide number in the deck):
+- e1m1l1 slide 6: energy balance: 340 W/m² in, 100 reflected, 240 absorbed and emitted; −18 °C without greenhouse, 15 °C real
+- e1m1l2 slide 3: CO₂ forcing is logarithmic: each doubling (280 → 560 → 1120 ppm) adds 3.7 W/m²
+- e1m2l1 slide 5: remaining budget for 1.5 °C: 130 GtCO₂ from 2026, about 42 GtCO₂ a year out
+- e1m4l1 slide 5: a small shift of the mean makes extremes beyond the old 100-year level far more frequent
+- e1m4l2 slide 4: Clausius–Clapeyron: +7 % water vapour per °C; 10-year rain +14 % at 2 °C
+- e1m5l1 slide 3: uncertainty fan: natural variability, model response, scenario dominating after 2050
+- e1m6l2 slide 4: adaptive quay: crest for SSP2-4.5, foundations for +1 m, trigger >6 mm a year for 10 years
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e1`: 0 problem(s). `check-fit e1`: 0 problems in EN and FR (19 decks). `test-lessons e1`: OK (18 lessons, 79 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The bell curves and the uncertainty fan are schematic shapes; they carry no data values.
 **Status**: waiting for audit
 
 ---

@@ -21,6 +21,8 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | AI | `aiv` | AI Visual Content: Images, Avatars and Video | 4 | 12 | 36 | 30 | 0 |
 | Climate and energy | `e1` | Climate Science and Scenarios | 6 | 18 | 79 | 30 | 0 |
 | Climate and energy | `e2` | Renewable Power | 6 | 21 | 112 | 30 | 9 |
+| Climate and energy | `e1` | Climate Science and Scenarios | 6 | 18 | 79 | 30 | 7 |
+| Climate and energy | `e2` | Renewable Power | 6 | 21 | 112 | 30 | 0 |
 | Climate and energy | `e3` | Storage, Grids and Hydrogen | 6 | 18 | 82 | 30 | 0 |
 | Climate and energy | `e4` | Fuels and Low-Carbon Industry | 6 | 18 | 83 | 30 | 0 |
 | Climate and energy | `e5` | Carbon Capture, Storage and Removal | 6 | 18 | 79 | 30 | 0 |
