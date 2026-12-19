@@ -51,6 +51,7 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | std | `issb` | IFRS S1 and S2 in Practice (ISSB) | 6 | 16 | 50 | 30 | 0 |
 | std | `sasb` | SASB Standards in Practice | 4 | 11 | 34 | 25 | 0 |
 | Supply chain | `sc` | Responsible Supply Chains | 4 | 15 | 48 | 20 | 0 |
+| Supply chain | `sc` | Responsible Supply Chains | 4 | 15 | 48 | 20 | 6 |
 | Supply chain | `sd` | Demand Planning and S&OP | 4 | 12 | 52 | 20 | 0 |
 | Supply chain | `si` | Inventory and Operations Planning | 5 | 14 | 65 | 20 | 0 |
 | Supply chain | `sl` | Logistics, Networks and Distribution | 5 | 12 | 47 | 20 | 0 |
