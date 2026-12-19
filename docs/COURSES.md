@@ -1,6 +1,6 @@
 # Course catalogue status
 
-Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
+Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
 
 57 courses, 815 lessons. "Engravings" counts the drawings and key-figure screens placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
 
@@ -58,7 +58,7 @@ Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do no
 | Sustainability | `g5` | GRI Certification Exam Readiness | 2 | 3 | 8 | 3 mocks | 4 |
 | Sustainability | `ghg` | Carbon Accounting with the GHG Protocol | 6 | 23 | 114 | 30 | 7 |
 | Sustainability | `gw` | Spotting and Avoiding Greenwashing | 5 | 16 | 66 | 20 | 7 |
-| Sustainability | `issb` | IFRS S1 and S2 in Practice (ISSB) | 6 | 16 | 50 | 30 | 0 |
+| Sustainability | `issb` | IFRS S1 and S2 in Practice (ISSB) | 6 | 16 | 50 | 30 | 7 |
 | Sustainability | `jt` | Just Transition and Social Impact | 3 | 11 | 34 | 20 | 0 |
 | Sustainability | `sa8000` | SA8000:2026 in Practice | 4 | 11 | 34 | 25 | 0 |
 | Sustainability | `sasb` | SASB Standards in Practice | 4 | 11 | 34 | 25 | 0 |

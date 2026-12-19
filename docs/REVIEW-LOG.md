@@ -18,6 +18,26 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · IFRS S1 and S2 in Practice (ISSB) (issb): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-issb.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.issb`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the issb lesson text (Alvorada Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course issb, slide number in the deck):
+- issbm1l1 slide 5: building blocks: ISSB global baseline with jurisdiction requirements on top (EU ESRS adds impact materiality)
+- issbm1l2 slide 4: materiality funnel: cash flows, access to finance, cost of capital
+- issbm1l3 slide 4: SASB Processed Foods topics, each considered and judged one by one
+- issbm2l1 slide 4: four pillars: governance, strategy, risk management, metrics and targets
+- issbm2l2 slide 5: financial statements and sustainability report share the same assumptions
+- issbm4l1 slide 5: 100 squares: scope 1 about 7, scope 2 about 2, scope 3 91
+- issbm5l1 slide 6: value chain map: farms, mills, factories, retailers, consumers
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content issb`: 0 problem(s). `check-fit issb`: 0 problems in EN and FR (16 decks). `test-lessons issb`: OK (16 lessons, 50 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The 7 and 2 squares for scopes 1 and 2 are rounded from 180,000 and 60,000 of 2,640,000 t (6.8 % and 2.3 %); the lesson states only the 91 %. The SASB drawing deliberately marks no topic as material: the course does not say which ones Alvorada retained.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
