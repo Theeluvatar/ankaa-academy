@@ -28,6 +28,7 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | Climate and energy | `e3` | Storage, Grids and Hydrogen | 6 | 18 | 82 | 30 | 0 |
 | Climate and energy | `e4` | Fuels and Low-Carbon Industry | 6 | 18 | 83 | 30 | 7 |
 | Climate and energy | `e5` | Carbon Capture, Storage and Removal | 6 | 18 | 79 | 30 | 0 |
+| Climate and energy | `e5` | Carbon Capture, Storage and Removal | 6 | 18 | 79 | 30 | 7 |
 | ISO management systems | `i0` | Management Systems Foundations | 4 | 12 | 41 | 30 | 8 |
 | ISO management systems | `i14` | ISO 14001:2026 Environmental Management | 7 | 20 | 84 | 30 | 10 |
 | ISO management systems | `i26` | ISO 26000 Social Responsibility and ISO 20400 Sustainable Procurement | 3 | 14 | 43 | 30 | 8 |
