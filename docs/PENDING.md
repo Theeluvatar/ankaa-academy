@@ -122,6 +122,12 @@ Brahim, 18 Dec: "Let's park the questionnaire for later". Proposed approach when
 
 Five new courses proposed on 18 Dec 2026 in the Claude doc "Ankaa Academy: People and human rights section, course plan". Do not build before Brahim approves the plan.
 
+### AI track rebuild (approved 19 Dec 2026)
+
+Brahim, 19 Dec, after the review in the Claude doc "Ankaa Academy: AI courses review and rebuild plan": "Okay, proceed." Seven courses replace the six current ones (about 106 lessons): AI Fundamentals for Professionals, AI for ESG and Sustainability Work, AI Governance, Risk and Regulation (new), Connected AI (RAG and MCP), Automation and AI Agents, AI-Assisted Development, AI Visual Content. One case company per course; the current AI courses stay visible until each replacement is live.
+- **IN PROGRESS (Brahim's session):** pilot outline sent 19 Dec in the Claude doc "AI Fundamentals for Professionals: course outline" (5 modules, 17 lessons, case company Atlas Foods). **WAITING FOR BRAHIM:** outline approval. No writing before it.
+- Then: build the pilot on staging, Brahim's phone review, drawings by Sicypher, release and retire ai1, then the other six one at a time.
+
 ## 3. Content debt
 
 - ~~**Answer length rule**~~ Done 11 Dec 2026: `node tools/check-content.js` reports 0 problems on all 50 courses (about 490 questions rewritten, EN and FR). Keep it at zero: run check-content before every push.

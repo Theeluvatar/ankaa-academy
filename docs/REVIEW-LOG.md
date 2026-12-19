@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · To-do list: AI track rebuild approved, pilot outline sent
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `docs/PENDING.md` records the approved rebuild of the AI track (7 courses) and the pilot status.
+**Why**: Brahim, 19 Dec: the AI courses are below the level of the other domains; after the review: "Okay, proceed."
+**Where to look**: `docs/PENDING.md`, section 2, "AI track rebuild".
+**Tested**: documentation only.
+**Uncertain / limits**: none.
+**Status**: on staging (docs).
+
 ## 2026-12-18 · Profile and Games on desktop, AI course objectives, case-study title slide removed
 
 **Author**: Brahim's session
