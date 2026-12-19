@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19: AI Visual Content (`aiv`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 7 of the AI track (replaces `ai5` once approved): 4 modules (images that serve the message, avatars voices and video, honest and lawful, a production workflow), 12 lessons, 61 slides, 24 exercises, 16 quiz questions, 30-question exam, about 3,200 EN / 3,500 FR words. Case Soltana Solar (Ouarzazate, Montpellier, Ottawa). Test version only (`TEST_ONLY`). Outline: `docs/outline-aiv.md`.
+Why: Brahim, 19 Dec: "Build them".
+Where to look: test version, Explore, AI, "AI Visual Content". Good slides: 1.4 charts from data, 2.3 voice-cloning fraud rule, 3.3 green imagery.
+How tested: check-content 0; test-lessons 12 lessons 36 steps OK; check-case-order 0; check-fit EN and FR 0 at 411x760; slide screenshots.
+Uncertain: copyright point cites the U.S. Copyright Office report (29 Jan 2025); EU and Moroccan copyright rules on AI output are not settled, so the course stays general and says it is not legal advice. No drawings yet.
+
+---
+
 ## 2026-12-19: AI-Assisted Development for Professionals (`aid`), test version only
 Author: Brahim (Claude session)
 Commit(s): see git log

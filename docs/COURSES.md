@@ -2,7 +2,7 @@
 
 Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
 
-58 courses, 832 lessons. "Engravings" counts the drawings and key-figure screens placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
+64 courses, 922 lessons. "Engravings" counts the drawings and key-figure screens placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
 
 | Domain | Id | Course | Modules | Lessons | Steps | Final exam (questions) | Engravings |
 |---|---|---|---|---|---|---|---|
@@ -12,7 +12,13 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | AI | `ai3` | Automation and AI Agents | 3 | 6 | 18 | 20 | 0 |
 | AI | `ai4` | AI-Assisted Development | 3 | 6 | 20 | 20 | 0 |
 | AI | `ai5` | AI Visual Content | 3 | 6 | 19 | 20 | 0 |
+| AI | `aia` | Automation and AI Agents | 4 | 13 | 39 | 30 | 0 |
+| AI | `aic` | Connected AI: Assistants on Your Own Documents and Tools | 4 | 15 | 45 | 30 | 0 |
+| AI | `aid` | AI-Assisted Development for Professionals | 4 | 13 | 39 | 30 | 0 |
+| AI | `aie` | AI for ESG and Sustainability Work | 5 | 18 | 55 | 30 | 0 |
 | AI | `aif` | AI Fundamentals for Professionals | 5 | 17 | 64 | 30 | 0 |
+| AI | `aig` | AI Governance, Risk and Regulation | 5 | 19 | 57 | 30 | 0 |
+| AI | `aiv` | AI Visual Content: Images, Avatars and Video | 4 | 12 | 36 | 30 | 0 |
 | Climate and energy | `e1` | Climate Science and Scenarios | 6 | 18 | 79 | 30 | 0 |
 | Climate and energy | `e2` | Renewable Power | 6 | 21 | 112 | 30 | 0 |
 | Climate and energy | `e3` | Storage, Grids and Hydrogen | 6 | 18 | 82 | 30 | 0 |
