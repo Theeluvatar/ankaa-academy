@@ -18,6 +18,25 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · AI-Assisted Development (ai4): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-ai4.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.ai4`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the ai4 lesson text (Brightwater Advisory (ESG data checker) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course ai4, slide number in the deck):
+- ai4m1l1 slide 5: three kinds of help: chat, in-editor, coding agent
+- ai4m1l2 slide 4: the one-page spec: purpose, inputs, rules (3 months, no negatives, > 40 % flag), output
+- ai4m2l1 slide 3: the safe loop: ask, read the diff, run the tests, commit
+- ai4m2l1 slide 5: going back to yesterday’s committed working version
+- ai4m2l2 slide 4: edge cases: empty file, missing column, zero last year, text in a number
+- ai4m3l1 slide 4: an API key in the script; revoke it and use a secrets store
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ai4`: 0 problem(s). `check-fit ai4`: 0 problems in EN and FR (7 decks). `test-lessons ai4`: OK (6 lessons, 20 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The key shown in the drawing is a placeholder (sk-…), not a real key.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
