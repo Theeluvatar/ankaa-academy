@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19: AI Governance, Risk and Regulation (`aig`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 3 of the AI track: 5 modules (why AI governance, the EU AI Act, beyond the EU, frameworks and ISO/IEC 42001, running it), 19 lessons, 96 slides, 38 exercises, 24 quiz questions, 30-question exam, about 5,300 EN / 5,900 FR words. Case company Talmar Logistics (Tangier, Lyon, Montreal). Shown only on the test version (`TEST_ONLY`). Outline in `docs/outline-aig.md`.
+Why: Brahim, 19 Dec: "Approved! Do all remaining courses" (AI track rebuild).
+Where to look: test version, Explore, AI, "AI Governance, Risk and Regulation". Good slides to check: 2.1 timeline, 2.5 fines, 4.4 risk simulator.
+How tested: check-content 0; test-lessons 19 lessons 57 steps OK; check-case-order 0; check-fit EN and FR 0 at 411x760; slide screenshots.
+Uncertain: AI Act dates reflect the Digital Omnibus (Regulation 2026/1744, in force 27 Jul 2026), checked 19 Dec 2026. Override rates in 5.2 are illustrative and labelled. Not legal advice (stated on the certificate). No drawings yet.
+
+---
+
 ## 2026-12-19: AI for ESG and Sustainability Work (`aie`), test version only
 Author: Brahim (Claude session)
 Commit(s): see git log
