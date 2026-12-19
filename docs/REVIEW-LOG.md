@@ -18,6 +18,25 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · Automation and AI Agents (ai3): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-ai3.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.ai3`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the ai3 lesson text (Brightwater × Verdel case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course ai3, slide number in the deck):
+- ai3m1l1 slide 5: automation anatomy: trigger, actions, AI step, route
+- ai3m2l1 slide 5: workflow (steps set in advance) vs agent (the model picks the next step)
+- ai3m2l2 slide 4: the extraction form: supplier_id, scope1_2_tco2e, risk_flags, evidence_quote
+- ai3m2l2 slide 6: routing: auto-file with 5 % spot checks, flagged items to an analyst
+- ai3m3l1 slide 3: the weekend loop: 3,100 emails; kill switch
+- ai3m3l2 slide 3: pilot vs targets: fields 96 % (target 95 %), risks 94 % (target 98 %)
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ai3`: 0 problem(s). `check-fit ai3`: 0 problems in EN and FR (6 decks). `test-lessons ai3`: OK (6 lessons, 18 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: None.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
