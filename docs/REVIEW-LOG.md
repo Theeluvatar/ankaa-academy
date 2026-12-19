@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19: AI for ESG and Sustainability Work (`aie`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 2 of the AI track: 5 modules (regulatory watch, data collection, analysis, reporting and assurance, AI's own footprint), 18 lessons, 91 slides, 37 exercises, 25 quiz questions, 30-question exam, about 5,200 EN / 5,600 FR words. Case company Norvia Building Materials (cement; Settat, Valence, Quebec quarry). It appears only on the test version (`TEST_ONLY` gate in `index.html`); the live app does not show it.
+Why: Brahim, 19 Dec: "Approved! Do all remaining courses" (AI track rebuild).
+Where to look: test version, Explore, AI section, "AI for ESG and Sustainability Work". Good slides to check: 3.3 peer bars, 4.2 green-claims sort, 5.1 energy simulator.
+How tested: check-content 0 problems; test-lessons 18 lessons 55 steps OK; check-case-order 0; check-fit EN and FR 0 problems at 411x760; slide screenshots at phone size.
+Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt energy figures are taught as a published range (Google Aug 2025: 0.24 Wh; independent estimates several Wh). No drawings yet.
+
+---
+
 ## 2026-12-19 · AI Fundamentals approved and published; Working Professionally with LLMs retired
 
 **Author**: Brahim's session

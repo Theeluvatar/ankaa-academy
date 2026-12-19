@@ -136,8 +136,8 @@ Five new courses proposed on 18 Dec 2026 in the Claude doc "Ankaa Academy: Peopl
 
 Brahim, 19 Dec, after the review in the Claude doc "Ankaa Academy: AI courses review and rebuild plan": "Okay, proceed." Seven courses replace the six current ones (about 106 lessons): AI Fundamentals for Professionals, AI for ESG and Sustainability Work, AI Governance, Risk and Regulation (new), Connected AI (RAG and MCP), Automation and AI Agents, AI-Assisted Development, AI Visual Content. One case company per course; the current AI courses stay visible until each replacement is live.
 - **DONE (19 Dec 2026, Brahim: "Approved"):** AI Fundamentals for Professionals (`aif`) live: 5 modules, 17 lessons, 30-question exam, case company Orvella Foods. `ai1` retired (hidden from Explore and search, still open to learners who started it); `aif` replaces `ai1` in the AI specialisation, and an `ai1` certificate still counts (`CERT_EQUIV` in `index.html`). Drawings: item 1c.
-- **NEXT (Brahim's session):** course 2, AI for ESG and Sustainability Work: outline first, for approval.
-- Then: build the pilot on staging, Brahim's phone review, drawings by Sicypher, release and retire ai1, then the other six one at a time.
+- **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026, Brahim: "Approved! Do all remaining courses"):** course 2, AI for ESG and Sustainability Work (`aie`): 5 modules, 18 lessons, 30-question exam, case company Norvia Building Materials. Shown only on /staging/ (`TEST_ONLY` in `index.html`). Waiting for Brahim's phone review. On approval: remove it from `TEST_ONLY`, retire `ai` (add to `RETIRED` and `CERT_EQUIV`), drawings item for Sicypher.
+- **NEXT (Brahim's session):** course 3, AI Governance, Risk and Regulation (new), then courses 4 to 7, each built on the test version only, one at a time.
 
 ## 3. Content debt
 
