@@ -125,7 +125,7 @@ Five new courses proposed on 18 Dec 2026 in the Claude doc "Ankaa Academy: Peopl
 ### AI track rebuild (approved 19 Dec 2026)
 
 Brahim, 19 Dec, after the review in the Claude doc "Ankaa Academy: AI courses review and rebuild plan": "Okay, proceed." Seven courses replace the six current ones (about 106 lessons): AI Fundamentals for Professionals, AI for ESG and Sustainability Work, AI Governance, Risk and Regulation (new), Connected AI (RAG and MCP), Automation and AI Agents, AI-Assisted Development, AI Visual Content. One case company per course; the current AI courses stay visible until each replacement is live.
-- **IN PROGRESS (Brahim's session):** pilot outline sent 19 Dec in the Claude doc "AI Fundamentals for Professionals: course outline" (5 modules, 17 lessons, case company Atlas Foods). **WAITING FOR BRAHIM:** outline approval. No writing before it.
+- **WAITING FOR BRAHIM (pilot review):** outline approved 19 Dec ("Sounds good. Continue."). AI Fundamentals for Professionals (`aif`) built on staging 19 Dec: 5 modules, 17 lessons, 86 slides, 47 exercises, 26 quiz and 30 exam questions, about 6,100 words per language; case company renamed Orvella Foods (Atlas Foods is already the supply chain case). Visible on the test version only (`SPEC` gate in `index.html`); remove the gate when Brahim approves. Drawings (8 planned) not started: to be marked READY for Sicypher after the text is approved. On release: retire ai1, decide whether `aif` replaces ai1 in the AI specialisation track (`courses/certs.js`, `tr_ai`).
 - Then: build the pilot on staging, Brahim's phone review, drawings by Sicypher, release and retire ai1, then the other six one at a time.
 
 ## 3. Content debt

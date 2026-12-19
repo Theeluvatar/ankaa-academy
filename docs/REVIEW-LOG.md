@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · AI Fundamentals for Professionals (aif): pilot of the rebuilt AI track
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: new course `aif` in `courses/aif-m1.js` to `aif-m4.js` (modules 1 to 5), `courses/aif-ex.js` (30-question exam) and `courses/aif.js` (course header, sources). 17 lessons: how models work (prediction, tokens and context, model families, settings and cost), choosing and setting up tools, prompting (anatomy, examples and sources, steps, structured outputs), verifying output, confidentiality and data protection (classification, GDPR / Law 09-08 / PIPEDA, EU AI literacy duty after the Digital Omnibus). Case company Orvella Foods with five recurring characters. Registered in `index.html` (scripts, `SOBER`, `SOBER_ROLE`, `VIS2`, `DOMAIN`, cover motif) and `courses/certs.js`. Shown on the test version only: `SPEC` gets `aif` only on `/staging/`, `file:` and `localhost`.
+**Why**: Brahim, 19 Dec: AI courses below the level of the other domains; review approved ("Okay, proceed"), outline approved ("Sounds good. Continue").
+**Where to look**: test version, Explore, AI, first course "AI Fundamentals for Professionals".
+**Tested**: own checker: no slide split, no slide type twice in a row, every slide under its character budget, all icons exist; check-content 58 courses 0 problems; test-lessons aif OK; check-case-order 0; check-fit aif 0 EN and FR; all 86 slides looked at in EN and FR at 411 x 760.
+**Uncertain / limits**: prices in the cost lessons are labelled examples; context-window sizes given "as of December 2026". Canada's Bill C-36 described as tabled, not passed. No drawings yet (8 planned). `aif` is not yet in the AI specialisation track.
+**Status**: on staging, test version only; waiting for Brahim's review.
+
 ## 2026-12-19 · To-do list: AI track rebuild approved, pilot outline sent
 
 **Author**: Brahim's session
