@@ -18,6 +18,25 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · AI Visual Content (ai5): engraved drawings (ai5): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-ai5.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.ai5`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the ai5 lesson text (Brightwater × Verdel. All figures come from the lessons. case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course ai5, slide number in the deck):
+- ai5m1l1 slide 5: the parts of an image prompt on a 4:5 frame, with space kept for text
+- ai5m1l2 slide 4: eight slides, the approved first one in gold used as reference
+- ai5m2l1 slide 6: the CEO's consent record: scope, duration, script approval, labelling
+- ai5m2l2 slide 3: three layers of AI labelling: visible label, C2PA content credentials, platform label
+- ai5m3l1 slide 5: 12 % vs 6 % drawn with the axis from 4 % and from zero
+- ai5m3l2 slide 4: four accessibility checks: alt text, captions, contrast, real text
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ai5`: 0 problem(s). `check-fit ai5`: 0 problems in EN and FR (6 decks). `test-lessons ai5`: OK (6 lessons, 19 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: None of the figures are new; the 12 %/6 % and the 4 % axis come from lesson ai5m3l1.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
