@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19: Automation and AI Agents (`aia`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 5 of the AI track (replaces `ai3` once approved): 4 modules (from chat to agents, designing automations, running agents safely, rolling out), 13 lessons, 66 slides, 26 exercises, 18 quiz questions, 30-question exam, about 3,300 EN / 3,500 FR words. Case company Solenne Hotels (Marrakech, Nice, Quebec City). Test version only (`TEST_ONLY`). Outline: `docs/outline-aia.md`.
+Why: Brahim, 19 Dec: "Build them".
+Where to look: test version, Explore, AI, "Automation and AI Agents". Good slides: 1.3 time-saved simulator, 2.1 where an invoice spends 9 days, 4.2 consulting staff by country.
+How tested: check-content 0; test-lessons 13 lessons 39 steps OK; check-case-order 0; check-fit EN and FR 0 at 411x760; slide screenshots.
+Uncertain: all figures are illustrative and labelled. The CSE point refers to French Labour Code art. L2312-8 (firms with 50+ staff). No drawings yet.
+
+---
+
 ## 2026-12-19: Connected AI (`aic`), test version only
 Author: Brahim (Claude session)
 Commit(s): see git log
