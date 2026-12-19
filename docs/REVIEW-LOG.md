@@ -18,6 +18,39 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · AI Fundamentals approved and published; Working Professionally with LLMs retired
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `index.html`: `aif` added to `SPEC` for everyone (test-only gate removed); new `RETIRED=["ai1"]` and `browseCourses()`: a retired course is hidden from Explore (classic and new look) and search unless the learner has started it; `CERT_EQUIV={aif:"ai1"}` so an earned ai1 certificate still counts in the AI specialisation. `ui2.js` (v=22) uses `browseCourses()` in Explore and search. `courses/certs.js`: AI specialisation now `aif, ai2, ai3, ai4, ai5`, description updated. `docs/PENDING.md`: item 1c (8 drawings for `aif`, READY for Sicypher), AI rebuild status.
+**Why**: Brahim, 19 Dec: "Approved".
+**Where to look**: Explore, AI: "AI Fundamentals for Professionals" first, "Working Professionally with LLMs" gone for new learners; Profile, specialisations, Applied AI.
+**Tested**: at a live-style address (not /staging/): new learner sees aif and not ai1; a learner with ai1 progress still sees ai1; AI track lists aif first; check-content 0; test-lessons aif OK.
+**Uncertain / limits**: none.
+**Status**: on staging; release request opened.
+
+## 2026-12-19 · AI Fundamentals for Professionals (aif): pilot of the rebuilt AI track
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: new course `aif` in `courses/aif-m1.js` to `aif-m4.js` (modules 1 to 5), `courses/aif-ex.js` (30-question exam) and `courses/aif.js` (course header, sources). 17 lessons: how models work (prediction, tokens and context, model families, settings and cost), choosing and setting up tools, prompting (anatomy, examples and sources, steps, structured outputs), verifying output, confidentiality and data protection (classification, GDPR / Law 09-08 / PIPEDA, EU AI literacy duty after the Digital Omnibus). Case company Orvella Foods with five recurring characters. Registered in `index.html` (scripts, `SOBER`, `SOBER_ROLE`, `VIS2`, `DOMAIN`, cover motif) and `courses/certs.js`. Shown on the test version only: `SPEC` gets `aif` only on `/staging/`, `file:` and `localhost`.
+**Why**: Brahim, 19 Dec: AI courses below the level of the other domains; review approved ("Okay, proceed"), outline approved ("Sounds good. Continue").
+**Where to look**: test version, Explore, AI, first course "AI Fundamentals for Professionals".
+**Tested**: own checker: no slide split, no slide type twice in a row, every slide under its character budget, all icons exist; check-content 58 courses 0 problems; test-lessons aif OK; check-case-order 0; check-fit aif 0 EN and FR; all 86 slides looked at in EN and FR at 411 x 760.
+**Uncertain / limits**: prices in the cost lessons are labelled examples; context-window sizes given "as of December 2026". Canada's Bill C-36 described as tabled, not passed. No drawings yet (8 planned). `aif` is not yet in the AI specialisation track.
+**Status**: on staging, test version only; waiting for Brahim's review.
+
+## 2026-12-19 · To-do list: AI track rebuild approved, pilot outline sent
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `docs/PENDING.md` records the approved rebuild of the AI track (7 courses) and the pilot status.
+**Why**: Brahim, 19 Dec: the AI courses are below the level of the other domains; after the review: "Okay, proceed."
+**Where to look**: `docs/PENDING.md`, section 2, "AI track rebuild".
+**Tested**: documentation only.
+**Uncertain / limits**: none.
+**Status**: on staging (docs).
+
 ## 2026-12-18 · Profile and Games on desktop, AI course objectives, case-study title slide removed
 
 **Author**: Brahim's session
