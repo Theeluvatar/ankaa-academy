@@ -5,6 +5,17 @@ Every push to `staging` gets an entry here, newest first. The reviewing session 
 Template:
 
 ```
+## 2026-12-19 · Item 1b marked finished (PENDING.md)
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: one line added under item 1b in `docs/PENDING.md`: "1b finished 2026-12-19, waiting for audit", with the list of pull requests (#18 to #23 and #25 to #47, one per course, 29 courses).
+**Why**: item 1b asks for this line when the whole list is done.
+**Where to look**: `docs/PENDING.md`, end of item 1b.
+**Tested**: text only; no app file changed.
+**Uncertain / limits**: the 29 course pull requests are still waiting for audit; this line does not mean they are approved.
+**Status**: waiting for audit
+
 ## YYYY-MM-DD: <short title>
 Author: <first name> (Brahim, or the contributor)
 Commit(s): <hash> <hash>
