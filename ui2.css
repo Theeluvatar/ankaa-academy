@@ -298,3 +298,22 @@ html.ui2 .gm-day .gm-play{background:linear-gradient(180deg,#FFE7A8,#F2BE45)!imp
  html.ui2 .gm-day .gm-dt span:not(.gm-k){font-size:16px}
  html.ui2 .gm-day .gm-play{padding:14px 34px!important;font-size:17px!important}
 }
+
+/* EXPLORE ROWS, MY COURSES, ACCOUNT TILES: glass cards with a soft glow in the course's own colour (option B, Brahim, 19 Dec 2026); same on desktop, which keeps its grids */
+html.ui2{--u2cardg:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));--u2cardb:rgba(255,255,255,.14);--u2glowo:.5}
+html.ui2[data-theme=day]{--u2cardg:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55));--u2cardb:rgba(255,255,255,.95);--u2glowo:.32}
+html.ui2 .u2li[data-open],html.ui2 .u2mine,html.ui2 .u2two .u2g{position:relative;overflow:hidden;background:var(--u2cardg)!important;border:1px solid var(--u2cardb)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html.ui2 .u2li[data-open]::before,html.ui2 .u2mine::before,html.ui2 .u2two .u2g::before{content:"";position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(circle,var(--c1,#6B7BE0),transparent 70%);opacity:var(--u2glowo)}
+html.ui2 .u2li[data-open]::before{left:-30px;top:-44px;width:160px;height:160px}
+html.ui2 .u2mine::before{left:-30px;top:-44px;width:220px;height:220px}
+html.ui2 .u2two .u2g::before{left:-24px;top:-34px;width:130px;height:130px}
+html.ui2 .u2li[data-open]>*,html.ui2 .u2mine>*,html.ui2 .u2two .u2g>*{position:relative}
+html.ui2 .u2li[data-open]{border-radius:22px!important}
+html.ui2 .u2li[data-open] .u2tx b{font:700 19px/1.1 "Cormorant Garamond",serif}
+html.ui2 .u2li[data-open] .u2thumb{border-radius:16px;overflow:hidden;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+html.ui2 .u2mine{border-radius:26px!important;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+html.ui2 .u2mine b{font:700 22px/1.08 "Cormorant Garamond",serif!important}
+html.ui2 .u2stats .u2g b{font:700 30px/1.1 "Cormorant Garamond",serif;color:#F2C14E}
+html.ui2[data-theme=day] .u2stats .u2g b{color:#9A6A0C}
+html.ui2 .u2two .u2g{min-height:104px;border-radius:22px!important}
+html.ui2 .u2two .u2g b{font:700 20px/1.05 "Cormorant Garamond",serif!important}
