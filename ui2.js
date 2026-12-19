@@ -215,20 +215,20 @@ viewProfile=function(){
     const sec=sections(), back=title=>`<button class="u2pillbtn" data-pv="home">‹ ${xt("prof_h")}</button><h1>${title}</h1>`;
     const lc=liveCourses(), certs=lc.filter(c=>certified(c)).length, B=badges(), got=B.filter(b=>b.on).length;
     const nxt=B.filter(b=>!b.on).sort((a,b)=>b.have/b.need-a.have/a.need)[0];
-    if(pv==="badges") return `<div class="u2page">${back(xt("badges"))}<p class="u2sub">${got} ${w("of","sur")} ${B.length} ${w("earned","obtenus")}</p>
+    if(pv==="badges") return `<div class="u2page u2mid">${back(xt("badges"))}<p class="u2sub">${got} ${w("of","sur")} ${B.length} ${w("earned","obtenus")}</p>
       ${nxt?`<div class="u2g u2next1">${medal(Object.assign({},nxt,{on:true}),84)}<div><small>${w("NEXT BADGE","PROCHAIN BADGE")}</small><b class="u2serif">${nxt.n}</b><span class="u2bar"><i style="width:${Math.round(nxt.have/nxt.need*100)}%"></i></span><small>${nxt.d} · ${nxt.have}/${nxt.need}</small></div></div>`:""}
       <div class="u2medals">${B.map(b=>`<div>${medal(b,92)}<b>${b.n}</b><small>${b.on?w("Earned","Obtenu"):b.have+" / "+b.need}</small><small class="u2how">${b.d}</small></div>`).join("")}</div></div>`;
-    if(pv==="certs") return `<div class="u2page">${back(xt("certs"))}${sec.certs||""}</div>`;
-    if(pv==="tracks") return `<div class="u2page">${back(w("Specialisations","Spécialisations"))}${sec.tracks||""}</div>`;
-    if(pv==="plans") return `<div class="u2page">${back(xt("plans"))}${sec.plans.split('<div style="margin:6px 0 24px')[0]}</div>`;
+    if(pv==="certs") return `<div class="u2page u2mid">${back(xt("certs"))}${sec.certs||""}</div>`;
+    if(pv==="tracks") return `<div class="u2page u2mid">${back(w("Specialisations","Spécialisations"))}${sec.tracks||""}</div>`;
+    if(pv==="plans") return `<div class="u2page u2mid">${back(xt("plans"))}${sec.plans.split('<div style="margin:6px 0 24px')[0]}</div>`;
     if(pv==="settings"){
       const acct=(sec.plans||"").indexOf("data-delacct")>-1?[...new DOMParser().parseFromString(sec.plans,"text/html").body.children].filter(el=>el.querySelector("[data-delacct]")&&!el.classList.contains("grid")).map(el=>el.outerHTML).join(""):"";
       const h=x=>`<h2 class="u2h">${x}</h2>`;
-      return `<div class="u2page">${back(w("Settings and account","Réglages et compte"))}${sec.top}${h(w("Appearance","Apparence"))}${sec.look||""}${switchCard()}${h(w("Sound","Son"))}${sec.sound||""}${h(xt("lang"))}${sec.lang||""}${acct}</div>`;
+      return `<div class="u2page u2mid">${back(w("Settings and account","Réglages et compte"))}${sec.top}${h(w("Appearance","Apparence"))}${sec.look||""}${switchCard()}${h(w("Sound","Son"))}${sec.sound||""}${h(xt("lang"))}${sec.lang||""}${acct}</div>`;
     }
     const name=(S.name||"").trim(), show=[...B.filter(b=>b.on),...B.filter(b=>!b.on)].slice(0,4);
     const tile=(k,c,title,sub,attr)=>`<button class="u2g u2tile" ${attr}>${glyph(c,G[k])}<span class="u2tx"><b>${title}</b><small>${sub}</small></span></button>`;
-    return `<div class="u2page u2prof"><div class="u2ava">${esc((name[0]||"A").toUpperCase())}</div><h1>${esc(name||w("Gardener","Jardinier"))}</h1>
+    return `<div class="u2page u2wide u2prof"><div class="u2ava">${esc((name[0]||"A").toUpperCase())}</div><h1>${esc(name||w("Gardener","Jardinier"))}</h1>
       <div class="u2stats">${[[nf(S.pts),xt("leaves")],[dailyStreak(),w("day streak","jours de suite")],[lc.reduce((a,c)=>a+nDone(c),0),xt("lessonsdone")]].map(([a,b])=>`<div class="u2g"><b>${a}</b><small>${b}</small></div>`).join("")}</div>
       ${sec.tester||""}
       <div class="u2hrow"><h2 class="u2h">${xt("badges")}</h2><button class="u2link" data-pv="badges">${w("See all","Tout voir")} ${B.length} ›</button></div>

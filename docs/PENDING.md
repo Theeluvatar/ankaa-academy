@@ -133,6 +133,8 @@ Five new courses proposed on 18 Dec 2026 in the Claude doc "Ankaa Academy: Peopl
 - **No-scroll and dense slides** (fixed 13 Dec 2026, staging): earlier checks ran without the real web fonts and did not count slides that the app shrank to fit, so they reported zero while about 100 EN and more FR slides showed reduced text on phones. Now `check-fit.js` uses the real fonts and flags any slide shrunk below 90 %; over-budget slides are split into parts automatically (`SLIDE_BUDGET` in index.html); bar values sit on the label line; simulator explanations get their own slide; the shrink is recomputed once web fonts load. Keep `check-fit.js` at 0 in EN and FR (`LANG_=fr`).
 - Exercises (not decks) may still scroll on small phones; Brahim to decide.
 
+- **Lesson objectives missing** (found 18 Dec 2026): `ai` fixed 18 Dec. Still without the 3 goals per lesson: `gw` 16 lessons, `sc` 15, `co` 15 of 19, `ce` 15 of 16, `wa` 13, `sp` 12, `jt` 11. Waiting for Brahim's go.
+
 ## 4. Later (Brahim said "after")
 
 - Supabase scripts, run by Brahim on his PC with guidance: `progress-safety.sql`, then `admin-setup.sql`.

@@ -1545,7 +1545,7 @@ const SOBER=["i9","i0","i14","i26","i28","i31","i37","i45","i50","i53","ic",
 const VIS2=["c1","c2","c3","c4","c5","c6","c7","c8","c9","gw","g1","g2","g3","g4","g5","issb","sasb","cdp","aa1000","sa8000","ghg","ce","co","wa","jt","ai","ai1","ai2","ai3","ai4","ai5","sd","si","so","sl","sr","sc","sp","lw","ly","lg","i0","i9","i14","ic","i45","i50","i53","i37","i31","i28","i26","e1","e2","e3","e4","e5"];
 function applyVis2(c){ if(!c||c._v2) return; c._v2=1; const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o;};
   c.modules.forEach(m=>(m.lessons||[]).forEach(l=>(l.steps||[]).forEach(st=>{ if(st.k!=="vis"||st.v==="mind"||!Array.isArray(st.slides)) return;
-    const out=[]; if(st.h||st.intro) out.push({l:"cover",h:st.h,p:st.intro});
+    const out=[]; /* no title slide in front of a case-study card: the card already carries "Course case study" (Brahim, 18 Dec 2026) */ if((st.h||st.intro)&&!st.slides.every(x=>x.l==="casecard")) out.push({l:"cover",h:st.h,p:st.intro});
     st.slides.forEach(sl=>{ if(sl.l==="bars"&&Array.isArray(sl.rows)&&sl._mx==null) sl._mx=Math.max(...sl.rows.map(r=>r.v)); /* split bars keep one scale */ const key=sl.l==="icons"?"items":sl.l==="flow"?"steps":sl.l==="timeline"?"ev":sl.l==="bars"?"rows":null, max=sl.l==="icons"?3:sl.l==="timeline"?3:sl.l==="bars"?5:4;
       if(key&&Array.isArray(sl[key])&&sl[key].length>max){ const parts=chunk(sl[key],Math.ceil(sl[key].length/Math.ceil(sl[key].length/max))); parts.forEach((pt,i)=>out.push(Object.assign({},sl,{[key]:pt,part:[i+1,parts.length],start:i?parts.slice(0,i).reduce((n,x)=>n+x.length,0):0},sl.l==="bars"&&i<parts.length-1?{note:null}:{}))); }
       else out.push(sl); });
@@ -2952,11 +2952,11 @@ render();
 <script src="engrave.js?v=4"></script>
 <script src="garden.js?v=9"></script>
 <script src="card.js?v=1"></script>
-<script src="games.js?v=3"></script>
+<script src="games.js?v=4"></script>
 <script src="onboard.js?v=8"></script>
 <script src="tester.js?v=1"></script>
-<link rel="stylesheet" href="ui2.css?v=24">
-<script src="ui2.js?v=20"></script>
+<link rel="stylesheet" href="ui2.css?v=25">
+<script src="ui2.js?v=21"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="currentColor" stroke-width=".45" opacity=".55"/></pattern></defs></svg>
 </body>
 </html>
