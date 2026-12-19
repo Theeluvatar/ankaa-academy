@@ -1,6 +1,6 @@
 # Course catalogue status
 
-Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
+Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
 
 57 courses, 815 lessons. "Engravings" counts the drawings and key-figure screens placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
 
@@ -48,7 +48,7 @@ Generated 2026-12-18 by `node tools/course-status.js` from the app itself. Do no
 | Sustainability | `c7` | ESG Data Collection, KPIs and Performance Measurement | 5 | 15 | 48 | 20 | 10 |
 | Sustainability | `c8` | Practical ESG Reporting and Disclosure | 5 | 15 | 45 | 20 | 10 |
 | Sustainability | `c9` | Sustainable Finance and ESG Investing | 5 | 15 | 44 | 20 | 9 |
-| Sustainability | `cdp` | CDP Disclosure in Practice | 4 | 11 | 33 | 25 | 0 |
+| Sustainability | `cdp` | CDP Disclosure in Practice | 4 | 11 | 32 | 25 | 6 |
 | Sustainability | `ce` | Circular Economy in Practice | 4 | 16 | 52 | 20 | 3 |
 | Sustainability | `co` | Becoming an ESG Consultant | 6 | 19 | 59 | 20 | 0 |
 | Sustainability | `g1` | Sustainability Reporting with the GRI Standards | 10 | 26 | 116 | 30 | 9 |
