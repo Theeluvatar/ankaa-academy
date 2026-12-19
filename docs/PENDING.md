@@ -64,6 +64,17 @@ Everything below went live with the 14 December release (pull request 1). Publis
    - Before each push: `check-content`, `test-lessons <id>`, `check-case-order`, `check-fit <id>` in EN and FR, all at 0 problems; look at every drawing at 411 x 760, English day and French night.
    - Each pull request adds only `courses/art-<id>.js`, one script line in `index.html`, its review-log entry and the regenerated `docs/COURSES.md`.
    - When the whole list is done, add one line under this item: "1b finished <date>, waiting for audit". Nothing else to ask.
+   - 1b finished 2026-12-19. Audited 19 Dec: 23 courses merged into staging (#18 to #23, #25 to #41); #42 to #47 closed because those AI courses are being replaced (drawings for the new AI courses will follow once Brahim approves them).
+1c. **READY for Sicypher (19 Dec 2026, Brahim approved the course text: "Approved"). Drawings for `aif` AI Fundamentals for Professionals**, same style and rules as 1b, one pull request `work/sicypher-aif`. Eight drawings, one per idea below, placed on the slide named:
+   - next-token prediction (aifm1l1, "How an answer is produced");
+   - the context window as a desk that fills up (aifm1l2, "What fills the context window");
+   - the four model types as a family tree (aifm1l3, "Three common types");
+   - a cost meter: tokens in, tokens out, price (aifm1l4, "What a task really costs" key figure: $6.60 a month);
+   - personal account versus business plan (aifm2l1, "Personal account or business plan");
+   - the prompt as a brief with four parts (aifm3l1, "The four parts of a brief");
+   - the verification funnel: locate, compare, recompute, record (aifm4l2, "Tracing a claim");
+   - the four data classes (aifm5l1, "Four classes, four rules").
+   The old AI courses (`ai`, `ai1` to `ai5`) are being rebuilt one by one (see "AI track rebuild"); do not start new drawings for them.
 
 2. **DONE (14 Dec). New reporting-standards courses**: ISSB (IFRS S1/S2), SASB, SA8000, CDP, AA1000 (principles, stakeholder engagement, assurance). Same standard as the GRI and ISO tracks (serious simulation, exam). Plan agreed (Dec 2026): five standalone courses in the order ISSB, SASB, CDP, AA1000, SA8000; ISSB deep (16 lessons), the others about 11; one shared case company, Alvorada Foods. **ISSB done (14 Dec, `issb`). SASB done (14 Dec, `sasb`). CDP done (14 Dec, `cdp`). AA1000 done (14 Dec, `aa1000`). SA8000 done (14 Dec, `sa8000`).** All five built; engravings still to do for them.
 3. **DONE (14 Dec). Bring the four climate and energy courses (e1, e3, e4, e5, 6 lessons each) up to the level of the renewables course (e2, 21 lessons)**: depth, hand calculations, worked examples, exam. Done 14 Dec 2026: e1, e3, e4, e5 each at 18 lessons, 6 modules, exam 30 (`e1-b.js`, `e3-b.js`, `e4-b.js`, `e5-b.js`). Engravings for the new lessons still to do.
@@ -121,6 +132,18 @@ Brahim, 18 Dec: "Let's park the questionnaire for later". Proposed approach when
 ### People and human rights section (plan under review)
 
 Five new courses proposed on 18 Dec 2026 in the Claude doc "Ankaa Academy: People and human rights section, course plan". Do not build before Brahim approves the plan.
+
+### AI track rebuild (approved 19 Dec 2026)
+
+Brahim, 19 Dec, after the review in the Claude doc "Ankaa Academy: AI courses review and rebuild plan": "Okay, proceed." Seven courses replace the six current ones (about 106 lessons): AI Fundamentals for Professionals, AI for ESG and Sustainability Work, AI Governance, Risk and Regulation (new), Connected AI (RAG and MCP), Automation and AI Agents, AI-Assisted Development, AI Visual Content. One case company per course; the current AI courses stay visible until each replacement is live.
+- **DONE (19 Dec 2026, Brahim: "Approved"):** AI Fundamentals for Professionals (`aif`) live: 5 modules, 17 lessons, 30-question exam, case company Orvella Foods. `ai1` retired (hidden from Explore and search, still open to learners who started it); `aif` replaces `ai1` in the AI specialisation, and an `ai1` certificate still counts (`CERT_EQUIV` in `index.html`). Drawings: item 1c.
+- **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026, Brahim: "Approved! Do all remaining courses"):** course 2, AI for ESG and Sustainability Work (`aie`): 5 modules, 18 lessons, 30-question exam, case company Norvia Building Materials. Shown only on /staging/ (`TEST_ONLY` in `index.html`). Waiting for Brahim's phone review. On approval: remove it from `TEST_ONLY`, retire `ai` (add to `RETIRED` and `CERT_EQUIV`), drawings item for Sicypher.
+- **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 3, AI Governance, Risk and Regulation (`aig`, new): 5 modules, 19 lessons, 30-question exam, case company Talmar Logistics. Outline: `docs/outline-aig.md`. Waiting for Brahim's phone review; on approval remove it from `TEST_ONLY`.
+- **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026, Brahim: "Build them"):** course 4, Connected AI (`aic`): 4 modules, 15 lessons, 30-question exam, case Veltis Packaging. Outline: `docs/outline-aic.md`. On approval: remove from `TEST_ONLY`, retire `ai2`.
+- **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 5, Automation and AI Agents (`aia`): 4 modules, 13 lessons, 30-question exam, case Solenne Hotels. Outline: `docs/outline-aia.md`. On approval: remove from `TEST_ONLY`, retire `ai3`.
+- **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 6, AI-Assisted Development for Professionals (`aid`): 4 modules, 13 lessons, 30-question exam, case Arganis Cooperative. Outline: `docs/outline-aid.md`. On approval: remove from `TEST_ONLY`, retire `ai4`.
+- **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 7, AI Visual Content (`aiv`): 4 modules, 12 lessons, 30-question exam, case Soltana Solar. Outline: `docs/outline-aiv.md`. On approval: remove from `TEST_ONLY`, retire `ai5`.
+- **All seven AI track courses are built.** Waiting for Brahim's phone review of courses 2 to 7. Each approval: remove the course from `TEST_ONLY`, add the old course to `RETIRED` and `CERT_EQUIV`, update `tr_ai` in `courses/certs.js`, then drawings for Sicypher.
 
 ## 3. Content debt
 

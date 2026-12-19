@@ -18,6 +18,135 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19: Audit of Sicypher's drawings, item 1b (merged into staging)
+Author: Brahim (Claude session), auditing Sicypher's work
+What changed: Merged into staging, audited: #18 to #23, #25 to #41 (drawings for sc, so, sp, sd, si, sl, sr, lw, ly, lg, e1 to e5, issb, sasb, cdp, aa1000, sa8000, co, wa, jt) and #48 (finished note). Sicypher's entries below are audited, merged into staging. Closed without merging: #42 to #47 (drawings for ai, ai1 to ai5), because those courses are retired or replaced by the rebuilt AI track. Overlaps in this log and in COURSES.md combined; COURSES.md regenerated.
+How tested: each PR touches only its art file, one script line, its log entry and COURSES.md. On the combined branch: check-content 0 problems on 23 courses; test-lessons 23 courses OK; check-case-order 0; check-fit EN and FR 277 decks each, 0 problems; all 154 drawing slides looked at, at 411x760 in English; figures in drawings spot-checked against slide text (HHI, customs value, hydropower, PV temperature loss, diagnostic fee and others), all matching.
+Uncertain: French drawings checked by the fit check only, not looked at slide by slide.
+
+---
+
+## 2026-12-19: Progress carry-over from old AI courses to their replacements
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: `index.html` now credits learners who started an old course with the same share of the replacement course (Brahim's choice: "same percentage"). Pairs: ai1→aif (everywhere, once released) and, on the test version only for now, ai→aie, ai2→aic, ai3→aia, ai4→aid, ai5→aiv. No extra points; module quizzes and the exam still apply; certificates of old courses keep counting. Unfinished old courses are hidden from My courses; certified ones stay visible so the certificate is reachable. The current course switches to the new one. New course names kept (Brahim's choice).
+Why: Brahim, 19 Dec: preserve the advancement of users who started the equivalent course.
+Where to look: test version, a learner who started an old AI course.
+How tested: local copy with a fake learner: ai2 3/6 lessons gave aic 8/15; ai3 1/6 gave aia 2/13; points unchanged at 120; second load changed nothing; AI section shows the 7 new courses; no page errors.
+Uncertain: credit is by share, so learners may get lessons marked done that they never opened (accepted by Brahim). The live app gets this only with the next release.
+
+---
+
+## 2026-12-19: Test version shows only the rebuilt AI courses
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: On the test version only, the old AI courses `ai`, `ai2`, `ai3`, `ai4`, `ai5` are hidden (added to `RETIRED`), their certificates count for the new ones (`CERT_EQUIV`), and the Applied AI track lists `aif`, `aic`, `aia`, `aid`, `aiv`. The AI section now shows 7 courses instead of 12. The live app is unchanged. `certs.js` loaded with `?v=2`.
+Why: Brahim, 19 Dec: "Why is there 12 courses? I thought we were modifying the old ones."
+Where to look: test version, Explore, AI: 7 courses.
+How tested: local copy, `browseCourses()` AI list = aif, aie, aig, aic, aia, aid, aiv; track = aif, aic, aia, aid, aiv.
+Uncertain: an old course you already started still appears for you (by design, so progress is not lost).
+
+---
+
+## 2026-12-19: AI Visual Content (`aiv`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 7 of the AI track (replaces `ai5` once approved): 4 modules (images that serve the message, avatars voices and video, honest and lawful, a production workflow), 12 lessons, 61 slides, 24 exercises, 16 quiz questions, 30-question exam, about 3,200 EN / 3,500 FR words. Case Soltana Solar (Ouarzazate, Montpellier, Ottawa). Test version only (`TEST_ONLY`). Outline: `docs/outline-aiv.md`.
+Why: Brahim, 19 Dec: "Build them".
+Where to look: test version, Explore, AI, "AI Visual Content". Good slides: 1.4 charts from data, 2.3 voice-cloning fraud rule, 3.3 green imagery.
+How tested: check-content 0; test-lessons 12 lessons 36 steps OK; check-case-order 0; check-fit EN and FR 0 at 411x760; slide screenshots.
+Uncertain: copyright point cites the U.S. Copyright Office report (29 Jan 2025); EU and Moroccan copyright rules on AI output are not settled, so the course stays general and says it is not legal advice. No drawings yet.
+
+---
+
+## 2026-12-19: AI-Assisted Development for Professionals (`aid`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 6 of the AI track (replaces `ai4` once approved): 4 modules (what you can build, working with a coding assistant, safe and sound, shipping and keeping it alive), 13 lessons, 67 slides, 26 exercises, 18 quiz questions, 30-question exam, about 3,600 EN / 3,800 FR words. Case Arganis Cooperative (argan oil, Essaouira; buyers in France and Canada). Test version only (`TEST_ONLY`). Outline: `docs/outline-aid.md`.
+Why: Brahim, 19 Dec: "Build them".
+Where to look: test version, Explore, AI, "AI-Assisted Development for Professionals". Good slides: 1.3 vague or precise spec, 2.2 test and live versions, 3.1 public and secret keys.
+How tested: check-content 0; test-lessons 13 lessons 39 steps OK; check-case-order 0; check-fit EN and FR 0 at 411x760; slide screenshots.
+Uncertain: no dated facts beyond data protection laws already used elsewhere. No drawings yet.
+
+---
+
+## 2026-12-19: Automation and AI Agents (`aia`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 5 of the AI track (replaces `ai3` once approved): 4 modules (from chat to agents, designing automations, running agents safely, rolling out), 13 lessons, 66 slides, 26 exercises, 18 quiz questions, 30-question exam, about 3,300 EN / 3,500 FR words. Case company Solenne Hotels (Marrakech, Nice, Quebec City). Test version only (`TEST_ONLY`). Outline: `docs/outline-aia.md`.
+Why: Brahim, 19 Dec: "Build them".
+Where to look: test version, Explore, AI, "Automation and AI Agents". Good slides: 1.3 time-saved simulator, 2.1 where an invoice spends 9 days, 4.2 consulting staff by country.
+How tested: check-content 0; test-lessons 13 lessons 39 steps OK; check-case-order 0; check-fit EN and FR 0 at 411x760; slide screenshots.
+Uncertain: all figures are illustrative and labelled. The CSE point refers to French Labour Code art. L2312-8 (firms with 50+ staff). No drawings yet.
+
+---
+
+## 2026-12-19: Connected AI (`aic`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 4 of the AI track (replaces `ai2` once approved): 4 modules (why connect AI, answers from your documents, connecting tools with MCP, testing and running it), 15 lessons, 77 slides, 30 exercises, 19 quiz questions, 30-question exam, about 4,100 EN / 4,500 FR words. Case company Veltis Packaging (Agadir, Lille, Montreal). Test version only (`TEST_ONLY`). Outline: `docs/outline-aic.md`.
+Why: Brahim, 19 Dec: "Build them".
+Where to look: test version, Explore, AI, "Connected AI". Good slides: 3.1 MCP timeline, 3.4 the risky combination, 4.2 error simulator.
+How tested: check-content 0; test-lessons 15 lessons 45 steps OK; check-case-order 0; check-fit EN and FR 0 at 411x760; slide screenshots.
+Uncertain: MCP facts as of the 2026-07-28 specification, checked 19 Dec 2026. Pilot figures are illustrative and labelled. No drawings yet.
+
+---
+
+## 2026-12-19: AI Governance, Risk and Regulation (`aig`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 3 of the AI track: 5 modules (why AI governance, the EU AI Act, beyond the EU, frameworks and ISO/IEC 42001, running it), 19 lessons, 96 slides, 38 exercises, 24 quiz questions, 30-question exam, about 5,300 EN / 5,900 FR words. Case company Talmar Logistics (Tangier, Lyon, Montreal). Shown only on the test version (`TEST_ONLY`). Outline in `docs/outline-aig.md`.
+Why: Brahim, 19 Dec: "Approved! Do all remaining courses" (AI track rebuild).
+Where to look: test version, Explore, AI, "AI Governance, Risk and Regulation". Good slides to check: 2.1 timeline, 2.5 fines, 4.4 risk simulator.
+How tested: check-content 0; test-lessons 19 lessons 57 steps OK; check-case-order 0; check-fit EN and FR 0 at 411x760; slide screenshots.
+Uncertain: AI Act dates reflect the Digital Omnibus (Regulation 2026/1744, in force 27 Jul 2026), checked 19 Dec 2026. Override rates in 5.2 are illustrative and labelled. Not legal advice (stated on the certificate). No drawings yet.
+
+---
+
+## 2026-12-19: AI for ESG and Sustainability Work (`aie`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 2 of the AI track: 5 modules (regulatory watch, data collection, analysis, reporting and assurance, AI's own footprint), 18 lessons, 91 slides, 37 exercises, 25 quiz questions, 30-question exam, about 5,200 EN / 5,600 FR words. Case company Norvia Building Materials (cement; Settat, Valence, Quebec quarry). It appears only on the test version (`TEST_ONLY` gate in `index.html`); the live app does not show it.
+Why: Brahim, 19 Dec: "Approved! Do all remaining courses" (AI track rebuild).
+Where to look: test version, Explore, AI section, "AI for ESG and Sustainability Work". Good slides to check: 3.3 peer bars, 4.2 green-claims sort, 5.1 energy simulator.
+How tested: check-content 0 problems; test-lessons 18 lessons 55 steps OK; check-case-order 0; check-fit EN and FR 0 problems at 411x760; slide screenshots at phone size.
+Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt energy figures are taught as a published range (Google Aug 2025: 0.24 Wh; independent estimates several Wh). No drawings yet.
+
+---
+
+## 2026-12-19 · AI Fundamentals approved and published; Working Professionally with LLMs retired
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `index.html`: `aif` added to `SPEC` for everyone (test-only gate removed); new `RETIRED=["ai1"]` and `browseCourses()`: a retired course is hidden from Explore (classic and new look) and search unless the learner has started it; `CERT_EQUIV={aif:"ai1"}` so an earned ai1 certificate still counts in the AI specialisation. `ui2.js` (v=22) uses `browseCourses()` in Explore and search. `courses/certs.js`: AI specialisation now `aif, ai2, ai3, ai4, ai5`, description updated. `docs/PENDING.md`: item 1c (8 drawings for `aif`, READY for Sicypher), AI rebuild status.
+**Why**: Brahim, 19 Dec: "Approved".
+**Where to look**: Explore, AI: "AI Fundamentals for Professionals" first, "Working Professionally with LLMs" gone for new learners; Profile, specialisations, Applied AI.
+**Tested**: at a live-style address (not /staging/): new learner sees aif and not ai1; a learner with ai1 progress still sees ai1; AI track lists aif first; check-content 0; test-lessons aif OK.
+**Uncertain / limits**: none.
+**Status**: on staging; release request opened.
+
+## 2026-12-19 · AI Fundamentals for Professionals (aif): pilot of the rebuilt AI track
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: new course `aif` in `courses/aif-m1.js` to `aif-m4.js` (modules 1 to 5), `courses/aif-ex.js` (30-question exam) and `courses/aif.js` (course header, sources). 17 lessons: how models work (prediction, tokens and context, model families, settings and cost), choosing and setting up tools, prompting (anatomy, examples and sources, steps, structured outputs), verifying output, confidentiality and data protection (classification, GDPR / Law 09-08 / PIPEDA, EU AI literacy duty after the Digital Omnibus). Case company Orvella Foods with five recurring characters. Registered in `index.html` (scripts, `SOBER`, `SOBER_ROLE`, `VIS2`, `DOMAIN`, cover motif) and `courses/certs.js`. Shown on the test version only: `SPEC` gets `aif` only on `/staging/`, `file:` and `localhost`.
+**Why**: Brahim, 19 Dec: AI courses below the level of the other domains; review approved ("Okay, proceed"), outline approved ("Sounds good. Continue").
+**Where to look**: test version, Explore, AI, first course "AI Fundamentals for Professionals".
+**Tested**: own checker: no slide split, no slide type twice in a row, every slide under its character budget, all icons exist; check-content 58 courses 0 problems; test-lessons aif OK; check-case-order 0; check-fit aif 0 EN and FR; all 86 slides looked at in EN and FR at 411 x 760.
+**Uncertain / limits**: prices in the cost lessons are labelled examples; context-window sizes given "as of December 2026". Canada's Bill C-36 described as tabled, not passed. No drawings yet (8 planned). `aif` is not yet in the AI specialisation track.
+**Status**: on staging, test version only; waiting for Brahim's review.
+
+## 2026-12-19 · To-do list: AI track rebuild approved, pilot outline sent
+
+**Author**: Brahim's session
+**Commit(s)**: the commit that adds this entry
+**What changed**: `docs/PENDING.md` records the approved rebuild of the AI track (7 courses) and the pilot status.
+**Why**: Brahim, 19 Dec: the AI courses are below the level of the other domains; after the review: "Okay, proceed."
+**Where to look**: `docs/PENDING.md`, section 2, "AI track rebuild".
+**Tested**: documentation only.
+**Uncertain / limits**: none.
+**Status**: on staging (docs).
+
 ## 2026-12-18 · Profile and Games on desktop, AI course objectives, case-study title slide removed
 
 **Author**: Brahim's session
@@ -64,6 +193,376 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 **Tested**: 411 x 760 EN and FR: 8 tiles, counts 13 and 12, A to Z lists 57 courses sorted per language; check-content 0; test-lessons g1, c2, issb OK.
 **Uncertain / limits**: none.
 **Status**: on staging; not live until the next release.
+## 2026-12-18 · Responsible Supply Chains (sc): 4 engravings and 2 key-figure screens
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sc.js` with 4 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sc`, plus 2 key-figure screens. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sc lesson text (Merova case). The course is mostly text cards: drawings can only go into its three slide decks (sc11, sc21, sc51), so it has 4 drawings and 2 key-figure screens rather than 6 to 8.
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sc, slide number in the deck):
+- sc11 slide 3: tiers upstream: Merova, tier 1 factories (60), tier 2 mills, cotton; risk widens, visibility narrows
+- sc11 slide 4: key figure 60 garment factories Merova knows well
+- sc21 slide 3: CSDDD scope above 5,000 staff: EU retailers inside, Merova (3,200) outside, still asked
+- sc21 slide 4: key figure 2029, companies apply the CSDDD from 26 July
+- sc51 slide 3: dormitory bunks and a locked drawer of passports kept “for safety”
+- sc51 slide 4: a recruitment fee turned into a chain: debt bondage
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sc`: 0 problem(s). `check-fit sc`: 0 problems in EN and FR (3 decks). `test-lessons sc`: OK (15 lessons, 48 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The 11 ILO indicators were left as text: in the hero font, 11 reads like the Roman numeral II. Drawings are placed after the case card in each deck.
+## 2026-12-18 · Sourcing and Supplier Relationships (so): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-so.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.so`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the so lesson text (Atlas Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course so, slide number in the deck):
+- som1l1 slide 4: profit leverage: a 2 % saving on a lever lifts +24 % net profit
+- som2l1 slide 3: the spend cube: category, supplier, site
+- som2l2 slide 3: Kraljic matrix with leverage, strategic, non-critical and bottleneck quadrants
+- som2l3 slide 5: should-cost of printed film: resin 55 % (index), inks 10 %, conversion 25 % and margin 10 % (negotiate)
+- som3l3 slide 3: TCO iceberg: price above water; freight, duties, safety stock, defects below
+- som4l1 slide 5: ZOPA on a price line: opening 3.55, target 3.70, supplier minimum 3.80, limit 3.95
+- som5l2 slide 3: relationship pyramid: transactional, managed, strategic
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content so`: 0 problem(s). `check-fit so`: 0 problems in EN and FR (13 decks). `test-lessons so`: OK (13 lessons, 49 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: No key-figure screen: the lessons already show their numbers on worked-example slides. The cube label sizes look larger than in other drawings because the finish script fits each drawing to its content.
+## 2026-12-18 · Sustainable Procurement for Buyers (sp): 3 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sp.js` with 3 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sp`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sp lesson text (Medina Hotels case). The course is text cards with a single slide deck (sp11), so its 3 drawings all sit in that deck (the 3 to 5 allowed for text-card courses).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sp, slide number in the deck):
+- sp11 slide 3: a three-legged stool: value, risk, impact under a buying decision
+- sp11 slide 4: the whole life cycle: made, moved, used, end of life
+- sp11 slide 5: Medina buyer scorecard: price savings ticked; local sourcing, plastics, supplier staff empty
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sp`: 0 problem(s). `check-fit sp`: 0 problems in EN and FR (1 decks). `test-lessons sp`: OK (12 lessons, 37 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: All three drawings are in lesson sp11, the only slide deck; the other lessons are text cards, which cannot hold a drawing.
+## 2026-12-18 · Demand Planning and S&OP (sd): 7 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sd.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sd`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sd lesson text (Atlas Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sd, slide number in the deck):
+- sdm1l1 slide 3: censored demand: sales bars stop at the stockout, lost demand dashed in gold
+- sdm1l3 slide 5: bullwhip: a wave growing from shoppers to retailers, Atlas and the mills
+- sdm2l2 slide 4: exponential smoothing: forecast 480, actual 520, new 488 with α = 0.2
+- sdm2l3 slide 4: seasonal indices 0.6, 1.0, 1.4, 1.0 against an average of 500
+- sdm3l2 slide 3: bias: four errors of 10 cancelling (sum 0) or piling up (sum +40)
+- sdm4l1 slide 3: planning hierarchy: business plan, S&OP, master schedule, MRP, with horizons
+- sdm4l2 slide 3: level vs chase on demand 900, 1,100, 1,300, 1,100: €800 vs €3,200
+- sdm4l3 slide 2: key figure 200 t, Ramadan quarter demand 1,450 t above capacity 1,250 t
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sd`: 0 problem(s). `check-fit sd`: 0 problems in EN and FR (14 decks). `test-lessons sd`: OK (12 lessons, 52 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The 200 t key figure is 1,450 − 1,250, both from the lesson. Lost-demand bars in the first drawing are illustrative heights, not data.
+## 2026-12-18 · Inventory and Operations Planning (si): 8 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-si.js` with 8 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.si`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the si lesson text (Atlas Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course si, slide number in the deck):
+- sim1l1 slide 4: three forms of stock: raw materials, work in progress, finished goods
+- sim1l3 slide 4: ABC cumulative curve of ten raw materials: A 65 %, B to 91 %, C
+- sim2l1 slide 4: EOQ: holding, ordering and total cost curves, lowest at 600 rolls
+- sim2l2 slide 5: sawtooth stock: reorder point 549, safety stock 99, lead time 9 days
+- sim3l1 slide 5: decoupling point: bulk couscous, packed for Morocco, France or Spain on order
+- sim3l2 slide 6: kanban loop between oven and packing: 5 cards, 25 trays per container
+- sim4l2 slide 4: bill of materials: gift box, 2 trays, 3 packs per tray
+- sim5l3 slide 4: drum (oven), buffer, rope back to material release
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content si`: 0 problem(s). `check-fit si`: 0 problems in EN and FR (15 decks). `test-lessons si`: OK (14 lessons, 65 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The sawtooth teeth and the ABC curve shape follow the lesson figures; the peak stock level in the sawtooth is not given in the lesson and carries no number.
+## 2026-12-18 · Logistics, Networks and Distribution (sl): 8 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sl.js` with 8 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sl`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sl lesson text (Atlas Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sl, slide number in the deck):
+- slm1l1 slide 4: plant, two warehouses, customers: inbound legs (gold) and outbound legs
+- slm1l2 slide 5: centre of gravity on a grid: Casablanca 500 t, Rabat 300 t, Marrakech and Fès 200 t
+- slm2l2 slide 4: biscuits cube out: 33 pallets fill the trailer at 8.25 t of 24 t
+- slm2l2 slide 7: Clarke–Wright: separate trips vs one route, distances 40, 30, 50, saving 60 km
+- slm3l1 slide 7: FEFO: the pallet that expires sooner ships first
+- slm4l1 slide 7: 20-foot (1 TEU, about 11 pallets) and 40-foot (2 TEU, about 23–24) containers
+- slm4l2 slide 5: customs value: FOB €50,000 + freight €3,000 + insurance €200 = €53,200; duty 8 % €4,256
+- slm5l2 slide 4: one-way carton €0.45 vs reusable crate, 40 trips, €0.23 a trip
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sl`: 0 problem(s). `check-fit sl`: 0 problems in EN and FR (12 decks). `test-lessons sl`: OK (12 lessons, 47 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The 8 % duty is the lesson’s illustrative rate and is called illustrative on the slide. Circle sizes in the centre-of-gravity grid follow the square root of the tonnes.
+## 2026-12-18 · Risk, Resilience and Sustainability (sr): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sr.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sr`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sr lesson text (Atlas Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sr, slide number in the deck):
+- srm1l1 slide 5: three cocoa traders, three grinders, one shared port: hidden single point of failure
+- srm1l2 slide 4: HHI as squares: 60² + 30² + 10² = 4,600
+- srm2l1 slide 4: 5 × 5 heat map: rare disaster and frequent nuisance both score 5
+- srm2l2 slide 4: time to survive 3 weeks vs time to recover 8 weeks; 5-week gap €750,000
+- srm3l1 slide 5: dual sourcing: 70 % / 30 % split, second printer €40,000 a year
+- srm3l2 slide 6: stress test: Tanger Med closed 10 days, reroute via Casablanca, 4 days to rebook
+- srm5l2 slide 4: chain of custody: book and claim, mass balance, segregated, identity preserved
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sr`: 0 problem(s). `check-fit sr`: 0 problems in EN and FR (12 decks). `test-lessons sr`: OK (12 lessons, 42 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The coastline in the stress-test drawing is schematic, not a map.
+## 2026-12-18 · Lean Six Sigma White Belt (lw): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-lw.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.lw`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the lw lesson text (Harbourline Distribution case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course lw, slide number in the deck):
+- lwm1l1 slide 3: waste (a wandering path) vs variation (shots scattered on a target)
+- lwm1l2 slide 4: one order, five opportunities: item, quantity, address, label, packing
+- lwm2l2 slide 5: process cycle efficiency: 12 minutes of value in 26 hours, under 1 %
+- lwm2l3 slide 6: the hidden factory: rework corner in aisle 14, not on the process map
+- lwm3l1 slide 4: CTQ tree: orders on time → same day, complete → by 16:00 on the evening truck
+- lwm3l3 slide 3: takt line with one step slower than takt and work piling up
+- lwm4l1 slide 4: DMAIC stepping stones; the leap from Define to Improve crossed out
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content lw`: 0 problem(s). `check-fit lw`: 0 problems in EN and FR (11 decks). `test-lessons lw`: OK (11 lessons, 32 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Column heights in the takt drawing are illustrative (the lesson gives no step times); no numbers are shown on them.
+## 2026-12-18 · Lean Six Sigma Yellow Belt (ly): 7 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-ly.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.ly`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the ly lesson text (Harbourline Distribution case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course ly, slide number in the deck):
+- lym2l1 slide 3: swimlanes: replenishment, picker, packer; handoffs marked in gold
+- lym2l3 slide 3: five daily counts 34–45: mean 40, median 41, range 11
+- lym3l1 slide 4: Pareto of 760 wrong picks: two types make 70 %, cumulative 85, 95, 100 %
+- lym3l2 slide 4: fishbone with the 6M pointing to look-alike picks
+- lym4l1 slide 4: impact-effort: re-slot (quick win), item scanning (major project), posters (low impact)
+- lym4l2 slide 3: poka-yoke: the scanner will not confirm until the item barcode matches
+- lym5l2 slide 5: individuals chart with UCL, mean, LCL and one special-cause point
+- lym5l3 slide 3: key figure 0.3 % wrong-pick rate, down from 0.9 %
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ly`: 0 problem(s). `check-fit ly`: 0 problems in EN and FR (16 decks). `test-lessons ly`: OK (15 lessons, 41 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Points on the control chart are illustrative (no values shown); they are not Harbourline data.
+## 2026-12-19 · Lean Six Sigma Green Belt (lg): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-lg.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.lg`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the lg lesson text (Alvara Coffee and Meridian Lab case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course lg, slide number in the deck):
+- lgm1l1 slide 4: bag weights centred at 506 g against 500 g declared: 6 g given away
+- lgm2l2 slide 4: Cpk: mean 506 g, 9 g to the upper limit 515, 11 g to the lower 495
+- lgm3l3 slide 4: regression of fill weight on bean density, R² = 0.72
+- lgm4l1 slide 4: 2 × 2 experiment: 498, 504, 500, 506 g; effect of A 6 g, of B 2 g
+- lgm4l2 slide 4: FMEA dials: severity 8 × occurrence 5 × detection 6 = RPN 240
+- lgm5l1 slide 5: X-bar and R charts: read the R chart first
+- lgm6l2 slide 3: Meridian Lab stages: 18 min waiting on the ward, 9 min analyser run
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content lg`: 0 problem(s). `check-fit lg`: 0 problems in EN and FR (16 decks). `test-lessons lg`: OK (16 lessons, 51 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Points in the regression and control-chart drawings are illustrative shapes, not the course data set. A key figure for Meridian’s 1 % was left out: in the hero font, 1 reads like the letter I.
+## 2026-12-19 · Renewable Power (e2): 8 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-e2.js` with 8 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.e2`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the e2 lesson text (Ondra Engineering case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course e2, slide number in the deck):
+- e2m1l1 slide 6: noon sun at 31° N: 82.45° (AM 1.01) on 21 June, 35.55° (AM 1.72) on 21 December
+- e2m1l2 slide 3: GHI = direct beam (DNI) at θz + diffuse sky light (DHI)
+- e2m2l1 slide 6: I–V curve: Isc 14.0 A, Voc 49.6 V, MPP 41.5 V × 13.25 A = 550 W
+- e2m2l2 slide 4: key figure ≈ 470 W from a 550 W module at 66.3 °C cell temperature
+- e2m3l2 slide 3: molten salt: cold tank 290 °C, hot tank 565 °C, ΔT 275 K
+- e2m4l1 slide 5: Betz limit 16/27 ≈ 59.3 %; best rotors about 45–50 %
+- e2m4l2 slide 3: wind shear: 6.0 m/s at 10 m, 8.5 m/s at a 120 m hub
+- e2m4l3 slide 3: power curve: cut-in 3, rated 11–12, cut-out 25 m/s
+- e2m5l1 slide 3: hydro: gross head 120 m, net 114 m, 25 m³/s, 24.6 MW
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e2`: 0 problem(s). `check-fit e2`: 0 problems in EN and FR (21 decks). `test-lessons e2`: OK (21 lessons, 112 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The shapes of the I–V and power curves are drawn to pass through the lesson’s values; points between them are smoothed, not data.
+## 2026-12-19 · Climate Science and Scenarios (e1): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-e1.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.e1`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the e1 lesson text (Ondra Engineering case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course e1, slide number in the deck):
+- e1m1l1 slide 6: energy balance: 340 W/m² in, 100 reflected, 240 absorbed and emitted; −18 °C without greenhouse, 15 °C real
+- e1m1l2 slide 3: CO₂ forcing is logarithmic: each doubling (280 → 560 → 1120 ppm) adds 3.7 W/m²
+- e1m2l1 slide 5: remaining budget for 1.5 °C: 130 GtCO₂ from 2026, about 42 GtCO₂ a year out
+- e1m4l1 slide 5: a small shift of the mean makes extremes beyond the old 100-year level far more frequent
+- e1m4l2 slide 4: Clausius–Clapeyron: +7 % water vapour per °C; 10-year rain +14 % at 2 °C
+- e1m5l1 slide 3: uncertainty fan: natural variability, model response, scenario dominating after 2050
+- e1m6l2 slide 4: adaptive quay: crest for SSP2-4.5, foundations for +1 m, trigger >6 mm a year for 10 years
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e1`: 0 problem(s). `check-fit e1`: 0 problems in EN and FR (19 decks). `test-lessons e1`: OK (18 lessons, 79 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The bell curves and the uncertainty fan are schematic shapes; they carry no data values.
+## 2026-12-19 · Storage, Grids and Hydrogen (e3): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-e3.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.e3`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the e3 lesson text (Ondra Engineering (island utility) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course e3, slide number in the deck):
+- e3m1l1 slide 5: frequency after a 30 MW trip: inertia 0–2 s, primary 2–30 s, secondary in minutes, back to 50 Hz
+- e3m1l1 slide 7: duck curve: net load 210, 120, 70, 170, 290 MW; evening ramp in gold
+- e3m1l2 slide 3: same power at V and 2V: half the current, a quarter of the losses
+- e3m2l2 slide 3: pumped hydro: 1 million m³ lifted 300 m, 817 MWh stored, 736 MWh back
+- e3m3l1 slide 5: power to hydrogen to power: 30–40 % comes back
+- e3m4l2 slide 3: arbitrage: buy 113.6 MWh at €30, sell 100 MWh at €120, 12 % lost
+- e3m5l1 slide 3: firm vs installed at 7 p.m.: engines 240/240, battery 100/100, wind 12/80, solar 0/200
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e3`: 0 problem(s). `check-fit e3`: 0 problems in EN and FR (18 decks). `test-lessons e3`: OK (18 lessons, 82 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The narrowing band in the hydrogen chain is drawn to scale only at its two ends (100 in, 30–40 out); the middle widths are approximate. The frequency curve is a shape, not a simulation.
+## 2026-12-19 · Fuels and Low-Carbon Industry (e4): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-e4.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.e4`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the e4 lesson text (Ondra Engineering (industrial cluster) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course e4, slide number in the deck):
+- e4m1l1 slide 3: balance: 1 kg of methane gives 2.75 kg of CO₂
+- e4m2l1 slide 3: calcination: 100 g limestone → 56 g lime + 44 g CO₂ from the rock
+- e4m2l2 slide 5: hydrogen direct reduction: water vapour out, about 54 kg H₂ per tonne of iron
+- e4m3l1 slide 3: heat pump: electricity plus ambient heat becomes delivered heat; COP
+- e4m4l1 slide 3: waste heat: exhaust 10 kg/s from 350 to 150 °C, 2,200 kW
+- e4m4l2 slide 3: affinity law: 80 % speed, 51 % power
+- e4m6l2 slide 3: carbon contract for difference: strike €150, market €80, state pays €70
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e4`: 0 problem(s). `check-fit e4`: 0 problems in EN and FR (18 decks). `test-lessons e4`: OK (18 lessons, 83 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The heat-pump drawing shows no COP value on purpose: the lesson gives none for that case. Stream widths are not to scale.
+## 2026-12-19 · Carbon Capture, Storage and Removal (e5): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-e5.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.e5`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the e5 lesson text (Ondra Engineering (cement plant) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course e5, slide number in the deck):
+- e5m1l1 slide 4: amine unit: absorber, stripper, rich and lean solvent, steam, pure CO₂
+- e5m1l2 slide 5: caprock dome and plume; structural, residual, solubility, mineral trapping
+- e5m2l1 slide 3: capture reduces emissions, never below zero; removal takes CO₂ from the air
+- e5m2l2 slide 3: CO₂ share: 0.04 % in air vs 20–30 % in kiln flue gas
+- e5m4l1 slide 4: below about 800 m CO₂ stays dense: +10 MPa and +30 °C per km
+- e5m4l2 slide 3: retention over 1,000 years: 99.0, 90.5 and 36.8 % for three leak rates
+- e5m6l2 slide 3: removal portfolio for 60,000 t: biochar 50 %, BECCS 30 %, DAC 20 %
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e5`: 0 problem(s). `check-fit e5`: 0 problems in EN and FR (18 decks). `test-lessons e5`: OK (18 lessons, 79 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Dot counts in the air and flue-gas circles are illustrative, not to scale (to scale, the air circle would hold no visible dot).
+## 2026-12-19 · IFRS S1 and S2 in Practice (ISSB) (issb): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-issb.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.issb`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the issb lesson text (Alvorada Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course issb, slide number in the deck):
+- issbm1l1 slide 5: building blocks: ISSB global baseline with jurisdiction requirements on top (EU ESRS adds impact materiality)
+- issbm1l2 slide 4: materiality funnel: cash flows, access to finance, cost of capital
+- issbm1l3 slide 4: SASB Processed Foods topics, each considered and judged one by one
+- issbm2l1 slide 4: four pillars: governance, strategy, risk management, metrics and targets
+- issbm2l2 slide 5: financial statements and sustainability report share the same assumptions
+- issbm4l1 slide 5: 100 squares: scope 1 about 7, scope 2 about 2, scope 3 91
+- issbm5l1 slide 6: value chain map: farms, mills, factories, retailers, consumers
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content issb`: 0 problem(s). `check-fit issb`: 0 problems in EN and FR (16 decks). `test-lessons issb`: OK (16 lessons, 50 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The 7 and 2 squares for scopes 1 and 2 are rounded from 180,000 and 60,000 of 2,640,000 t (6.8 % and 2.3 %); the lesson states only the 91 %. The SASB drawing deliberately marks no topic as material: the course does not say which ones Alvorada retained.
+## 2026-12-19 · SASB Standards in Practice (sasb): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sasb.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sasb`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sasb lesson text (Alvorada Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sasb, slide number in the deck):
+- sasbm1l1 slide 5: SICS: 11 sectors, 77 industry standards; Food & Beverage branch in gold
+- sasbm1l2 slide 5: the metric code FB-PF-140a.1 read part by part
+- sasbm2l1 slide 4: water withdrawn by site: Campinas 820 and Recife 510 (high stress), 7 other sites 700, Portugal 170
+- sasbm2l2 slide 4: recall: undeclared hazelnut, 410 t withdrawn, R$ 18 m direct cost
+- sasbm3l2 slide 5: water per tonne: Alvorada 2.75, peer A 4.0, peer B 2.2 m³/t
+- sasbm3l3 slide 4: a SASB index: code, value or page, omissions explained
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sasb`: 0 problem(s). `check-fit sasb`: 0 problems in EN and FR (11 decks). `test-lessons sasb`: OK (11 lessons, 33 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The index drawing uses three SASB codes that appear in the course; its cells describe what goes in each column, not Alvorada’s actual figures. 1,330 thousand m³ is 820 + 510, both from the lesson.
+## 2026-12-19 · CDP Disclosure in Practice (cdp): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-cdp.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.cdp`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the cdp lesson text (Alvorada Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course cdp, slide number in the deck):
+- cdpm1l1 slide 5: no answer to a CDP request leads to an F
+- cdpm1l3 slide 4: one boundary: ISSB 180,000 t vs CDP draft 172,000 t without the Portugal plant
+- cdpm2l1 slide 3: four levels D to A: disclosure, awareness, management, leadership
+- cdpm2l2 slide 3: essential criteria locking A: verified emissions, credible target, transition plan
+- cdpm3l2 slide 5: cocoa 60,000 t: 42,000 traceable, 27,000 verified, 15,000 unverified, 18,000 unknown
+- cdpm3l3 slide 4: Campinas: 37 % of group water, 11 days of rationing, recycling −30 %
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content cdp`: 0 problem(s). `check-fit cdp`: 0 problems in EN and FR (11 decks). `test-lessons cdp`: OK (11 lessons, 32 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: 15,000 t is stated in the lesson note (traced but not verified). The three essential criteria are the lesson’s typical climate examples, not CDP’s full list.
+## 2026-12-19 · AA1000 in Practice (aa1000): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-aa1000.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.aa1000`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the aa1000 lesson text (Alvorada Foods (cocoa) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course aa1000, slide number in the deck):
+- aam1l1 slide 4: inclusivity as the foundation under materiality, responsiveness and impact
+- aam1l3 slide 4: activity (40 co-ops), output (3,200 trained), outcome, impact
+- aam2l1 slide 5: stakeholder rings: Alvorada, three traders, farmers most affected
+- aam2l2 slide 3: SES cycle: plan, prepare, implement, review
+- aam2l3 slide 5: closing the loop: record, decide, report back
+- aam3l1 slide 4: assurance types and levels; Alvorada’s Type 2 moderate in gold
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content aa1000`: 0 problem(s). `check-fit aa1000`: 0 problems in EN and FR (12 decks). `test-lessons aa1000`: OK (11 lessons, 34 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The stakeholder rings are schematic; the number of farmer figures carries no meaning.
+## 2026-12-19 · SA8000:2026 in Practice (sa8000): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sa8000.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sa8000`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sa8000 lesson text (Alvorada Foods (Campinas) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sa8000, slide number in the deck):
+- sam1l1 slide 5: disclosure standards are read; SA8000 is checked on site with worker interviews
+- sam1l2 slide 6: seven decent work criteria D1–D7 on the management system M1–M10
+- sam2l1 slide 5: Campinas findings: 17-year-old apprentices on nights; R$ 350 recruitment fee
+- sam2l2 slide 5: peak season calendar: 6 days × 10 hours for 3 months
+- sam3l1 slide 4: worker representatives chosen by workers, not picked by HR
+- sam3l2 slide 4: cause or contribute (own planning, agency rates) vs directly linked (supplier)
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sa8000`: 0 problem(s). `check-fit sa8000`: 0 problems in EN and FR (12 decks). `test-lessons sa8000`: OK (11 lessons, 34 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The calendar shows 12 weeks for “three months”; the lesson gives months, not weeks.
+## 2026-12-19 · Becoming an ESG Consultant (co): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-co.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.co`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the co lesson text (Yasmine and her first client, Dar Zitoun case). The course is mostly text cards: drawings go into its six slide decks (co11, co51, co61–co64).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course co, slide number in the deck):
+- co11 slide 3: four kinds of ESG work: diagnose, build, report, train
+- co51 slide 3: foundations: legal form, registration and tax ID, separate bank account, bookkeeping
+- co61 slide 6: pricing: 8 days × €650 = €5,200, +15 % contingency → €5,980 fixed fee
+- co62 slide 3: strong evidence (records, invoices, observation) vs weak (“we have always done it this way”)
+- co63 slide 4: Dar Zitoun: olive mill wastewater in an unlined pond, no records, vs the customer code
+- co64 slide 3: a short report: one-page summary on top, roadmap at 0–3, 3–6, 6–12 months
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content co`: 0 problem(s). `check-fit co`: 0 problems in EN and FR (6 decks). `test-lessons co`: OK (19 lessons, 59 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Text-card course: the six drawings sit in the six slide decks, one each.
+## 2026-12-19 · Water Stewardship (wa): 3 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-wa.js` with 3 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.wa`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the wa lesson text (Sabra Foods case). The course is text cards with a single slide deck (wa11), so its 3 drawings all sit in that deck (the 3 to 5 allowed for text-card courses).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course wa, slide number in the deck):
+- wa11 slide 3: carbon is global, water is local: the basin decides
+- wa11 slide 4: Agadir (less water, more stress) vs Meknès (more water, less stress)
+- wa11 slide 5: polluted discharge lost to users downstream
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content wa`: 0 problem(s). `check-fit wa`: 0 problems in EN and FR (1 decks). `test-lessons wa`: OK (13 lessons, 40 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: All three drawings are in lesson wa11, the only slide deck. Basin levels are illustrative: the lesson gives no volumes.
+## 2026-12-19 · Just Transition and Social Impact (jt): 3 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-jt.js` with 3 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.jt`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the jt lesson text (Kasba Energy case). The course is text cards with a single slide deck (jt11), so its 3 drawings all sit in that deck (the 3 to 5 allowed for text-card courses).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course jt, slide number in the deck):
+- jt11 slide 3: the coal unit, the town and its 900 employees
+- jt11 slide 4: a balance: climate action and the workers and communities affected
+- jt11 slide 5: timeline: North American unions (1990s), Paris Agreement and ILO Guidelines (2015)
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content jt`: 0 problem(s). `check-fit jt`: 0 problems in EN and FR (1 decks). `test-lessons jt`: OK (11 lessons, 34 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: All three drawings are in lesson jt11, the only slide deck; the dots stand for the 900 workers, not one each.
+**Status**: waiting for audit
+
+---
+
+## 2026-12-19 · Item 1b marked finished (PENDING.md)
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: one line added under item 1b in `docs/PENDING.md`: "1b finished 2026-12-19, waiting for audit", with the list of pull requests (#18 to #23 and #25 to #47, one per course, 29 courses).
+**Why**: item 1b asks for this line when the whole list is done.
+**Where to look**: `docs/PENDING.md`, end of item 1b.
+**Tested**: text only; no app file changed.
+**Uncertain / limits**: the 29 course pull requests are still waiting for audit; this line does not mean they are approved.
+**Status**: waiting for audit
 
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
@@ -908,3 +1407,10 @@ Status: published with the handoff (documentation only)
 - Where to look: Garden → "Plant the first leaf" in ESG Fundamentals; open slides, a practice question, a wrong answer.
 - Tested: check-contrast 0 problems; test-lessons c1 OK; check-fit c1 gw 0 problems (bar slide tightened); phone-size (411x760) screenshots night and day.
 - Uncertain: not yet tried on the real phone; other courses not extended (pilot first).
+
+## 2026-12-19 — Games hub, Explore-style colour tiles (option A) — Brahim's Claude session
+- What: new look only. Games hub now uses gradient tiles per game (Explore style), serif names, large game-of-the-day tile with gold Play pill; dark outlines removed from the game icons (CSS only, classic look untouched). Desktop (900px and up): 3 columns, taller tiles, bigger icons, hover lift.
+- Why: the hub did not match the rest of the new look; Brahim chose option A from three mockups.
+- Where to look: Games tab on phone and on a desktop window (1280 wide), night and day.
+- Tested: screenshots at 411x760 and 1280x800 night and day; check-contrast 0 problems.
+- Uncertain: not tried on the real phone; game start screens and the games themselves are not restyled yet.

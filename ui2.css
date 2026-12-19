@@ -261,3 +261,40 @@ html.ui2[data-theme=day] .u2azgo{color:#A8791C}
  html.ui2 .u2wide.gm-wrap .gm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px}
  html.ui2 .u2wide.gm-wrap .gm-day{max-width:none}
 }
+
+/* GAMES HUB, option A (Brahim, 19 Dec 2026): Explore-style colour tiles, no dark outlines on the icons; phone first, then desktop */
+html.ui2 .gm-ic [stroke="#0B1530"]{stroke-width:0}
+html.ui2 [data-game=gk]{--c1:#3B6FD8;--c2:#1B3A86}
+html.ui2 [data-game=cr]{--c1:#CF7A2E;--c2:#9A4412}
+html.ui2 [data-game=br]{--c1:#8E63D8;--c2:#4F2F95}
+html.ui2 [data-game=si]{--c1:#3A9A63;--c2:#1F6B43}
+html.ui2 [data-game=pp]{--c1:#22909F;--c2:#13647A}
+html.ui2 .gm-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html.ui2 .gm-tile{position:relative;height:112px;border:0!important;border-radius:22px!important;text-align:left!important;align-items:flex-start!important;justify-content:flex-start!important;padding:14px!important;overflow:hidden;background:linear-gradient(150deg,var(--c1),var(--c2))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -14px var(--c2)}
+html.ui2 .gm-tile b{font:700 21px/1.05 "Cormorant Garamond",serif!important;color:#fff!important;max-width:100px}
+html.ui2 .gm-tile span[style]{color:rgba(255,255,255,.9)!important;font:800 11px var(--u2f)!important;margin-top:4px}
+html.ui2 .gm-tile .gm-ic{position:absolute!important;right:-6px;bottom:-8px;width:78px!important;height:78px!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transform:rotate(-6deg);transition:transform .35s cubic-bezier(.25,1.1,.4,1)}
+html.ui2 .gm-tile:active .gm-ic{transform:rotate(-2deg) scale(1.06)}
+html.ui2 .gm-tile.gm-soon{background:transparent!important;border:1.5px dashed rgba(232,193,106,.5)!important;box-shadow:none}
+html.ui2 .gm-tile.gm-soon b{color:var(--ink)!important}
+html.ui2 .gm-tile.gm-soon span:not(.gm-ic){color:var(--ink)!important}
+html.ui2 .gm-tile.gm-soon .gm-ic{opacity:.5;transform:none;filter:none;color:var(--ink)}
+html.ui2 .gm-day{border:0!important;border-radius:26px!important;background:linear-gradient(150deg,var(--c1),var(--c2))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 30px -14px var(--c2);padding:18px 16px!important;min-height:132px}
+html.ui2 .gm-day b{font:700 26px/1.05 "Cormorant Garamond",serif!important;color:#fff!important}
+html.ui2 .gm-day .gm-dt span{color:rgba(255,255,255,.92)!important}
+html.ui2 .gm-day .gm-k{color:rgba(255,255,255,.85)!important}
+html.ui2 .gm-day .gm-ic{filter:drop-shadow(0 6px 12px rgba(0,0,0,.3))}
+html.ui2 .gm-day .gm-play{background:linear-gradient(180deg,#FFE7A8,#F2BE45)!important;color:#1B1405!important;border:0!important;box-shadow:0 6px 16px -4px rgba(242,190,69,.6)}
+@media (min-width:900px){
+ html.ui2 .u2wide.gm-wrap .gm-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+ html.ui2 .gm-tile{height:150px;padding:20px!important;border-radius:26px!important;transition:transform .3s cubic-bezier(.25,1.1,.4,1),box-shadow .3s}
+ html.ui2 .gm-tile:hover{transform:translateY(-4px)}
+ html.ui2 .gm-tile b{font-size:28px!important;max-width:60%}
+ html.ui2 .gm-tile span[style]{font-size:12.5px!important;margin-top:6px}
+ html.ui2 .gm-tile .gm-ic{width:112px!important;height:112px!important;right:-4px;bottom:-10px}
+ html.ui2 .gm-day{min-height:168px;padding:26px 32px!important;border-radius:30px!important}
+ html.ui2 .gm-day b{font-size:36px!important}
+ html.ui2 .gm-day .gm-ic{width:112px!important;height:112px!important}
+ html.ui2 .gm-day .gm-dt span:not(.gm-k){font-size:16px}
+ html.ui2 .gm-day .gm-play{padding:14px 34px!important;font-size:17px!important}
+}
