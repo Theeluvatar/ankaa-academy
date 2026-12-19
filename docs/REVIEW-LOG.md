@@ -18,6 +18,26 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · Carbon Capture, Storage and Removal (e5): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-e5.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.e5`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the e5 lesson text (Ondra Engineering (cement plant) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course e5, slide number in the deck):
+- e5m1l1 slide 4: amine unit: absorber, stripper, rich and lean solvent, steam, pure CO₂
+- e5m1l2 slide 5: caprock dome and plume; structural, residual, solubility, mineral trapping
+- e5m2l1 slide 3: capture reduces emissions, never below zero; removal takes CO₂ from the air
+- e5m2l2 slide 3: CO₂ share: 0.04 % in air vs 20–30 % in kiln flue gas
+- e5m4l1 slide 4: below about 800 m CO₂ stays dense: +10 MPa and +30 °C per km
+- e5m4l2 slide 3: retention over 1,000 years: 99.0, 90.5 and 36.8 % for three leak rates
+- e5m6l2 slide 3: removal portfolio for 60,000 t: biochar 50 %, BECCS 30 %, DAC 20 %
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e5`: 0 problem(s). `check-fit e5`: 0 problems in EN and FR (18 decks). `test-lessons e5`: OK (18 lessons, 79 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Dot counts in the air and flue-gas circles are illustrative, not to scale (to scale, the air circle would hold no visible dot).
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
