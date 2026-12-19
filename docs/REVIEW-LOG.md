@@ -328,6 +328,22 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - lym5l3 slide 3: key figure 0.3 % wrong-pick rate, down from 0.9 %
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ly`: 0 problem(s). `check-fit ly`: 0 problems in EN and FR (16 decks). `test-lessons ly`: OK (15 lessons, 41 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: Points on the control chart are illustrative (no values shown); they are not Harbourline data.
+## 2026-12-19 · Lean Six Sigma Green Belt (lg): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-lg.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.lg`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the lg lesson text (Alvara Coffee and Meridian Lab case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course lg, slide number in the deck):
+- lgm1l1 slide 4: bag weights centred at 506 g against 500 g declared: 6 g given away
+- lgm2l2 slide 4: Cpk: mean 506 g, 9 g to the upper limit 515, 11 g to the lower 495
+- lgm3l3 slide 4: regression of fill weight on bean density, R² = 0.72
+- lgm4l1 slide 4: 2 × 2 experiment: 498, 504, 500, 506 g; effect of A 6 g, of B 2 g
+- lgm4l2 slide 4: FMEA dials: severity 8 × occurrence 5 × detection 6 = RPN 240
+- lgm5l1 slide 5: X-bar and R charts: read the R chart first
+- lgm6l2 slide 3: Meridian Lab stages: 18 min waiting on the ward, 9 min analyser run
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content lg`: 0 problem(s). `check-fit lg`: 0 problems in EN and FR (16 decks). `test-lessons lg`: OK (16 lessons, 51 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Points in the regression and control-chart drawings are illustrative shapes, not the course data set. A key figure for Meridian’s 1 % was left out: in the hero font, 1 reads like the letter I.
 **Status**: waiting for audit
 
 ---
