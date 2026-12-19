@@ -472,6 +472,21 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - cdpm3l3 slide 4: Campinas: 37 % of group water, 11 days of rationing, recycling −30 %
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content cdp`: 0 problem(s). `check-fit cdp`: 0 problems in EN and FR (11 decks). `test-lessons cdp`: OK (11 lessons, 32 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: 15,000 t is stated in the lesson note (traced but not verified). The three essential criteria are the lesson’s typical climate examples, not CDP’s full list.
+## 2026-12-19 · AA1000 in Practice (aa1000): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-aa1000.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.aa1000`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the aa1000 lesson text (Alvorada Foods (cocoa) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course aa1000, slide number in the deck):
+- aam1l1 slide 4: inclusivity as the foundation under materiality, responsiveness and impact
+- aam1l3 slide 4: activity (40 co-ops), output (3,200 trained), outcome, impact
+- aam2l1 slide 5: stakeholder rings: Alvorada, three traders, farmers most affected
+- aam2l2 slide 3: SES cycle: plan, prepare, implement, review
+- aam2l3 slide 5: closing the loop: record, decide, report back
+- aam3l1 slide 4: assurance types and levels; Alvorada’s Type 2 moderate in gold
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content aa1000`: 0 problem(s). `check-fit aa1000`: 0 problems in EN and FR (12 decks). `test-lessons aa1000`: OK (11 lessons, 34 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The stakeholder rings are schematic; the number of farmer figures carries no meaning.
 **Status**: waiting for audit
 
 ---

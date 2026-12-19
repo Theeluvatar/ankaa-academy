@@ -75,6 +75,7 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | Supply chain | `sr` | Risk, Resilience and Sustainability | 5 | 12 | 42 | 20 | 0 |
 | Supply chain | `sr` | Risk, Resilience and Sustainability | 5 | 12 | 42 | 20 | 7 |
 | Sustainability | `aa1000` | AA1000 in Practice: Principles, Engagement, Assurance | 4 | 11 | 34 | 25 | 0 |
+| Sustainability | `aa1000` | AA1000 in Practice: Principles, Engagement, Assurance | 4 | 11 | 34 | 25 | 6 |
 | Sustainability | `c1` | ESG Fundamentals and Business Case | 4 | 16 | 60 | 20 | 11 |
 | Sustainability | `c3` | Carbon Accounting and Climate Strategy | 5 | 15 | 50 | 20 | 7 |
 | Sustainability | `c4` | Social Responsibility and Supply Chain Due Diligence | 5 | 16 | 49 | 20 | 9 |
