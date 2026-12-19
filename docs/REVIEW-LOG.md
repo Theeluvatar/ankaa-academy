@@ -228,6 +228,23 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - sp11 slide 5: Medina buyer scorecard: price savings ticked; local sourcing, plastics, supplier staff empty
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sp`: 0 problem(s). `check-fit sp`: 0 problems in EN and FR (1 decks). `test-lessons sp`: OK (12 lessons, 37 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: All three drawings are in lesson sp11, the only slide deck; the other lessons are text cards, which cannot hold a drawing.
+## 2026-12-18 · Demand Planning and S&OP (sd): 7 engravings and 1 key-figure screen
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-sd.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.sd`, plus 1 key-figure screen. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the sd lesson text (Atlas Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course sd, slide number in the deck):
+- sdm1l1 slide 3: censored demand: sales bars stop at the stockout, lost demand dashed in gold
+- sdm1l3 slide 5: bullwhip: a wave growing from shoppers to retailers, Atlas and the mills
+- sdm2l2 slide 4: exponential smoothing: forecast 480, actual 520, new 488 with α = 0.2
+- sdm2l3 slide 4: seasonal indices 0.6, 1.0, 1.4, 1.0 against an average of 500
+- sdm3l2 slide 3: bias: four errors of 10 cancelling (sum 0) or piling up (sum +40)
+- sdm4l1 slide 3: planning hierarchy: business plan, S&OP, master schedule, MRP, with horizons
+- sdm4l2 slide 3: level vs chase on demand 900, 1,100, 1,300, 1,100: €800 vs €3,200
+- sdm4l3 slide 2: key figure 200 t, Ramadan quarter demand 1,450 t above capacity 1,250 t
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sd`: 0 problem(s). `check-fit sd`: 0 problems in EN and FR (14 decks). `test-lessons sd`: OK (12 lessons, 52 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The 200 t key figure is 1,450 − 1,250, both from the lesson. Lost-demand bars in the first drawing are illustrative heights, not data.
 **Status**: waiting for audit
 
 ---
