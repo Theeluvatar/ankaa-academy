@@ -22,7 +22,7 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 **Author**: Sicypher (contributor, Claude session)
 **Commit(s)**: the commit that adds this entry
-**What changed**: new file `courses/art-ai5.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.ai5`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the ai5 lesson text (Brightwater × Verdel. All figures come from the lessons. case).
+**What changed**: new file `courses/art-ai5.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.ai5`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the ai5 lesson text (Brightwater × Verdel case).
 **Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
 **Where to look** (course ai5, slide number in the deck):
 - ai5m1l1 slide 5: the parts of an image prompt on a 4:5 frame, with space kept for text
