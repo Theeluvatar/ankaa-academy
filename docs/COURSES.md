@@ -36,7 +36,7 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | ISO management systems | `i9` | ISO 9001:2026 Quality Management | 6 | 20 | 75 | 30 | 9 |
 | ISO management systems | `ic` | Carbon Standards: ISO 14064, 14067 and 14068 | 5 | 16 | 57 | 30 | 8 |
 | Operational excellence | `lg` | Lean Six Sigma Green Belt | 6 | 16 | 51 | 20 | 0 |
-| Operational excellence | `lw` | Lean Six Sigma White Belt | 4 | 11 | 32 | 20 | 0 |
+| Operational excellence | `lw` | Lean Six Sigma White Belt | 4 | 11 | 32 | 20 | 7 |
 | Operational excellence | `ly` | Lean Six Sigma Yellow Belt | 5 | 15 | 41 | 20 | 0 |
 | std | `aa1000` | AA1000 in Practice: Principles, Engagement, Assurance | 4 | 11 | 34 | 25 | 0 |
 | std | `c2` | ESG Standards and Reporting Frameworks | 5 | 15 | 73 | 20 | 11 |

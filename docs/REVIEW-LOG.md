@@ -295,6 +295,22 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - srm5l2 slide 4: chain of custody: book and claim, mass balance, segregated, identity preserved
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sr`: 0 problem(s). `check-fit sr`: 0 problems in EN and FR (12 decks). `test-lessons sr`: OK (12 lessons, 42 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: The coastline in the stress-test drawing is schematic, not a map.
+## 2026-12-18 · Lean Six Sigma White Belt (lw): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-lw.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.lw`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the lw lesson text (Harbourline Distribution case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course lw, slide number in the deck):
+- lwm1l1 slide 3: waste (a wandering path) vs variation (shots scattered on a target)
+- lwm1l2 slide 4: one order, five opportunities: item, quantity, address, label, packing
+- lwm2l2 slide 5: process cycle efficiency: 12 minutes of value in 26 hours, under 1 %
+- lwm2l3 slide 6: the hidden factory: rework corner in aisle 14, not on the process map
+- lwm3l1 slide 4: CTQ tree: orders on time → same day, complete → by 16:00 on the evening truck
+- lwm3l3 slide 3: takt line with one step slower than takt and work piling up
+- lwm4l1 slide 4: DMAIC stepping stones; the leap from Define to Improve crossed out
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content lw`: 0 problem(s). `check-fit lw`: 0 problems in EN and FR (11 decks). `test-lessons lw`: OK (11 lessons, 32 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Column heights in the takt drawing are illustrative (the lesson gives no step times); no numbers are shown on them.
 **Status**: waiting for audit
 
 ---
