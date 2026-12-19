@@ -18,6 +18,14 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19: Audit of Sicypher's drawings, item 1b (merged into staging)
+Author: Brahim (Claude session), auditing Sicypher's work
+What changed: Merged into staging, audited: #18 to #23, #25 to #41 (drawings for sc, so, sp, sd, si, sl, sr, lw, ly, lg, e1 to e5, issb, sasb, cdp, aa1000, sa8000, co, wa, jt) and #48 (finished note). Sicypher's entries below are audited, merged into staging. Closed without merging: #42 to #47 (drawings for ai, ai1 to ai5), because those courses are retired or replaced by the rebuilt AI track. Overlaps in this log and in COURSES.md combined; COURSES.md regenerated.
+How tested: each PR touches only its art file, one script line, its log entry and COURSES.md. On the combined branch: check-content 0 problems on 23 courses; test-lessons 23 courses OK; check-case-order 0; check-fit EN and FR 277 decks each, 0 problems; all 154 drawing slides looked at, at 411x760 in English; figures in drawings spot-checked against slide text (HHI, customs value, hydropower, PV temperature loss, diagnostic fee and others), all matching.
+Uncertain: French drawings checked by the fit check only, not looked at slide by slide.
+
+---
+
 ## 2026-12-19: Progress carry-over from old AI courses to their replacements
 Author: Brahim (Claude session)
 Commit(s): see git log
@@ -544,6 +552,17 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 **Status**: waiting for audit
 
 ---
+
+## 2026-12-19 · Item 1b marked finished (PENDING.md)
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: one line added under item 1b in `docs/PENDING.md`: "1b finished 2026-12-19, waiting for audit", with the list of pull requests (#18 to #23 and #25 to #47, one per course, 29 courses).
+**Why**: item 1b asks for this line when the whole list is done.
+**Where to look**: `docs/PENDING.md`, end of item 1b.
+**Tested**: text only; no app file changed.
+**Uncertain / limits**: the 29 course pull requests are still waiting for audit; this line does not mean they are approved.
+**Status**: waiting for audit
 
 ## 2026-12-18 · Games page aligned with Explore in the new look
 

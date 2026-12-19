@@ -64,6 +64,7 @@ Everything below went live with the 14 December release (pull request 1). Publis
    - Before each push: `check-content`, `test-lessons <id>`, `check-case-order`, `check-fit <id>` in EN and FR, all at 0 problems; look at every drawing at 411 x 760, English day and French night.
    - Each pull request adds only `courses/art-<id>.js`, one script line in `index.html`, its review-log entry and the regenerated `docs/COURSES.md`.
    - When the whole list is done, add one line under this item: "1b finished <date>, waiting for audit". Nothing else to ask.
+   - 1b finished 2026-12-19. Audited 19 Dec: 23 courses merged into staging (#18 to #23, #25 to #41); #42 to #47 closed because those AI courses are being replaced (drawings for the new AI courses will follow once Brahim approves them).
 1c. **READY for Sicypher (19 Dec 2026, Brahim approved the course text: "Approved"). Drawings for `aif` AI Fundamentals for Professionals**, same style and rules as 1b, one pull request `work/sicypher-aif`. Eight drawings, one per idea below, placed on the slide named:
    - next-token prediction (aifm1l1, "How an answer is produced");
    - the context window as a desk that fills up (aifm1l2, "What fills the context window");
