@@ -18,6 +18,22 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · Just Transition and Social Impact (jt): 3 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-jt.js` with 3 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.jt`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the jt lesson text (Kasba Energy case). The course is text cards with a single slide deck (jt11), so its 3 drawings all sit in that deck (the 3 to 5 allowed for text-card courses).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course jt, slide number in the deck):
+- jt11 slide 3: the coal unit, the town and its 900 employees
+- jt11 slide 4: a balance: climate action and the workers and communities affected
+- jt11 slide 5: timeline: North American unions (1990s), Paris Agreement and ILO Guidelines (2015)
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content jt`: 0 problem(s). `check-fit jt`: 0 problems in EN and FR (1 decks). `test-lessons jt`: OK (11 lessons, 34 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: All three drawings are in lesson jt11, the only slide deck; the dots stand for the 900 workers, not one each.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
