@@ -85,6 +85,7 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | Sustainability | `ce` | Circular Economy in Practice | 4 | 16 | 52 | 20 | 3 |
 | Sustainability | `co` | Becoming an ESG Consultant | 6 | 19 | 59 | 20 | 0 |
 | Sustainability | `gw` | Spotting and Avoiding Greenwashing | 5 | 16 | 66 | 20 | 7 |
+| Sustainability | `issb` | IFRS S1 and S2 in Practice (ISSB) | 6 | 16 | 50 | 30 | 7 |
 | Sustainability | `jt` | Just Transition and Social Impact | 3 | 11 | 34 | 20 | 0 |
 | Sustainability | `sa8000` | SA8000:2026 in Practice | 4 | 11 | 34 | 25 | 0 |
 | Sustainability | `wa` | Water Stewardship | 5 | 13 | 40 | 20 | 0 |
