@@ -140,7 +140,8 @@ Brahim, 19 Dec, after the review in the Claude doc "Ankaa Academy: AI courses re
 - **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 3, AI Governance, Risk and Regulation (`aig`, new): 5 modules, 19 lessons, 30-question exam, case company Talmar Logistics. Outline: `docs/outline-aig.md`. Waiting for Brahim's phone review; on approval remove it from `TEST_ONLY`.
 - **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026, Brahim: "Build them"):** course 4, Connected AI (`aic`): 4 modules, 15 lessons, 30-question exam, case Veltis Packaging. Outline: `docs/outline-aic.md`. On approval: remove from `TEST_ONLY`, retire `ai2`.
 - **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 5, Automation and AI Agents (`aia`): 4 modules, 13 lessons, 30-question exam, case Solenne Hotels. Outline: `docs/outline-aia.md`. On approval: remove from `TEST_ONLY`, retire `ai3`.
-- **NEXT (Brahim's session):** courses 6 and 7 (AI-Assisted Development, AI Visual Content), test version only.
+- **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 6, AI-Assisted Development for Professionals (`aid`): 4 modules, 13 lessons, 30-question exam, case Arganis Cooperative. Outline: `docs/outline-aid.md`. On approval: remove from `TEST_ONLY`, retire `ai4`.
+- **NEXT (Brahim's session):** course 7 (AI Visual Content), test version only.
 
 ## 3. Content debt
 

@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19: AI-Assisted Development for Professionals (`aid`), test version only
+Author: Brahim (Claude session)
+Commit(s): see git log
+What changed: New course 6 of the AI track (replaces `ai4` once approved): 4 modules (what you can build, working with a coding assistant, safe and sound, shipping and keeping it alive), 13 lessons, 67 slides, 26 exercises, 18 quiz questions, 30-question exam, about 3,600 EN / 3,800 FR words. Case Arganis Cooperative (argan oil, Essaouira; buyers in France and Canada). Test version only (`TEST_ONLY`). Outline: `docs/outline-aid.md`.
+Why: Brahim, 19 Dec: "Build them".
+Where to look: test version, Explore, AI, "AI-Assisted Development for Professionals". Good slides: 1.3 vague or precise spec, 2.2 test and live versions, 3.1 public and secret keys.
+How tested: check-content 0; test-lessons 13 lessons 39 steps OK; check-case-order 0; check-fit EN and FR 0 at 411x760; slide screenshots.
+Uncertain: no dated facts beyond data protection laws already used elsewhere. No drawings yet.
+
+---
+
 ## 2026-12-19: Automation and AI Agents (`aia`), test version only
 Author: Brahim (Claude session)
 Commit(s): see git log
