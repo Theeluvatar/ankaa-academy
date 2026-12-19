@@ -18,6 +18,26 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · Fuels and Low-Carbon Industry (e4): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-e4.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.e4`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the e4 lesson text (Ondra Engineering (industrial cluster) case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course e4, slide number in the deck):
+- e4m1l1 slide 3: balance: 1 kg of methane gives 2.75 kg of CO₂
+- e4m2l1 slide 3: calcination: 100 g limestone → 56 g lime + 44 g CO₂ from the rock
+- e4m2l2 slide 5: hydrogen direct reduction: water vapour out, about 54 kg H₂ per tonne of iron
+- e4m3l1 slide 3: heat pump: electricity plus ambient heat becomes delivered heat; COP
+- e4m4l1 slide 3: waste heat: exhaust 10 kg/s from 350 to 150 °C, 2,200 kW
+- e4m4l2 slide 3: affinity law: 80 % speed, 51 % power
+- e4m6l2 slide 3: carbon contract for difference: strike €150, market €80, state pays €70
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content e4`: 0 problem(s). `check-fit e4`: 0 problems in EN and FR (18 decks). `test-lessons e4`: OK (18 lessons, 83 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: The heat-pump drawing shows no COP value on purpose: the lesson gives none for that case. Stream widths are not to scale.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
