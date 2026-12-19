@@ -18,6 +18,25 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-19 · Connected AI Assistants: RAG and MCP (ai2): 6 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-ai2.js` with 6 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.ai2`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the ai2 lesson text (Brightwater Advisory case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course ai2, slide number in the deck):
+- ai2m1l1 slide 7: RAG pipeline: documents, chunks, index, answer with source
+- ai2m1l2 slide 4: long context, RAG, fine-tuning: pick the lightest option
+- ai2m2l1 slide 4: permission-aware search: only folders the asker can open
+- ai2m2l2 slide 4: test set: right source in the top 5 for 36 of 50 questions, 72 %
+- ai2m3l1 slide 3: MCP: one standard connector between assistants and apps
+- ai2m3l2 slide 4: a hidden instruction in a supplier file; a person approves any sending
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content ai2`: 0 problem(s). `check-fit ai2`: 0 problems in EN and FR (7 decks). `test-lessons ai2`: OK (6 lessons, 21 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: None.
+**Status**: waiting for audit
+
+---
+
 ## 2026-12-18 · Games page aligned with Explore in the new look
 
 **Author**: Brahim's session
