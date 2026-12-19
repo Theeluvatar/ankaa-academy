@@ -1029,3 +1029,10 @@ Status: published with the handoff (documentation only)
 - Where to look: Garden → "Plant the first leaf" in ESG Fundamentals; open slides, a practice question, a wrong answer.
 - Tested: check-contrast 0 problems; test-lessons c1 OK; check-fit c1 gw 0 problems (bar slide tightened); phone-size (411x760) screenshots night and day.
 - Uncertain: not yet tried on the real phone; other courses not extended (pilot first).
+
+## 2026-12-19 — Games hub, Explore-style colour tiles (option A) — Brahim's Claude session
+- What: new look only. Games hub now uses gradient tiles per game (Explore style), serif names, large game-of-the-day tile with gold Play pill; dark outlines removed from the game icons (CSS only, classic look untouched). Desktop (900px and up): 3 columns, taller tiles, bigger icons, hover lift.
+- Why: the hub did not match the rest of the new look; Brahim chose option A from three mockups.
+- Where to look: Games tab on phone and on a desktop window (1280 wide), night and day.
+- Tested: screenshots at 411x760 and 1280x800 night and day; check-contrast 0 problems.
+- Uncertain: not tried on the real phone; game start screens and the games themselves are not restyled yet.
