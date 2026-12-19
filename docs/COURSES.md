@@ -16,7 +16,7 @@ Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do no
 | AI | `aic` | Connected AI: Assistants on Your Own Documents and Tools | 4 | 15 | 45 | 30 | 0 |
 | AI | `aid` | AI-Assisted Development for Professionals | 4 | 13 | 39 | 30 | 0 |
 | AI | `aie` | AI for ESG and Sustainability Work | 5 | 18 | 55 | 30 | 0 |
-| AI | `aif` | AI Fundamentals for Professionals | 5 | 17 | 64 | 30 | 0 |
+| AI | `aif` | AI Fundamentals for Professionals | 5 | 17 | 64 | 30 | 8 |
 | AI | `aig` | AI Governance, Risk and Regulation | 5 | 19 | 57 | 30 | 0 |
 | AI | `aiv` | AI Visual Content: Images, Avatars and Video | 4 | 12 | 36 | 30 | 0 |
 | Climate and energy | `e1` | Climate Science and Scenarios | 6 | 18 | 79 | 30 | 0 |
