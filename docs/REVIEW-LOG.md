@@ -200,6 +200,22 @@ Uncertain: peer figures in 3.3 are illustrative and labelled so; per-prompt ener
 - sc51 slide 4: a recruitment fee turned into a chain: debt bondage
 **Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content sc`: 0 problem(s). `check-fit sc`: 0 problems in EN and FR (3 decks). `test-lessons sc`: OK (15 lessons, 48 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
 **Uncertain / limits**: The 11 ILO indicators were left as text: in the hero font, 11 reads like the Roman numeral II. Drawings are placed after the case card in each deck.
+## 2026-12-18 · Sourcing and Supplier Relationships (so): 7 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-so.js` with 7 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.so`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the so lesson text (Atlas Foods case).
+**Why**: `docs/PENDING.md` item 1b (drawings for the 29 remaining courses, READY for Sicypher 18 Dec 2026). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course so, slide number in the deck):
+- som1l1 slide 4: profit leverage: a 2 % saving on a lever lifts +24 % net profit
+- som2l1 slide 3: the spend cube: category, supplier, site
+- som2l2 slide 3: Kraljic matrix with leverage, strategic, non-critical and bottleneck quadrants
+- som2l3 slide 5: should-cost of printed film: resin 55 % (index), inks 10 %, conversion 25 % and margin 10 % (negotiate)
+- som3l3 slide 3: TCO iceberg: price above water; freight, duties, safety stock, defects below
+- som4l1 slide 5: ZOPA on a price line: opening 3.55, target 3.70, supplier minimum 3.80, limit 3.95
+- som5l2 slide 3: relationship pyramid: transactional, managed, strategic
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content so`: 0 problem(s). `check-fit so`: 0 problems in EN and FR (13 decks). `test-lessons so`: OK (13 lessons, 49 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: No key-figure screen: the lessons already show their numbers on worked-example slides. The cube label sizes look larger than in other drawings because the finish script fits each drawing to its content.
 **Status**: waiting for audit
 
 ---
