@@ -1421,3 +1421,9 @@ Status: published with the handoff (documentation only)
 - Where to look: Explore (scroll to "Good next step"), My courses, Profile; phone and a wide window.
 - Tested: screenshots 411x760 night and day, 1280x800 night; check-contrast 0 problems; test-lessons c1 OK.
 - Uncertain: not tried on the real phone; game start screens and the games themselves still to do.
+
+## 2026-12-19 — Explore category tiles, same finish as the Games hub — Brahim's Claude session
+- What: new look only (CSS). Explore category tiles keep their domain colours but get a soft light-to-dark gradient, light top edge, glow shadow and softer motifs; desktop hover lift and larger motifs.
+- Why: Brahim said the tiles still looked the same as before.
+- Tested: screenshots 411x760 night and 1280x800 night; check-contrast 0 problems.
+- Uncertain: not tried on the real phone.
