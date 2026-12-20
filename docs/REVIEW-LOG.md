@@ -1427,3 +1427,10 @@ Status: published with the handoff (documentation only)
 - Why: Brahim said the tiles still looked the same as before.
 - Tested: screenshots 411x760 night and 1280x800 night; check-contrast 0 problems.
 - Uncertain: not tried on the real phone.
+
+## 2026-12-20 — New app icon (option A, night garden) — Brahim's Claude session
+- What: new icon built from the existing Ankaa emblem on the night-garden background (sky, glow, stars, hills). Replaced assets/icon-192, icon-512, icon-maskable-512 (emblem kept inside the safe zone) and apple-touch-icon on the TEST version; added the Google Play store icon at docs/play-store/play-icon-512.png (512x512 PNG).
+- Why: Brahim chose option A of three for the Play Store listing.
+- Where to look: browser tab / "Add to home screen" icon on the test version (may need to remove and re-add the shortcut to refresh).
+- Tested: rendered at 512, rounded-square, circle and 48 px sizes. Not yet checked in a real Android launcher.
+- Uncertain: Play Console still needs the feature graphic (1024x500) and screenshots.
