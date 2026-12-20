@@ -359,6 +359,15 @@ function paintForest(){
   box.insertAdjacentHTML("afterbegin",`<svg class="u2forest" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}</svg>`);
 }
 
+
+/* glow colours for the glass cards (Explore rows, My courses, Account tiles): read from each course cover's own gradient */
+function u2glow(){
+  try{
+    document.querySelectorAll(".u2li[data-open],.u2mine[data-open]").forEach(b=>{const st=b.querySelectorAll("linearGradient stop"); if(st.length>1){ b.style.setProperty("--c1",st[0].getAttribute("stop-color")); b.style.setProperty("--c2",st[1].getAttribute("stop-color")); }});
+    const PV={certs:"#C89A2B",tracks:"#3A9A63",plans:"#22909F",badges:"#C89A2B",settings:"#6C7FB8"};
+    document.querySelectorAll(".u2two .u2g,.u2four").forEach(b=>{const k=b.dataset.pv||(b.dataset.coll?"coll":""); b.style.setProperty("--c1",PV[k]||"#6B7BE0");});
+  }catch(e){}
+}
 /* ---------- My courses, in the same style as Explore ---------- */
 const classicMine=viewMyCourses;
 viewMyCourses=function(){
@@ -384,7 +393,7 @@ render=function(scroll){
     const sub=(S.sub?S.sub.type+":"+(S.sub.l||S.sub.m||""):"")+(r==="profile"?pv:"")+(r==="explore"?S.exf||"all":""), key=r+"|"+sub+(sub.startsWith("lesson")?"|"+(LS.started?1:0)+(LS.done?1:0):"");
     closeSheet(); chrome();
     const md=modeNow(); if(last.mode&&last.mode!==md&&!reduce()&&document.body.animate) document.body.animate([{opacity:.15},{opacity:1}],{duration:600,easing:"ease-out"}); last.mode=md;
-    const b=document.body; b.classList.toggle("u2-home",r==="home"&&!S.sub); b.classList.toggle("u2-path",r==="course"&&!S.sub); b.classList.toggle("u2lp",S.course==="c1");
+    const b=document.body; b.classList.toggle("u2-home",r==="home"&&!S.sub); b.classList.toggle("u2-path",r==="course"&&!S.sub); b.classList.toggle("u2lp",S.course==="c1"); u2glow();
     const app=document.getElementById("app"), d=S.sub?5:(DEPTH[r]??0)+(r==="profile"&&pv!=="home"?.5:0);
     if(key!==last.key){
       if(!reduce()&&last.key!==null&&app.animate){ const dir=d>=last.d?1:-1;

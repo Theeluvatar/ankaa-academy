@@ -1414,3 +1414,16 @@ Status: published with the handoff (documentation only)
 - Where to look: Games tab on phone and on a desktop window (1280 wide), night and day.
 - Tested: screenshots at 411x760 and 1280x800 night and day; check-contrast 0 problems.
 - Uncertain: not tried on the real phone; game start screens and the games themselves are not restyled yet.
+
+## 2026-12-19 — Explore rows, My courses, Account tiles in glass-and-glow style (option B) — Brahim's Claude session
+- What: new look only. Course rows (Explore), course cards (My courses) and the four Account collection tiles are now glass cards with a soft glow in the course's own colour, serif titles, gold serif stat numbers; day and night. Glow colours are read from each cover's gradient by `u2glow()` in ui2.js. Desktop keeps its multi-column grids.
+- Why: these screens did not match the new Games hub; Brahim chose option B of two mockups.
+- Where to look: Explore (scroll to "Good next step"), My courses, Profile; phone and a wide window.
+- Tested: screenshots 411x760 night and day, 1280x800 night; check-contrast 0 problems; test-lessons c1 OK.
+- Uncertain: not tried on the real phone; game start screens and the games themselves still to do.
+
+## 2026-12-19 — Explore category tiles, same finish as the Games hub — Brahim's Claude session
+- What: new look only (CSS). Explore category tiles keep their domain colours but get a soft light-to-dark gradient, light top edge, glow shadow and softer motifs; desktop hover lift and larger motifs.
+- Why: Brahim said the tiles still looked the same as before.
+- Tested: screenshots 411x760 night and 1280x800 night; check-contrast 0 problems.
+- Uncertain: not tried on the real phone.
