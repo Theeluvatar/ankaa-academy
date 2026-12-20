@@ -18,6 +18,14 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-20: account-delete.sql made safe to run in any order
+Author: Brahim (Claude session)
+What changed: `delete_my_account()` now clears each table (progress_history, progress, tester_feedback, admin_log, admins) only if it exists, so deletion does not fail if `progress-safety.sql` or `admin-setup.sql` has not been run yet. tester_feedback added explicitly (it was already removed by cascade).
+Why: Brahim is about to run the script for the Google Play release.
+How tested: read through; the script is run by Brahim in Supabase, then checked with a throwaway account.
+
+---
+
 ## 2026-12-19: Audit of Sicypher's drawings, item 1b (merged into staging)
 Author: Brahim (Claude session), auditing Sicypher's work
 What changed: Merged into staging, audited: #18 to #23, #25 to #41 (drawings for sc, so, sp, sd, si, sl, sr, lw, ly, lg, e1 to e5, issb, sasb, cdp, aa1000, sa8000, co, wa, jt) and #48 (finished note). Sicypher's entries below are audited, merged into staging. Closed without merging: #42 to #47 (drawings for ai, ai1 to ai5), because those courses are retired or replaced by the rebuilt AI track. Overlaps in this log and in COURSES.md combined; COURSES.md regenerated.
