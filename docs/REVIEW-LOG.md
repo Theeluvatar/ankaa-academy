@@ -18,6 +18,16 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-21 · Claude (Brahim's session) · Android app: opening hand-off from the loading screen
+
+- What: in the Android app only (detected by the `android-app://` referrer, set in `<head>` so nothing animates early), the opening animation waits for the page to load plus 0.4 s, starts with the phoenix emblem centred at 96 px on #0B1430 (matching the new Android loading screen), glides it into place, then "ANKAA", ACADEMY, the gold line, the tagline and the hill follow. The logo is now drawn from two images (emblem + wordmark: `assets/splash-emblem.png`, `splash-word-light.png`, `splash-word-dark.png`); the website opening looks the same as before.
+- New `assets/android-splash.png` (emblem small, centred, transparent) and `docs/play-store/twa-manifest.json` now uses it as the icon source for the Android loading screen, background #0B1430, version 1.0.1 (code 2).
+- Why: Brahim saw a stretched icon, then an animation that had already finished. Approved from frame-by-frame captures on 21 Dec.
+- Tested: app mode and web mode captured at 411 x 867 (night), day/night wordmark switch checked, live-address simulation 57 courses and no errors, contrast 0 problems on 26 screens.
+- Uncertain: the exact vertical match with Android's loading screen (12 px status-bar allowance) can only be checked on the phone. Legacy launcher icons for Android 7 now come from the splash image (small emblem); Android 8+ uses the maskable icon as before.
+
+---
+
 ## 2026-12-21 · Claude (Brahim's session) · assetlinks: Google Play app signing key
 
 - What: added Google's app signing key fingerprint (A1:09:…:CB:B4, from Play Console > App signing) to `.well-known/assetlinks.json`, next to the upload key (9D:B5:…:F0:C7).
