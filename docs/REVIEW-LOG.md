@@ -18,6 +18,14 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-21 · Claude (Brahim's session) · assetlinks: Google Play app signing key
+
+- What: added Google's app signing key fingerprint (A1:09:…:CB:B4, from Play Console > App signing) to `.well-known/assetlinks.json`, next to the upload key (9D:B5:…:F0:C7).
+- Why: copies installed from the Play Store are signed by Google's key; without it Android shows a browser bar.
+- Tested: JSON validated. Nothing in the app changed.
+
+---
+
 ## 2026-12-21 · Claude (Brahim's session) · Android app link file and Bubblewrap settings
 
 - What: `.well-known/assetlinks.json` (package com.ankaapartners.academy, fingerprint of the upload key Brahim keeps) and `docs/play-store/twa-manifest.json` (Bubblewrap settings: app ID, icons from the new night-garden set, colours, start URL).
