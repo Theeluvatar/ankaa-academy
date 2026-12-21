@@ -18,6 +18,15 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-21: New address academy.ankaapartners.com
+Author: Brahim (Claude session, in Brahim's Chrome with him)
+What changed: DNS record `academy` CNAME theeluvatar.github.io (DNS only) added in Cloudflare (the ankaapartners.com zone lives in the Cloudflare account h.elouarrak@hepmac.com, which is also the registrar; renewal due 1 Feb 2027). GitHub Pages custom domain set to academy.ankaapartners.com (DNS check passed, certificate issued). Supabase Auth: Site URL https://academy.ankaapartners.com/, redirect https://academy.ankaapartners.com/** added; old entries kept. No app code change (no hard-coded addresses).
+Why: Google Play needs the app at the root of a domain it controls (assetlinks.json).
+How tested: https://academy.ankaapartners.com/ opens the app over HTTPS; theeluvatar.github.io/ankaa-academy/staging/ redirects to academy.ankaapartners.com/staging/.
+Uncertain: learners not signed in start fresh on the new address (local data is per address); signed-in learners keep their progress.
+
+---
+
 ## 2026-12-20: account-delete.sql made safe to run in any order
 Author: Brahim (Claude session)
 What changed: `delete_my_account()` now clears each table (progress_history, progress, tester_feedback, admin_log, admins) only if it exists, so deletion does not fail if `progress-safety.sql` or `admin-setup.sql` has not been run yet. tester_feedback added explicitly (it was already removed by cascade).
