@@ -10,18 +10,18 @@
   "navigationColorDark": "#0E1830",
   "navigationDividerColor": "#0E1830",
   "navigationDividerColorDark": "#0E1830",
-  "backgroundColor": "#0E1830",
+  "backgroundColor": "#0B1430",
   "enableNotifications": false,
   "startUrl": "/?source=app",
-  "iconUrl": "https://academy.ankaapartners.com/staging/assets/icon-512.png",
+  "iconUrl": "https://academy.ankaapartners.com/assets/android-splash.png",
   "maskableIconUrl": "https://academy.ankaapartners.com/staging/assets/icon-maskable-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./signing.keystore",
     "alias": "my-key-alias"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.0.1",
+  "appVersionCode": 2,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://academy.ankaapartners.com/manifest.webmanifest",
@@ -40,5 +40,5 @@
   "additionalTrustedOrigins": [],
   "retainedBundles": [],
   "displayOverride": [],
-  "appVersion": "1.0.0"
+  "appVersion": "1.0.1"
 }
