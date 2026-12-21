@@ -143,7 +143,7 @@ Brahim, 19 Dec, after the review in the Claude doc "Ankaa Academy: AI courses re
 - **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 5, Automation and AI Agents (`aia`): 4 modules, 13 lessons, 30-question exam, case Solenne Hotels. Outline: `docs/outline-aia.md`. On approval: remove from `TEST_ONLY`, retire `ai3`.
 - **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 6, AI-Assisted Development for Professionals (`aid`): 4 modules, 13 lessons, 30-question exam, case Arganis Cooperative. Outline: `docs/outline-aid.md`. On approval: remove from `TEST_ONLY`, retire `ai4`.
 - **BUILT, ON THE TEST VERSION ONLY (19 Dec 2026):** course 7, AI Visual Content (`aiv`): 4 modules, 12 lessons, 30-question exam, case Soltana Solar. Outline: `docs/outline-aiv.md`. On approval: remove from `TEST_ONLY`, retire `ai5`.
-- **All seven AI track courses APPROVED 21 Dec 2026 ("you can update the ai domain") and made live for everyone** (release PR into main). Old `ai`, `ai2` to `ai5` retired with certificate credit and same-share progress carry-over. Next: drawings for the 7 new AI courses (item for Sicypher). Earlier note: Each approval: remove the course from `TEST_ONLY`, add the old course to `RETIRED` and `CERT_EQUIV`, update `tr_ai` in `courses/certs.js`, then drawings for Sicypher.
+- **All seven AI track courses are built.** Waiting for Brahim's phone review of courses 2 to 7. Each approval: remove the course from `TEST_ONLY`, add the old course to `RETIRED` and `CERT_EQUIV`, update `tr_ai` in `courses/certs.js`, then drawings for Sicypher.
 
 ## 3. Content debt
 

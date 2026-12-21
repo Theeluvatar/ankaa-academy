@@ -233,7 +233,8 @@ window.ACAD_TRACKS = [
  {id:"tr_ai", dom:"ai",
   t:_("Certified Applied AI Specialist","Spécialiste certifié de l’IA appliquée"),
   sub:_("Understands how AI models work and works productively and safely with them, connected assistants, automations, AI-assisted development and visual AI, and has worked through a realistic professional case with each.","Comprend le fonctionnement des modèles d’IA et travaille avec eux de façon productive et sûre, ainsi qu’avec les assistants connectés, les automatisations, le développement assisté par IA et l’IA visuelle, et a traité un cas professionnel réaliste pour chacun."),
-  courses:["aif","aic","aia","aid","aiv"]},
+  /* Test version only: the rebuilt courses replace ai2 to ai5 in the track. */
+  courses:(/\/staging\//.test(location.pathname)||location.protocol==="file:"||location.hostname==="localhost")?["aif","aic","aia","aid","aiv"]:["aif","ai2","ai3","ai4","ai5"]},
  {id:"tr_gri", dom:"sus",
   t:_("Certified Sustainability Reporting Specialist","Spécialiste certifié du reporting de durabilité"),
   prep:_("has successfully completed the Ankaa Partners preparation programme for the GRI Professional Certification exam, passed its final assessments, and earned the title of","a terminé avec succès le programme de préparation d’Ankaa Partners à l’examen de la certification GRI Professional, réussi ses évaluations finales, et obtenu le titre de"),
