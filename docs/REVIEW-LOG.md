@@ -18,6 +18,14 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-21: Reverted: AI track release (misread instruction)
+Author: Brahim (Claude session)
+What changed: reverted commit 3463d52. The six rebuilt AI courses are test-only again; old AI courses stay live; release PR #52 closed without merging.
+Why: Brahim's "you can update the ai domain" was about the Android app ID, not the AI courses. My mistake.
+How tested: revert of a single commit; staging back to its previous state.
+
+---
+
 ## 2026-12-21: New address academy.ankaapartners.com
 Author: Brahim (Claude session, in Brahim's Chrome with him)
 What changed: DNS record `academy` CNAME theeluvatar.github.io (DNS only) added in Cloudflare (the ankaapartners.com zone lives in the Cloudflare account h.elouarrak@hepmac.com, which is also the registrar; renewal due 1 Feb 2027). GitHub Pages custom domain set to academy.ankaapartners.com (DNS check passed, certificate issued). Supabase Auth: Site URL https://academy.ankaapartners.com/, redirect https://academy.ankaapartners.com/** added; old entries kept. No app code change (no hard-coded addresses).
