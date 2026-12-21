@@ -18,6 +18,15 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-21 · Claude (Brahim's session) · Android app link file and Bubblewrap settings
+
+- What: `.well-known/assetlinks.json` (package com.ankaapartners.academy, fingerprint of the upload key Brahim keeps) and `docs/play-store/twa-manifest.json` (Bubblewrap settings: app ID, icons from the new night-garden set, colours, start URL).
+- Why: PWABuilder forces a ".twa" suffix on the app ID; Brahim chose to build with Bubblewrap on his laptop to keep com.ankaapartners.academy. Android only opens the app full-screen if assetlinks.json is served at the live root, so it must reach `main` before the app is tested on a phone.
+- Tested: JSON validated; twa-manifest built and validated with @bubblewrap/core (target SDK 36). Nothing in the app changed.
+- Uncertain: Google's own app-signing fingerprint must be added after the first upload to Play Console.
+
+---
+
 ## 2026-12-21 · Claude (Brahim's session) · PENDING: Google Play details
 
 - What: Google Play item records the app ID com.ankaapartners.academy, the organisation account (no closed test needed), the contact email and where the listing drafts and graphics are.

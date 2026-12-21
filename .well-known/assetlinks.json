@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.ankaapartners.academy",
+    "sha256_cert_fingerprints": ["9D:B5:6B:99:0D:7C:45:EE:D0:66:EF:47:E7:B2:A7:22:49:87:59:B3:9D:6C:69:26:D0:82:93:10:EA:A7:F0:C7"]
+  }
+}]
