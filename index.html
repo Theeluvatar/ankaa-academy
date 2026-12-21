@@ -1282,7 +1282,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 <script src="courses/sr-a.js"></script>
 <script src="courses/sr-b.js"></script>
 <script src="courses/sr.js"></script>
-<script src="courses/certs.js?v=2"></script>
+<script src="courses/certs.js?v=3"></script>
 <script src="courses/ai.js"></script>
 <script src="courses/gw.js"></script>
 <script src="courses/gw-visuals.js"></script>
@@ -1997,21 +1997,22 @@ function coverCard(x,meta){
    <div class="cov-info"><div class="num muted">${metaLine}${soon?` · ${t("soon")}`:""}</div><p class="crow-d">${desc}</p>${p?`<div class="prog"><i style="width:${p}%"></i></div><div class="crow-m"><span>${p}%</span><span class="crow-n">${nextLesson(x)?esc(tx(nextLesson(x).l.t)):t("all_done")}</span></div>`:""}</div></div>`;}
 
 /* Rebuilt AI courses under review: test version only until Brahim approves each one (19 Dec 2026). */
-const TEST_ONLY=["aie","aig","aic","aia","aid","aiv"];
-if(/\/staging\//.test(location.pathname)||location.protocol==="file:"||location.hostname==="localhost") SPEC.splice(SPEC.indexOf("aif")+1,0,...TEST_ONLY);
+/* Rebuilt AI track, approved by Brahim 21 Dec 2026 ("you can update the ai domain"): live for everyone. */
+const AI_NEW=["aie","aig","aic","aia","aid","aiv"];
+SPEC.splice(SPEC.indexOf("aif")+1,0,...AI_NEW);
 const liveCourses=()=>["c1",...SPEC].map(id=>LIVE[id]).filter(Boolean);
 /* Retired courses stay available to learners who started them, but are no longer offered in Explore or search.
    ai1 retired 19 Dec 2026, replaced by aif (Brahim: "Approved"). */
 const RETIRED=["ai1"];
-/* Test version only: the rebuilt AI courses replace the old ones, so hide the old ones and keep their certificates counting. */
+/* The rebuilt AI courses replace the old ones: hide the old ones and keep their certificates counting. */
 const AI_REPLACES={aie:"ai",aic:"ai2",aia:"ai3",aid:"ai4",aiv:"ai5"};
-if(/\/staging\//.test(location.pathname)||location.protocol==="file:"||location.hostname==="localhost"){RETIRED.push(...Object.values(AI_REPLACES));Object.assign(CERT_EQUIV,AI_REPLACES);}
+RETIRED.push(...Object.values(AI_REPLACES));Object.assign(CERT_EQUIV,AI_REPLACES);
 /* Progress carry-over (Brahim, 19 Dec 2026: "same percentage"). When a rebuilt course replaces an old one, the share of
    lessons done in the old course is credited as the same share of the new course's lessons, in order. Runs on every load and
    is idempotent, so it also works after account sync on another device. No extra points (they were earned already); module
    quizzes and the exam still apply. A certificate of the old course still counts through CERT_EQUIV. An unfinished old course
    is then hidden from My courses; a certified one stays so its certificate remains reachable. */
-const MIGRATE=Object.assign({aif:"ai1"},(/\/staging\//.test(location.pathname)||location.protocol==="file:"||location.hostname==="localhost")?AI_REPLACES:{});
+const MIGRATE=Object.assign({aif:"ai1"},AI_REPLACES);
 const REPLACED=new Set(Object.values(MIGRATE));
 (function migrateProgress(){let ch=false;
   Object.entries(MIGRATE).forEach(([nw,old])=>{const N=LIVE[nw],O=LIVE[old];if(!N||!O)return;

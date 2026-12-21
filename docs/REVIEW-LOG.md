@@ -18,6 +18,15 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-21: Rebuilt AI track goes live for everyone
+Author: Brahim (Claude session)
+What changed: `index.html`: the six rebuilt AI courses (aie, aig, aic, aia, aid, aiv) are no longer test-only; the old ai, ai2 to ai5 are retired everywhere, their certificates count through CERT_EQUIV, and progress carries over by the same share of lessons (already tested on staging). `courses/certs.js`: Applied AI track lists aif, aic, aia, aid, aiv on every address; loaded as `?v=3`.
+Why: Brahim, 21 Dec: "you can update the ai domain".
+How tested: live-address simulation (127.0.0.1): AI section = aif, aie, aig, aic, aia, aid, aiv; 58 courses; no page errors. Carry-over test: ai2 3/6 → aic 8/15, ai3 1/6 → aia 2/13, points unchanged, idempotent. check-content 0 problems on 64 courses; test-lessons OK on the 7 AI courses.
+Uncertain: the new AI courses have no drawings yet.
+
+---
+
 ## 2026-12-21: New address academy.ankaapartners.com
 Author: Brahim (Claude session, in Brahim's Chrome with him)
 What changed: DNS record `academy` CNAME theeluvatar.github.io (DNS only) added in Cloudflare (the ankaapartners.com zone lives in the Cloudflare account h.elouarrak@hepmac.com, which is also the registrar; renewal due 1 Feb 2027). GitHub Pages custom domain set to academy.ankaapartners.com (DNS check passed, certificate issued). Supabase Auth: Site URL https://academy.ankaapartners.com/, redirect https://academy.ankaapartners.com/** added; old entries kept. No app code change (no hard-coded addresses).
