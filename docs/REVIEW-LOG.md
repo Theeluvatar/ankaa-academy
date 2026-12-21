@@ -18,6 +18,13 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-21 · Claude (Brahim's session) · PENDING: Google Play details
+
+- What: Google Play item records the app ID com.ankaapartners.academy, the organisation account (no closed test needed), the contact email and where the listing drafts and graphics are.
+- Why: Brahim's answers today. Docs only, nothing in the app changed.
+
+---
+
 ## 2026-12-21 · Claude (Brahim's session) · Google Play store graphics
 
 - What: `docs/play-store/` gets the store banner (feature-graphic-en/fr.png, 1024 x 500, option A "night garden" chosen by Brahim) and 6 phone screenshots per language (en-1…6, fr-1…6, 1080 x 1920).
