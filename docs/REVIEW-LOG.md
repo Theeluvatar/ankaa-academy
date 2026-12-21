@@ -18,6 +18,16 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-21 · Claude (Brahim's session) · Google Play store graphics
+
+- What: `docs/play-store/` gets the store banner (feature-graphic-en/fr.png, 1024 x 500, option A "night garden" chosen by Brahim) and 6 phone screenshots per language (en-1…6, fr-1…6, 1080 x 1920).
+- Why: required for the Play Console store listing.
+- How made: real app screens captured at the Galaxy S26 Ultra screen size (412 x 891 CSS px, status bar 24 px), course count from a live-address simulation (57), placed in a generic phone frame with the S26 Ultra's shape and no brand name or logo, as Brahim asked.
+- Where to look: docs/play-store/.
+- Uncertain: nothing in the app changed. Learner name "Salma" and progress are sample data.
+
+---
+
 ## 2026-12-21: Reverted: AI track release (misread instruction)
 Author: Brahim (Claude session)
 What changed: reverted commit 3463d52. The six rebuilt AI courses are test-only again; old AI courses stay live; release PR #52 closed without merging.
