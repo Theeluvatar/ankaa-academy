@@ -18,6 +18,57 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-21 · Claude (Brahim's session) · Android app link file and Bubblewrap settings
+
+- What: `.well-known/assetlinks.json` (package com.ankaapartners.academy, fingerprint of the upload key Brahim keeps) and `docs/play-store/twa-manifest.json` (Bubblewrap settings: app ID, icons from the new night-garden set, colours, start URL).
+- Why: PWABuilder forces a ".twa" suffix on the app ID; Brahim chose to build with Bubblewrap on his laptop to keep com.ankaapartners.academy. Android only opens the app full-screen if assetlinks.json is served at the live root, so it must reach `main` before the app is tested on a phone.
+- Tested: JSON validated; twa-manifest built and validated with @bubblewrap/core (target SDK 36). Nothing in the app changed.
+- Uncertain: Google's own app-signing fingerprint must be added after the first upload to Play Console.
+
+---
+
+## 2026-12-21 · Claude (Brahim's session) · PENDING: Google Play details
+
+- What: Google Play item records the app ID com.ankaapartners.academy, the organisation account (no closed test needed), the contact email and where the listing drafts and graphics are.
+- Why: Brahim's answers today. Docs only, nothing in the app changed.
+
+---
+
+## 2026-12-21 · Claude (Brahim's session) · Google Play store graphics
+
+- What: `docs/play-store/` gets the store banner (feature-graphic-en/fr.png, 1024 x 500, option A "night garden" chosen by Brahim) and 6 phone screenshots per language (en-1…6, fr-1…6, 1080 x 1920).
+- Why: required for the Play Console store listing.
+- How made: real app screens captured at the Galaxy S26 Ultra screen size (412 x 891 CSS px, status bar 24 px), course count from a live-address simulation (57), placed in a generic phone frame with the S26 Ultra's shape and no brand name or logo, as Brahim asked.
+- Where to look: docs/play-store/.
+- Uncertain: nothing in the app changed. Learner name "Salma" and progress are sample data.
+
+---
+
+## 2026-12-21: Reverted: AI track release (misread instruction)
+Author: Brahim (Claude session)
+What changed: reverted commit 3463d52. The six rebuilt AI courses are test-only again; old AI courses stay live; release PR #52 closed without merging.
+Why: Brahim's "you can update the ai domain" was about the Android app ID, not the AI courses. My mistake.
+How tested: revert of a single commit; staging back to its previous state.
+
+---
+
+## 2026-12-21: New address academy.ankaapartners.com
+Author: Brahim (Claude session, in Brahim's Chrome with him)
+What changed: DNS record `academy` CNAME theeluvatar.github.io (DNS only) added in Cloudflare (the ankaapartners.com zone lives in the Cloudflare account h.elouarrak@hepmac.com, which is also the registrar; renewal due 1 Feb 2027). GitHub Pages custom domain set to academy.ankaapartners.com (DNS check passed, certificate issued). Supabase Auth: Site URL https://academy.ankaapartners.com/, redirect https://academy.ankaapartners.com/** added; old entries kept. No app code change (no hard-coded addresses).
+Why: Google Play needs the app at the root of a domain it controls (assetlinks.json).
+How tested: https://academy.ankaapartners.com/ opens the app over HTTPS; theeluvatar.github.io/ankaa-academy/staging/ redirects to academy.ankaapartners.com/staging/.
+Uncertain: learners not signed in start fresh on the new address (local data is per address); signed-in learners keep their progress.
+
+---
+
+## 2026-12-20: account-delete.sql made safe to run in any order
+Author: Brahim (Claude session)
+What changed: `delete_my_account()` now clears each table (progress_history, progress, tester_feedback, admin_log, admins) only if it exists, so deletion does not fail if `progress-safety.sql` or `admin-setup.sql` has not been run yet. tester_feedback added explicitly (it was already removed by cascade).
+Why: Brahim is about to run the script for the Google Play release.
+How tested: read through; the script is run by Brahim in Supabase, then checked with a throwaway account.
+
+---
+
 ## 2026-12-19: Audit of Sicypher's drawings, item 1b (merged into staging)
 Author: Brahim (Claude session), auditing Sicypher's work
 What changed: Merged into staging, audited: #18 to #23, #25 to #41 (drawings for sc, so, sp, sd, si, sl, sr, lw, ly, lg, e1 to e5, issb, sasb, cdp, aa1000, sa8000, co, wa, jt) and #48 (finished note). Sicypher's entries below are audited, merged into staging. Closed without merging: #42 to #47 (drawings for ai, ai1 to ai5), because those courses are retired or replaced by the rebuilt AI track. Overlaps in this log and in COURSES.md combined; COURSES.md regenerated.
@@ -1427,3 +1478,10 @@ Status: published with the handoff (documentation only)
 - Why: Brahim said the tiles still looked the same as before.
 - Tested: screenshots 411x760 night and 1280x800 night; check-contrast 0 problems.
 - Uncertain: not tried on the real phone.
+
+## 2026-12-20 — New app icon (option A, night garden) — Brahim's Claude session
+- What: new icon built from the existing Ankaa emblem on the night-garden background (sky, glow, stars, hills). Replaced assets/icon-192, icon-512, icon-maskable-512 (emblem kept inside the safe zone) and apple-touch-icon on the TEST version; added the Google Play store icon at docs/play-store/play-icon-512.png (512x512 PNG).
+- Why: Brahim chose option A of three for the Play Store listing.
+- Where to look: browser tab / "Add to home screen" icon on the test version (may need to remove and re-add the shortcut to refresh).
+- Tested: rendered at 512, rounded-square, circle and 48 px sizes. Not yet checked in a real Android launcher.
+- Uncertain: Play Console still needs the feature graphic (1024x500) and screenshots.

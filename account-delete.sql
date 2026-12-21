@@ -22,10 +22,12 @@ begin
   if uid is null then
     raise exception 'not signed in';
   end if;
-  delete from public.progress_history where user_id = uid;
-  delete from public.progress where user_id = uid;
-  delete from public.admin_log where user_id = uid;
-  delete from public.admins where user_id = uid;
+  -- Each table is cleared only if it exists, so this works whichever of the other scripts have been run.
+  if to_regclass('public.progress_history') is not null then execute 'delete from public.progress_history where user_id = $1' using uid; end if;
+  if to_regclass('public.progress') is not null then execute 'delete from public.progress where user_id = $1' using uid; end if;
+  if to_regclass('public.tester_feedback') is not null then execute 'delete from public.tester_feedback where user_id = $1' using uid; end if;
+  if to_regclass('public.admin_log') is not null then execute 'delete from public.admin_log where user_id = $1' using uid; end if;
+  if to_regclass('public.admins') is not null then execute 'delete from public.admins where user_id = $1' using uid; end if;
   delete from auth.users where id = uid;            -- also removes sessions and identities
   insert into public.deletion_log (note) values ('account deleted by its owner');   -- no personal data kept
 end;
