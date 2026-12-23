@@ -1,6 +1,6 @@
 # Course catalogue status
 
-Generated 2026-12-19 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
+Generated 2026-12-23 by `node tools/course-status.js` from the app itself. Do not edit by hand: change the courses, then run the script again.
 
 64 courses, 922 lessons. "Engravings" counts the drawings and key-figure screens placed in the course (0 = still to draw; see `PENDING.md`). Live or test only: compare with `main` in the review log.
 
