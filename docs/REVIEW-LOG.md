@@ -84,6 +84,24 @@ Author: Brahim (Claude session)
 What changed: `delete_my_account()` now clears each table (progress_history, progress, tester_feedback, admin_log, admins) only if it exists, so deletion does not fail if `progress-safety.sql` or `admin-setup.sql` has not been run yet. tester_feedback added explicitly (it was already removed by cascade).
 Why: Brahim is about to run the script for the Google Play release.
 How tested: read through; the script is run by Brahim in Supabase, then checked with a throwaway account.
+## 2026-12-19 · AI Fundamentals for Professionals (aif): engraved drawings: 8 engravings
+
+**Author**: Sicypher (contributor, Claude session)
+**Commit(s)**: the commit that adds this entry
+**What changed**: new file `courses/art-aif.js` with 8 engraved drawings in the style of the ISO courses, placed with `ACAD_ART_PLACE.aif`. One line added to `index.html` to load it (shared file: that line only). `docs/COURSES.md` regenerated. No lesson text, exercise or exam changed. Every figure comes from the aif lesson text (Orvella Foods case).
+**Why**: `docs/PENDING.md` item 1c (drawings for `aif`, READY for Sicypher 19 Dec 2026, eight drawings named in the item). Labels: font size 10 or more, inside the frame, no label crossing a line or another label (checked by script and by eye, French first).
+**Where to look** (course aif, slide number in the deck):
+- aifm1l1 slide 5: next-token prediction: pieces ranked, one picked and added, the loop repeats
+- aifm1l2 slide 4: the context window as a desk: files, the whole conversation and the answer share one limit
+- aifm1l3 slide 3: the four model types as a family tree: chat, reasoning, small, multimodal
+- aifm1l4 slide 4: cost meter: 3,000 tokens in at $3, 500 out at $15 per million, 400 replies = $6.60 a month
+- aifm2l1 slide 4: personal accounts versus one business plan (contract terms, single sign-on, usage logs)
+- aifm3l1 slide 4: the prompt as a brief in four parts: goal and audience, context and sources, format, limits
+- aifm4l2 slide 3: the verification funnel: locate, compare, recompute, record
+- aifm5l1 slide 4: the four data classes and their rules: public, internal, confidential, personal
+**Tested**: headless Chrome 411 x 760, every new slide in EN and FR, day and night. `check-content aif`: 0 problem(s). `check-fit aif`: 0 problems in EN and FR (17 decks). `test-lessons aif`: OK (17 lessons, 64 steps). `check-case-order`: 0 problem(s). `check-contrast` not run: no colour or control changed.
+**Uncertain / limits**: Placed as listed in item 1c. The $6.60 is the lesson's own answer (aifm1l4); no other figure is new.
+**Status**: waiting for audit
 
 ---
 
