@@ -18,6 +18,14 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-24 · Claude (Brahim's session) · Privacy page: draft wording removed
+
+- What: removed "draft pending legal review" (EN) and "projet en attente de relecture juridique" (FR) from the date line of `privacy.html`.
+- Why: Brahim asked, before the Google Play review (reviewers read this page).
+- Tested: page text checked in EN and FR; nothing else changed.
+
+---
+
 ## 2026-12-21 · Claude (Brahim's session) · Android app: opening hand-off from the loading screen
 
 - What: in the Android app only (detected by the `android-app://` referrer, set in `<head>` so nothing animates early), the opening animation waits for the page to load plus 0.4 s, starts with the phoenix emblem centred at 96 px on #0B1430 (matching the new Android loading screen), glides it into place, then "ANKAA", ACADEMY, the gold line, the tagline and the hill follow. The logo is now drawn from two images (emblem + wordmark: `assets/splash-emblem.png`, `splash-word-light.png`, `splash-word-dark.png`); the website opening looks the same as before.
