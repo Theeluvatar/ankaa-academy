@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-30 · Claude (Brahim's session) · Subscriptions: free plan, 14-day trial, plans screen (option A), cancel flow
+
+- What: new `pay.js` + `pay-config.js`, active on the test version only (`live: false`). Free plan = module 1 of every course (plus daily card, garden, games); modules 2+ and exams open the plans screen. 14-day trial with full access (older accounts start it on 5 Jan 2027). Plans screen = approved option A (annual card on top with the founding price, monthly below), trial-ended screen, Profile › Subscription with cancel in one button and one confirmation, no questions. Zone prices from the device time zone. A note at the bottom of a course page tells free learners that module 1 is free. Test area on the Subscription screen to see the app as: real account, in trial, free plan, trial just ended, subscriber. `auth.js` now exposes the signed-in user and client to `pay.js`. Server side ready to deploy: `subscriptions.sql`, `supabase/functions/stripe-webhook`, `supabase/functions/stripe-cancel`; steps in `docs/PAYMENTS.md`.
+- Why: Brahim approved the freemium model, prices, zones, founding offer and option A (30 Dec 2026), and asked for easy cancelling without questions.
+- Where to look: Profile › Plans tile (new look) or "My subscription" (classic) → Subscription screen; use the TEST AREA chips, then open a course and tap a lesson in module 2.
+- Tested: headless Chrome 411 x 760 and 1280 x 800, EN and FR, day and night: plans, subscription, cancel sheet, cancelled, trial ended; module 2 lesson and final exam blocked on the free plan, module 1 lesson opens; no page errors. check-contrast: 26 screens, 0 problems.
+- Uncertain / limits: no payment possible yet (Stripe links empty: the button says payments open soon). Google Play billing not built; in the Android app the plans screen says it is coming soon. Leaf-unlocked courses not built. Zone detection by time zone is approximate. Edge Functions not deployed or tested against Stripe yet.
+- Status: waiting for review
+
+---
+
 ## 2026-12-30 · Claude (Brahim's session) · Certificates: one SPECIMEN example, no previews of unearned certificates
 
 - What: a learner who has not earned a certificate no longer sees that course's own certificate. The certificate screen shows one fixed example instead (the ESG Fundamentals certificate, or the first specialisation diploma for a specialisation), with "Your Name", "Date earned" and ID "SPECIMEN", and a large red "SPECIMEN" watermark across it. The name field is hidden until the certificate is earned. Earned certificates are unchanged (no watermark, real name, date and ID, PDF download).
