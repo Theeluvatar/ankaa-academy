@@ -227,6 +227,7 @@ h2.sec{font-size:20px;margin:34px 0 4px}
 .cc-row{display:flex;justify-content:space-between;position:relative;z-index:1}.cc-svg{width:100%;height:74px;color:#F3DFA8;display:block}
 .ctwrap{position:relative;width:100%;margin:22px 0;overflow:hidden}
 .ctscale{width:1123px;height:794px;transform-origin:top left;position:absolute;top:0;left:0}
+.ct-spec{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:150px}.ct-spec b{font:800 190px/1 Manrope,Inter,sans-serif;letter-spacing:.08em;color:rgba(190,40,40,.42);transform:rotate(-24deg);white-space:nowrap;position:absolute}.ct-spec i{font:800 34px Manrope,Inter,sans-serif;font-style:normal;letter-spacing:.2em;color:rgba(190,40,40,.28);transform:rotate(-24deg);white-space:nowrap}
 .ct{width:1123px;height:794px;box-sizing:border-box;font-family:Inter,Manrope,sans-serif;box-shadow:0 18px 40px rgba(10,20,40,.18)}
 .ct-a{padding:22px;background:#162546}.ct-a1{height:100%;box-sizing:border-box;background:#FBF6EA;border:2px solid #B8862E;padding:10px}
 .ct-a2{height:100%;box-sizing:border-box;border:1px solid #D9BE86;padding:30px 70px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#162546}
@@ -2770,12 +2771,15 @@ function viewExam(){
 }
 
 function viewCert(){
-  const tr=S.sub&&S.sub.tr?TRACKS().find(x=>x.id===S.sub.tr):null;
-  const c=cur(), C=tr?null:(CERTS()[c.id]||{t:c.t,sub:c.d,sk:null});
-  const ok=tr?trackEarned(tr):certified(c), fr=L()==="fr";
-  const d=new Date().toLocaleDateString(fr?"fr-FR":"en-GB",{day:"numeric",month:"long",year:"numeric"});
-  const nm=esc(S.name)||"&nbsp;", id=credId(tr?tr.id:c.id), col=fr?" : ":": ";
-  const lock=tr?(fr?`Aperçu : obtenez les ${tr.courses.length} certificats de cours de cette spécialisation pour la débloquer.`:`Preview only: earn all ${tr.courses.length} course certificates in this specialisation to unlock it.`):(hasExam(c)?xt("ex_certlock"):t("cert_preview"));
+  const tr0=S.sub&&S.sub.tr?TRACKS().find(x=>x.id===S.sub.tr):null, c0=cur();
+  const ok=tr0?trackEarned(tr0):certified(c0), fr=L()==="fr";
+  /* Not earned: never show this course's own certificate. Show one fixed example, marked SPECIMEN. */
+  const tr=ok?tr0:(tr0?TRACKS()[0]:null), c=ok?c0:(tr0?c0:(LIVE.c1||c0));
+  const C=tr?null:(CERTS()[c.id]||{t:c.t,sub:c.d,sk:null});
+  const id=ok?credId(tr?tr.id:c.id):"SPECIMEN";
+  const d=ok?new Date().toLocaleDateString(fr?"fr-FR":"en-GB",{day:"numeric",month:"long",year:"numeric"}):(fr?"Date d’obtention":"Date earned");
+  const nm=ok?(esc(S.name)||"&nbsp;"):(fr?"Votre nom":"Your Name"), col=fr?" : ":": ";
+  const lock=tr0?(fr?`Exemple uniquement. Votre diplôme apparaît ici quand vous aurez obtenu les ${tr0.courses.length} certificats de cours de cette spécialisation.`:`Example only. Your diploma appears here once you earn all ${tr0.courses.length} course certificates in this specialisation.`):(fr?"Exemple uniquement.":"Example only.")+" "+(hasExam(c0)?xt("ex_certlock"):(fr?"Réussissez tous les quiz de module pour obtenir le vôtre.":"Pass every module quiz to earn your own."));
   const legal=fr?"Titre professionnel délivré par Ankaa Partners. Ni un diplôme universitaire, ni une autorisation d’exercer une profession réglementée.":"Professional credential issued by Ankaa Partners. Not an academic degree or a licence to practise a regulated profession.";
   const verify=fr?"Vérification : ankaapartners.com/verify":"Verify at ankaapartners.com/verify";
   const logo=()=>`<img class="ct-emb" src="assets/ankaa-emblem.png" alt="">`;
@@ -2824,9 +2828,9 @@ function viewCert(){
   return `<div class="wrap" style="max-width:1000px">
     <div class="crumb" data-go="${tr?"profile":"course"}">← ${t("back")}</div>
     ${ok?"":`<div class="banner">${lock}</div>`}
-    <label class="muted" for="certName" style="display:block;margin-top:10px;font-size:13px;font-weight:600">${t("cert_name")}</label>
-    <input type="text" id="certName" value="${esc(S.name)}" placeholder="${xt('yname')}" style="margin-top:6px">
-    <div class="ctwrap" style="${ok?"":"opacity:.6"}"><div class="ctscale">${sheet}</div></div>
+    ${ok?`<label class="muted" for="certName" style="display:block;margin-top:10px;font-size:13px;font-weight:600">${t("cert_name")}</label>
+    <input type="text" id="certName" value="${esc(S.name)}" placeholder="${xt('yname')}" style="margin-top:6px">`:""}
+    <div class="ctwrap" style="${ok?"":"opacity:.6"}"><div class="ctscale">${sheet}${ok?"":`<div class="ct-spec" aria-hidden="true"><b>SPECIMEN</b><i>SPECIMEN · SPECIMEN · SPECIMEN · SPECIMEN · SPECIMEN · SPECIMEN</i><i>SPECIMEN · SPECIMEN · SPECIMEN · SPECIMEN · SPECIMEN · SPECIMEN</i></div>`}</div></div>
     ${ok?`<div style="display:flex;justify-content:center;margin:6px 0 24px"><button class="btn gold" data-printcert="1">⬇ ${fr?"Télécharger en PDF":"Download as PDF"}</button></div><p class="muted" style="text-align:center;font-size:12.5px;margin-top:-14px">${fr?"Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».":"In the print window, choose “Save as PDF”."}</p>`:""}
   </div>`;
 }

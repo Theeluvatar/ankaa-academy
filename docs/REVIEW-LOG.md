@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-30 · Claude (Brahim's session) · Certificates: one SPECIMEN example, no previews of unearned certificates
+
+- What: a learner who has not earned a certificate no longer sees that course's own certificate. The certificate screen shows one fixed example instead (the ESG Fundamentals certificate, or the first specialisation diploma for a specialisation), with "Your Name", "Date earned" and ID "SPECIMEN", and a large red "SPECIMEN" watermark across it. The name field is hidden until the certificate is earned. Earned certificates are unchanged (no watermark, real name, date and ID, PDF download).
+- Why: Brahim asked that example certificates always carry "SPECIMEN" so nobody can screenshot one, edit it and post it as their own, and that the other certificates stay hidden until earned.
+- Where to look: open any course you have not finished, tap "Open the certificate" (or a specialisation in Explore). Check the banner reads "Example only…" and the sheet carries SPECIMEN.
+- Tested: headless Chrome at 411 x 760 and 1280 x 800, EN and FR, night: course c2 shows the c1 example with SPECIMEN and no name field; specialisation shows the example diploma with SPECIMEN; no page errors. check-contrast: 26 screens, 0 problems. test-lessons not run (jsdom missing here); lesson content is untouched.
+- Uncertain / limits: Play Store screenshots (docs/play-store/*-5-cert.png) and the YouTube promo video still show certificates without the SPECIMEN mark; to be redone separately.
+- Status: waiting for review
+
+---
+
 ## 2026-12-24 · Claude (Brahim's session) · Privacy page: draft wording removed
 
 - What: removed "draft pending legal review" (EN) and "projet en attente de relecture juridique" (FR) from the date line of `privacy.html`.
