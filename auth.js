@@ -333,7 +333,8 @@
   /* ---------- session ---------- */
   var recovering = /type=recovery/.test(location.hash);
   function afterSignIn(u) {
-    user = u; window.ACAD_AUTH.email = u.email; window.ACAD_AUTH.ready = true;
+    user = u; window.ACAD_AUTH.email = u.email; window.ACAD_AUTH.ready = true; window.ACAD_AUTH.user = u; window.ACAD_AUTH.client = client;
+    try { document.dispatchEvent(new CustomEvent("acad-auth")); } catch (e) {}
     var meta = u.user_metadata || {};
     if (meta.first_name && !LS.getItem(PREFIX + "name")) rawSet.call(LS, PREFIX + "name", JSON.stringify(meta.first_name));
     if (recovering) return showScreen("np");
@@ -383,7 +384,7 @@
         return;
       }
       if (event === "INITIAL_SESSION" && !session) showScreen(root ? mode : (hasLocalProgress() ? "in" : "up"));
-      if (event === "SIGNED_OUT") { user = null; window.ACAD_AUTH.email = null; }
+      if (event === "SIGNED_OUT") { user = null; window.ACAD_AUTH.email = null; window.ACAD_AUTH.user = null; }
     });
   }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
