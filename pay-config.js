@@ -14,11 +14,12 @@ window.ACAD_PAY_CONFIG = {
     B: { month: 9,  year: 90,  founding: 54 },
     C: { month: 6,  year: 60,  founding: 36 }
   },
-  // Stripe payment links, one per zone and plan. Empty until the products are created in Stripe.
+  // Stripe payment links, one per zone and plan. These are TEST links (Stripe sandbox "Ankaa Academy"):
+  // no real money moves; pay with the test card 4242 4242 4242 4242. Replace with live links before going live.
   links: {
-    A: { month: "", year: "", founding: "" },
-    B: { month: "", year: "", founding: "" },
-    C: { month: "", year: "", founding: "" }
+    A: { month: "https://buy.stripe.com/test_fZufZjgrL6La2170pjdAk00", year: "https://buy.stripe.com/test_00w7sNb7redC6hn2xrdAk01", founding: "https://buy.stripe.com/test_4gMeVf1wR9Xm0X34FzdAk02" },
+    B: { month: "https://buy.stripe.com/test_00wfZj6Rbb1qdJP3BvdAk03", year: "https://buy.stripe.com/test_5kQdRbcbv2uUdJP6NHdAk04", founding: "https://buy.stripe.com/test_6oUaEZ2AV7Pe5djfkddAk05" },
+    C: { month: "https://buy.stripe.com/test_9B614pa3n0mM49f0pjdAk06", year: "https://buy.stripe.com/test_cNicN7cbvglKfRXgohdAk07", founding: "https://buy.stripe.com/test_7sYeVf2AV5H66hnfkddAk08" }
   },
   // Stripe customer portal login link (Stripe Dashboard > Settings > Billing > Customer portal). Optional fallback.
   portal: "",

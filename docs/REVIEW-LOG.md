@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-30 · Claude (Brahim's session) · Stripe test links in the plans screen
+
+- What: `pay-config.js` now holds the 9 Stripe TEST payment links (zones A, B, C × monthly, annual, founding annual) from the new Stripe sandbox "Ankaa Academy". Tapping Subscribe on the test version now opens Stripe's test checkout; after paying, Stripe sends the learner back to /staging/?paid=1. Script version bumped (pay-config.js?v=2).
+- Why: Brahim started the Stripe setup (30 Dec 2026). He chose a new, separate Stripe account named "Ankaa Academy" (Canada) so learners see that name on checkout.
+- Where to look: test version › Profile › Plans › Subscribe (you are taken to a Stripe page marked Sandbox; no real money moves, test card 4242 4242 4242 4242).
+- Tested: each of the 9 links opened in Chrome shows the right price (shown in MAD from a Moroccan connection; converted back: 15, 150, 90, 9, 90, 54, 6, 60, 36 CAD). Headless Chrome 411 x 760: Subscribe sends Toronto to zone A (founding annual and monthly), Casablanca to zone C, São Paulo to zone B, each with the user id and email attached; no page errors.
+- Uncertain / limits: access does not unlock after a test payment until Brahim runs subscriptions.sql, deploys the two Edge Functions and adds the two secrets (docs/PAYMENTS.md steps 1, 4, 5). The sandbox webhook already points to the stripe-webhook function. Sales tax/VAT choice (Stripe as seller of record, +3.5%, or self-managed) left open by Brahim. Live account not activated: business verification and bank details are Brahim's to enter.
+- Status: waiting for review
+
+---
+
 ## 2026-12-30 · Claude (Brahim's session) · Subscriptions: free plan, 14-day trial, plans screen (option A), cancel flow
 
 - What: new `pay.js` + `pay-config.js`, active on the test version only (`live: false`). Free plan = module 1 of every course (plus daily card, garden, games); modules 2+ and exams open the plans screen. 14-day trial with full access (older accounts start it on 5 Jan 2027). Plans screen = approved option A (annual card on top with the founding price, monthly below), trial-ended screen, Profile › Subscription with cancel in one button and one confirmation, no questions. Zone prices from the device time zone. A note at the bottom of a course page tells free learners that module 1 is free. Test area on the Subscription screen to see the app as: real account, in trial, free plan, trial just ended, subscriber. `auth.js` now exposes the signed-in user and client to `pay.js`. Server side ready to deploy: `subscriptions.sql`, `supabase/functions/stripe-webhook`, `supabase/functions/stripe-cancel`; steps in `docs/PAYMENTS.md`.
