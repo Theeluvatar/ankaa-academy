@@ -349,6 +349,8 @@
     (pulled ? push() : Promise.resolve()).then(function () { return client.auth.signOut(); }).then(go, go);
   }
   window.ACAD_AUTH.signOut = signOut;
+  // Save progress to the account now (used before a leaf unlock, which the server checks against saved progress).
+  window.ACAD_AUTH.push = function () { return pulled ? push() : Promise.resolve(); };
   // Account deletion (Google Play): removes the account and all its data on the server, then everything on this device.
   function deleteAccount() {
     if (!client || !user) return Promise.reject(new Error("not signed in"));

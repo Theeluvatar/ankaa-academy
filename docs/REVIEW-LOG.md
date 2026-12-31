@@ -18,6 +18,19 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-31 · Claude (Brahim's session) · Plans easier to find, and courses unlocked with leaves
+
+- What:
+  - Plans: on the free plan, locked lessons carry a gold padlock and locked modules a "FULL PLAN" tag; a slim line under the logo says "Free plan · module 1 of every course · See plans" (during the trial: "Full access · N days left"); on the garden it sits on the edge of the next-step card. Tapping it opens the plans. Not shown to subscribers; in the Android app it has no See plans button.
+  - Leaves (docs/LEAVES.md): new earning rules (5 first try, 2 second try, the missing 3 won back once; lesson repeats now give the recovered leaves). On a locked course, the bottom panel shows the leaf balance against the course price (2 × the leaves the course can give) with "Unlock" and "See plans" (Android: Unlock only). Confirmation sheet, then the course opens for good, exam and certificate included; "x of y leaves" counter and "Undo · get N back" until a lesson of it is finished. At most 19 courses. Unlocks are recorded on the server: new `leaf-unlocks.sql` (Brahim runs it) and Edge Function `supabase/functions/leaf-unlock` (checks saved leaves, the 19-course ceiling and the undo rule). `tools/leaf-prices.js` regenerates the price list. New file `leaves.js`; `auth.js` exposes `push()` so progress is saved before an unlock.
+- Why: Brahim, 31 Dec 2026: plans were buried in Profile; leaf system agreed (price 2 ×, unlocks for good with exam and certificate, undo until started, proportional price). He approved the recommended mockups (padlocks + ribbon, leaf card).
+- Where to look: test version on the free plan (Profile › Subscription › Test area › Free plan): garden, Explore, a course page.
+- Tested: headless Chrome, 411 x 760 (EN day, FR night, Android) and 1280 x 800: padlocks on 17 locked nodes of course 1, ribbon on garden/Explore/My courses/Profile, leaf panel with disabled Unlock below the price and enabled above it, confirmation, unlock (server replaced by a stand-in), counter and Undo afterwards, module 2 lesson then opens; locked module 2 lesson still opens the plans; no page errors. Earning rules checked on a real exercise: wrong then right gives 2, later right first time gives 3, then 0. check-contrast: 26 screens, 2 known small-label problems (unchanged).
+- Uncertain / limits: the real unlock needs leaf-unlocks.sql run and the function deployed; leaves are still counted on the device and only checked against saved progress, so a technical user could inflate them (the 19-course ceiling limits it). On some gardens the plan chip touches the "Card of the day" label.
+- Status: waiting for review
+
+---
+
 ## 2026-12-31 · Claude (Brahim's session) · Android app: no selling inside the app
 
 - What: inside the Android app (Google Play) the app no longer shows prices, a Subscribe button or a "coming soon, through Google Play" line. Locked content opens a neutral screen "Part of the full plan": what is free, what the full plan includes, "Already on the full plan? Sign in with the same account and everything opens here.", and a "Keep learning for free" button. Same neutral wording for the trial-ended screen, the course notice (no "See plans" button) and the Profile subscription card (no prices). People who subscribe on the website get everything in the app through their account. On the website nothing changes.

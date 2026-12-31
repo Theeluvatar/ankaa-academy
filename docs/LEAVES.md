@@ -1,6 +1,6 @@
 # Leaves: earning them and unlocking courses with them
 
-Status: design proposal, 31 Dec 2026. Nothing is built yet. Screens get mockups before any build (CLAUDE.md rule 7).
+Status: built on the test version 31 Dec 2026 (leaves.js, leaf-unlocks.sql, Edge Function leaf-unlock). Mockups approved by Brahim the same day (leaf card, option 2).
 
 ## Why
 

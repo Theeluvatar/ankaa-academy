@@ -1164,7 +1164,7 @@ html:has(.lwrap.vfit),body:has(.lwrap.vfit){overflow:hidden;overscroll-behavior:
 </style>
 <script src="vendor-supabase.js"></script>
 <script src="supabase-config.js?v=3"></script>
-<script src="auth.js?v=11"></script>
+<script src="auth.js?v=12"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <script>if(/^android-app:\/\//.test(document.referrer||""))document.documentElement.classList.add("twa","sp-wait");</script>
 </head>
@@ -1697,10 +1697,10 @@ const store = {
 const S = {
   lang: store.get("lang",(((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().startsWith("fr")?"fr":"en")), done: store.get("done",{}), quiz: store.get("quiz",{}),
   pts: store.get("pts",0), name: store.get("name",""), team: store.get("team",null),
-  theme: (v=>v==="day"||v==="night"||v==="auto"?v:"auto")(store.get("themePref","auto")), course: store.get("course","c1"), hid: store.get("hid",{}), last: store.get("last",{}), exam: store.get("exam",{}), cardDay: store.get("cardDay",""), snd: store.get("snd",true), hap: store.get("hap",true), tts2: store.get("tts2",true), rate: store.get("rate",1), cardLog: store.get("cardLog",[]), cardAns: store.get("cardAns",{}), deck: store.get("deck",{}), coll: store.get("coll",{}), sub:null
+  theme: (v=>v==="day"||v==="night"||v==="auto"?v:"auto")(store.get("themePref","auto")), course: store.get("course","c1"), hid: store.get("hid",{}), last: store.get("last",{}), exam: store.get("exam",{}), cardDay: store.get("cardDay",""), snd: store.get("snd",true), hap: store.get("hap",true), tts2: store.get("tts2",true), rate: store.get("rate",1), cardLog: store.get("cardLog",[]), cardAns: store.get("cardAns",{}), deck: store.get("deck",{}), coll: store.get("coll",{}), exl: store.get("exl",{}), sub:null
 };
 if(!LIVE[S.course]) S.course="c1";
-function save(){store.set("themePref",S.theme);["lang","done","quiz","pts","name","team","course","last","exam","cardDay","cardLog","cardAns","deck","coll","snd","hap","tts2","rate","hid"].forEach(k=>store.set(k,S[k]))}
+function save(){store.set("themePref",S.theme);["lang","done","quiz","pts","exl","name","team","course","last","exam","cardDay","cardLog","cardAns","deck","coll","snd","hap","tts2","rate","hid"].forEach(k=>store.set(k,S[k]))}
 const L = () => S.lang;
 const t = k => T[L()][k];
 const tx = o => o==null?"":(typeof o==="string"?o:o[L()]);
@@ -2554,7 +2554,7 @@ function sheet(st){
   if(st.k==="learn"||st.k==="vis"||!LS.checked) return "";
   const per = st.k==="mcq"&&st.of&&LS.sel!=null ? `<div class="perfb">${fmt(tx(st.of)[LS.sel])}</div>` : "";
   if(LS.ok) return `<div class="sheet ok" role="status"><div class="sh-in wrap">
-     <div class="radio">${xt("radio").toUpperCase()}</div><div class="sh-head"><span class="sh-ic">${LS.tries===1?"+5":"✓"}</span><b>${t("correct")}${LS.tries===1?` <span style="color:var(--gold)">+5 ${xt("leaves")}</span>`:""}</b></div>
+     <div class="radio">${xt("radio").toUpperCase()}</div><div class="sh-head"><span class="sh-ic">${LS.lastGain?"+"+LS.lastGain:"✓"}</span><b>${t("correct")}${LS.tries===1?` <span style="color:var(--gold)">+5 ${xt("leaves")}</span>`:""}</b></div>
      ${per}<div class="sh-txt">${fmt(tx(st.w))}</div>
      <button class="btn sheetbtn okb" data-next="1">${t("cont")} →</button></div></div>`;
   const sol = LS.tries>=2 ? solution(st) : "";
@@ -2954,7 +2954,7 @@ document.addEventListener("click",e=>{
   else if(d.mr!=null){ if(LS.pick!=null) stepAct("match",LS.pick,d.mr); }
   else if(d.word!=null){ if(LS.checked) return; const k=LS.fillAns.findIndex(v=>v==null); if(k>=0) stepAct("fill",+d.word,k); }
   else if(d.blank!=null){ if(LS.checked) return; LS.fillAns[+d.blank]=null; render(false); }
-  else if(d.chk){ const {st}=curStep(); if(!ready(st)) return; LS.tries++; LS.checked=true; LS.ok=grade(st); LS.justChecked=true; if(LS.ok&&LS.tries===1) LS.earned+=5; sfx(LS.ok?"ok":"bad"); render(false); if(LS.ok){const f1=LS.tries===1;setTimeout(()=>rewardFx(f1),380);} }
+  else if(d.chk){ const {st}=curStep(); if(!ready(st)) return; LS.tries++; LS.checked=true; LS.ok=grade(st); LS.justChecked=true; LS.lastGain=0; if(LS.ok){ const {l}=curStep(), key=l.id+":"+LS.step, legacy=S.done[l.id]&&!Object.keys(S.exl).some(k=>k.indexOf(l.id+":")===0), prev=legacy?5:(S.exl[key]||0); let g=0; if(LS.tries===1) g=5-prev; else if(LS.tries===2&&prev===0) g=2; if(g>0){ LS.earned+=g; LS.lastGain=g; S.exl[key]=prev+g; } else if(legacy) S.exl[key]=5; } sfx(LS.ok?"ok":"bad"); render(false); if(LS.ok){const f1=LS.tries===1;setTimeout(()=>rewardFx(f1),380);} }
   else if(d.retry2){ const {st}=curStep(); LS.checked=false; LS.ok=false; LS.pick=null;
     if(st.k==="mcq") LS.sel=null;
     if(st.k==="multi") LS.msel=[];
@@ -2965,7 +2965,7 @@ document.addEventListener("click",e=>{
     render(false); }
   else if(d.next){ const {l}=curStep(); LS.step++; LS.anim=true; if(LS.step<l.steps.length) sfx("next");
     if(LS.step>=l.steps.length){ LS.done=true;
-      S.last[cur().id]=Date.now(); if(!S.done[l.id]){ S.done[l.id]=true; LS.gained=10+LS.earned; S.pts+=LS.gained; } else LS.gained=0; save();
+      S.last[cur().id]=Date.now(); if(!S.done[l.id]){ S.done[l.id]=true; LS.gained=10+LS.earned; } else LS.gained=LS.earned; S.pts+=LS.gained; save();
     } else initStep(l.steps[LS.step]);
     render(); }
   else if(d.ans){ sfx("tap"); const [q,a]=d.ans.split(":").map(Number); quizAns[q]=a; render(false); }
@@ -3040,7 +3040,8 @@ render();
 <link rel="stylesheet" href="ui2.css?v=29">
 <script src="ui2.js?v=24"></script>
 <script src="pay-config.js?v=3"></script>
-<script src="pay.js?v=3"></script>
+<script src="pay.js?v=4"></script>
+<script src="leaves.js?v=14"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="currentColor" stroke-width=".45" opacity=".55"/></pattern></defs></svg>
 </body>
 </html>

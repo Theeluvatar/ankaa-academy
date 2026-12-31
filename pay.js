@@ -72,6 +72,7 @@
     if (el.dataset.payshow) { e.preventDefault(); e.stopImmediatePropagation(); show(el.dataset.payshow); return; }
     if (el.dataset.pv) { if (el.dataset.pv === "plans") { e.preventDefault(); e.stopImmediatePropagation(); show("sub"); } return; }
     var a = access(); if (a.full) return;
+    try { if (window.ACAD_LEAVES && ACAD_LEAVES.isUnlocked(cur().id)) return; } catch (x) {}
     var mid = el.dataset.lesson ? el.dataset.lesson.split(":")[0] : el.dataset.quiz || null;
     if (mid && moduleIndex(mid) <= 0) return;
     e.preventDefault(); e.stopImmediatePropagation(); show("plans");
@@ -213,6 +214,7 @@
   // A short note on a course page when the learner is on the free plan.
   function notice() {
     var old = document.getElementById("paynote");
+    if (window.ACAD_LEAVES) { if (old) old.remove(); return; } // the leaf card on the course page replaces this note
     try {
       var ok = route() === "course" && !(S && S.sub) && !document.querySelector(".payov"), a = access(), c = cur();
       if (!ok || a.full || !c || !c.modules || c.modules.length < 2) { if (old) old.remove(); return; }
