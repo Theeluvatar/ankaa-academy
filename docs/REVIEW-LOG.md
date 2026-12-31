@@ -6,6 +6,16 @@ Template:
 
 ```
 
+
+## 2026-12-31 · Release: subscriptions and new screens on the live app
+Author: Brahim (Claude session), at Brahim's request ("Put them on the live")
+What changed: `live: true` in pay-config.js (launch 2027-01-05, founding offer open, no end date yet). Carries everything on staging since 30 Dec: SPECIMEN certificates, paywall with 14-day trial, plans screen, live Stripe links, tester programme removed, neutral Android screens, padlocks and plan line, leaf earning. Leaf unlocking stays off on live (`leavesUnlock: false`). The rebuilt AI courses stay test-only.
+Where to look: any course module 2 after the trial; Profile > Subscription; the plan line under the logo.
+How tested: live-like copy at 411x760 and 1280x800: payments on, trial until 14 days after launch, plans screen in CAD, Subscribe opens buy.stripe.com/dRm14odkp64pcW5fO49sk07 (live, no test_), no errors.
+Uncertain: live webhook untested until the first real payment; set foundingUntil when Brahim picks the date.
+
+---
+
 ## 2026-12-31 · Leaf unlocking switch for the live app
 Author: Brahim (Claude session)
 What changed: `leavesUnlock: false` in `pay-config.js`; `leaves.js` shows the Unlock part of the locked-course card only when it is true (always on the test version). Release note updated.
