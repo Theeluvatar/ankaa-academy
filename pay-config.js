@@ -3,6 +3,8 @@
 window.ACAD_PAY_CONFIG = {
   // The paywall runs on the test version only until Brahim approves it for the live app.
   live: false,
+  // Courses unlocked with leaves: off on the live app until the server step is done (docs/LEAVES.md).
+  leavesUnlock: false,
   // Accounts created before this date start their 14-day trial on this date, not on their sign-up date.
   launch: "2027-01-05",
   trialDays: 14,

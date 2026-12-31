@@ -5,6 +5,17 @@ Every push to `staging` gets an entry here, newest first. The reviewing session 
 Template:
 
 ```
+
+## 2026-12-31 · Leaf unlocking switch for the live app
+Author: Brahim (Claude session)
+What changed: `leavesUnlock: false` in `pay-config.js`; `leaves.js` shows the Unlock part of the locked-course card only when it is true (always on the test version). Release note updated.
+Why: Brahim wants the paywall and the new screens released; the unlock server step (table and Edge Function) is not done yet, so the live app must not offer a button that cannot work.
+Where to look: a locked course on the free plan, bottom card.
+How tested: a live-like copy (live: true, trial over) at 411x760 and 1280, EN/FR, day/night, Android: card says "Module 1 is free…" with See plans (none on Android), 17 padlocks, no Unlock, no errors. Test version unchanged.
+Uncertain: nothing new.
+
+---
+
 ## YYYY-MM-DD: <short title>
 Author: <first name> (Brahim, or the contributor)
 Commit(s): <hash> <hash>

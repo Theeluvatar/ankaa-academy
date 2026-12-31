@@ -39,3 +39,6 @@ Everything is already on `staging` (commits 3afcff0 … 18156db and the review-l
 - Zone is guessed from the device time zone.
 - The live product lists 17 prices (the copy made duplicates); only the 9 used by the links matter.
 - Cancelling a Stripe subscription when a learner deletes their account is not built yet.
+
+## Leaf unlocking switch (added 31 Dec 2026)
+`pay-config.js` has `leavesUnlock: false`. On the live app, locked courses then show only "Module 1 is free … See plans" (no Unlock button), so the release can go out before the server step. Set it to `true` only after Brahim has run `leaf-unlocks.sql` and the Edge Function `leaf-unlock` is deployed and tested. The test version always offers unlocking.

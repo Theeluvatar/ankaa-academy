@@ -11,6 +11,9 @@
   function nf(n) { return Number(n || 0).toLocaleString(fr() ? "fr-FR" : "en-CA"); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function user() { return window.ACAD_AUTH && ACAD_AUTH.user; }
+  // Unlocking needs the server step (leaf-unlocks.sql + Edge Function leaf-unlock). On the live app it stays off
+  // until pay-config.js says leavesUnlock: true; the test version always has it.
+  function unlockOn() { var cfg = window.ACAD_PAY_CONFIG || {}; return cfg.leavesUnlock === true || /\/staging\//.test(location.pathname) || location.protocol === "file:"; }
   function pay() { return window.ACAD_PAY; }
   function android() { try { return sessionStorage.getItem("ankaaTWA") === "1"; } catch (e) { return false; } }
   function title(c) { try { return typeof tx === "function" ? tx(c.t) : (c.t.en || c.t); } catch (e) { return ""; } }
@@ -87,6 +90,7 @@
   function card(c) {
     var p = price(c), bal = balance(), n = count(), last = c.modules.length;
     var plans = android() ? "" : '<button class="btn gold lvbtn" data-payshow="plans">' + w("See plans", "Voir les formules") + "</button>";
+    if (!unlockOn()) return '<div class="lvk">' + LOCK + w("MODULES 2 TO " + last + " · FULL PLAN", "MODULES 2 À " + last + " · FORMULE COMPLÈTE") + "</div><p>" + w("Module 1 is free. The other modules, the exam and the certificate are part of the full plan.", "Le module 1 est gratuit. Les autres modules, l’examen et le certificat font partie de la formule complète.") + "</p>" + (plans ? '<div class="lvrow">' + plans + "</div>" : "");
     var head = '<div class="lvk">' + LOCK + w("MODULES 2 TO " + last + " · FULL PLAN", "MODULES 2 À " + last + " · FORMULE COMPLÈTE") + "</div>";
     if (!user()) return head + "<p>" + w("Sign in to open this course with your leaves.", "Connectez-vous pour ouvrir ce cours avec vos feuilles.") + '</p><div class="lvrow">' + plans + "</div>";
     if (n >= MAX) return head + "<p>" + w("You have opened " + MAX + " courses with leaves, the most allowed.", "Vous avez ouvert " + MAX + " cours avec des feuilles, le maximum.") + '</p><div class="lvrow">' + plans + "</div>";
