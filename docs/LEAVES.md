@@ -14,6 +14,8 @@ The subscription supports an independent team. Leaves are the way for someone wh
 - A course unlocked with leaves stays unlocked for good (31 Dec 2026).
 - The price in leaves is proportional to the course's size, not the same for every course (31 Dec 2026).
 - A course unlocked with leaves includes its final exam and its certificate (31 Dec 2026).
+- Price: 2 × the leaves the course can give, about 600 for a typical course (31 Dec 2026).
+- Undo: an unlock can be undone, with every leaf given back, as long as no lesson of that course has been opened since. Once a lesson is opened, the unlock is final (31 Dec 2026).
 
 ## Proposal for the rest
 
@@ -45,12 +47,9 @@ The course cap is simply the sum of what the course can give. Today: 64 courses,
 
 Today leaves are counted on the device. Before leaves can open paid content, each unlock must be recorded on the server (a Supabase table and function that checks the learner's saved progress), so that editing the phone's storage cannot open a course.
 
-## Open questions for Brahim
-
-1. Price level: 2 × the course's leaves (about 600 for a typical course), or cheaper (1.5 ×) or dearer (3 ×)?
-
 ## Screens to mock up after the rules are agreed
 
 - Locked module on a course page: "Unlock this course with 600 leaves" next to "See plans" (website) or alone (Android).
-- Confirmation: what opens, the leaf balance after, "stays yours for good".
+- Confirmation: what opens, the leaf balance after, "stays yours for good", and the undo rule.
+- Undo: on the course page until the first lesson is opened.
 - The "x of y leaves" counter on a started course, and the "courses unlocked: 3 of 19" line in Profile.
