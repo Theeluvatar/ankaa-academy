@@ -206,7 +206,6 @@ function sections(){
   const names={[xt("stats")]:"stats",[xt("badges")]:"badges",[xt("certs")]:"certs","Collection":"coll",[w("Specialisations","Spécialisations")]:"tracks",[w("Appearance","Apparence")]:"look",[w("Sound","Son")]:"sound",[xt("lang")]:"lang",[xt("plans")]:"plans"};
   [...wrap.children].forEach(el=>{ if(el.classList.contains("herotop")) return;
     if(el.matches("h2.sec")){ k=names[el.textContent.trim()]||k; out[k]=out[k]||""; return; }
-    if(k==="top"&&window.ACAD_TESTER&&el.outerHTML.includes("data-tsv=\"open\"")) { out.tester=el.outerHTML; return; }
     out[k]+=el.outerHTML; });
   return out;
 }
@@ -230,7 +229,6 @@ viewProfile=function(){
     const tile=(k,c,title,sub,attr)=>`<button class="u2g u2tile" ${attr}>${glyph(c,G[k])}<span class="u2tx"><b>${title}</b><small>${sub}</small></span></button>`;
     return `<div class="u2page u2wide u2prof"><div class="u2ava">${esc((name[0]||"A").toUpperCase())}</div><h1>${esc(name||w("Gardener","Jardinier"))}</h1>
       <div class="u2stats">${[[nf(S.pts),xt("leaves")],[dailyStreak(),w("day streak","jours de suite")],[lc.reduce((a,c)=>a+nDone(c),0),xt("lessonsdone")]].map(([a,b])=>`<div class="u2g"><b>${a}</b><small>${b}</small></div>`).join("")}</div>
-      ${sec.tester||""}
       <div class="u2hrow"><h2 class="u2h">${xt("badges")}</h2><button class="u2link" data-pv="badges">${w("See all","Tout voir")} ${B.length} ›</button></div>
       <button class="u2g u2four" data-pv="badges">${show.map(b=>`<span>${medal(b,66)}<small>${b.n}</small></span>`).join("")}</button>
       <h2 class="u2h">${w("My collection","Ma collection")}</h2><div class="u2two">

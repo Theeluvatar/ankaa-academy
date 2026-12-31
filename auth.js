@@ -333,7 +333,8 @@
   /* ---------- session ---------- */
   var recovering = /type=recovery/.test(location.hash);
   function afterSignIn(u) {
-    user = u; window.ACAD_AUTH.email = u.email; window.ACAD_AUTH.ready = true;
+    user = u; window.ACAD_AUTH.email = u.email; window.ACAD_AUTH.ready = true; window.ACAD_AUTH.user = u; window.ACAD_AUTH.client = client;
+    try { document.dispatchEvent(new CustomEvent("acad-auth")); } catch (e) {}
     var meta = u.user_metadata || {};
     if (meta.first_name && !LS.getItem(PREFIX + "name")) rawSet.call(LS, PREFIX + "name", JSON.stringify(meta.first_name));
     if (recovering) return showScreen("np");
@@ -348,6 +349,8 @@
     (pulled ? push() : Promise.resolve()).then(function () { return client.auth.signOut(); }).then(go, go);
   }
   window.ACAD_AUTH.signOut = signOut;
+  // Save progress to the account now (used before a leaf unlock, which the server checks against saved progress).
+  window.ACAD_AUTH.push = function () { return pulled ? push() : Promise.resolve(); };
   // Account deletion (Google Play): removes the account and all its data on the server, then everything on this device.
   function deleteAccount() {
     if (!client || !user) return Promise.reject(new Error("not signed in"));
@@ -359,11 +362,6 @@
     });
   }
   window.ACAD_AUTH.deleteAccount = deleteAccount;
-  // Tester questionnaire (tester-feedback.sql): one row per submission, readable only by its author and admins.
-  window.ACAD_AUTH.sendFeedback = function (answers, lg) {
-    if (!client || !user) return Promise.reject(new Error("not signed in"));
-    return client.from("tester_feedback").insert({ user_id: user.id, answers: answers, lang: lg || lang() }).then(function (r) { if (r.error) throw r.error; });
-  };
   document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("[data-signout]")) { ev.preventDefault(); signOut(); } });
 
   function start() {
@@ -383,7 +381,7 @@
         return;
       }
       if (event === "INITIAL_SESSION" && !session) showScreen(root ? mode : (hasLocalProgress() ? "in" : "up"));
-      if (event === "SIGNED_OUT") { user = null; window.ACAD_AUTH.email = null; }
+      if (event === "SIGNED_OUT") { user = null; window.ACAD_AUTH.email = null; window.ACAD_AUTH.user = null; }
     });
   }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);

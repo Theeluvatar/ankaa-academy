@@ -5,6 +5,27 @@ Every push to `staging` gets an entry here, newest first. The reviewing session 
 Template:
 
 ```
+
+
+## 2026-12-31 · Release: subscriptions and new screens on the live app
+Author: Brahim (Claude session), at Brahim's request ("Put them on the live")
+What changed: `live: true` in pay-config.js (launch 2027-01-05, founding offer until 2027-01-19, Brahim 31 Dec). Carries everything on staging since 30 Dec: SPECIMEN certificates, paywall with 14-day trial, plans screen, live Stripe links, tester programme removed, neutral Android screens, padlocks and plan line, leaf earning. Leaf unlocking stays off on live (`leavesUnlock: false`). The rebuilt AI courses stay test-only.
+Where to look: any course module 2 after the trial; Profile > Subscription; the plan line under the logo.
+How tested: live-like copy at 411x760 and 1280x800: payments on, trial until 14 days after launch, plans screen in CAD, Subscribe opens buy.stripe.com/dRm14odkp64pcW5fO49sk07 (live, no test_), no errors.
+Uncertain: live webhook untested until the first real payment.
+
+---
+
+## 2026-12-31 · Leaf unlocking switch for the live app
+Author: Brahim (Claude session)
+What changed: `leavesUnlock: false` in `pay-config.js`; `leaves.js` shows the Unlock part of the locked-course card only when it is true (always on the test version). Release note updated.
+Why: Brahim wants the paywall and the new screens released; the unlock server step (table and Edge Function) is not done yet, so the live app must not offer a button that cannot work.
+Where to look: a locked course on the free plan, bottom card.
+How tested: a live-like copy (live: true, trial over) at 411x760 and 1280, EN/FR, day/night, Android: card says "Module 1 is free…" with See plans (none on Android), 17 padlocks, no Unlock, no errors. Test version unchanged.
+Uncertain: nothing new.
+
+---
+
 ## YYYY-MM-DD: <short title>
 Author: <first name> (Brahim, or the contributor)
 Commit(s): <hash> <hash>
@@ -15,6 +36,86 @@ Tested: <commands run and results; screen sizes, FR/EN, day/night>
 Uncertain / limits: <anything not verified, figures to check, known issues>
 Status: waiting for review (contributor work: waiting for audit, then audited, merged into staging)
 ```
+
+---
+
+## 2026-12-31 · Claude (Brahim's session) · Plans easier to find, and courses unlocked with leaves
+
+- What:
+  - Plans: on the free plan, locked lessons carry a gold padlock and locked modules a "FULL PLAN" tag; a slim line under the logo says "Free plan · module 1 of every course · See plans" (during the trial: "Full access · N days left"); on the garden it sits on the edge of the next-step card. Tapping it opens the plans. Not shown to subscribers; in the Android app it has no See plans button.
+  - Leaves (docs/LEAVES.md): new earning rules (5 first try, 2 second try, the missing 3 won back once; lesson repeats now give the recovered leaves). On a locked course, the bottom panel shows the leaf balance against the course price (2 × the leaves the course can give) with "Unlock" and "See plans" (Android: Unlock only). Confirmation sheet, then the course opens for good, exam and certificate included; "x of y leaves" counter and "Undo · get N back" until a lesson of it is finished. At most 19 courses. Unlocks are recorded on the server: new `leaf-unlocks.sql` (Brahim runs it) and Edge Function `supabase/functions/leaf-unlock` (checks saved leaves, the 19-course ceiling and the undo rule). `tools/leaf-prices.js` regenerates the price list. New file `leaves.js`; `auth.js` exposes `push()` so progress is saved before an unlock.
+- Why: Brahim, 31 Dec 2026: plans were buried in Profile; leaf system agreed (price 2 ×, unlocks for good with exam and certificate, undo until started, proportional price). He approved the recommended mockups (padlocks + ribbon, leaf card).
+- Where to look: test version on the free plan (Profile › Subscription › Test area › Free plan): garden, Explore, a course page.
+- Tested: headless Chrome, 411 x 760 (EN day, FR night, Android) and 1280 x 800: padlocks on 17 locked nodes of course 1, ribbon on garden/Explore/My courses/Profile, leaf panel with disabled Unlock below the price and enabled above it, confirmation, unlock (server replaced by a stand-in), counter and Undo afterwards, module 2 lesson then opens; locked module 2 lesson still opens the plans; no page errors. Earning rules checked on a real exercise: wrong then right gives 2, later right first time gives 3, then 0. check-contrast: 26 screens, 2 known small-label problems (unchanged).
+- Uncertain / limits: the real unlock needs leaf-unlocks.sql run and the function deployed; leaves are still counted on the device and only checked against saved progress, so a technical user could inflate them (the 19-course ceiling limits it). On some gardens the plan chip touches the "Card of the day" label.
+- Status: waiting for review
+
+---
+
+## 2026-12-31 · Claude (Brahim's session) · Android app: no selling inside the app
+
+- What: inside the Android app (Google Play) the app no longer shows prices, a Subscribe button or a "coming soon, through Google Play" line. Locked content opens a neutral screen "Part of the full plan": what is free, what the full plan includes, "Already on the full plan? Sign in with the same account and everything opens here.", and a "Keep learning for free" button. Same neutral wording for the trial-ended screen, the course notice (no "See plans" button) and the Profile subscription card (no prices). People who subscribe on the website get everything in the app through their account. On the website nothing changes.
+- Why: the CEO refuses Google Play billing (15% fee), and outside the US, EEA and Japan Google does not allow an Android app to send people to pay elsewhere. Brahim agreed on 31 Dec 2026 that the app sells nothing and the website is promoted outside the app (emails, videos, LinkedIn).
+- Where to look: on the test version, open it from the Android app (or set sessionStorage ankaaTWA=1 in a browser), then tap a module 2 lesson, Profile › Subscription, a course page.
+- Tested: headless Chrome 411 x 760 (EN night, FR day) and 1280 x 800: plans, trial-ended, subscription and course screens contain no price, no Subscribe, no "See plans", no mention of the website or Stripe; no page errors. Website flow unchanged: test links (4 zones/plans) and live links (3) still open correctly.
+- Uncertain / limits: detection of the Android app relies on the app's opening address (android-app:// referrer kept for the session), as before.
+- Status: waiting for review
+
+---
+
+## 2026-12-31 · Claude (Brahim's session) · Tester programme removed
+
+- What: removed the tester welcome letter, the "Tester questionnaire" card in Profile and its screen (`tester.js` deleted; hooks removed from index.html, ui2.js, auth.js). The admin page still shows the answers already collected, and the Supabase table `tester_feedback` is untouched (no data deleted). Also fixed the "58 courses, A to Z" line on the All courses tile in Explore, which was white on cream in day mode and could not be read.
+- Why: Brahim, 31 Dec 2026: there are no testers any more, nothing related to them should stay in the app.
+- Where to look: test version › Profile (no tester card, no welcome letter on first open); Explore in day mode › All courses tile.
+- Tested: headless Chrome 411 x 760 (EN, FR) and 1280 x 800: Profile has no tester text, no welcome letter, no page errors. check-contrast: the welcome letter used to cover every screen during the check; with it gone, it found the All courses line (fixed) and one remaining small grey "15 lessons" / "0 earned" label at 4.31:1 in day mode (needs 4.5:1), not changed here.
+- Uncertain / limits: none known.
+- Status: waiting for review
+
+---
+
+## 2026-12-31 · Claude (Brahim's session) · Stripe live account ready (paywall still off on the live app)
+
+- What: Brahim activated the live Stripe account "Ankaa Academy" (HEPM Agile Consulting Inc. details, CAD payouts) and chose to handle sales tax himself (no Stripe Tax). Copied the product and 9 payment links from the sandbox to live, set every live link to return to https://academy.ankaapartners.com/?paid=1, archived two leftover test products, set the live customer portal to cancel at period end with no survey, and added a live webhook pointing to a new function `stripe-webhook-live`. Code: `pay-config.js` gains `linksLive` (the test version keeps the test links; the live app uses the live ones), `pay.js` picks by site, new `supabase/functions/stripe-webhook-live` (same logic, live secrets), `stripe-cancel` now tries the live account first and falls back to the sandbox. `live:` is still false, so nothing changes on the live app yet. Prices stay in CAD (Brahim, 31 Dec).
+- Why: Brahim's go-ahead to prepare going live (31 Dec 2026).
+- Where to look: Stripe › Ankaa Academy (live) › Payment links; test version behaves exactly as before.
+- Tested: each live link read in the Stripe dashboard (amount, plan and zone metadata, return address). Headless Chrome 411 x 760 with live mode forced on a local copy: Toronto annual → live A founding link, Casablanca monthly → live C monthly, São Paulo annual → live B founding; test version still sends to the test links; no page errors. Functions compile (esbuild).
+- Uncertain / limits: live webhook and live cancel untested until Brahim adds STRIPE_SECRET_KEY_LIVE and STRIPE_WEBHOOK_SECRET_LIVE and the new function is deployed. The live product shows 17 prices (the copy created duplicates); the 9 used by the links are correct, the rest are unused. Switching the live app on (`live: true` on main) is for the reviewing session with Brahim.
+- Status: waiting for review
+
+---
+
+## 2026-12-30 · Claude (Brahim's session) · Stripe test links in the plans screen
+
+- What: `pay-config.js` now holds the 9 Stripe TEST payment links (zones A, B, C × monthly, annual, founding annual) from the new Stripe sandbox "Ankaa Academy". Tapping Subscribe on the test version now opens Stripe's test checkout; after paying, Stripe sends the learner back to /staging/?paid=1. Script version bumped (pay-config.js?v=2).
+- Why: Brahim started the Stripe setup (30 Dec 2026). He chose a new, separate Stripe account named "Ankaa Academy" (Canada) so learners see that name on checkout.
+- Where to look: test version › Profile › Plans › Subscribe (you are taken to a Stripe page marked Sandbox; no real money moves, test card 4242 4242 4242 4242).
+- Tested: each of the 9 links opened in Chrome shows the right price (shown in MAD from a Moroccan connection; converted back: 15, 150, 90, 9, 90, 54, 6, 60, 36 CAD). Headless Chrome 411 x 760: Subscribe sends Toronto to zone A (founding annual and monthly), Casablanca to zone C, São Paulo to zone B, each with the user id and email attached; no page errors.
+- Uncertain / limits: access does not unlock after a test payment until Brahim runs subscriptions.sql, deploys the two Edge Functions and adds the two secrets (docs/PAYMENTS.md steps 1, 4, 5). The sandbox webhook already points to the stripe-webhook function. Sales tax/VAT choice (Stripe as seller of record, +3.5%, or self-managed) left open by Brahim. Live account not activated: business verification and bank details are Brahim's to enter.
+- Update 31 Dec 2026: Brahim ran subscriptions.sql (complimentary access for brahim.eloidii@gmail.com; later the same day also ankaapartners+review@gmail.com, the Google Play reviewer, and h.elouarrak@gmail.com), Claude deployed stripe-webhook (Verify JWT off) and stripe-cancel (Verify JWT on), Brahim added STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET (sandbox). End-to-end test by Brahim on the test version with a spare account and the 4242 test card: Zone C monthly (6 CAD) subscription created in Stripe, row written in public.subscriptions (active, paid until 31 Jan 2027); then Cancel in Profile › Subscription set cancel_at_period_end = true with access kept until 31 Jan 2027. A `stripe trigger` test left sample objects in the sandbox (product "myproduct"); harmless, sandbox only.
+- Status: waiting for review
+
+---
+
+## 2026-12-30 · Claude (Brahim's session) · Subscriptions: free plan, 14-day trial, plans screen (option A), cancel flow
+
+- What: new `pay.js` + `pay-config.js`, active on the test version only (`live: false`). Free plan = module 1 of every course (plus daily card, garden, games); modules 2+ and exams open the plans screen. 14-day trial with full access (older accounts start it on 5 Jan 2027). Plans screen = approved option A (annual card on top with the founding price, monthly below), trial-ended screen, Profile › Subscription with cancel in one button and one confirmation, no questions. Zone prices from the device time zone. A note at the bottom of a course page tells free learners that module 1 is free. Test area on the Subscription screen to see the app as: real account, in trial, free plan, trial just ended, subscriber. `auth.js` now exposes the signed-in user and client to `pay.js`. Server side ready to deploy: `subscriptions.sql`, `supabase/functions/stripe-webhook`, `supabase/functions/stripe-cancel`; steps in `docs/PAYMENTS.md`.
+- Why: Brahim approved the freemium model, prices, zones, founding offer and option A (30 Dec 2026), and asked for easy cancelling without questions.
+- Where to look: Profile › Plans tile (new look) or "My subscription" (classic) → Subscription screen; use the TEST AREA chips, then open a course and tap a lesson in module 2.
+- Tested: headless Chrome 411 x 760 and 1280 x 800, EN and FR, day and night: plans, subscription, cancel sheet, cancelled, trial ended; module 2 lesson and final exam blocked on the free plan, module 1 lesson opens; no page errors. check-contrast: 26 screens, 0 problems.
+- Uncertain / limits: no payment possible yet (Stripe links empty: the button says payments open soon). Google Play billing not built; in the Android app the plans screen says it is coming soon. Leaf-unlocked courses not built. Zone detection by time zone is approximate. Edge Functions not deployed or tested against Stripe yet.
+- Status: waiting for review
+
+---
+
+## 2026-12-30 · Claude (Brahim's session) · Certificates: one SPECIMEN example, no previews of unearned certificates
+
+- What: a learner who has not earned a certificate no longer sees that course's own certificate. The certificate screen shows one fixed example instead (the ESG Fundamentals certificate, or the first specialisation diploma for a specialisation), with "Your Name", "Date earned" and ID "SPECIMEN", and a large red "SPECIMEN" watermark across it. The name field is hidden until the certificate is earned. Earned certificates are unchanged (no watermark, real name, date and ID, PDF download).
+- Why: Brahim asked that example certificates always carry "SPECIMEN" so nobody can screenshot one, edit it and post it as their own, and that the other certificates stay hidden until earned.
+- Where to look: open any course you have not finished, tap "Open the certificate" (or a specialisation in Explore). Check the banner reads "Example only…" and the sheet carries SPECIMEN.
+- Tested: headless Chrome at 411 x 760 and 1280 x 800, EN and FR, night: course c2 shows the c1 example with SPECIMEN and no name field; specialisation shows the example diploma with SPECIMEN; no page errors. check-contrast: 26 screens, 0 problems. test-lessons not run (jsdom missing here); lesson content is untouched.
+- Uncertain / limits: Play Store screenshots (docs/play-store/*-5-cert.png) and the YouTube promo video still show certificates without the SPECIMEN mark; to be redone separately.
+- Status: waiting for review
 
 ---
 
