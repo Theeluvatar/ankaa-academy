@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-31 · Claude (Brahim's session) · Tester programme removed
+
+- What: removed the tester welcome letter, the "Tester questionnaire" card in Profile and its screen (`tester.js` deleted; hooks removed from index.html, ui2.js, auth.js). The admin page still shows the answers already collected, and the Supabase table `tester_feedback` is untouched (no data deleted). Also fixed the "58 courses, A to Z" line on the All courses tile in Explore, which was white on cream in day mode and could not be read.
+- Why: Brahim, 31 Dec 2026: there are no testers any more, nothing related to them should stay in the app.
+- Where to look: test version › Profile (no tester card, no welcome letter on first open); Explore in day mode › All courses tile.
+- Tested: headless Chrome 411 x 760 (EN, FR) and 1280 x 800: Profile has no tester text, no welcome letter, no page errors. check-contrast: the welcome letter used to cover every screen during the check; with it gone, it found the All courses line (fixed) and one remaining small grey "15 lessons" / "0 earned" label at 4.31:1 in day mode (needs 4.5:1), not changed here.
+- Uncertain / limits: none known.
+- Status: waiting for review
+
+---
+
 ## 2026-12-31 · Claude (Brahim's session) · Stripe live account ready (paywall still off on the live app)
 
 - What: Brahim activated the live Stripe account "Ankaa Academy" (HEPM Agile Consulting Inc. details, CAD payouts) and chose to handle sales tax himself (no Stripe Tax). Copied the product and 9 payment links from the sandbox to live, set every live link to return to https://academy.ankaapartners.com/?paid=1, archived two leftover test products, set the live customer portal to cancel at period end with no survey, and added a live webhook pointing to a new function `stripe-webhook-live`. Code: `pay-config.js` gains `linksLive` (the test version keeps the test links; the live app uses the live ones), `pay.js` picks by site, new `supabase/functions/stripe-webhook-live` (same logic, live secrets), `stripe-cancel` now tries the live account first and falls back to the sandbox. `live:` is still false, so nothing changes on the live app yet. Prices stay in CAD (Brahim, 31 Dec).
