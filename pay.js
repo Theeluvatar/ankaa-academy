@@ -169,7 +169,7 @@
     if (d.paycancel === "go") return doCancel();
   }
   function buy(plan) {
-    var z = zone(), L2 = (CFG.links || {})[z] || {}, url = plan === "year" ? (founding() ? L2.founding : L2.year) : L2.month, u = user();
+    var z = zone(), L2 = ((TEST ? CFG.links : CFG.linksLive) || {})[z] || {}, url = plan === "year" ? (founding() ? L2.founding : L2.year) : L2.month, u = user();
     if (!url) { var m = OV.querySelector(".payfine"); if (m) m.innerHTML = "<b>" + w("Payments open soon. Nothing is charged yet.", "Les paiements ouvrent bientôt. Rien n’est encore facturé.") + "</b>"; return; }
     if (!u) { var m2 = OV.querySelector(".payfine"); if (m2) m2.innerHTML = "<b>" + w("Sign in first, so the subscription is linked to your account.", "Connectez-vous d’abord, pour lier l’abonnement à votre compte.") + "</b>"; return; }
     location.href = url + (url.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(u.id) + "&prefilled_email=" + encodeURIComponent(u.email || "");

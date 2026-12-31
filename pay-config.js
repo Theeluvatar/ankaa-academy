@@ -21,6 +21,13 @@ window.ACAD_PAY_CONFIG = {
     B: { month: "https://buy.stripe.com/test_00wfZj6Rbb1qdJP3BvdAk03", year: "https://buy.stripe.com/test_5kQdRbcbv2uUdJP6NHdAk04", founding: "https://buy.stripe.com/test_6oUaEZ2AV7Pe5djfkddAk05" },
     C: { month: "https://buy.stripe.com/test_9B614pa3n0mM49f0pjdAk06", year: "https://buy.stripe.com/test_cNicN7cbvglKfRXgohdAk07", founding: "https://buy.stripe.com/test_7sYeVf2AV5H66hnfkddAk08" }
   },
+  // LIVE Stripe payment links (real payments, Stripe account "Ankaa Academy"). Used on the live app only;
+  // the test version (/staging/) always uses the test links above.
+  linksLive: {
+    A: { month: "https://buy.stripe.com/28E28sdkpakF5tDgS89sk02", year: "https://buy.stripe.com/eVqeVe949akFf4d0Ta9sk06", founding: "https://buy.stripe.com/5kQaEY0xD8cx2hratK9sk03" },
+    B: { month: "https://buy.stripe.com/bJe5kE5RXfEZ4pz0Ta9sk08", year: "https://buy.stripe.com/cNi5kEdkpcsN5tD31i9sk05", founding: "https://buy.stripe.com/dRm14odkp64pcW5fO49sk07" },
+    C: { month: "https://buy.stripe.com/bJefZieot9gB2hr1Xe9sk00", year: "https://buy.stripe.com/7sYbJ21BH78t9JT6du9sk04", founding: "https://buy.stripe.com/8x214ogwBboJ2hr6du9sk01" }
+  },
   // Stripe customer portal login link (Stripe Dashboard > Settings > Billing > Customer portal). Optional fallback.
   portal: "",
   // Supabase Edge Function that cancels a Stripe subscription at the end of the paid period.

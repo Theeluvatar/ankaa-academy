@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-31 · Claude (Brahim's session) · Stripe live account ready (paywall still off on the live app)
+
+- What: Brahim activated the live Stripe account "Ankaa Academy" (HEPM Agile Consulting Inc. details, CAD payouts) and chose to handle sales tax himself (no Stripe Tax). Copied the product and 9 payment links from the sandbox to live, set every live link to return to https://academy.ankaapartners.com/?paid=1, archived two leftover test products, set the live customer portal to cancel at period end with no survey, and added a live webhook pointing to a new function `stripe-webhook-live`. Code: `pay-config.js` gains `linksLive` (the test version keeps the test links; the live app uses the live ones), `pay.js` picks by site, new `supabase/functions/stripe-webhook-live` (same logic, live secrets), `stripe-cancel` now tries the live account first and falls back to the sandbox. `live:` is still false, so nothing changes on the live app yet. Prices stay in CAD (Brahim, 31 Dec).
+- Why: Brahim's go-ahead to prepare going live (31 Dec 2026).
+- Where to look: Stripe › Ankaa Academy (live) › Payment links; test version behaves exactly as before.
+- Tested: each live link read in the Stripe dashboard (amount, plan and zone metadata, return address). Headless Chrome 411 x 760 with live mode forced on a local copy: Toronto annual → live A founding link, Casablanca monthly → live C monthly, São Paulo annual → live B founding; test version still sends to the test links; no page errors. Functions compile (esbuild).
+- Uncertain / limits: live webhook and live cancel untested until Brahim adds STRIPE_SECRET_KEY_LIVE and STRIPE_WEBHOOK_SECRET_LIVE and the new function is deployed. The live product shows 17 prices (the copy created duplicates); the 9 used by the links are correct, the rest are unused. Switching the live app on (`live: true` on main) is for the reviewing session with Brahim.
+- Status: waiting for review
+
+---
+
 ## 2026-12-30 · Claude (Brahim's session) · Stripe test links in the plans screen
 
 - What: `pay-config.js` now holds the 9 Stripe TEST payment links (zones A, B, C × monthly, annual, founding annual) from the new Stripe sandbox "Ankaa Academy". Tapping Subscribe on the test version now opens Stripe's test checkout; after paying, Stripe sends the learner back to /staging/?paid=1. Script version bumped (pay-config.js?v=2).
