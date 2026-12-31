@@ -18,6 +18,17 @@ Status: waiting for review (contributor work: waiting for audit, then audited, m
 
 ---
 
+## 2026-12-31 · Claude (Brahim's session) · Android app: no selling inside the app
+
+- What: inside the Android app (Google Play) the app no longer shows prices, a Subscribe button or a "coming soon, through Google Play" line. Locked content opens a neutral screen "Part of the full plan": what is free, what the full plan includes, "Already on the full plan? Sign in with the same account and everything opens here.", and a "Keep learning for free" button. Same neutral wording for the trial-ended screen, the course notice (no "See plans" button) and the Profile subscription card (no prices). People who subscribe on the website get everything in the app through their account. On the website nothing changes.
+- Why: the CEO refuses Google Play billing (15% fee), and outside the US, EEA and Japan Google does not allow an Android app to send people to pay elsewhere. Brahim agreed on 31 Dec 2026 that the app sells nothing and the website is promoted outside the app (emails, videos, LinkedIn).
+- Where to look: on the test version, open it from the Android app (or set sessionStorage ankaaTWA=1 in a browser), then tap a module 2 lesson, Profile › Subscription, a course page.
+- Tested: headless Chrome 411 x 760 (EN night, FR day) and 1280 x 800: plans, trial-ended, subscription and course screens contain no price, no Subscribe, no "See plans", no mention of the website or Stripe; no page errors. Website flow unchanged: test links (4 zones/plans) and live links (3) still open correctly.
+- Uncertain / limits: detection of the Android app relies on the app's opening address (android-app:// referrer kept for the session), as before.
+- Status: waiting for review
+
+---
+
 ## 2026-12-31 · Claude (Brahim's session) · Tester programme removed
 
 - What: removed the tester welcome letter, the "Tester questionnaire" card in Profile and its screen (`tester.js` deleted; hooks removed from index.html, ui2.js, auth.js). The admin page still shows the answers already collected, and the Supabase table `tester_feedback` is untouched (no data deleted). Also fixed the "58 courses, A to Z" line on the All courses tile in Explore, which was white on cream in day mode and could not be read.

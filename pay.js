@@ -103,11 +103,18 @@
     var fine = access().mode === "trial" || ended || access().mode === "free"
       ? w("You pay " + when + ". Cancel anytime in Profile › Subscription. You keep access until the end of the period you paid for.", "Vous payez " + when + ". Résiliez quand vous voulez dans Profil › Abonnement. Votre accès continue jusqu’à la fin de la période payée.")
       : "";
-    var cta = inAndroidApp()
-      ? '<div class="paymsg">' + w("Subscribing inside the Android app is coming soon, through Google Play.", "L’abonnement dans l’application Android arrive bientôt, via Google Play.") + "</div>"
-      : '<button class="btn gold paycta" data-paybuy="' + pick + '">' + (ended ? w("Become a founding member", "Devenir membre fondateur") : w("Subscribe", "S’abonner")) + "</button>";
+    var cta = '<button class="btn gold paycta" data-paybuy="' + pick + '">' + (ended ? w("Become a founding member", "Devenir membre fondateur") : w("Subscribe", "S’abonner")) + "</button>";
     return head + free + '<div role="radiogroup" aria-label="' + w("Choose a plan", "Choisir une formule") + '" class="paycards">' + yearCard + monthCard + "</div>" + (ended ? "" : incl)
       + '<div class="payfoot">' + cta + '<p class="payfine">' + fine + '</p><button class="paylink" data-payclose="1">' + w("Keep learning for free", "Continuer gratuitement") + "</button></div>";
+  }
+  // Inside the Android app (Google Play): no prices, no buy button and no link to pay elsewhere.
+  function androidView(ended) {
+    var head = ended
+      ? "<h1>" + w("Your 14 free days are over", "Vos 14 jours gratuits sont terminés") + "</h1><p class=\"payp\">" + w("Your garden, leaves, progress and certificates are all kept.", "Votre jardin, vos feuilles, votre progression et vos certificats sont conservés.") + "</p>"
+      : "<h1>" + w("Part of the full plan", "Inclus dans la formule complète") + "</h1><p class=\"payp\">" + w("Module 1 of every course is free.", "Le module 1 de chaque cours est gratuit.") + "</p>";
+    var free = '<div class="card paybox"><div class="num">' + w("FREE FOR YOU", "GRATUIT POUR VOUS") + "</div>" + li(w("Module 1 of every course", "Le module 1 de chaque cours")) + li(w("Your daily card and your garden", "Votre carte du jour et votre jardin")) + li(w("The games", "Les jeux")) + "</div>";
+    var full = '<div class="card paybox"><div class="num">' + w("IN THE FULL PLAN", "DANS LA FORMULE COMPLÈTE") + "</div>" + li(w("Modules 2 and up of every course", "Les modules 2 et suivants de chaque cours")) + li(w("Final exams and certificates", "Examens finaux et certificats")) + li(w("Specialisation diplomas", "Diplômes de spécialisation")) + "</div>";
+    return head + free + full + '<div class="payfoot"><p class="payfine">' + w("Already on the full plan? Sign in with the same account and everything opens here.", "Vous avez déjà la formule complète ? Connectez-vous avec le même compte et tout s’ouvre ici.") + '</p><button class="btn gold paycta" data-payclose="1">' + w("Keep learning for free", "Continuer gratuitement") + "</button></div>";
   }
   function subView() {
     var a = access(), s = a.sub, rows = "", btns = "", note = "";
@@ -125,11 +132,11 @@
         : w("Cancelling stops the next payment. You keep full access until the end of the period you paid for.", "La résiliation arrête le prochain paiement. Vous gardez l’accès complet jusqu’à la fin de la période payée.");
     } else if (a.mode === "trial") {
       rows = row(w("Plan", "Formule"), w("Free trial, full access", "Essai gratuit, accès complet")) + row(w("Trial ends", "Fin de l’essai"), day(a.trialEnd));
-      btns = '<button class="btn gold" data-payshow="plans">' + w("See plans", "Voir les formules") + "</button>";
+      btns = inAndroidApp() ? "" : '<button class="btn gold" data-payshow="plans">' + w("See plans", "Voir les formules") + "</button>";
       note = w("Nothing is charged during the trial. When it ends, module 1 of every course stays free.", "Rien n’est facturé pendant l’essai. Ensuite, le module 1 de chaque cours reste gratuit.");
     } else {
       rows = row(w("Plan", "Formule"), w("Free plan", "Formule gratuite")) + row(w("Included", "Inclus"), w("Module 1 of every course", "Module 1 de chaque cours"));
-      btns = '<button class="btn gold" data-payshow="plans">' + w("See plans", "Voir les formules") + "</button>";
+      btns = inAndroidApp() ? "" : '<button class="btn gold" data-payshow="plans">' + w("See plans", "Voir les formules") + "</button>";
     }
     return "<h1>" + w("Subscription", "Abonnement") + '</h1><div class="card paybox">' + rows + '</div><div class="paybtns">' + btns + "</div>" + (note ? '<p class="payfine" style="text-align:left">' + note + "</p>" : "") + previewTool();
   }
@@ -151,7 +158,7 @@
   var OV = null, VIEW = "", SHEET = "";
   function paint() {
     if (!OV) return;
-    var body = VIEW === "sub" ? subView() : plansView(VIEW === "ended");
+    var body = VIEW === "sub" ? subView() : inAndroidApp() ? androidView(VIEW === "ended") : plansView(VIEW === "ended");
     OV.innerHTML = '<div class="payin"><div class="paytop"><button class="payback" data-payclose="1" aria-label="' + w("Close", "Fermer") + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="paylk"><img class="pnt" src="assets/ui2/em-light.png" alt=""><img class="pdy" src="assets/ui2/em-dark.png" alt=""><span class="paywm"><img class="pnt" src="assets/ui2/wm-light.png" alt="Ankaa"><img class="pdy" src="assets/ui2/wm-dark.png" alt="Ankaa"><span class="payac"><i></i><b>ACADEMY</b><i></i></span></span></span><span style="width:44px"></span></div>' + body + "</div>" + (SHEET ? '<div class="payshade" data-paycancel="keep"></div>' + cancelSheet(SHEET) : "");
   }
   function show(v) { var pn = document.getElementById("paynote"); if (pn) pn.remove(); VIEW = v; SHEET = ""; if (!OV) { OV = document.createElement("div"); OV.className = "payov"; document.body.appendChild(OV); OV.addEventListener("click", onOv); document.body.classList.add("paying"); } paint(); OV.scrollTop = 0; }
@@ -169,6 +176,7 @@
     if (d.paycancel === "go") return doCancel();
   }
   function buy(plan) {
+    if (inAndroidApp()) return; // never sell inside the Android app
     var z = zone(), L2 = ((TEST ? CFG.links : CFG.linksLive) || {})[z] || {}, url = plan === "year" ? (founding() ? L2.founding : L2.year) : L2.month, u = user();
     if (!url) { var m = OV.querySelector(".payfine"); if (m) m.innerHTML = "<b>" + w("Payments open soon. Nothing is charged yet.", "Les paiements ouvrent bientôt. Rien n’est encore facturé.") + "</b>"; return; }
     if (!u) { var m2 = OV.querySelector(".payfine"); if (m2) m2.innerHTML = "<b>" + w("Sign in first, so the subscription is linked to your account.", "Connectez-vous d’abord, pour lier l’abonnement à votre compte.") + "</b>"; return; }
@@ -199,7 +207,7 @@
     plan = function (h) {
       if (h !== "p_ind") return oldPlan.apply(this, arguments);
       var p = prices(), a = access();
-      return '<div class="card plan"><span class="tag">' + (a.mode === "sub" ? w("Subscribed", "Abonné") : a.mode === "trial" ? w("Free trial until ", "Essai gratuit jusqu’au ") + day(a.trialEnd) : w("Free plan", "Formule gratuite")) + "</span><h3>" + w("Ankaa Academy subscription", "Abonnement Ankaa Academy") + '</h3><div class="muted" style="font-size:14px">' + cad(p.month) + " / " + w("month", "mois") + " · " + cad(yearPrice()) + " / " + w("year", "an") + (founding() ? w(" (founding price)", " (prix fondateur)") : "") + "</div><ul><li>" + w("Every course, exam and certificate", "Tous les cours, examens et certificats") + "</li><li>" + w("Module 1 of every course stays free", "Le module 1 de chaque cours reste gratuit") + '</li></ul><button class="btn gold" data-payshow="sub">' + w("My subscription", "Mon abonnement") + "</button></div>";
+      return '<div class="card plan"><span class="tag">' + (a.mode === "sub" ? w("Subscribed", "Abonné") : a.mode === "trial" ? w("Free trial until ", "Essai gratuit jusqu’au ") + day(a.trialEnd) : w("Free plan", "Formule gratuite")) + "</span><h3>" + w("Ankaa Academy subscription", "Abonnement Ankaa Academy") + "</h3>" + (inAndroidApp() ? "" : '<div class="muted" style="font-size:14px">' + cad(p.month) + " / " + w("month", "mois") + " · " + cad(yearPrice()) + " / " + w("year", "an") + (founding() ? w(" (founding price)", " (prix fondateur)") : "") + "</div>") + "<ul><li>" + w("Every course, exam and certificate", "Tous les cours, examens et certificats") + "</li><li>" + w("Module 1 of every course stays free", "Le module 1 de chaque cours reste gratuit") + '</li></ul><button class="btn gold" data-payshow="sub">' + w("My subscription", "Mon abonnement") + "</button></div>";
     };
   }
   // A short note on a course page when the learner is on the free plan.
@@ -211,7 +219,9 @@
       if (old && old.dataset.c === c.id + L()) return;
       if (old) old.remove();
       var n = document.createElement("div"); n.id = "paynote"; n.className = "card paynotice"; n.dataset.c = c.id + L();
-      n.innerHTML = "<div><b>" + w("Module 1 is free.", "Le module 1 est gratuit.") + "</b> " + w("Subscribe to open modules 2 to " + c.modules.length + ", the exam and the certificate.", "Abonnez-vous pour ouvrir les modules 2 à " + c.modules.length + ", l’examen et le certificat.") + '</div><button class="btn gold" data-payshow="plans">' + w("See plans", "Voir les formules") + "</button>";
+      n.innerHTML = inAndroidApp()
+        ? "<div><b>" + w("Module 1 is free.", "Le module 1 est gratuit.") + "</b> " + w("Modules 2 to " + c.modules.length + ", the exam and the certificate are part of the full plan.", "Les modules 2 à " + c.modules.length + ", l’examen et le certificat font partie de la formule complète.") + "</div>"
+        : "<div><b>" + w("Module 1 is free.", "Le module 1 est gratuit.") + "</b> " + w("Subscribe to open modules 2 to " + c.modules.length + ", the exam and the certificate.", "Abonnez-vous pour ouvrir les modules 2 à " + c.modules.length + ", l’examen et le certificat.") + '</div><button class="btn gold" data-payshow="plans">' + w("See plans", "Voir les formules") + "</button>";
       document.body.appendChild(n);
     } catch (e) { if (old) old.remove(); }
   }
