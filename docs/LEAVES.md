@@ -12,6 +12,8 @@ The subscription supports an independent team. Leaves are the way for someone wh
 - Each course has a leaf cap proportional to its size, shown as "x of y leaves" only once the learner has started that course (Dec 2026).
 - Courses unlocked with leaves are capped at about 30% of the catalogue (Dec 2026).
 - A course unlocked with leaves stays unlocked for good (31 Dec 2026).
+- The price in leaves is proportional to the course's size, not the same for every course (31 Dec 2026).
+- A course unlocked with leaves includes its final exam and its certificate (31 Dec 2026).
 
 ## Proposal for the rest
 
@@ -34,7 +36,7 @@ The course cap is simply the sum of what the course can give. Today: 64 courses,
 - Price of a course = 2 × the leaves that course can give, rounded to 50. Typical course about 600 leaves; range about 100 to 1,400.
 - With the free modules alone, a learner can open about 6 or 7 typical courses; the leaves earned inside those open a few more.
 - Ceiling: at most 19 courses per learner (30% of 64), whatever their leaf balance.
-- Any course can be unlocked. Unlocking opens all its modules, its module quizzes and its final exam.
+- Any course can be unlocked. Unlocking opens all its modules, its module quizzes, its final exam and its certificate.
 - Leaves spent leave the balance; the lifetime total (garden, badges) does not go down.
 - Subscribers earn leaves too. Courses unlocked with leaves stay open if a subscription ends.
 - Works the same in the Android app: no money is involved.
@@ -45,8 +47,7 @@ Today leaves are counted on the device. Before leaves can open paid content, eac
 
 ## Open questions for Brahim
 
-1. Price: 2 × the course's leaves (about 600 for a typical course), or cheaper (1.5 ×) or dearer (3 ×)?
-2. Does a course unlocked with leaves include its certificate, or does the certificate stay with the paid plan?
+1. Price level: 2 × the course's leaves (about 600 for a typical course), or cheaper (1.5 ×) or dearer (3 ×)?
 
 ## Screens to mock up after the rules are agreed
 
