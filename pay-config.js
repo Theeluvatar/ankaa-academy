@@ -9,7 +9,7 @@ window.ACAD_PAY_CONFIG = {
   launch: "2027-01-05",
   trialDays: 14,
   // Founding member offer: last day it can be taken (YYYY-MM-DD), or null while the date is not set.
-  foundingUntil: null,
+  foundingUntil: "2027-01-10",
   // Prices in Canadian dollars per zone (see the pricing plan doc). founding = founding annual price, locked while subscribed.
   prices: {
     A: { month: 15, year: 150, founding: 90 },
