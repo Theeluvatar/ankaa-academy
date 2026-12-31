@@ -7,6 +7,15 @@ Template:
 ```
 
 
+
+## 2026-12-31 · Leaf unlocking: server step done
+Author: Brahim (Claude session, in Brahim's Chrome at his request)
+What changed: ran leaf-unlocks.sql in Supabase (table leaf_unlocks, 0 rows, read-own policy). Deployed Edge Function leaf-unlock (Verify JWT on); CORS also allows x-client-info (repo copy updated to match).
+How tested: call from academy.ankaapartners.com/staging/ without a signed-in learner returns 401 "not signed in" (function runs, CORS OK). A signed-in unlock and undo not tested yet.
+Uncertain: live app still has leavesUnlock: false until a signed-in test passes.
+
+---
+
 ## 2026-12-31 · Release: subscriptions and new screens on the live app
 Author: Brahim (Claude session), at Brahim's request ("Put them on the live")
 What changed: `live: true` in pay-config.js (launch 2027-01-05, founding offer until 2027-01-19, Brahim 31 Dec). Carries everything on staging since 30 Dec: SPECIMEN certificates, paywall with 14-day trial, plans screen, live Stripe links, tester programme removed, neutral Android screens, padlocks and plan line, leaf earning. Leaf unlocking stays off on live (`leavesUnlock: false`). The rebuilt AI courses stay test-only.
